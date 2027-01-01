@@ -124,7 +124,7 @@ export const BootstrapErrorScreen: React.FC<BootstrapErrorScreenProps> = ({error
 		return (
 			<CrashScreen
 				title={
-					<Trans comment="Title of the startup failure screen. productName is the app name, such as Fluxer.">
+					<Trans comment="Title of the startup failure screen. productName is the app name, such as ReOverChat.">
 						{productName} couldn't start
 					</Trans>
 				}

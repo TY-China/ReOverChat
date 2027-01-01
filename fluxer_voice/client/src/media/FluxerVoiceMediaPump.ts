@@ -281,21 +281,21 @@ export interface FluxerVoiceMediaPumpOptions {
 
 export class FluxerVoiceMediaPumpUnavailableError extends Error {
 	constructor(readonly state: FluxerVoiceMediaPumpState) {
-		super(`Fluxer voice media pump refuses this call while ${state}`);
+		super(`ReOverChat voice media pump refuses this call while ${state}`);
 		this.name = 'FluxerVoiceMediaPumpUnavailableError';
 	}
 }
 
 export class FluxerVoicePublicationSupersededError extends Error {
 	constructor(readonly source: FluxerVoicePublishSource) {
-		super(`Fluxer voice ${source} publication was superseded before the media worker received it`);
+		super(`ReOverChat voice ${source} publication was superseded before the media worker received it`);
 		this.name = 'FluxerVoicePublicationSupersededError';
 	}
 }
 
 export class FluxerVoiceReceiveOnlyError extends Error {
 	constructor(readonly source: FluxerVoicePublishSource) {
-		super(`Fluxer voice ${source} cannot publish while the session is receive-only`);
+		super(`ReOverChat voice ${source} cannot publish while the session is receive-only`);
 		this.name = 'FluxerVoiceReceiveOnlyError';
 	}
 }
@@ -305,14 +305,14 @@ export class FluxerVoiceMediaConnectError extends Error {
 		readonly reason: EngineDisconnectReason,
 		readonly errorType: ErrorDiagnosticType | null,
 	) {
-		super(`Fluxer voice media connection failed: ${reason}`);
+		super(`ReOverChat voice media connection failed: ${reason}`);
 		this.name = 'FluxerVoiceMediaConnectError';
 	}
 }
 
 export class FluxerVoiceMediaRequestError extends Error {
 	constructor(readonly detail: string) {
-		super(`Fluxer voice media worker refused the request: ${detail}`);
+		super(`ReOverChat voice media worker refused the request: ${detail}`);
 		this.name = 'FluxerVoiceMediaRequestError';
 	}
 }

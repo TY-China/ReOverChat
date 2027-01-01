@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {發票 {documentNumber} 已以 PDF 檔附在此電子郵件中。} other {收據 {documentNumber} 已以 PDF 檔附在此電子郵件中。}}",
 		"footer_reason": "您收到此電子郵件是因為您在 {product_name} 上購買了 {premiumName}。",
-		"form_body": "致 Fluxer Platform AB，{sellerAddress}，<mail>{sellerEmail}</mail>：\n本人特此撤回於 {paidAt, date, long} 購買 {premiumName} 的契約。\n發票編號：{invoiceNumber}\n姓名：\n地址：\n日期：\n簽名（僅紙本需要）：",
+		"form_body": "致 ReOverChat Platform AB，{sellerAddress}，<mail>{sellerEmail}</mail>：\n本人特此撤回於 {paidAt, date, long} 購買 {premiumName} 的契約。\n發票編號：{invoiceNumber}\n姓名：\n地址：\n日期：\n簽名（僅紙本需要）：",
 		"form_title": "撤回表單",
 		"gift_note": "您的禮物連結位於設定的「禮物」中。請在那裡複製連結，傳送給您想贈送 {premiumName} 的人。任何取得連結的人都可以兌換。",
 		"heading": "{gift, select, yes {您的 {premiumName} 禮物收據} other {{premiumName} 收據}}",

@@ -860,7 +860,7 @@ export class FluxerVoiceRoom<Pump extends FluxerVoiceEnginePump> extends EventEm
 
 	async connect(abortSignal?: AbortSignal): Promise<FluxerVoiceRoomJoin> {
 		if (this.lifecycle !== 'new') {
-			throw new Error(`Fluxer voice engine cannot join while ${this.lifecycle}`);
+			throw new Error(`ReOverChat voice engine cannot join while ${this.lifecycle}`);
 		}
 		this.lifecycle = 'joining';
 		const session = this.target.createSession(() => this.deafened());
@@ -905,7 +905,7 @@ export class FluxerVoiceRoom<Pump extends FluxerVoiceEnginePump> extends EventEm
 			abortSignal?.removeEventListener('abort', abort);
 		}
 		if (this.lifecycle !== 'joining') {
-			throw new Error('Fluxer voice engine closed while joining');
+			throw new Error('ReOverChat voice engine closed while joining');
 		}
 		this.lifecycle = 'joined';
 		this.unsubscribeStreams = this.hooks.streams.subscribe(() => this.syncStreamLinks());
@@ -1626,7 +1626,7 @@ export class FluxerVoiceRoom<Pump extends FluxerVoiceEnginePump> extends EventEm
 		}
 		const processing = this.binding?.processing;
 		if (processing == null) {
-			return Promise.reject(new Error('Fluxer voice microphone publishes only on the voice connection'));
+			return Promise.reject(new Error('ReOverChat voice microphone publishes only on the voice connection'));
 		}
 		const options = processing.publishOptions(this.target.capture.current());
 		return pump.publishMicrophone(track, bitrateBps == null ? options : {...options, bitrateBps});

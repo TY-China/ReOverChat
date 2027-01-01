@@ -248,7 +248,7 @@ func (e *Env) stageAdmin(key, value string) {
 func (e *Env) stageEnvImport(unused []string) {
 	do := "Deletes .env from " + e.Instance.Dir + " once the settings are applied."
 	if len(unused) > 0 {
-		do += " Fluxer doesn't use " + ui.JoinAnd(unused) + "."
+		do += " ReOverChat doesn't use " + ui.JoinAnd(unused) + "."
 	}
 	e.stageStep(".env", host.Step{Do: do})
 	e.importEnv = true
@@ -571,7 +571,7 @@ func fixable(r Result) Result {
 func (e *Env) up(ctx context.Context) error {
 	if e.Native && e.Instance != nil && e.ApplySettings != nil {
 		return e.run(ctx, host.Step{
-			Do:  "Writes Fluxer's files from your settings and restarts Fluxer.",
+			Do:  "Writes ReOverChat's files from your settings and restarts ReOverChat.",
 			Run: func(ctx context.Context) error { return e.ApplySettings(ctx, nil) },
 		})
 	}
@@ -582,7 +582,7 @@ func (e *Env) up(ctx context.Context) error {
 		return e.loadErr
 	}
 	return e.run(ctx, host.Step{
-		Do: "Writes Fluxer's files from your settings and starts any service that changed or isn't running.",
+		Do: "Writes ReOverChat's files from your settings and starts any service that changed or isn't running.",
 		Run: func(ctx context.Context) error {
 			_, err := deploy.Apply(ctx, e.Instance, e.Engine, deploy.ApplyOptions{})
 			return err

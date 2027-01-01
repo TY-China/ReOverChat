@@ -243,21 +243,21 @@ func (h *composeHost) importerImage(ctx context.Context) (string, error) {
 	ref := rt.ImageRef(nil, version)
 	_, had, err := h.e.LocalImage(ctx, ref)
 	if err != nil {
-		return "", rt.ContainerError(err, "Couldn't check for Fluxer "+version+" on this machine. rexctl didn't change anything.")
+		return "", rt.ContainerError(err, "Couldn't check for ReOverChat "+version+" on this machine. rexctl didn't change anything.")
 	}
 	if had {
 		err = rt.FetchImage(ctx, h.e, nil, version, nil)
 	} else {
-		err = h.app.UI.Step(ctx, "Downloading Fluxer "+version+" for the move off SeaweedFS", func(ctx context.Context, s *ui.Step) error {
+		err = h.app.UI.Step(ctx, "Downloading ReOverChat "+version+" for the move off SeaweedFS", func(ctx context.Context, s *ui.Step) error {
 			if err := rt.FetchImage(ctx, h.e, nil, version, h.app.progress(s, "Downloading")); err != nil {
 				return err
 			}
-			s.Done("Downloaded Fluxer %s.", version)
+			s.Done("Downloaded ReOverChat %s.", version)
 			return nil
 		})
 	}
 	if err != nil {
-		return "", rt.ContainerError(err, "Couldn't download Fluxer "+version+". rexctl didn't change anything.")
+		return "", rt.ContainerError(err, "Couldn't download ReOverChat "+version+". rexctl didn't change anything.")
 	}
 	h.image, h.pulled = ref, !had
 	return ref, nil
@@ -269,7 +269,7 @@ func (h *composeHost) dropImporterImage(ctx context.Context) {
 	}
 	h.pulled = false
 	if err := h.e.RemoveImages(context.WithoutCancel(ctx), []string{h.image}); err != nil {
-		h.app.UI.Detail("removing the download of Fluxer %s: %v", stack.EmbeddedRelease(), err)
+		h.app.UI.Detail("removing the download of ReOverChat %s: %v", stack.EmbeddedRelease(), err)
 	}
 }
 
@@ -332,7 +332,7 @@ func (h *composeHost) PrepareObjects(ctx context.Context) error {
 	}
 	svc, ok := p.Model.Services[stack.ObjectsInitService]
 	if !ok {
-		return ui.Failed(fmt.Sprintf("This Fluxer release has no %s service.", stack.ObjectsInitService), "Run rexctl upgrade, then try again.")
+		return ui.Failed(fmt.Sprintf("This ReOverChat release has no %s service.", stack.ObjectsInitService), "Run rexctl upgrade, then try again.")
 	}
 	o := p.HelperFor(stack.ObjectsInitService)
 	o.Entrypoint = svc.Entrypoint

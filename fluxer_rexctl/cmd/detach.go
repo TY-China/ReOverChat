@@ -17,8 +17,8 @@ import (
 func newDetachCmd(app *App) *cobra.Command {
 	return &cobra.Command{
 		Use:     "detach",
-		Short:   "Run Fluxer with docker compose and stop managing it",
-		Long:    "Writes compose.yaml and fluxer.env into the instance folder, starts Fluxer from them with docker compose and stops managing the instance. For an instance on the default ports, the files are the ones each Fluxer release publishes with the project name added. Your data stays in the same volume or data folder. Automatic upgrades stop, and a backup schedule moves into Fluxer, which keeps the backups with its data.",
+		Short:   "Run ReOverChat with docker compose and stop managing it",
+		Long:    "Writes compose.yaml and fluxer.env into the instance folder, starts ReOverChat from them with docker compose and stops managing the instance. For an instance on the default ports, the files are the ones each ReOverChat release publishes with the project name added. Your data stays in the same volume or data folder. Automatic upgrades stop, and a backup schedule moves into ReOverChat, which keeps the backups with its data.",
 		Example: "rexctl detach --yes\nrexctl detach --dir /opt/fluxer2",
 		Args:    noArgs,
 		RunE: func(c *cobra.Command, args []string) error {
@@ -53,8 +53,8 @@ func runDetach(ctx context.Context, app *App) error {
 	}
 	tool := instance.ComposeTool(inst.State.Engine.Kind)
 	ok, err := u.ConfirmWith(ui.Question{
-		Text:   "Hand Fluxer over to " + tool + "?",
-		Detail: "rexctl writes compose.yaml and fluxer.env to " + inst.Dir + ", starts Fluxer from them and then leaves this instance alone. Automatic upgrades stop, and scheduled backups move into Fluxer, which keeps them in " + rt.DataPlace(inst) + ". Upgrades and settings changes are yours to run from then on.",
+		Text:   "Hand ReOverChat over to " + tool + "?",
+		Detail: "rexctl writes compose.yaml and fluxer.env to " + inst.Dir + ", starts ReOverChat from them and then leaves this instance alone. Automatic upgrades stop, and scheduled backups move into ReOverChat, which keeps them in " + rt.DataPlace(inst) + ". Upgrades and settings changes are yours to run from then on.",
 		Flag:   "yes",
 	})
 	if err != nil {
@@ -79,7 +79,7 @@ func runDetach(ctx context.Context, app *App) error {
 	}
 	body := []string{"Your settings are in " + res.out.EnvFile + " and rexctl leaves this instance alone from now on. Automatic upgrades are off."}
 	if res.schedule != host.ScheduleOff {
-		body = append(body, "Fluxer backs itself up "+res.schedule+" into "+rt.DataPlace(inst)+".")
+		body = append(body, "ReOverChat backs itself up "+res.schedule+" into "+rt.DataPlace(inst)+".")
 	}
 	body = append(body, fmt.Sprintf("Backups from now on stay in %s. Older ones stay in %s.", rt.DataPlace(inst), inst.BackupDir()))
 	body = append(body, hostCopyLines(inst, tool)...)
@@ -88,7 +88,7 @@ func runDetach(ctx context.Context, app *App) error {
 		body = append(body, fmt.Sprintf("The old containers in %s are stopped and still have their data. Don't start them while you try the new one.", inst.State.MovedFrom.Dir))
 		commands = append(commands, "rexctl migrate --clean-up --dir "+shellWord(inst.State.MovedFrom.Dir))
 	}
-	u.Card(ui.Card{Title: "Fluxer runs from " + tool, Body: body, Commands: commands})
+	u.Card(ui.Card{Title: "ReOverChat runs from " + tool, Body: body, Commands: commands})
 	return nil
 }
 

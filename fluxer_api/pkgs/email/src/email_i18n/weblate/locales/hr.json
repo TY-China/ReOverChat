@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Račun {documentNumber} priložen je ovoj e-poruci kao PDF.} other {Potvrda {documentNumber} priložena je ovoj e-poruci kao PDF.}}",
 		"footer_reason": "Ovu ste e-poruku primili jer ste platili {premiumName} na platformi {product_name}.",
-		"form_body": "Prima: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nOvime izjavljujem da odustajem od ugovora za {premiumName} sklopljenog {paidAt, date, long}.\nBroj računa: {invoiceNumber}\nIme i prezime:\nAdresa:\nDatum:\nPotpis (samo na papiru):",
+		"form_body": "Prima: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nOvime izjavljujem da odustajem od ugovora za {premiumName} sklopljenog {paidAt, date, long}.\nBroj računa: {invoiceNumber}\nIme i prezime:\nAdresa:\nDatum:\nPotpis (samo na papiru):",
 		"form_title": "Obrazac za odustajanje od ugovora",
 		"gift_note": "Poveznicu za poklon naći ćete u postavkama pod „Pokloni”. Ondje je kopirajte i pošaljite osobi kojoj želite pokloniti {premiumName}. Iskoristiti je može svatko tko ima poveznicu.",
 		"heading": "{gift, select, yes {Potvrda o plaćanju poklona {premiumName}} other {Potvrda o plaćanju za {premiumName}}}",

@@ -316,21 +316,21 @@ func runOldAuthority(ctx context.Context, app *App, inst *instance.Instance, dry
 		return err
 	}
 	if a.was == "" {
-		return ui.Refused(fmt.Sprintf("The old edge in %s has no local authority, so there's nothing to bring back.", a.old.Dir), "Run rexctl doctor --dir "+shellWord(a.moved.Dir)+" to check the certificate Fluxer uses now.")
+		return ui.Refused(fmt.Sprintf("The old edge in %s has no local authority, so there's nothing to bring back.", a.old.Dir), "Run rexctl doctor --dir "+shellWord(a.moved.Dir)+" to check the certificate ReOverChat uses now.")
 	}
 	if a.was == a.now {
-		app.UI.OK("Fluxer already uses the local authority of the old containers. Its root certificate has the SHA-256 fingerprint %s.", a.was)
+		app.UI.OK("ReOverChat already uses the local authority of the old containers. Its root certificate has the SHA-256 fingerprint %s.", a.was)
 		return nil
 	}
 	now := a.now
 	switch {
 	case a.nowErr != nil:
-		app.UI.Detail("reading the root certificate Fluxer uses now: %v", a.nowErr)
+		app.UI.Detail("reading the root certificate ReOverChat uses now: %v", a.nowErr)
 		now = "rexctl couldn't open it"
 	case now == "":
 		now = "none yet"
 	}
-	app.UI.Info("The old containers in %s signed certificates with a different local authority from the one Fluxer uses now.", a.old.Dir)
+	app.UI.Info("The old containers in %s signed certificates with a different local authority from the one ReOverChat uses now.", a.old.Dir)
 	app.UI.KV(ui.KV{Key: "Old root", Value: a.was}, ui.KV{Key: "Root now", Value: now})
 	app.UI.Info("rexctl copies the old authority and the old edge's certificates into %s and restarts the edge. Devices that trust the old root certificate then trust this instance again. Devices where you installed the root certificate from after the move need the old one again.", a.moved.Dir)
 	if dryRun {
@@ -371,9 +371,9 @@ func runOldAuthority(ctx context.Context, app *App, inst *instance.Instance, dry
 	}
 	switch {
 	case ejected:
-		app.UI.Info("Restart Fluxer with %s restart in %s so the edge uses the old authority.", instance.ComposeTool(a.moved.State.Engine.Kind), a.moved.Dir)
+		app.UI.Info("Restart ReOverChat with %s restart in %s so the edge uses the old authority.", instance.ComposeTool(a.moved.State.Engine.Kind), a.moved.Dir)
 	case a.moved.State.Stopped:
-		app.UI.Info("Fluxer uses the old authority once you start it with %s.", runThere(a.moved.Dir, "start"))
+		app.UI.Info("ReOverChat uses the old authority once you start it with %s.", runThere(a.moved.Dir, "start"))
 	default:
 		rootCertCard(app.UI, saveRootCert(ctx, app, a.moved, authorityWait), a.moved.Origin())
 	}

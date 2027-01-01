@@ -130,11 +130,11 @@ func brandingRows(b map[string]string) []ui.KV {
 		return v
 	}
 	rows := []ui.KV{
-		{Key: "Name", Value: orNot(b["product_name"], "Fluxer")},
-		{Key: "Colour", Value: orNot(b["theme_color"], "Fluxer's own")},
+		{Key: "Name", Value: orNot(b["product_name"], "ReOverChat")},
+		{Key: "Colour", Value: orNot(b["theme_color"], "ReOverChat's own")},
 	}
 	for _, img := range brandingImages {
-		rows = append(rows, ui.KV{Key: ui.Capitalise(img.label), Value: orNot(b[img.key], "Fluxer's own")})
+		rows = append(rows, ui.KV{Key: ui.Capitalise(img.label), Value: orNot(b[img.key], "ReOverChat's own")})
 	}
 	return rows
 }

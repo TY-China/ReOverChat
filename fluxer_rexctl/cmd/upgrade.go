@@ -74,7 +74,7 @@ func newUpgradeCmd(app *App) *cobra.Command {
 	var f upgradeFlags
 	c := &cobra.Command{
 		Use:   "upgrade",
-		Short: "Upgrade rexctl and Fluxer to the latest release",
+		Short: "Upgrade rexctl and ReOverChat to the latest release",
 		Example: "rexctl upgrade\n" +
 			"rexctl upgrade --check\n" +
 			"rexctl upgrade --prefetch",
@@ -217,10 +217,10 @@ func runUpgrade(ctx context.Context, app *App, f *upgradeFlags) error {
 	from, to := cur, rel.Version
 	switch cmp := release.Compare(rel.Version, cur); {
 	case cmp == 0:
-		app.UI.OK("Fluxer %s is up to date.", to)
+		app.UI.OK("ReOverChat %s is up to date.", to)
 		return nil
 	case cmp < 0:
-		return ui.Refused(fmt.Sprintf("Fluxer %s is older than the release you run, %s.", to, from), "Run rexctl rollback to go back to the release you ran before.")
+		return ui.Refused(fmt.Sprintf("ReOverChat %s is older than the release you run, %s.", to, from), "Run rexctl rollback to go back to the release you ran before.")
 	}
 	var e *engine.Engine
 	if !native && !f.DryRun {
@@ -237,7 +237,7 @@ func runUpgrade(ctx context.Context, app *App, f *upgradeFlags) error {
 		}
 	}
 	if keepUploadsIfMoved(f, rel) {
-		app.UI.Info("Fluxer %s changes how uploads are stored, so the backup before it holds uploads too.", to)
+		app.UI.Info("ReOverChat %s changes how uploads are stored, so the backup before it holds uploads too.", to)
 	}
 	upgradeCard(ctx, app, inst, eng, rel, from, to, upgradePolicy(f))
 	needSelf := release.Compare(rel.Version, app.Version) != 0
@@ -247,16 +247,16 @@ func runUpgrade(ctx context.Context, app *App, f *upgradeFlags) error {
 		return nil
 	}
 	if f.Prefetch {
-		app.UI.Info("Fluxer keeps running while the new version downloads.")
+		app.UI.Info("ReOverChat keeps running while the new version downloads.")
 	} else {
 		switch {
 		case inst.State.Stopped:
-			app.UI.Info("Fluxer is stopped and stays stopped. It starts on %s when you run rexctl start.", to)
+			app.UI.Info("ReOverChat is stopped and stays stopped. It starts on %s when you run rexctl start.", to)
 		case native:
-			app.UI.Info("Fluxer keeps running while the new version downloads, then restarts.")
+			app.UI.Info("ReOverChat keeps running while the new version downloads, then restarts.")
 			backupPauseLine(app, upgradePolicy(f))
 		default:
-			app.UI.Info("Fluxer keeps running while the new version downloads, then stops for about 2 minutes.")
+			app.UI.Info("ReOverChat keeps running while the new version downloads, then stops for about 2 minutes.")
 		}
 		ok, err := app.UI.Confirm("Upgrade?", true)
 		if err != nil {
@@ -325,9 +325,9 @@ func runUpgrade(ctx context.Context, app *App, f *upgradeFlags) error {
 func backupPauseLine(app *App, policy string) {
 	switch policy {
 	case settings.BackupWithoutUploads:
-		app.UI.Info("The backup copies the database while Fluxer runs and pauses Fluxer briefly for search data. Uploads stay where they are, so it doesn't take long.")
+		app.UI.Info("The backup copies the database while ReOverChat runs and pauses ReOverChat briefly for search data. Uploads stay where they are, so it doesn't take long.")
 	case settings.BackupFull:
-		app.UI.Info("The backup copies the database while Fluxer runs, and it can pause Fluxer for a while to copy uploads and search data.")
+		app.UI.Info("The backup copies the database while ReOverChat runs, and it can pause ReOverChat for a while to copy uploads and search data.")
 	}
 }
 
@@ -405,7 +405,7 @@ func floorRefusal(err error, to string) error {
 	var old *release.EngineTooOldError
 	if errors.As(err, &old) {
 		need, have := strings.TrimSuffix(old.Need, ".0"), old.Have
-		msg := fmt.Sprintf("Fluxer keeps running. This release needs %s %s or newer and this machine has %s.", old.Kind.Name(), need, have)
+		msg := fmt.Sprintf("ReOverChat keeps running. This release needs %s %s or newer and this machine has %s.", old.Kind.Name(), need, have)
 		if old.Kind == engine.Podman {
 			return &ui.ExitError{Code: ui.ExitRefused, Msg: msg, Fix: "Upgrade Podman, or move to Docker with rexctl backup and then rexctl restore <file> --engine docker.", Err: err}
 		}
@@ -413,7 +413,7 @@ func floorRefusal(err error, to string) error {
 	}
 	var schema *release.OlderSchemaError
 	if errors.As(err, &schema) {
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("Fluxer %s can't read this instance's settings, which a newer rexctl saved.", to), Fix: "Run rexctl upgrade without --to to stay on a newer release.", Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("ReOverChat %s can't read this instance's settings, which a newer rexctl saved.", to), Fix: "Run rexctl upgrade without --to to stay on a newer release.", Err: err}
 	}
 	return err
 }
@@ -476,7 +476,7 @@ func runUpgradeCheck(ctx context.Context, app *App, f *upgradeFlags) error {
 	}
 	from, to := cur, rel.Version
 	if !out.Available {
-		app.UI.OK("Fluxer %s is up to date.", from)
+		app.UI.OK("ReOverChat %s is up to date.", from)
 		return nil
 	}
 	upgradeCheckCard(app, inst, cur, rel)
@@ -485,7 +485,7 @@ func runUpgradeCheck(ctx context.Context, app *App, f *upgradeFlags) error {
 		if log := inst.Path(instance.StateDirName, upgrade.LogName(rel.Version)); fileExists(log) {
 			fix = fmt.Sprintf("Read %s to see why before you try again.", log)
 		}
-		app.UI.Warn(fmt.Sprintf("The last upgrade to Fluxer %s didn't start.", to), fix)
+		app.UI.Warn(fmt.Sprintf("The last upgrade to ReOverChat %s didn't start.", to), fix)
 		return nil
 	}
 	var tooOld *release.TooOldError
@@ -553,7 +553,7 @@ func resumeUpgrade(ctx context.Context, app *App, f *upgradeFlags) error {
 		} else if e, err := app.Engine(ctx, inst); err == nil {
 			if err := refreshBootUnit(ctx, app, inst, e, nil); err != nil {
 				app.UI.Detail("%v", err)
-				app.UI.Warn("rexctl couldn't update the service that starts Fluxer with this machine.", "Run rexctl doctor --fix to update it.")
+				app.UI.Warn("rexctl couldn't update the service that starts ReOverChat with this machine.", "Run rexctl doctor --fix to update it.")
 			}
 		}
 		return runEngine(ctx, app, inst, eng, rel, f)
@@ -564,7 +564,7 @@ func printUpgradePlan(ctx context.Context, app *App, inst *instance.Instance, f 
 	if needSelf {
 		app.UI.Info("rexctl updates itself to %s.", to)
 	}
-	app.UI.Info("Fluxer %s downloads while your instance keeps running.", to)
+	app.UI.Info("ReOverChat %s downloads while your instance keeps running.", to)
 	policy := upgradePolicy(f)
 	noBackup := policy == settings.BackupOff
 	if !f.Prefetch && !noBackup && rt.KindOf(inst) == rt.Native {
@@ -583,9 +583,9 @@ func printUpgradePlan(ctx context.Context, app *App, inst *instance.Instance, f 
 		app.UI.Info("Your instance is backed up first.")
 	}
 	if inst.State.Stopped {
-		app.UI.Info("Fluxer stays stopped. It starts on %s when you run rexctl start.", to)
+		app.UI.Info("ReOverChat stays stopped. It starts on %s when you run rexctl start.", to)
 	} else {
-		app.UI.Info("Fluxer stops for about 2 minutes while it moves to %s.", to)
+		app.UI.Info("ReOverChat stops for about 2 minutes while it moves to %s.", to)
 	}
 	app.UI.Info("If %s doesn't start, rexctl goes back to the release you have today and keeps your database.", to)
 	app.UI.Info("Dry run. Nothing changed.")
@@ -602,7 +602,7 @@ func printNativeBackupSpace(ctx context.Context, app *App, inst *instance.Instan
 		app.UI.Detail("%v", err)
 		return
 	}
-	line := fmt.Sprintf("The backup before Fluxer %s needs about %s of free disk space in %s", to, ui.Bytes(plan.NeedBytes), inst.BackupDir())
+	line := fmt.Sprintf("The backup before ReOverChat %s needs about %s of free disk space in %s", to, ui.Bytes(plan.NeedBytes), inst.BackupDir())
 	switch {
 	case plan.FreeBytes < 0:
 		app.UI.Info("%s.", line)
@@ -622,7 +622,7 @@ func upgradeScope(f *upgradeFlags) string {
 
 func startRelease(ctx context.Context, app *App, target *instance.Instance, e *engine.Engine, p *engine.Project, s *ui.Step, search, version string) ([]string, error) {
 	var waiting []string
-	title := "Starting Fluxer " + version
+	title := "Starting ReOverChat " + version
 	if err := p.Pull(ctx, app.progress(s, "Downloading")); err != nil {
 		return nil, err
 	}
@@ -703,14 +703,14 @@ func checkEnv(ctx context.Context, inst *instance.Instance, e *engine.Engine, p 
 func resolveRelease(ctx context.Context, to string) (*release.Release, error) {
 	rel, err := release.Resolve(ctx, to)
 	if errors.Is(err, release.ErrUnknownVersion) {
-		return nil, ui.Refused(fmt.Sprintf("There's no Fluxer release called %s.", to), "Run rexctl upgrade --check to see the latest release.")
+		return nil, ui.Refused(fmt.Sprintf("There's no ReOverChat release called %s.", to), "Run rexctl upgrade --check to see the latest release.")
 	}
 	if err != nil {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
 		if errors.Is(err, release.ErrBadResponse) {
-			return nil, ui.Wrap(err, "Couldn't check for a new release. Fluxer's release site sent an error.", "Try again later.")
+			return nil, ui.Wrap(err, "Couldn't check for a new release. ReOverChat's release site sent an error.", "Try again later.")
 		}
 		return nil, ui.Wrap(err, "Couldn't check for a new release.", "Check this machine's internet connection, then try again.")
 	}
@@ -745,7 +745,7 @@ func selfUpdateError(err error, inst *instance.Instance) error {
 	case errors.Is(err, release.ErrChecksum):
 		return ui.Wrap(err, "The rexctl download didn't match its checksum.", "Run rexctl upgrade again.")
 	case errors.Is(err, release.ErrBadResponse):
-		return ui.Wrap(err, "Couldn't update rexctl. Fluxer's release site sent an error.", "Try rexctl upgrade again later.")
+		return ui.Wrap(err, "Couldn't update rexctl. ReOverChat's release site sent an error.", "Try rexctl upgrade again later.")
 	}
 	return ui.Wrap(err, "Couldn't update rexctl.", "Check this machine's internet connection, then run rexctl upgrade again.")
 }
@@ -827,9 +827,9 @@ func fileExists(path string) bool {
 
 func fluxerName(short string) string {
 	if short == "" {
-		return "the Fluxer you ran before rexctl"
+		return "the ReOverChat you ran before rexctl"
 	}
-	return "Fluxer " + short
+	return "ReOverChat " + short
 }
 
 func fixLine(app *App, fix string) {

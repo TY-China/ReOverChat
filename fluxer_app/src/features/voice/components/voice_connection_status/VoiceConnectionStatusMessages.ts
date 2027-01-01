@@ -71,7 +71,7 @@ export const VOICE_CONNECTION_FAILURE_TITLES: Readonly<Record<VoiceConnectionPan
 		gatewayTimeout: msg({
 			message: 'No reply',
 			comment:
-				'Voice connection panel status, shown in red, when Fluxer did not answer the request to join the call in time. Keep it short, the panel is narrow.',
+				'Voice connection panel status, shown in red, when ReOverChat did not answer the request to join the call in time. Keep it short, the panel is narrow.',
 			context: 'voice-connection-status',
 		}),
 		refused: msg({
@@ -134,7 +134,7 @@ export const VOICE_CONNECTION_FAILURE_ADVICE: Readonly<Record<VoiceConnectionPan
 		}),
 		gatewayTimeout: CHECK_CONNECTION_ADVICE_DESCRIPTOR,
 		refused: msg({
-			message: 'The channel may be full, or it may need a newer version of Fluxer.',
+			message: 'The channel may be full, or it may need a newer version of ReOverChat.',
 			comment:
 				'Advice under the reason in the red callout of the voice connection details popout after a call failed. Tells the person what to do next. One or two short sentences.',
 		}),
@@ -179,7 +179,7 @@ export const VOICE_CONNECTION_FAILURE_LINES: Readonly<Record<VoiceConnectionPane
 				'Short reason next to the Try again button in the voice panel above the user area, under the red status. Two short lines at most, the panel is narrow.',
 		}),
 		gatewayTimeout: msg({
-			message: "Fluxer didn't reply to the join in time.",
+			message: "ReOverChat didn't reply to the join in time.",
 			comment:
 				'Short reason next to the Try again button in the voice panel above the user area, under the red status. Two short lines at most, the panel is narrow.',
 		}),
@@ -219,7 +219,7 @@ export const VOICE_CONNECTION_FAILURE_LINES: Readonly<Record<VoiceConnectionPane
 				'Short reason next to the Try again button in the voice panel above the user area, under the red status. Two short lines at most, the panel is narrow.',
 		}),
 		transport: msg({
-			message: "Fluxer couldn't reach the voice server.",
+			message: "ReOverChat couldn't reach the voice server.",
 			comment:
 				'Short reason next to the Try again button in the voice panel above the user area, under the red status. Two short lines at most, the panel is narrow.',
 		}),

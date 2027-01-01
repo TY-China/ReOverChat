@@ -81,7 +81,7 @@ export const ErrorFallback: React.FC<ErrorFallbackProps> = () => {
 				) : undefined
 			}
 			title={
-				<Trans comment="Title of the crash screen. productName is the app name, such as Fluxer.">
+				<Trans comment="Title of the crash screen. productName is the app name, such as ReOverChat.">
 					{productName} crashed
 				</Trans>
 			}

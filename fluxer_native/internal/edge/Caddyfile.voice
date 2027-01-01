@@ -17,7 +17,7 @@
 	https_port {{.HTTPSPort}}
 	pki {
 		ca local {
-			name "Fluxer"
+			name "ReOverChat"
 		}
 	}
 	servers {

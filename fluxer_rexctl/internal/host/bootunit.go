@@ -199,7 +199,7 @@ func (u BootUnit) namespaceStep(ctx context.Context) (Step, bool) {
 	off := strings.Join(NoNamespacesOff, " and ")
 	if have {
 		return Step{
-			Do:      "Deletes " + path + ", because this machine can give Fluxer's service its own mount namespace again, so " + off + " are back on.",
+			Do:      "Deletes " + path + ", because this machine can give ReOverChat's service its own mount namespace again, so " + off + " are back on.",
 			Command: rootCmd("rm -f " + path),
 			Run: func(ctx context.Context) error {
 				if err := removeHostFiles(ctx, false, path); err != nil {
@@ -210,7 +210,7 @@ func (u BootUnit) namespaceStep(ctx context.Context) (Step, bool) {
 		}, true
 	}
 	return Step{
-		Do: "Writes " + path + ", which turns off " + off + ", because this machine can't give Fluxer's service its own mount namespace.",
+		Do: "Writes " + path + ", which turns off " + off + ", because this machine can't give ReOverChat's service its own mount namespace.",
 		Run: func(ctx context.Context) error {
 			if _, err := writeHostFile(ctx, false, path, noNamespacesContent()); err != nil {
 				return err
@@ -271,9 +271,9 @@ func (u BootUnit) KeepsStopped() bool {
 func (u BootUnit) renderNative() string {
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	what := "Fluxer"
+	what := "ReOverChat"
 	if u.Voice {
-		what = "Fluxer voice servers"
+		what = "ReOverChat voice servers"
 	}
 	fmt.Fprintf(&b, "Description=%s in %s\n", what, strings.ReplaceAll(u.Dir, "%", "%%"))
 	b.WriteString("After=network-online.target\n")
@@ -349,7 +349,7 @@ func (u BootUnit) render(waitNetwork bool, runAs string) string {
 	}
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	fmt.Fprintf(&b, "Description=Fluxer in %s\n", strings.ReplaceAll(u.Dir, "%", "%%"))
+	fmt.Fprintf(&b, "Description=ReOverChat in %s\n", strings.ReplaceAll(u.Dir, "%", "%%"))
 	fmt.Fprintf(&b, "After=%s\n", strings.Join(after, " "))
 	if len(wants) > 0 {
 		fmt.Fprintf(&b, "Wants=%s\n", strings.Join(wants, " "))
@@ -619,7 +619,7 @@ func (u BootUnit) writeSteps(ctx context.Context) ([]Step, string, error) {
 			undo = joinCommands(u.removeSteps(path, false))
 		}
 		steps = append(steps, Step{
-			Do:   "Writes " + path + ", which starts Fluxer with the machine.",
+			Do:   "Writes " + path + ", which starts ReOverChat with the machine.",
 			Undo: undo,
 			Run: func(ctx context.Context) error {
 				changed, err := writeHostFile(ctx, u.Rootless, path, content)

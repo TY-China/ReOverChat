@@ -36,7 +36,7 @@ func runPodmanSubIDs(ctx context.Context, e *Env) Result {
 		return skip("")
 	}
 	if !host.HasSubIDs(ctx) {
-		return fail("Your account has no subordinate user IDs, and Podman needs them to unpack Fluxer.", "Add your account to /etc/subuid and /etc/subgid, run podman system migrate, then run rexctl doctor.")
+		return fail("Your account has no subordinate user IDs, and Podman needs them to unpack ReOverChat.", "Add your account to /etc/subuid and /etc/subgid, run podman system migrate, then run rexctl doctor.")
 	}
 	if missing := host.MissingRootlessTools(); len(missing) > 0 {
 		return fail("Podman without root needs newuidmap, newgidmap and pasta, and this machine has no "+ui.JoinOr(missing)+".", host.RootlessToolsFix("rexctl doctor"))
@@ -56,11 +56,11 @@ func runPodmanSetup(ctx context.Context, e *Env) Result {
 	case s.SocketMissing:
 		r = fail("Podman's API socket isn't running.", "Start podman.socket, then run rexctl doctor.")
 	case s.NoLinger || s.NoSocketStart:
-		r = fixable(warn("Fluxer won't start again after this machine restarts.", "Run rexctl doctor --fix to start it with the machine."))
+		r = fixable(warn("ReOverChat won't start again after this machine restarts.", "Run rexctl doctor --fix to start it with the machine."))
 	case s.EventsOn:
 		r = fixable(warn("Podman writes every health check to the system log.", "Run rexctl doctor --fix to stop that."))
 	default:
-		return pass("Podman is set up for Fluxer.")
+		return pass("Podman is set up for ReOverChat.")
 	}
 	if s.Needed() && (s.Systemd || !s.SocketMissing) {
 		r.Fixable = true

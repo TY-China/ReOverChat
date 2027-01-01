@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {A tua fatura {documentNumber} está anexada a este e-mail em PDF.} other {O teu recibo {documentNumber} está anexado a este e-mail em PDF.}}",
 		"footer_reason": "Recebeste este e-mail porque pagaste o {premiumName} no {product_name}.",
-		"form_body": "Para Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nComunico que resolvo o meu contrato relativo ao {premiumName}, comprado a {paidAt, date, long}.\nNúmero da fatura: {invoiceNumber}\nNome:\nMorada:\nData:\nAssinatura (apenas em papel):",
+		"form_body": "Para ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nComunico que resolvo o meu contrato relativo ao {premiumName}, comprado a {paidAt, date, long}.\nNúmero da fatura: {invoiceNumber}\nNome:\nMorada:\nData:\nAssinatura (apenas em papel):",
 		"form_title": "Formulário de livre resolução",
 		"gift_note": "A ligação da tua oferta está nas definições, em «Ofertas». Copia-a daí e envia-a à pessoa a quem queres oferecer o {premiumName}. Qualquer pessoa com a ligação pode resgatá-la.",
 		"heading": "{gift, select, yes {Recibo da tua oferta do {premiumName}} other {Recibo do {premiumName}}}",

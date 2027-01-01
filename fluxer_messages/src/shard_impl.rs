@@ -4495,7 +4495,7 @@ mod tests {
             threads_mask: false,
             excluded_types: Vec::new(),
             attachment_decay: true,
-            instance_name: "Fluxer".to_owned(),
+            instance_name: "ReOverChat".to_owned(),
             attachment_api_base: None,
         }
     }

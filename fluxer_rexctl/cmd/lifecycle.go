@@ -40,10 +40,10 @@ func readyFailure(ctx context.Context, inst *instance.Instance, p *engine.Projec
 	}
 	var nr *engine.NotReadyError
 	if errors.As(err, &nr) {
-		msg, fix := "Fluxer didn't become ready in time.", "Run rexctl doctor to see what's wrong."
+		msg, fix := "ReOverChat didn't become ready in time.", "Run rexctl doctor to see what's wrong."
 		switch {
 		case nr.Fatal:
-			msg, fix = "Fluxer's file storage didn't start.", "Run rexctl logs storage to see why."
+			msg, fix = "ReOverChat's file storage didn't start.", "Run rexctl logs storage to see why."
 		case len(nr.Crashing) > 0:
 			msg, fix = checks.Services(nr.Crashing, "keeps stopping.", "keep stopping."), "Run rexctl doctor to find out why."
 		}
@@ -65,7 +65,7 @@ func readyFailure(ctx context.Context, inst *instance.Instance, p *engine.Projec
 			fix = "Read " + path + " to see why."
 		}
 	}
-	return ui.Wrap(err, "Fluxer didn't start.", fix)
+	return ui.Wrap(err, "ReOverChat didn't start.", fix)
 }
 
 func keepStartLog(ctx context.Context, inst *instance.Instance, p *engine.Project, err error, nr *engine.NotReadyError) string {
@@ -188,7 +188,7 @@ func showLogs(ctx context.Context, app *App, r rt.Runtime, o rt.LogOptions) erro
 
 func newStartCmd(app *App) *cobra.Command {
 	c := newBootableCmd(app, "start", "Start your instance", runStart, runBootStart)
-	c.Long = "Start Fluxer and wait until every part is ready. A stopped instance stays stopped, also after this machine restarts, until you run rexctl start."
+	c.Long = "Start ReOverChat and wait until every part is ready. A stopped instance stays stopped, also after this machine restarts, until you run rexctl start."
 	c.Example = "rexctl start\nrexctl start --dir /opt/fluxer"
 	return c
 }
@@ -238,7 +238,7 @@ func startInstance(ctx context.Context, app *App, inst *instance.Instance, r rt.
 				return err
 			}
 		}
-		err := app.UI.Step(ctx, "Starting Fluxer", func(ctx context.Context, s *ui.Step) error {
+		err := app.UI.Step(ctx, "Starting ReOverChat", func(ctx context.Context, s *ui.Step) error {
 			if err := r.Start(ctx, s, rt.StartOptions{}); err != nil {
 				return err
 			}
@@ -246,7 +246,7 @@ func startInstance(ctx context.Context, app *App, inst *instance.Instance, r rt.
 				s.Warn("The voice servers on this machine didn't start.", "Run rexctl voice status to see why.")
 				app.UI.Detail("%v", err)
 			}
-			s.Done("Started Fluxer at %s.", inst.Origin())
+			s.Done("Started ReOverChat at %s.", inst.Origin())
 			return nil
 		})
 		if err != nil {
@@ -340,7 +340,7 @@ func bootStack(ctx context.Context, app *App, inst *instance.Instance) error {
 		if u := inst.State.Upgrade; u != nil && phaseIndex(u.Phase) >= phaseIndex(release.PhaseRecreated) {
 			next, err := release.SnapshotState(inst, u.To)
 			if err != nil {
-				return ui.Wrap(err, fmt.Sprintf("Couldn't read the state of Fluxer %s.", u.To), "Run rexctl doctor to see what's wrong.")
+				return ui.Wrap(err, fmt.Sprintf("Couldn't read the state of ReOverChat %s.", u.To), "Run rexctl doctor to see what's wrong.")
 			}
 			next.Engine = inst.State.Engine
 			p, err := deploy.Load(ctx, &instance.Instance{Dir: inst.Dir, State: next}, e)
@@ -439,7 +439,7 @@ func defaultRoute() bool {
 
 func newStopCmd(app *App) *cobra.Command {
 	c := newBootableCmd(app, "stop", "Stop your instance", runStop, runBootStop)
-	c.Long = "Stop Fluxer but keep everything it runs with. It stays stopped, also after a restart, until you run rexctl start. To also remove its containers or runtime files, run rexctl down."
+	c.Long = "Stop ReOverChat but keep everything it runs with. It stays stopped, also after a restart, until you run rexctl start. To also remove its containers or runtime files, run rexctl down."
 	c.Example = "rexctl stop\nrexctl stop --dir /opt/fluxer"
 	return c
 }
@@ -509,11 +509,11 @@ func voiceStopLine(inst *instance.Instance, verb string, others int) string {
 func fluxerVoiceDrainText(others, minutes int) string {
 	switch {
 	case others == 0:
-		return fmt.Sprintf(" No other Fluxer voice server can take their calls, so calls on Fluxer voice servers end after the drain, which can take up to %d minutes.", minutes)
+		return fmt.Sprintf(" No other ReOverChat voice server can take their calls, so calls on ReOverChat voice servers end after the drain, which can take up to %d minutes.", minutes)
 	case others > 0:
-		return fmt.Sprintf(" Fluxer voice servers move their calls to other Fluxer voice servers first, which can take up to %d minutes.", minutes)
+		return fmt.Sprintf(" ReOverChat voice servers move their calls to other ReOverChat voice servers first, which can take up to %d minutes.", minutes)
 	}
-	return fmt.Sprintf(" Fluxer voice servers move their calls to other Fluxer voice servers first, which can take up to %d minutes. Calls with no other server to go to end after the drain.", minutes)
+	return fmt.Sprintf(" ReOverChat voice servers move their calls to other ReOverChat voice servers first, which can take up to %d minutes. Calls with no other server to go to end after the drain.", minutes)
 }
 
 func runStop(ctx context.Context, app *App) error {
@@ -525,12 +525,12 @@ func runStop(ctx context.Context, app *App) error {
 		if err := managed(inst); err != nil {
 			return err
 		}
-		err := app.UI.Step(ctx, "Stopping Fluxer", func(ctx context.Context, s *ui.Step) error {
+		err := app.UI.Step(ctx, "Stopping ReOverChat", func(ctx context.Context, s *ui.Step) error {
 			announceVoice(ctx, app, r, s, inst, "Stopping")
 			if err := stopWithVoice(ctx, app, r, s, inst.State.HasFluxerVoice()); err != nil {
 				return err
 			}
-			s.Done("Stopped Fluxer.")
+			s.Done("Stopped ReOverChat.")
 			return nil
 		})
 		if err != nil {
@@ -565,7 +565,7 @@ func newDownCmd(app *App) *cobra.Command {
 	return &cobra.Command{
 		Use:     "down",
 		Short:   "Stop your instance and remove what it runs in",
-		Long:    "Stop Fluxer and remove its containers and networks, or on a systemd install its runtime files. Your data, settings, backups and images stay. Fluxer stays stopped until you run rexctl start, which sets everything up again.",
+		Long:    "Stop ReOverChat and remove its containers and networks, or on a systemd install its runtime files. Your data, settings, backups and images stay. ReOverChat stays stopped until you run rexctl start, which sets everything up again.",
 		Example: "rexctl down\nrexctl down --dir /opt/fluxer",
 		Args:    noArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -583,12 +583,12 @@ func runDown(ctx context.Context, app *App) error {
 		if err := managed(inst); err != nil {
 			return err
 		}
-		title, done := "Removing Fluxer's containers", "Stopped Fluxer and removed its containers and networks."
+		title, done := "Removing ReOverChat's containers", "Stopped ReOverChat and removed its containers and networks."
 		switch r.Kind() {
 		case rt.Native:
-			title, done = "Stopping Fluxer", "Stopped Fluxer and cleared its runtime files."
+			title, done = "Stopping ReOverChat", "Stopped ReOverChat and cleared its runtime files."
 		case rt.Container:
-			title, done = "Stopping Fluxer", "Stopped Fluxer's container."
+			title, done = "Stopping ReOverChat", "Stopped ReOverChat's container."
 		}
 		err := app.UI.Step(ctx, title, func(ctx context.Context, s *ui.Step) error {
 			announceVoice(ctx, app, r, s, inst, "Removing")
@@ -608,7 +608,7 @@ func runDown(ctx context.Context, app *App) error {
 		if err := saveState(inst, "rexctl down"); err != nil {
 			return err
 		}
-		app.UI.Info("Your data and settings are kept. Run rexctl start to start Fluxer again.")
+		app.UI.Info("Your data and settings are kept. Run rexctl start to start ReOverChat again.")
 		return nil
 	})
 }
@@ -641,7 +641,7 @@ func newRestartCmd(app *App) *cobra.Command {
 	return &cobra.Command{
 		Use:     "restart [part...]",
 		Short:   "Restart your instance or some of its parts",
-		Long:    "Restart Fluxer, or only the parts you pass, and wait until each one is ready.\n\nThe parts are " + ui.JoinAnd(rt.PartNames()) + ".",
+		Long:    "Restart ReOverChat, or only the parts you pass, and wait until each one is ready.\n\nThe parts are " + ui.JoinAnd(rt.PartNames()) + ".",
 		Example: "rexctl restart\nrexctl restart api\nrexctl restart web gateway",
 		RunE: func(c *cobra.Command, args []string) error {
 			ctx := c.Context()
@@ -672,7 +672,7 @@ func runRestart(ctx context.Context, app *App, parts []string) error {
 		if err := app.prepare(inst); err != nil {
 			return err
 		}
-		title, done := "Restarting Fluxer", "Restarted Fluxer."
+		title, done := "Restarting ReOverChat", "Restarted ReOverChat."
 		if len(parts) > 0 {
 			title, done = "Restarting "+ui.JoinAnd(parts), "Restarted "+ui.JoinAnd(parts)+"."
 		}
@@ -701,21 +701,21 @@ func fetchMissingRelease(ctx context.Context, app *App, inst *instance.Instance)
 	if _, err := os.Stat(n.Fluxerd()); err == nil {
 		return nil
 	}
-	rel, err := nativeRelease(ctx, inst.State.Release, "Run rexctl start on a machine Fluxer has a native build for.")
+	rel, err := nativeRelease(ctx, inst.State.Release, "Run rexctl start on a machine ReOverChat has a native build for.")
 	if err != nil {
 		return err
 	}
-	return app.UI.Step(ctx, "Downloading Fluxer", func(ctx context.Context, s *ui.Step) error {
+	return app.UI.Step(ctx, "Downloading ReOverChat", func(ctx context.Context, s *ui.Step) error {
 		if _, err := n.Fetch(ctx, rel, s.Progress); err != nil {
-			return rt.NativeError(err, "Couldn't download Fluxer.")
+			return rt.NativeError(err, "Couldn't download ReOverChat.")
 		}
 		if err := n.Flip(rel.Version); err != nil {
-			return rt.NativeError(err, "Couldn't unpack Fluxer.")
+			return rt.NativeError(err, "Couldn't unpack ReOverChat.")
 		}
 		if _, err := n.WriteSettings(rel.Version); err != nil {
-			return rt.NativeError(err, "Couldn't read the settings of Fluxer "+rel.Version+".")
+			return rt.NativeError(err, "Couldn't read the settings of ReOverChat "+rel.Version+".")
 		}
-		s.Done("Downloaded Fluxer %s.", rel.Version)
+		s.Done("Downloaded ReOverChat %s.", rel.Version)
 		return nil
 	})
 }

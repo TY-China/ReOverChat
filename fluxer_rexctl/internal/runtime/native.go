@@ -48,7 +48,7 @@ func (r *nativeRT) root() error {
 		return nil
 	}
 	if goruntime.GOOS != "linux" || !host.BootUnitSupported() {
-		return unsupported("A native instance runs only on Linux with systemd.", "Run rexctl on the Linux machine Fluxer runs on.")
+		return unsupported("A native instance runs only on Linux with systemd.", "Run rexctl on the Linux machine ReOverChat runs on.")
 	}
 	if os.Geteuid() != 0 {
 		return needsRoot("A native instance is managed as root.")
@@ -139,11 +139,11 @@ func ApplyNative(ctx context.Context, inst *instance.Instance, n *native.Stack, 
 			inst.State.Stopped = true
 			_ = setStopped(n, true)
 		}
-		return a, NativeError(err, "Couldn't set up Fluxer's service.")
+		return a, NativeError(err, "Couldn't set up ReOverChat's service.")
 	}
 	if inst.State.BootService == instance.BootServiceOff && n.Enabled(ctx) {
 		if err := n.Disable(ctx); err != nil {
-			return a, NativeError(err, "Couldn't keep Fluxer from starting with this machine.")
+			return a, NativeError(err, "Couldn't keep ReOverChat from starting with this machine.")
 		}
 	}
 	if err := inst.Save(); err != nil {
@@ -157,7 +157,7 @@ func (r *nativeRT) wait(ctx context.Context, s *ui.Step, verb string) error {
 }
 
 func NativeWait(ctx context.Context, n *native.Stack, s *ui.Step, verb string) error {
-	return NativeReadyError(ctx, n, n.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, verb+" Fluxer")))
+	return NativeReadyError(ctx, n, n.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, verb+" ReOverChat")))
 }
 
 func NativeReadyError(ctx context.Context, n *native.Stack, err error) error {
@@ -167,16 +167,16 @@ func NativeReadyError(ctx context.Context, n *native.Stack, err error) error {
 	fix := fmt.Sprintf("Run rexctl logs, or journalctl -u %s, to see why.", n.Unit())
 	var nr *engine.NotReadyError
 	if errors.As(err, &nr) {
-		msg := "Fluxer didn't become ready in time."
+		msg := "ReOverChat didn't become ready in time."
 		switch {
 		case slices.Contains(nr.Crashing, native.Supervisor):
 			if p, perr := n.CheckConfig(context.WithoutCancel(ctx)); perr == nil && p != nil && !p.Starts {
 				return &ui.ExitError{Code: ui.ExitFailed, Err: err, Tail: []string{p.Reason},
-					Msg: "Fluxer's service keeps stopping, because " + p.Why() + ".", Fix: p.Fix()}
+					Msg: "ReOverChat's service keeps stopping, because " + p.Why() + ".", Fix: p.Fix()}
 			}
-			msg = "Fluxer's service keeps stopping."
+			msg = "ReOverChat's service keeps stopping."
 		case nr.Fatal:
-			msg = "Fluxer's service keeps stopping."
+			msg = "ReOverChat's service keeps stopping."
 		case len(nr.Crashing) == 1:
 			msg = PartOf(nr.Crashing[0]) + " keeps stopping."
 		case len(nr.Crashing) > 1:
@@ -184,7 +184,7 @@ func NativeReadyError(ctx context.Context, n *native.Stack, err error) error {
 		}
 		return ui.Wrap(err, msg, fix)
 	}
-	return ui.Wrap(err, "Fluxer didn't start.", fix)
+	return ui.Wrap(err, "ReOverChat didn't start.", fix)
 }
 
 func partsOf(services []string) []string {
@@ -201,12 +201,12 @@ func setStopped(n *native.Stack, stopped bool) error {
 	path, dir := n.StoppedMarker(), n.Inst.Dir
 	if !stopped {
 		if err := os.Remove(path); err != nil && !errors.Is(err, fs.ErrNotExist) {
-			return ui.Wrap(err, "Couldn't clear the mark that keeps Fluxer stopped.", "Check that root can write to "+dir+", then try again.")
+			return ui.Wrap(err, "Couldn't clear the mark that keeps ReOverChat stopped.", "Check that root can write to "+dir+", then try again.")
 		}
 		return nil
 	}
 	if err := os.WriteFile(path, nil, 0o600); err != nil {
-		return ui.Wrap(err, "Couldn't mark Fluxer as stopped.", "Check that root can write to "+dir+", then try again.")
+		return ui.Wrap(err, "Couldn't mark ReOverChat as stopped.", "Check that root can write to "+dir+", then try again.")
 	}
 	return nil
 }
@@ -225,7 +225,7 @@ func (r *nativeRT) Start(ctx context.Context, s *ui.Step, o StartOptions) error 
 	}
 	if !a.Started && !a.Restarted {
 		if err := r.n.StartStopped(ctx); err != nil {
-			return r.stayStopped(ctx, wasStopped, NativeError(err, "Couldn't start Fluxer's stopped services."))
+			return r.stayStopped(ctx, wasStopped, NativeError(err, "Couldn't start ReOverChat's stopped services."))
 		}
 	}
 	if o.NoWait {
@@ -257,11 +257,11 @@ func (r *nativeRT) Stop(ctx context.Context, s *ui.Step) error {
 	}
 	if err := r.keepStopped(ctx); err != nil {
 		_ = setStopped(r.n, false)
-		return NativeError(err, "Couldn't keep Fluxer stopped when this machine restarts.")
+		return NativeError(err, "Couldn't keep ReOverChat stopped when this machine restarts.")
 	}
 	if err := r.n.Stop(context.WithoutCancel(ctx)); err != nil {
 		_ = setStopped(r.n, false)
-		return NativeError(err, "Couldn't stop Fluxer.")
+		return NativeError(err, "Couldn't stop ReOverChat.")
 	}
 	return nil
 }
@@ -353,7 +353,7 @@ func (r *nativeRT) Logs(ctx context.Context, w io.Writer, o LogOptions) error {
 		return err
 	}
 	if !readsJournal() {
-		return needsRoot("Only root and the systemd-journal group can read Fluxer's logs.")
+		return needsRoot("Only root and the systemd-journal group can read ReOverChat's logs.")
 	}
 	args := native.LogsArgs(r.n.Unit(), engine.LogsOptions{Follow: o.Follow, Since: o.Since, Tail: o.Tail}, lp.services...)
 	pr, pw := io.Pipe()
@@ -501,7 +501,7 @@ func (r *nativeRT) Uninstall(ctx context.Context, s *ui.Step, o UninstallOptions
 		case "inactive", "failed", "":
 			r.u.Detail("%v", err)
 		default:
-			return &ui.ExitError{Code: ui.ExitFailed, Msg: "Couldn't stop Fluxer, so rexctl removed nothing.", Fix: "Run rexctl stop, then run rexctl uninstall again.", Err: err}
+			return &ui.ExitError{Code: ui.ExitFailed, Msg: "Couldn't stop ReOverChat, so rexctl removed nothing.", Fix: "Run rexctl stop, then run rexctl uninstall again.", Err: err}
 		}
 	}
 	u := r.n.BootUnit()
@@ -510,7 +510,7 @@ func (r *nativeRT) Uninstall(ctx context.Context, s *ui.Step, o UninstallOptions
 		err = host.RunSteps(ctx, append(steps, host.LibexecRemoveSteps(ctx, u)...))
 	}
 	if err != nil {
-		return NativeError(err, "Couldn't remove Fluxer's service.")
+		return NativeError(err, "Couldn't remove ReOverChat's service.")
 	}
 	if err := os.RemoveAll(r.n.DefaultRuntimeDir()); err != nil {
 		r.u.Detail("%v", err)
@@ -557,7 +557,7 @@ func (r *nativeRT) Admin(ctx context.Context) (adminapi.Transport, error) {
 	socket := r.n.OperatorSocket()
 	if os.Geteuid() != 0 {
 		if err := dialOperator(socket); errors.Is(err, fs.ErrPermission) {
-			return nil, needsRoot("Only root can talk to Fluxer on a native instance.")
+			return nil, needsRoot("Only root can talk to ReOverChat on a native instance.")
 		}
 	}
 	return adminapi.NewHost(socket, r.n.APIAddr(), deploy.ClientIPHeader(r.inst)), nil
@@ -577,7 +577,7 @@ func (b nativeBoot) State(ctx context.Context) (BootState, error) {
 	if err != nil {
 		return BootState{}, err
 	}
-	return BootState{Enabled: b.r.n.Enabled(ctx), Unit: path, Detail: "Fluxer keeps running until you stop it or this machine restarts."}, nil
+	return BootState{Enabled: b.r.n.Enabled(ctx), Unit: path, Detail: "ReOverChat keeps running until you stop it or this machine restarts."}, nil
 }
 
 func (b nativeBoot) steps(ctx context.Context, enable bool) ([]host.Step, error) {
@@ -586,7 +586,7 @@ func (b nativeBoot) steps(ctx context.Context, enable bool) ([]host.Step, error)
 	case err != nil:
 		return nil, err
 	case !exists(st.Unit) && enable:
-		return nil, ui.Failed("rexctl couldn't find the service that starts Fluxer.", "Run rexctl start to set it up again.")
+		return nil, ui.Failed("rexctl couldn't find the service that starts ReOverChat.", "Run rexctl start to set it up again.")
 	case !exists(st.Unit) || st.Enabled == enable:
 		return nil, nil
 	}
@@ -594,19 +594,19 @@ func (b nativeBoot) steps(ctx context.Context, enable bool) ([]host.Step, error)
 	if enable {
 		return []host.Step{{Do: "Starts " + unit + " with the machine from now on.", Command: "systemctl enable " + unit, Run: b.r.n.Enable}}, nil
 	}
-	return []host.Step{{Do: "Stops starting " + unit + " with the machine. Fluxer keeps running.", Command: "systemctl disable " + unit, Run: b.r.n.Disable}}, nil
+	return []host.Step{{Do: "Stops starting " + unit + " with the machine. ReOverChat keeps running.", Command: "systemctl disable " + unit, Run: b.r.n.Disable}}, nil
 }
 
 func (b nativeBoot) Enable(ctx context.Context, s *ui.Step) error {
 	if err := b.r.root(); err != nil {
 		return err
 	}
-	return NativeError(b.r.n.Enable(ctx), "Couldn't make Fluxer start with this machine.")
+	return NativeError(b.r.n.Enable(ctx), "Couldn't make ReOverChat start with this machine.")
 }
 
 func (b nativeBoot) Disable(ctx context.Context, s *ui.Step) error {
 	if err := b.r.root(); err != nil {
 		return err
 	}
-	return NativeError(b.r.n.Disable(ctx), "Couldn't stop Fluxer starting with this machine.")
+	return NativeError(b.r.n.Disable(ctx), "Couldn't stop ReOverChat starting with this machine.")
 }

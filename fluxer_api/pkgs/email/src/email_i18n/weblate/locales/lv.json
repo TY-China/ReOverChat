@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Tavs rēķins {documentNumber} ir pievienots šim e-pastam PDF formātā.} other {Tava kvīts {documentNumber} ir pievienota šim e-pastam PDF formātā.}}",
 		"footer_reason": "Tu saņēmi šo e-pastu, jo samaksāji par {premiumName} platformā {product_name}.",
-		"form_body": "Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nEs atsakos no sava līguma par {premiumName}, kas iegādāts {paidAt, date, long}.\nRēķina numurs: {invoiceNumber}\nVārds, uzvārds:\nAdrese:\nDatums:\nParaksts (tikai papīra formā):",
+		"form_body": "ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nEs atsakos no sava līguma par {premiumName}, kas iegādāts {paidAt, date, long}.\nRēķina numurs: {invoiceNumber}\nVārds, uzvārds:\nAdrese:\nDatums:\nParaksts (tikai papīra formā):",
 		"form_title": "Atteikuma veidlapa",
 		"gift_note": "Tava dāvanas saite ir iestatījumos sadaļā „Dāvanas“. Nokopē to tur un nosūti personai, kurai vēlies uzdāvināt {premiumName}. Ikviens, kam ir šī saite, var to izmantot.",
 		"heading": "{gift, select, yes {Kvīts par tavu {premiumName} dāvanu} other {Kvīts par {premiumName}}}",

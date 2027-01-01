@@ -52,7 +52,7 @@ func matchSites(app *App, inst *instance.Instance) error {
 func matchRestoredSites(app *App) func(*instance.Instance) {
 	return func(inst *instance.Instance) {
 		if err := matchSites(app, inst); err != nil {
-			app.UI.Warn(fmt.Sprintf("Couldn't move the Caddy sites to where Fluxer %s loads them (%v).", inst.State.Release, err), "Check "+instance.CaddyDropInDir+" and "+instance.CaddySitesDir+" before you reload Caddy.")
+			app.UI.Warn(fmt.Sprintf("Couldn't move the Caddy sites to where ReOverChat %s loads them (%v).", inst.State.Release, err), "Check "+instance.CaddyDropInDir+" and "+instance.CaddySitesDir+" before you reload Caddy.")
 		}
 	}
 }

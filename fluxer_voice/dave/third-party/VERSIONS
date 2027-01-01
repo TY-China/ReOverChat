@@ -4,7 +4,7 @@ libdave
   commit:   52cd56dc550f447fb354b3a06c9e2d2e2a4309c6
   license:  MIT
   vendored: cpp/ subtree only (js bindings, samples, tests, vcpkg submodule, afl-driver removed)
-  patched:  Fluxer source changes, so these files are not upstream copies:
+  patched:  ReOverChat source changes, so these files are not upstream copies:
             cpp/CMakeLists.txt (no PERSISTENT_KEYS option and no BoringSSL path, wasm exports HEAPU8
             and HEAPU32, wasm compiles and links with -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=1)
             cpp/includes/dave/dave.h
@@ -34,10 +34,10 @@ libdave
             (DAVE protocol version 2 is the only version and maps to the private suite
             FLUXER_MLKEM768P256_AES256GCM_SHA384_MLDSA65P256 (0xF100), every other version maps to
             no suite; frames use AES-256-GCM with the full 16-byte tag; the media base secret is
-            the 48-byte export "Fluxer DAVE v2 Secure Frames" with the sender's user id as 8
+            the 48-byte export "ReOverChat DAVE v2 Secure Frames" with the sender's user id as 8
             little-endian bytes; the static client self-signature label is FluxerSelfSignature over
             the composite public key, key version 2; Session::GetStreamPreviewSecret returns the
-            current epoch as 8 little-endian bytes followed by the 48-byte export "Fluxer DAVE v2
+            current epoch as 8 little-endian bytes followed by the 48-byte export "ReOverChat DAVE v2
             Stream Preview" with that epoch as context, through daveSessionGetStreamPreviewSecret
             and the wasm Session.GetStreamPreviewSecret)
   removed:  cpp/src/boringssl_cryptor.cpp, cpp/src/boringssl_cryptor.h, cpp/src/mls/persisted_key_pair.h,
@@ -54,10 +54,10 @@ mlspp
   vendored: source tree (test vectors, vcpkg submodule, cmd, scripts, alternatives, CI and GitGuardian
             config removed)
   ciphersuite: the private suite FLUXER_MLKEM768P256_AES256GCM_SHA384_MLDSA65P256 (0xF100), added
-            by Fluxer, is the only suite DAVE selects (protocol version 2); the stock suites,
+            by ReOverChat, is the only suite DAVE selects (protocol version 2); the stock suites,
             including the hybrid ML-KEM suites 0x0008, 0x0009 and 0x000a, are compiled in and
             never selected
-  patched:  Fluxer source changes, so these files are not upstream copies:
+  patched:  ReOverChat source changes, so these files are not upstream copies:
             include/mls/treekem.h
             src/state.cpp
             src/treekem.cpp
@@ -101,7 +101,7 @@ mpark.variant (bundled inside mlspp/third_party/variant.hpp)
 
 build
   Release builds with the options above, from fluxer_voice/dave/build.rs or
-  fluxer_voice/dave/scripts/build-dave-prebuilt.sh. Fluxer's own C++ next to
+  fluxer_voice/dave/scripts/build-dave-prebuilt.sh. ReOverChat's own C++ next to
   this tree (fluxer_voice/dave/cpp) is not vendored and is AGPL-3.0-or-later.
 
 openssl

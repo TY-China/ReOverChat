@@ -123,7 +123,7 @@ export const PremiumFlagsDescriptions: Record<keyof typeof PremiumFlags, string>
 	PERKS_DISABLED: 'User has temporarily disabled premium perks',
 	OPERATOR_PASS_BADGE_TIMESTAMP_HIDDEN: 'User has hidden when they first got the Operator Pass',
 	OPERATOR_PASS_BADGE_COUNT_HIDDEN: 'User has hidden how many Operator Passes they hold',
-	OPERATORS_CHANNEL_HIDDEN: 'User turned off the Fluxer Labs roles that open #operators',
+	OPERATORS_CHANNEL_HIDDEN: 'User turned off the ReOverChat roles that open #operators',
 	PURCHASE_HELD: 'Purchases are held while a payment of this user is disputed',
 };
 export const PUBLIC_USER_FLAGS =

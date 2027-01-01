@@ -41,7 +41,7 @@ func runQuiet(ctx context.Context, name string, args ...string) error {
 func (s *Stack) Packages(version string) ([]string, error) {
 	data, err := os.ReadFile(filepath.Join(s.ReleaseDir(version), packagesFile))
 	if err != nil {
-		return nil, fmt.Errorf("native: Fluxer %s doesn't list its system packages: %w", version, err)
+		return nil, fmt.Errorf("native: ReOverChat %s doesn't list its system packages: %w", version, err)
 	}
 	return strings.Fields(string(data)), nil
 }
@@ -109,7 +109,7 @@ func (s *Stack) DownloadPackages(ctx context.Context, version string, r AptRepor
 	if err := a.run(ctx, aptStage{title: "Updating the package lists"}, "update"); err != nil {
 		return err
 	}
-	return a.run(ctx, aptStage{title: "Downloading the system packages Fluxer needs"}, append([]string{"install", "-y", "--download-only", "--no-install-recommends"}, missing...)...)
+	return a.run(ctx, aptStage{title: "Downloading the system packages ReOverChat needs"}, append([]string{"install", "-y", "--download-only", "--no-install-recommends"}, missing...)...)
 }
 
 func (s *Stack) installPackages(ctx context.Context, missing []string, r AptReporter) error {

@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {A(z) {documentNumber} számú számlát PDF formátumban csatoltuk ehhez az e-mailhez.} other {A(z) {documentNumber} számú nyugtát PDF formátumban csatoltuk ehhez az e-mailhez.}}",
 		"footer_reason": "Ezt az e-mailt azért kaptad, mert a(z) {product_name} szolgáltatásban fizettél a(z) {premiumName} előfizetésért.",
-		"form_body": "Címzett: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nAlulírott kijelentem, hogy elállok a(z) {premiumName} vásárlására {paidAt, date, long} napján kötött szerződéstől.\nSzámla száma: {invoiceNumber}\nNév:\nCím:\nDátum:\nAláírás (csak papíron):",
+		"form_body": "Címzett: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nAlulírott kijelentem, hogy elállok a(z) {premiumName} vásárlására {paidAt, date, long} napján kötött szerződéstől.\nSzámla száma: {invoiceNumber}\nNév:\nCím:\nDátum:\nAláírás (csak papíron):",
 		"form_title": "Elállási nyilatkozat",
 		"gift_note": "Az ajándéklinket a beállításaidban, az „Ajándékok” részben találod. Másold ki onnan, és küldd el annak, akinek {premiumName} előfizetést szeretnél ajándékozni. Bárki beválthatja, akinél megvan a link.",
 		"heading": "{gift, select, yes {Nyugta a(z) {premiumName} ajándékodról} other {Nyugta a(z) {premiumName} fizetésedről}}",

@@ -892,7 +892,7 @@ async function runConfiguredDisplayScreenShare(
 			}));
 			if (requestedNativePickerAudioOnLinux && options?.preferredDisplaySurface === 'window') {
 				logger.debug(
-					'Wayland window share cannot identify the shared window; capturing the desktop mix without Fluxer instead',
+					'Wayland window share cannot identify the shared window; capturing the desktop mix without ReOverChat instead',
 					{sourceMode},
 				);
 			}

@@ -30,14 +30,14 @@ func ReleaseSet(inst *instance.Instance) (*stack.Set, error) {
 	if errors.Is(err, instance.ErrNoReleaseSet) {
 		fix := upgradeFix
 		if !inst.State.RunsFluxerd() {
-			fix = "rexctl downloads them from Fluxer " + inst.State.Release + "'s release on GitHub. Check that this machine can connect to github.com, then try again."
+			fix = "rexctl downloads them from ReOverChat " + inst.State.Release + "'s release on GitHub. Check that this machine can connect to github.com, then try again."
 		}
 		return nil, &ui.ExitError{Code: ui.ExitRefused, Err: err,
-			Msg: fmt.Sprintf("rexctl can't find the files of Fluxer %s on this machine.", inst.State.Release),
+			Msg: fmt.Sprintf("rexctl can't find the files of ReOverChat %s on this machine.", inst.State.Release),
 			Fix: fix}
 	}
 	if err != nil {
-		return nil, ui.Wrap(err, fmt.Sprintf("rexctl can't read the files of Fluxer %s.", inst.State.Release), upgradeFix)
+		return nil, ui.Wrap(err, fmt.Sprintf("rexctl can't read the files of ReOverChat %s.", inst.State.Release), upgradeFix)
 	}
 	return set, nil
 }
@@ -104,7 +104,7 @@ func Load(ctx context.Context, inst *instance.Instance, e *engine.Engine) (*engi
 func render(inst *instance.Instance, set *stack.Set, chosen map[string]string) (*stack.Rendered, error) {
 	r, err := inst.Render(set, stack.OverlaysFor(chosen), inst.State.Images.Refs)
 	if err != nil {
-		return nil, ui.Wrap(err, "Couldn't write Fluxer's files.", "Check that you can write to "+inst.Dir+", then try again.")
+		return nil, ui.Wrap(err, "Couldn't write ReOverChat's files.", "Check that you can write to "+inst.Dir+", then try again.")
 	}
 	inst.State.Rendered = r.Hashes
 	return r, nil
@@ -155,7 +155,7 @@ func checkDrift(inst *instance.Instance, withEnv bool) error {
 	}
 	r, err := instance.Drift(inst)
 	if err != nil {
-		return ui.Wrap(err, "rexctl can't check Fluxer's files.", "Check that you can read "+inst.Dir+", then try again.")
+		return ui.Wrap(err, "rexctl can't check ReOverChat's files.", "Check that you can read "+inst.Dir+", then try again.")
 	}
 	if !withEnv {
 		r.Env = nil

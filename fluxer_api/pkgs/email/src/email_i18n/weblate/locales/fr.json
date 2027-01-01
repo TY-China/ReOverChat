@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Votre facture {documentNumber} est jointe à cet e-mail au format PDF.} other {Votre reçu {documentNumber} est joint à cet e-mail au format PDF.}}",
 		"footer_reason": "Vous avez reçu cet e-mail parce que vous avez payé {premiumName} sur {product_name}.",
-		"form_body": "À l’attention de Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail> :\nJe vous notifie par la présente ma rétractation du contrat portant sur {premiumName}, acheté le {paidAt, date, long}.\nNuméro de facture : {invoiceNumber}\nNom :\nAdresse :\nDate :\nSignature (uniquement en cas de notification sur papier) :",
+		"form_body": "À l’attention de ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail> :\nJe vous notifie par la présente ma rétractation du contrat portant sur {premiumName}, acheté le {paidAt, date, long}.\nNuméro de facture : {invoiceNumber}\nNom :\nAdresse :\nDate :\nSignature (uniquement en cas de notification sur papier) :",
 		"form_title": "Formulaire de rétractation",
 		"gift_note": "Votre lien cadeau se trouve dans vos paramètres, sous « Cadeaux ». Copiez-le et envoyez-le à la personne à qui vous voulez offrir {premiumName}. Toute personne qui a le lien peut l’utiliser.",
 		"heading": "{gift, select, yes {Reçu de votre cadeau {premiumName}} other {Reçu pour {premiumName}}}",

@@ -80,18 +80,18 @@ func runContainerNetwork(ctx context.Context, e *Env) Result {
 			got, on := c.Networks[name]
 			switch {
 			case !on:
-				return fail(fmt.Sprintf("Fluxer's container isn't on the network %s yet.", name), "Run rexctl restart to create it again on that network.")
+				return fail(fmt.Sprintf("ReOverChat's container isn't on the network %s yet.", name), "Run rexctl restart to create it again on that network.")
 			case addr != "" && got != "" && got != addr:
-				return fail(fmt.Sprintf("Fluxer's container has the address %s on %s, not %s.", got, name, addr), "Run rexctl restart to create it again with that address.")
+				return fail(fmt.Sprintf("ReOverChat's container has the address %s on %s, not %s.", got, name, addr), "Run rexctl restart to create it again with that address.")
 			}
 			if addr == "" {
 				addr = got
 			}
 		}
 	}
-	msg := "Fluxer's container joins the network " + where
+	msg := "ReOverChat's container joins the network " + where
 	if e.installed() {
-		msg = "Fluxer's container is on the network " + where
+		msg = "ReOverChat's container is on the network " + where
 	}
 	if addr != "" {
 		msg += " at " + addr
@@ -110,7 +110,7 @@ func NetworkSettingsProblem(ctx context.Context, eng *engine.Engine, s map[strin
 		case addr != "":
 			return "network.address is set, and network.attach is empty.", "Set network.attach to the network the address is on, or clear network.address."
 		case settings.KeepDefault(s):
-			return "network.keep_default is on, and network.attach is empty.", "Set network.attach to the network for Fluxer's container, or clear network.keep_default."
+			return "network.keep_default is on, and network.attach is empty.", "Set network.attach to the network for ReOverChat's container, or clear network.keep_default."
 		case len(settings.Aliases(s)) > 0:
 			return "network.aliases is set, and network.attach is empty.", "Set network.attach to the network the names are for, or clear network.aliases."
 		}

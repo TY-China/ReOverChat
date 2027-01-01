@@ -256,7 +256,7 @@ func planVoiceMachineUpgrade(ctx context.Context, app *App, inst *instance.Insta
 func printVoiceMachinePlan(app *App, p *voiceMachinePlan) {
 	switch {
 	case p.target != "":
-		app.UI.Info("rexctl would drain every voice server on this machine, then move it to Fluxer %s, the release %s runs.", p.target, p.domain)
+		app.UI.Info("rexctl would drain every voice server on this machine, then move it to ReOverChat %s, the release %s runs.", p.target, p.domain)
 	case len(p.pending) == 0:
 		app.UI.OK("Every voice server on this machine is up to date.")
 	default:

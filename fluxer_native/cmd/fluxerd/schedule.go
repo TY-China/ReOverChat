@@ -140,7 +140,7 @@ func scheduledBackup(ctx context.Context, cf *configFlags, root string, sup *sup
 	if !sup.Health().Ready {
 		return true, nil
 	}
-	out.Logf(logs.PrioInfo, "scheduled backup: starting. Fluxer shows a maintenance page while it copies the uploads and the search index")
+	out.Logf(logs.PrioInfo, "scheduled backup: starting. ReOverChat shows a maintenance page while it copies the uploads and the search index")
 	t, err := backupTarget(cfg)
 	if err != nil {
 		return false, err

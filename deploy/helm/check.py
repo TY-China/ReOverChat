@@ -48,7 +48,7 @@ SCENARIOS = {
     "everything": EVERYTHING,
     "bundled": {"domain": DOMAIN, "edge": {"mode": "bundled", "loadBalancer": {"http3": True, "loadBalancerIP": "192.0.2.20"}}, "networkPolicy": {"enabled": True}},
     "nodeport": {"domain": DOMAIN, "image": {"tag": "2026.1114.195738"}, "voice": {"expose": "nodePort"}, "persistence": {"existingClaim": "old"}, "backup": {"persistence": {"enabled": True, "existingClaim": "nas"}}},
-    "novoice": {"domain": DOMAIN, "voice": {"mode": "off"}, "ingress": {"enabled": False}, "config": {"FLUXER_UPGRADE_COMMAND": "git commit -am 'Fluxer {version}' && git push"}},
+    "novoice": {"domain": DOMAIN, "voice": {"mode": "off"}, "ingress": {"enabled": False}, "config": {"FLUXER_UPGRADE_COMMAND": "git commit -am 'ReOverChat {version}' && git push"}},
     "ipv6": {"domain": "2001:db8::7", "edge": {"mode": "bundled"}},
     "ipproxy": {"domain": "203.0.113.7", "ingress": {"enabled": False}},
     "ipdefault": {"domain": "192.0.2.10"},
@@ -230,7 +230,7 @@ def check_render(rendered):
 
     i = rendered["ipv6"]
     if config(i).get("FLUXER_DOMAIN") != "2001:db8::7":
-        fail("an IPv6 domain must reach Fluxer as set")
+        fail("an IPv6 domain must reach ReOverChat as set")
     for x in i:
         if x["kind"] == "Service" and x["spec"].get("ipFamilyPolicy") != "PreferDualStack":
             fail(f"an IPv6 domain must ask for dual-stack on {x['metadata']['name']}")
@@ -300,7 +300,7 @@ def check_render(rendered):
     v = rendered["novoice"]
     if any(x["kind"] == "Ingress" for x in v) or any(p["name"].startswith("voice") for p in pod(v)["spec"]["containers"][0]["ports"]):
         fail("voice off and ingress off still render voice ports or an Ingress")
-    if config(v).get("FLUXER_UPGRADE_COMMAND") != "git commit -am 'Fluxer {version}' && git push":
+    if config(v).get("FLUXER_UPGRADE_COMMAND") != "git commit -am 'ReOverChat {version}' && git push":
         fail(f"config.FLUXER_UPGRADE_COMMAND must replace the chart's command: {config(v).get('FLUXER_UPGRADE_COMMAND')}")
     if config(v).get("FLUXER_LIVEKIT_ENABLED") != "false":
         fail(f"voice off config is {config(v)}")

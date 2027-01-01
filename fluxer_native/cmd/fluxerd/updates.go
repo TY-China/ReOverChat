@@ -69,7 +69,7 @@ func printUpdateFooter(ctx context.Context, c *ctl.Client) {
 	switch {
 	case err != nil:
 	case r.Outdated:
-		fmt.Print("\nA newer Fluxer is out. Run fluxerd version for the steps.\n")
+		fmt.Print("\nA newer ReOverChat is out. Run fluxerd version for the steps.\n")
 	case len(r.Newer) > 0:
 		fmt.Printf("\nFluxer %s is available. Run fluxerd version for the upgrade command.\n", r.Newer[0].Version)
 	}
@@ -115,7 +115,7 @@ func cmdVersion(args []string) error {
 	}
 	running := releaseVersion(root)
 	if voiceOnly(cfg) {
-		fmt.Printf("Fluxer   %s\n", cmp.Or(running, "development build"))
+		fmt.Printf("ReOverChat   %s\n", cmp.Or(running, "development build"))
 		return nil
 	}
 	var rep updates.Report

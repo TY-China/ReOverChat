@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Faktura {documentNumber} er vedhæftet denne e-mail som PDF.} other {Kvittering {documentNumber} er vedhæftet denne e-mail som PDF.}}",
 		"footer_reason": "Du har modtaget denne e-mail, fordi du betalte for {premiumName} på {product_name}.",
-		"form_body": "Til Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nJeg meddeler hermed, at jeg fortryder min aftale om {premiumName}, købt den {paidAt, date, long}.\nFakturanummer: {invoiceNumber}\nNavn:\nAdresse:\nDato:\nUnderskrift (kun på papir):",
+		"form_body": "Til ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nJeg meddeler hermed, at jeg fortryder min aftale om {premiumName}, købt den {paidAt, date, long}.\nFakturanummer: {invoiceNumber}\nNavn:\nAdresse:\nDato:\nUnderskrift (kun på papir):",
 		"form_title": "Fortrydelsesformular",
 		"gift_note": "Dit gavelink ligger i dine indstillinger under \"Gaver\". Kopiér det der, og send det til den person, du vil give {premiumName}. Alle med linket kan indløse det.",
 		"heading": "{gift, select, yes {Kvittering for din {premiumName}-gave} other {Kvittering for {premiumName}}}",

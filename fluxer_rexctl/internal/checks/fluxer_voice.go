@@ -26,7 +26,7 @@ func runFluxerVoiceOnly(ctx context.Context, e *Env) Result {
 	}
 	msg := "Stage channels are on for everyone, but stage_channels.enabled is off, so every stage join is refused."
 	if slices.Contains(keys, "fluxer_voice.enabled") {
-		msg = "Your instance has only Fluxer voice servers, but fluxer_voice.enabled is off, so every call is refused."
+		msg = "Your instance has only ReOverChat voice servers, but fluxer_voice.enabled is off, so every call is refused."
 	}
 	r := fail(msg, fmt.Sprintf("Run rexctl doctor --fix to turn on %s.", ui.JoinAnd(keys)))
 	r.Fixable = true

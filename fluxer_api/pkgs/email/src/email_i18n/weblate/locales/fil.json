@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Naka-attach sa email na ito bilang PDF ang invoice mo na {documentNumber}.} other {Naka-attach sa email na ito bilang PDF ang resibo mo na {documentNumber}.}}",
 		"footer_reason": "Natanggap mo ang email na ito dahil nagbayad ka para sa {premiumName} sa {product_name}.",
-		"form_body": "Para sa Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nNagwi-withdraw ako mula sa kontrata ko para sa {premiumName}, na binili noong {paidAt, date, long}.\nNumero ng invoice: {invoiceNumber}\nPangalan:\nAddress:\nPetsa:\nLagda (sa papel lang):",
+		"form_body": "Para sa ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nNagwi-withdraw ako mula sa kontrata ko para sa {premiumName}, na binili noong {paidAt, date, long}.\nNumero ng invoice: {invoiceNumber}\nPangalan:\nAddress:\nPetsa:\nLagda (sa papel lang):",
 		"form_title": "Form para sa pag-withdraw",
 		"gift_note": "Nasa mga setting mo ang gift link mo, sa ilalim ng \"Mga regalo\". Kopyahin ito roon at ipadala sa taong gusto mong bigyan ng {premiumName}. Puwede itong i-redeem ng sinumang may link.",
 		"heading": "{gift, select, yes {Resibo para sa regalong {premiumName} mo} other {Resibo para sa {premiumName}}}",

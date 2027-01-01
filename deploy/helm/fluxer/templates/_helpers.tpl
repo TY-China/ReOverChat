@@ -202,7 +202,7 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- $taken = list 80 443 }}
 {{- end }}
 {{- if has (int $voice.tcp) (concat $taken (list 14222 15432 16379 17700 17880 18080 18081 18082 18083 18084 18085 18090 18091 18092 18093 18094 19333 19334 19335)) }}
-{{- fail (printf "voice.advertisedPorts.tcp is %d, which Fluxer already uses in the pod. Pick another TCP port." (int $voice.tcp)) }}
+{{- fail (printf "voice.advertisedPorts.tcp is %d, which ReOverChat already uses in the pod. Pick another TCP port." (int $voice.tcp)) }}
 {{- end }}
 {{- if and (eq (int $voice.udp) 443) (eq (include "fluxer.edgeMode" .) "bundled") .Values.edge.loadBalancer.http3 }}
 {{- fail "voice.advertisedPorts.udp is 443, which HTTP/3 already uses in the pod. Pick another UDP port." }}

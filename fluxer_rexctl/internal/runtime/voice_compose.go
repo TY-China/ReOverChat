@@ -88,7 +88,7 @@ func (v composeVoice) IPv6Blocked(ctx context.Context, bindIP string) (string, s
 	on, _ := strconv.ParseBool(strings.TrimSpace(v.c.inst.State.Settings[settings.IPv6]))
 	_, has6, err := e.NetworkIPv6(ctx, v.c.inst.Network())
 	if err != nil {
-		return "", "", v.c.engineError(err, "rexctl can't read Fluxer's network.")
+		return "", "", v.c.engineError(err, "rexctl can't read ReOverChat's network.")
 	}
 	switch {
 	case !e.IPv6Voice():

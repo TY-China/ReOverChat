@@ -21,9 +21,9 @@ func enableFluxerVoiceOnly(ctx context.Context, app *App, api *adminapi.Client, 
 		return
 	}
 	if err := api.PatchConfig(ctx, patch); err != nil {
-		app.UI.Warn("Your instance has no LiveKit server, and rexctl couldn't send its calls to the Fluxer voice server ("+adminapi.Explain(err).Error()+").", "Run rexctl doctor --fix.")
+		app.UI.Warn("Your instance has no LiveKit server, and rexctl couldn't send its calls to the ReOverChat voice server ("+adminapi.Explain(err).Error()+").", "Run rexctl doctor --fix.")
 		return
 	}
-	app.UI.OK("Your instance has no LiveKit server, so every call now starts on the Fluxer voice server.")
+	app.UI.OK("Your instance has no LiveKit server, so every call now starts on the ReOverChat voice server.")
 	app.UI.Detail("set %s", strings.Join(keys, ", "))
 }

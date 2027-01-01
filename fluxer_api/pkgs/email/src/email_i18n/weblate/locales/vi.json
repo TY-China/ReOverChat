@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Hóa đơn {documentNumber} được đính kèm trong email này dưới dạng PDF.} other {Biên lai {documentNumber} được đính kèm trong email này dưới dạng PDF.}}",
 		"footer_reason": "Bạn nhận được email này vì bạn đã thanh toán cho {premiumName} trên {product_name}.",
-		"form_body": "Kính gửi Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nTôi xin rút khỏi hợp đồng đối với {premiumName} đã mua vào {paidAt, date, long}.\nSố hóa đơn: {invoiceNumber}\nHọ tên:\nĐịa chỉ:\nNgày:\nChữ ký (chỉ khi gửi bản giấy):",
+		"form_body": "Kính gửi ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nTôi xin rút khỏi hợp đồng đối với {premiumName} đã mua vào {paidAt, date, long}.\nSố hóa đơn: {invoiceNumber}\nHọ tên:\nĐịa chỉ:\nNgày:\nChữ ký (chỉ khi gửi bản giấy):",
 		"form_title": "Mẫu rút khỏi hợp đồng",
 		"gift_note": "Liên kết quà tặng nằm trong phần cài đặt, mục \"Quà tặng\". Hãy sao chép liên kết ở đó và gửi cho người bạn muốn tặng {premiumName}. Bất kỳ ai có liên kết đều có thể kích hoạt quà.",
 		"heading": "{gift, select, yes {Biên lai cho quà tặng {premiumName} của bạn} other {Biên lai cho {premiumName}}}",

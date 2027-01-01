@@ -268,7 +268,7 @@ function formatAccountStoreState(state: DesktopAppStoreState | null): string {
 
 export function formatDesktopDebugInfo(info: DesktopDebugInfo): string {
 	return [
-		'Fluxer desktop debug info',
+		'ReOverChat desktop debug info',
 		info.clientInfo,
 		`App URL: ${info.appUrl}`,
 		`User data: ${info.userDataPath}`,

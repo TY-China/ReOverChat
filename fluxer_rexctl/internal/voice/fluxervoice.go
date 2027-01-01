@@ -68,7 +68,7 @@ func EngineState(engine string) string {
 
 func EngineName(engine string) string {
 	if engine == EngineFluxerVoice {
-		return "Fluxer voice"
+		return "ReOverChat voice"
 	}
 	return "LiveKit"
 }

@@ -193,7 +193,7 @@ func header(name string) []byte {
 	if name == Caddyfile {
 		how = "To add Caddy directives, put a .caddy file in caddy.d in your instance folder."
 	}
-	return []byte("# rexctl writes this file and puts its own version back when it changes Fluxer.\n# " + how + "\n\n")
+	return []byte("# rexctl writes this file and puts its own version back when it changes ReOverChat.\n# " + how + "\n\n")
 }
 
 func mountRefs(name string) (plain, managed []byte) {

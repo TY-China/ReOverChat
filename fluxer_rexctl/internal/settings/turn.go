@@ -56,7 +56,7 @@ func parseTurnServer(data json.RawMessage, n int) (TurnServer, error) {
 	}
 	for key := range fields {
 		if !slices.Contains(turnFields, key) {
-			return TurnServer{}, fmt.Errorf("TURN server %d has the field %q, which Fluxer doesn't know. Use host, port, protocol, username, credential, secret and ttl.", n, key)
+			return TurnServer{}, fmt.Errorf("TURN server %d has the field %q, which ReOverChat doesn't know. Use host, port, protocol, username, credential, secret and ttl.", n, key)
 		}
 	}
 	var t TurnServer

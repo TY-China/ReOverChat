@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Factura {documentNumber} este atașată la acest e-mail în format PDF.} other {Chitanța {documentNumber} este atașată la acest e-mail în format PDF.}}",
 		"footer_reason": "Ai primit acest e-mail deoarece ai plătit pentru {premiumName} pe {product_name}.",
-		"form_body": "Către Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nVă informez prin prezenta că mă retrag din contractul pentru {premiumName}, încheiat pe {paidAt, date, long}.\nNumăr factură: {invoiceNumber}\nNume:\nAdresă:\nData:\nSemnătura (doar pe hârtie):",
+		"form_body": "Către ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nVă informez prin prezenta că mă retrag din contractul pentru {premiumName}, încheiat pe {paidAt, date, long}.\nNumăr factură: {invoiceNumber}\nNume:\nAdresă:\nData:\nSemnătura (doar pe hârtie):",
 		"form_title": "Formular de retragere",
 		"gift_note": "Linkul cadoului se află în setări, la „Cadouri”. Copiază-l de acolo și trimite-l persoanei căreia vrei să îi dăruiești {premiumName}. Oricine are linkul îl poate valorifica.",
 		"heading": "{gift, select, yes {Chitanța pentru cadoul tău {premiumName}} other {Chitanța pentru {premiumName}}}",

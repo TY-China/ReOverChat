@@ -180,7 +180,7 @@
   {
     "key": "app_public.branding.theme_color",
     "type": "string",
-    "help": "Hex colour for buttons and highlights in the apps and for the toolbar of phone browsers, or empty for Fluxer's indigo",
+    "help": "Hex colour for buttons and highlights in the apps and for the toolbar of phone browsers, or empty for ReOverChat's indigo",
     "nullable": true
   },
   {
@@ -431,7 +431,7 @@
   {
     "key": "fluxer_voice.desktop_native.enabled",
     "type": "boolean",
-    "help": "Whether the desktop app can use its native voice engine on the Fluxer voice server"
+    "help": "Whether the desktop app can use its native voice engine on the ReOverChat voice server"
   },
   {
     "key": "fluxer_voice.desktop_native.forced_user_ids",
@@ -461,12 +461,12 @@
   {
     "key": "fluxer_voice.direct_enabled",
     "type": "boolean",
-    "help": "Kill switch for direct media on the Fluxer voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies"
+    "help": "Kill switch for direct media on the ReOverChat voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies"
   },
   {
     "key": "fluxer_voice.direct_mesh",
     "type": "boolean",
-    "help": "Whether voice channels pinned to peer-to-peer in guilds on the Fluxer voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies"
+    "help": "Whether voice channels pinned to peer-to-peer in guilds on the ReOverChat voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies"
   },
   {
     "key": "fluxer_voice.direct_probe_ms",
@@ -481,12 +481,12 @@
   {
     "key": "fluxer_voice.enabled",
     "type": "boolean",
-    "help": "Whether new calls can start on the Fluxer voice server, where a call already on it stays there until everyone has left"
+    "help": "Whether new calls can start on the ReOverChat voice server, where a call already on it stays there until everyone has left"
   },
   {
     "key": "fluxer_voice.excluded_guild_ids",
     "type": "list",
-    "help": "Guilds that never start on the Fluxer voice server through forced_guild_ids, even when listed there"
+    "help": "Guilds that never start on the ReOverChat voice server through forced_guild_ids, even when listed there"
   },
   {
     "key": "fluxer_voice.excluded_user_ids",
@@ -496,7 +496,7 @@
   {
     "key": "fluxer_voice.forced_guild_ids",
     "type": "list",
-    "help": "Guilds whose voice channels start on the Fluxer voice server while scope_guild_voice is on"
+    "help": "Guilds whose voice channels start on the ReOverChat voice server while scope_guild_voice is on"
   },
   {
     "key": "fluxer_voice.forced_user_basis_points",
@@ -511,44 +511,44 @@
   {
     "key": "fluxer_voice.room_connections_max",
     "type": "integer",
-    "help": "The most connections in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report",
+    "help": "The most connections in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report",
     "nullable": true
   },
   {
     "key": "fluxer_voice.room_users_max",
     "type": "integer",
-    "help": "The most users in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report",
+    "help": "The most users in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report",
     "nullable": true
   },
   {
     "key": "fluxer_voice.scope_dm",
     "type": "boolean",
-    "help": "Whether a direct message call starts on the Fluxer voice server when both people are forced users and the caller has a capable app"
+    "help": "Whether a direct message call starts on the ReOverChat voice server when both people are forced users and the caller has a capable app"
   },
   {
     "key": "fluxer_voice.scope_group_dm",
     "type": "boolean",
-    "help": "Whether a group direct message call starts on the Fluxer voice server when every member is a forced user and the caller has a capable app"
+    "help": "Whether a group direct message call starts on the ReOverChat voice server when every member is a forced user and the caller has a capable app"
   },
   {
     "key": "fluxer_voice.scope_guild_voice",
     "type": "boolean",
-    "help": "Whether voice channels in the guilds of forced_guild_ids start on the Fluxer voice server"
+    "help": "Whether voice channels in the guilds of forced_guild_ids start on the ReOverChat voice server"
   },
   {
     "key": "fluxer_voice.scope_guild_voice_by_user",
     "type": "boolean",
-    "help": "Whether a guild voice channel starts on the Fluxer voice server when a forced user with a capable app is the first to join"
+    "help": "Whether a guild voice channel starts on the ReOverChat voice server when a forced user with a capable app is the first to join"
   },
   {
     "key": "fluxer_voice.scope_p2p",
     "type": "boolean",
-    "help": "Whether a call that asks for peer-to-peer follows the other scopes and can start on the Fluxer voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies"
+    "help": "Whether a call that asks for peer-to-peer follows the other scopes and can start on the ReOverChat voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies"
   },
   {
     "key": "fluxer_voice.soundboard_enabled",
     "type": "boolean",
-    "help": "Whether the guild soundboard and join sounds are on inside the Fluxer voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the Fluxer voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay"
+    "help": "Whether the guild soundboard and join sounds are on inside the ReOverChat voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the ReOverChat voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay"
   },
   {
     "key": "fluxer_voice.stage_link_share",
@@ -659,7 +659,7 @@
   {
     "key": "integrations.bluesky.keys",
     "type": "json",
-    "help": "Private keys, each with a key ID, that Fluxer signs its Bluesky sign-in requests with"
+    "help": "Private keys, each with a key ID, that ReOverChat signs its Bluesky sign-in requests with"
   },
   {
     "key": "integrations.bluesky.logo_uri",
@@ -923,7 +923,7 @@
   {
     "key": "push_relay.relay_consent_accepted",
     "type": "boolean",
-    "help": "Whether you accept the push relay privacy notice, which the Fluxer mobile apps need to get notifications from your instance"
+    "help": "Whether you accept the push relay privacy notice, which the ReOverChat mobile apps need to get notifications from your instance"
   },
   {
     "key": "registration.admin_registration_urls_enabled",
@@ -1006,13 +1006,13 @@
   {
     "key": "sso.client_id",
     "type": "string",
-    "help": "Client ID that your provider gave Fluxer",
+    "help": "Client ID that your provider gave ReOverChat",
     "nullable": true
   },
   {
     "key": "sso.client_secret",
     "type": "secret",
-    "help": "Client secret that your provider gave Fluxer",
+    "help": "Client secret that your provider gave ReOverChat",
     "secret_set": "sso.client_secret_set",
     "nullable": true
   },
@@ -1058,7 +1058,7 @@
   {
     "key": "sso.scope",
     "type": "string",
-    "help": "Space-separated scopes that Fluxer asks the provider for, or empty for openid email profile",
+    "help": "Space-separated scopes that ReOverChat asks the provider for, or empty for openid email profile",
     "nullable": true
   },
   {
@@ -1079,19 +1079,19 @@
   {
     "key": "sso.token_url",
     "type": "string",
-    "help": "Provider endpoint that Fluxer gets tokens from, or empty to look it up from the issuer",
+    "help": "Provider endpoint that ReOverChat gets tokens from, or empty to look it up from the issuer",
     "nullable": true
   },
   {
     "key": "sso.userinfo_url",
     "type": "string",
-    "help": "Provider endpoint that Fluxer gets account details from, or empty to look it up from the issuer",
+    "help": "Provider endpoint that ReOverChat gets account details from, or empty to look it up from the issuer",
     "nullable": true
   },
   {
     "key": "sso.username_from_provider",
     "type": "boolean",
-    "help": "On username instances, each SSO sign-in sets the username from the provider and people can't change it in Fluxer"
+    "help": "On username instances, each SSO sign-in sets the username from the provider and people can't change it in ReOverChat"
   },
   {
     "key": "stage_channels.audience_list_ms",

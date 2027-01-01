@@ -83,7 +83,7 @@ func (l Located) Why() string {
 	case FromSudoer:
 		return "the instance of the account that ran sudo"
 	case FromMoved:
-		return "the folder Fluxer moved to"
+		return "the folder ReOverChat moved to"
 	case FromRecord:
 		if l.Scope == ScopeMachine {
 			return "the default for this machine"

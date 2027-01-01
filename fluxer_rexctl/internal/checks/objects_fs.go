@@ -95,18 +95,18 @@ func ObjectsFS(path string) Result {
 		return skip("")
 	case info.nameMax > 0 && info.nameMax < minNameMax:
 		return fail("The disk that holds "+path+" allows file names of only "+strconv.FormatInt(info.nameMax, 10)+" bytes, and uploaded files need "+strconv.Itoa(minNameMax)+".",
-			"Keep Fluxer's files on a disk with ext4, XFS or Btrfs.")
+			"Keep ReOverChat's files on a disk with ext4, XFS or Btrfs.")
 	case filesRoom(info.files, info.freeFiles) == roomFew:
-		return fail(filesLeft(path, info)+" Fluxer stops saving uploads when it gets this low, so the database and logs on the same disk can keep working.",
+		return fail(filesLeft(path, info)+" ReOverChat stops saving uploads when it gets this low, so the database and logs on the same disk can keep working.",
 			"Delete files you don't need on that disk, or move "+path+" to a disk with more inodes, then run rexctl doctor.")
 	case info.network != "":
-		return warn("The files Fluxer keeps in "+path+" are on "+info.network+", and file locking and renames there may not work the way Fluxer needs.",
-			"Keep Fluxer's files on a local disk.")
+		return warn("The files ReOverChat keeps in "+path+" are on "+info.network+", and file locking and renames there may not work the way ReOverChat needs.",
+			"Keep ReOverChat's files on a local disk.")
 	case filesRoom(info.files, info.freeFiles) == roomLow:
-		return warn(filesLeft(path, info)+" Each uploaded file uses one, and Fluxer stops saving uploads when almost none are left.",
+		return warn(filesLeft(path, info)+" Each uploaded file uses one, and ReOverChat stops saving uploads when almost none are left.",
 			"Delete files you don't need on that disk, or move "+path+" to a disk with more inodes.")
 	}
-	return pass("The disk for uploaded files works for Fluxer.")
+	return pass("The disk for uploaded files works for ReOverChat.")
 }
 
 func filesLeft(path string, info fsInfo) string {

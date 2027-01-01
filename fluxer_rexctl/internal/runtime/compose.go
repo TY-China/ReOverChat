@@ -101,7 +101,7 @@ func (c *compose) readyFailure(err error) error {
 	if errors.As(err, &nr) {
 		return err
 	}
-	return c.engineError(err, "Fluxer didn't start.")
+	return c.engineError(err, "ReOverChat didn't start.")
 }
 
 func (c *compose) Kind() Kind { return Compose }
@@ -151,7 +151,7 @@ func (c *compose) Status(ctx context.Context) (Status, error) {
 	}
 	containers, err := p.PS(ctx)
 	if err != nil {
-		return st, c.engineError(err, "rexctl can't list Fluxer's containers.")
+		return st, c.engineError(err, "rexctl can't list ReOverChat's containers.")
 	}
 	st.Parts = foldParts(containers)
 	st.RunningRelease = c.runningRelease(containers)
@@ -196,11 +196,11 @@ func (c *compose) Start(ctx context.Context, s *ui.Step, o StartOptions) error {
 	p := e.Named(c.inst.Project(), c.inst.Dir)
 	if e.TooOld {
 		if err := p.Start(ctx); err != nil {
-			return c.engineError(err, "Couldn't start Fluxer.")
+			return c.engineError(err, "Couldn't start ReOverChat.")
 		}
 	} else {
 		if err := deploy.Resolve(ctx, c.inst, e, stepEvents(s)); err != nil {
-			return c.engineError(err, "Couldn't start Fluxer.")
+			return c.engineError(err, "Couldn't start ReOverChat.")
 		}
 		on, stop := watch(s, "Starting", c.u)
 		_, err := deploy.Apply(ctx, c.inst, e, deploy.ApplyOptions{Pull: !o.Boot, Wait: o.Boot, KeepVolumes: o.KeepVolumes, OnEvent: on})
@@ -216,7 +216,7 @@ func (c *compose) Start(ctx context.Context, s *ui.Step, o StartOptions) error {
 }
 
 func (c *compose) wait(ctx context.Context, s *ui.Step, p *engine.Project, verb string) error {
-	return c.readyFailure(p.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, verb+" Fluxer")))
+	return c.readyFailure(p.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, verb+" ReOverChat")))
 }
 
 func (c *compose) Stop(ctx context.Context, s *ui.Step) error {
@@ -224,7 +224,7 @@ func (c *compose) Stop(ctx context.Context, s *ui.Step) error {
 	if err != nil {
 		return err
 	}
-	return c.engineError(p.Stop(context.WithoutCancel(ctx)), "Couldn't stop Fluxer.")
+	return c.engineError(p.Stop(context.WithoutCancel(ctx)), "Couldn't stop ReOverChat.")
 }
 
 func (c *compose) Restart(ctx context.Context, s *ui.Step, parts []string) error {
@@ -238,7 +238,7 @@ func (c *compose) Restart(ctx context.Context, s *ui.Step, parts []string) error
 	}
 	if len(services) == 0 {
 		if err := deploy.Resolve(ctx, c.inst, e, stepEvents(s)); err != nil {
-			return c.engineError(err, "Couldn't restart Fluxer.")
+			return c.engineError(err, "Couldn't restart ReOverChat.")
 		}
 		on, stop := watch(s, "Restarting", c.u)
 		_, err := deploy.Apply(ctx, c.inst, e, deploy.ApplyOptions{Pull: true, OnEvent: on})
@@ -257,7 +257,7 @@ func (c *compose) Restart(ctx context.Context, s *ui.Step, parts []string) error
 		}
 	}
 	if err := p.RestartWatched(context.WithoutCancel(ctx), Progress(s, "Restarting", c.u), services...); err != nil {
-		return c.engineError(err, "Couldn't restart Fluxer.")
+		return c.engineError(err, "Couldn't restart ReOverChat.")
 	}
 	return c.wait(ctx, s, p, "Restarting")
 }
@@ -273,9 +273,9 @@ func (c *compose) Down(ctx context.Context, s *ui.Step) error {
 		return err
 	}
 	if p.Engine.TooOld {
-		return unsupported("rexctl can't create Fluxer's containers again with this version of Podman.", "Run rexctl stop to stop Fluxer and keep its containers.")
+		return unsupported("rexctl can't create ReOverChat's containers again with this version of Podman.", "Run rexctl stop to stop ReOverChat and keep its containers.")
 	}
-	return c.engineError(p.Down(context.WithoutCancel(ctx), false), "Couldn't remove Fluxer's containers.")
+	return c.engineError(p.Down(context.WithoutCancel(ctx), false), "Couldn't remove ReOverChat's containers.")
 }
 
 func (c *compose) Logs(ctx context.Context, w io.Writer, o LogOptions) error {
@@ -298,7 +298,7 @@ func (c *compose) plan(ctx context.Context, o UninstallOptions) Removal {
 	var r Removal
 	var binds []string
 	if _, err := c.engine(ctx); err != nil {
-		r.Stays = append(r.Stays, ui.KV{Key: "Containers", Value: "Fluxer's containers, data volumes and images, because rexctl can't connect to Docker or Podman"})
+		r.Stays = append(r.Stays, ui.KV{Key: "Containers", Value: "ReOverChat's containers, data volumes and images, because rexctl can't connect to Docker or Podman"})
 		if !o.KeepData {
 			r.Goes = append(r.Goes, folderRow(c.inst.Dir))
 		}
@@ -309,14 +309,14 @@ func (c *compose) plan(ctx context.Context, o UninstallOptions) Removal {
 	} else {
 		binds = c.dataBinds(ctx)
 		if o.KeepData {
-			r.Goes = append(r.Goes, ui.KV{Key: "Containers", Value: "Fluxer's containers and networks"})
+			r.Goes = append(r.Goes, ui.KV{Key: "Containers", Value: "ReOverChat's containers and networks"})
 			r.Stays = append(r.Stays, ui.KV{Key: "Data", Value: "Every account, message and file, in " + c.e.DisplayName() + " volumes"}, ui.KV{Key: "Settings", Value: c.inst.Dir})
 			r.Kept = "Your data is still in " + c.e.DisplayName() + " volumes and your settings are still in " + c.inst.Dir + "."
 		} else {
 			r.Goes = append(r.Goes,
-				ui.KV{Key: "Containers", Value: "Fluxer's containers and networks"},
+				ui.KV{Key: "Containers", Value: "ReOverChat's containers and networks"},
 				ui.KV{Key: "Data", Value: "Every account, message and file, in " + c.e.DisplayName() + " volumes"},
-				ui.KV{Key: "Images", Value: "Fluxer's images"},
+				ui.KV{Key: "Images", Value: "ReOverChat's images"},
 				folderRow(c.inst.Dir))
 		}
 	}
@@ -370,7 +370,7 @@ func (c *compose) Uninstall(ctx context.Context, s *ui.Step, o UninstallOptions)
 	e, err := c.engine(ctx)
 	if err != nil {
 		c.dataLeft = true
-		left = append(left, "Fluxer's containers, data volumes and images are still on this machine, because rexctl couldn't connect to Docker or Podman.")
+		left = append(left, "ReOverChat's containers, data volumes and images are still on this machine, because rexctl couldn't connect to Docker or Podman.")
 	} else {
 		c.dataLeft = len(c.dataBinds(ctx)) > 0
 		p, err := c.project(ctx)
@@ -379,7 +379,7 @@ func (c *compose) Uninstall(ctx context.Context, s *ui.Step, o UninstallOptions)
 		}
 		res, err := p.DownReport(ctx, !o.KeepData)
 		if err != nil {
-			return c.engineError(err, "Couldn't remove Fluxer.")
+			return c.engineError(err, "Couldn't remove ReOverChat.")
 		}
 		if line := ForeignLine(res.Foreign); line != "" {
 			left = append(left, line)
@@ -388,7 +388,7 @@ func (c *compose) Uninstall(ctx context.Context, s *ui.Step, o UninstallOptions)
 			if err := RemoveProjectVolumes(ctx, e, p.Name); err != nil {
 				c.u.Detail("%v", err)
 				c.dataLeft = true
-				left = append(left, "Some of Fluxer's data volumes are still on this machine.")
+				left = append(left, "Some of ReOverChat's data volumes are still on this machine.")
 			}
 			if line := NetworksLeft(ctx, e, p.Name); line != "" {
 				left = append(left, line)
@@ -401,13 +401,13 @@ func (c *compose) Uninstall(ctx context.Context, s *ui.Step, o UninstallOptions)
 			}
 			if err := e.RemoveImages(ctx, images); err != nil {
 				c.u.Detail("%v", err)
-				left = append(left, "Some of Fluxer's images are still on this machine, because other containers use them.")
+				left = append(left, "Some of ReOverChat's images are still on this machine, because other containers use them.")
 			}
 		}
 	}
 	if err := removeComposeUnit(ctx, c.unitFor(e)); err != nil {
 		c.u.Detail("%v", err)
-		left = append(left, "The service that starts Fluxer with this machine is still there.")
+		left = append(left, "The service that starts ReOverChat with this machine is still there.")
 	}
 	stillThere(s, append(left, closeFirewall(ctx, c.inst)...))
 	return nil
@@ -433,9 +433,9 @@ func NetworksLeft(ctx context.Context, e *engine.Engine, project string) string 
 
 func networksLeft(nets []string) string {
 	if len(nets) == 1 {
-		return "The network " + nets[0] + " is still there, because containers outside Fluxer use it."
+		return "The network " + nets[0] + " is still there, because containers outside ReOverChat use it."
 	}
-	return "The networks " + ui.JoinAnd(nets) + " are still there, because containers outside Fluxer use them."
+	return "The networks " + ui.JoinAnd(nets) + " are still there, because containers outside ReOverChat use them."
 }
 
 func RemoveProjectVolumes(ctx context.Context, e *engine.Engine, project string) error {
@@ -480,7 +480,7 @@ func (c *compose) unitFor(e *engine.Engine) host.BootUnit {
 
 func RemoveComposeUnit(ctx context.Context, inst *instance.Instance, e *engine.Engine) error {
 	if inst.State.RunsFluxerd() {
-		return unsupported("This instance has no compose service to remove.", "Run rexctl boot off to stop Fluxer starting with this machine.")
+		return unsupported("This instance has no compose service to remove.", "Run rexctl boot off to stop ReOverChat starting with this machine.")
 	}
 	return removeComposeUnit(ctx, (&compose{inst: inst}).unitFor(e))
 }
@@ -513,7 +513,7 @@ func (c *compose) Upgrades() Upgrades { return composeUpgrades{c} }
 type composeBoot struct{ c *compose }
 
 func noSystemd() error {
-	return unsupported("This machine doesn't run systemd, so rexctl can't add a service that starts Fluxer with it.", "Run rexctl start after this machine restarts.")
+	return unsupported("This machine doesn't run systemd, so rexctl can't add a service that starts ReOverChat with it.", "Run rexctl start after this machine restarts.")
 }
 
 func (b composeBoot) unit(ctx context.Context) (host.BootUnit, error) {
@@ -543,9 +543,9 @@ func (b composeBoot) State(ctx context.Context) (BootState, error) {
 	if err != nil {
 		return BootState{}, err
 	}
-	detail := "Docker starts Fluxer again after this machine restarts."
+	detail := "Docker starts ReOverChat again after this machine restarts."
 	if b.c.e != nil && b.c.e.Kind == engine.Podman {
-		detail = "Podman doesn't start Fluxer by itself after this machine restarts."
+		detail = "Podman doesn't start ReOverChat by itself after this machine restarts."
 	}
 	return BootState{Enabled: !s.Missing && !s.Disabled, Unit: s.Path, Detail: detail}, nil
 }

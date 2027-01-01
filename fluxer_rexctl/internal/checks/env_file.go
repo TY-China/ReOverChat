@@ -58,7 +58,7 @@ func fixEnvFile(ctx context.Context, e *Env) error {
 	if len(r.Env.Changes) == 0 {
 		why := " rexctl already keeps every setting in it."
 		if len(r.Env.Unused) > 0 {
-			why = " Fluxer doesn't use " + ui.JoinAnd(r.Env.Unused) + "."
+			why = " ReOverChat doesn't use " + ui.JoinAnd(r.Env.Unused) + "."
 		}
 		return e.run(ctx, host.Step{
 			Do:  "Deletes .env from " + e.Instance.Dir + "." + why,

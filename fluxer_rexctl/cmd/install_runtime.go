@@ -158,7 +158,7 @@ func (in *installer) askRuntime(ctx context.Context, c *ui.Checklist) error {
 		}
 		opts = append(opts, o)
 	}
-	choice, err := c.Recover("Where should Fluxer run?", opts)
+	choice, err := c.Recover("Where should ReOverChat run?", opts)
 	if err != nil || choice == in.f.Runtime {
 		return err
 	}
@@ -230,7 +230,7 @@ func sameDomain(dir, domain string) *instance.Instance {
 
 func domainTaken(dir, domain string) error {
 	if o := sameDomain(dir, normaliseDomain(domain)); o != nil {
-		return ui.Refused(fmt.Sprintf("The Fluxer in %s already serves %s.", o.Dir, o.Domain()), "Run rexctl status --dir "+shellWord(o.Dir)+" to check it, or pick another address for a second Fluxer.")
+		return ui.Refused(fmt.Sprintf("The ReOverChat in %s already serves %s.", o.Dir, o.Domain()), "Run rexctl status --dir "+shellWord(o.Dir)+" to check it, or pick another address for a second ReOverChat.")
 	}
 	return nil
 }
@@ -254,9 +254,9 @@ func nativeNameTaken(name string) bool {
 func nameRefusal(name, dir string, nativeRuntime bool) error {
 	switch {
 	case native.ReservedName(name):
-		return ui.Usage(fmt.Sprintf("rexctl can't use %s as a name, because Fluxer keeps its own files under it.", name))
+		return ui.Usage(fmt.Sprintf("rexctl can't use %s as a name, because ReOverChat keeps its own files under it.", name))
 	case nameTaken(name, dir, nativeRuntime):
-		return ui.Refused(fmt.Sprintf("Another Fluxer on this machine is called %s.", name), "Pass --project with another name, such as "+name+"2.")
+		return ui.Refused(fmt.Sprintf("Another ReOverChat on this machine is called %s.", name), "Pass --project with another name, such as "+name+"2.")
 	}
 	return nil
 }
@@ -286,7 +286,7 @@ func (in *installer) secondDir(defaultDir string) (string, error) {
 		}
 		dir := filepath.Join(parent, in.f.Project)
 		if _, err := os.Stat(dir); err == nil {
-			return "", ui.Refused(fmt.Sprintf("%s is already there.", dir), "Pass --dir with an empty folder for a second Fluxer.")
+			return "", ui.Refused(fmt.Sprintf("%s is already there.", dir), "Pass --dir with an empty folder for a second ReOverChat.")
 		}
 		return dir, nil
 	}
@@ -299,7 +299,7 @@ func (in *installer) secondDir(defaultDir string) (string, error) {
 		in.f.Project = name
 		return dir, nil
 	}
-	return "", ui.Refused(fmt.Sprintf("Fluxer is already installed in %s.", defaultDir), "Pass --dir with an empty folder and --project with a new name for a second Fluxer.")
+	return "", ui.Refused(fmt.Sprintf("ReOverChat is already installed in %s.", defaultDir), "Pass --dir with an empty folder and --project with a new name for a second ReOverChat.")
 }
 
 func (in *installer) pickName(explicitDir bool) error {
@@ -361,5 +361,5 @@ func keptData(dir string) error {
 	if instance.Recorded(dir) {
 		return nil
 	}
-	return ui.Refused(fmt.Sprintf("%s still holds a Fluxer that rexctl removed and kept the data of.", dir), "Run rexctl start --dir "+shellWord(dir)+" to run it again. For a second Fluxer next to it, pass --dir with an empty folder.")
+	return ui.Refused(fmt.Sprintf("%s still holds a ReOverChat that rexctl removed and kept the data of.", dir), "Run rexctl start --dir "+shellWord(dir)+" to run it again. For a second ReOverChat next to it, pass --dir with an empty folder.")
 }

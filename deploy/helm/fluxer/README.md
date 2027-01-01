@@ -1,10 +1,10 @@
-# Fluxer Helm chart
+# ReOverChat Helm chart
 
-This chart runs Fluxer as one pod from the `ghcr.io/fluxerapp/fluxer` image. fluxerd runs everything inside it, PostgreSQL, the API, the gateway, search, voice and the web front. The chart needs no subcharts, CronJobs or RBAC and creates no Secrets. `helm template`, Argo CD and Flux CD render it the same way as `helm install`.
+This chart runs ReOverChat as one pod from the `ghcr.io/fluxerapp/fluxer` image. fluxerd runs everything inside it, PostgreSQL, the API, the gateway, search, voice and the web front. The chart needs no subcharts, CronJobs or RBAC and creates no Secrets. `helm template`, Argo CD and Flux CD render it the same way as `helm install`.
 
 ## Install
 
-You need Kubernetes 1.29 or newer, a default StorageClass and a domain name or an IP address for Fluxer.
+You need Kubernetes 1.29 or newer, a default StorageClass and a domain name or an IP address for ReOverChat.
 
 ```sh
 helm install fluxer oci://ghcr.io/fluxerapp/charts/fluxer \
@@ -19,14 +19,14 @@ Open `https://chat.yourdomain.org` and use the setup token to create the first a
 
 The commands on this page use `<fullname>` for the name of the StatefulSet, its Services and its claim. It is `<release>-fluxer`, or the release name alone when it contains `fluxer`. A release named `fluxer` gives `fluxer`, and a release named `chat` gives `chat-fluxer`.
 
-The pod runs as user and group 65532, set by `runAsUser`, `runAsGroup` and `fsGroup`. Fluxer works with any user ID. On OpenShift, set all three to `null` so that `restricted-v2` picks the IDs, or grant the `nonroot-v2` SCC to the namespace's service account to keep 65532.
+The pod runs as user and group 65532, set by `runAsUser`, `runAsGroup` and `fsGroup`. ReOverChat works with any user ID. On OpenShift, set all three to `null` so that `restricted-v2` picks the IDs, or grant the `nonroot-v2` SCC to the namespace's service account to keep 65532.
 
 ## Web traffic
 
-`edge.mode` decides how traffic gets to Fluxer.
+`edge.mode` decides how traffic gets to ReOverChat.
 
-- `proxy` is the default for a domain name. Fluxer serves plain HTTP on port 8080 and an Ingress or a Gateway API HTTPRoute in front of it handles HTTPS. Fluxer trusts `X-Forwarded-For` from the private ranges your ingress controller uses, set by `edge.trustedProxies`. The Ingress uses the controller's default class unless you set `ingress.className`. Add your cert-manager issuer as an annotation, or put your own certificate in the Secret set in `ingress.tls.secretName`.
-- `bundled` is the default when `domain` is an IP address. With an IP address and both `ingress.enabled` and `httpRoute.enabled` off, it stays `proxy` so you can route port 8080 yourself. `bundled` puts Fluxer on ports 80 and 443 of a LoadBalancer Service and Fluxer gets its own Let's Encrypt certificate, with no ingress controller or cert-manager. Point the domain at the Service's address. To run on an IP address without a domain, set `domain` to it, and the Service asks the load balancer for that address unless `edge.loadBalancer.loadBalancerIP` says otherwise. For an IPv6 address both Services ask for dual-stack. k3s ServiceLB doesn't take a requested address and uses the addresses of its nodes. A public IPv4 or IPv6 address gets a Let's Encrypt certificate. A private one gets a certificate Fluxer signs itself, which each device has to trust, from `http://<address>/fluxer-root.crt`. An Ingress or HTTPRoute can't route an IP address, so the chart refuses one in `proxy` mode. Turn on `edge.loadBalancer.http3` when your load balancer takes TCP and UDP on one Service. On a single node with no load balancer, set `edge.expose` to `hostPort` to open ports 80 and 443 on the node itself.
+- `proxy` is the default for a domain name. ReOverChat serves plain HTTP on port 8080 and an Ingress or a Gateway API HTTPRoute in front of it handles HTTPS. ReOverChat trusts `X-Forwarded-For` from the private ranges your ingress controller uses, set by `edge.trustedProxies`. The Ingress uses the controller's default class unless you set `ingress.className`. Add your cert-manager issuer as an annotation, or put your own certificate in the Secret set in `ingress.tls.secretName`.
+- `bundled` is the default when `domain` is an IP address. With an IP address and both `ingress.enabled` and `httpRoute.enabled` off, it stays `proxy` so you can route port 8080 yourself. `bundled` puts ReOverChat on ports 80 and 443 of a LoadBalancer Service and ReOverChat gets its own Let's Encrypt certificate, with no ingress controller or cert-manager. Point the domain at the Service's address. To run on an IP address without a domain, set `domain` to it, and the Service asks the load balancer for that address unless `edge.loadBalancer.loadBalancerIP` says otherwise. For an IPv6 address both Services ask for dual-stack. k3s ServiceLB doesn't take a requested address and uses the addresses of its nodes. A public IPv4 or IPv6 address gets a Let's Encrypt certificate. A private one gets a certificate ReOverChat signs itself, which each device has to trust, from `http://<address>/fluxer-root.crt`. An Ingress or HTTPRoute can't route an IP address, so the chart refuses one in `proxy` mode. Turn on `edge.loadBalancer.http3` when your load balancer takes TCP and UDP on one Service. On a single node with no load balancer, set `edge.expose` to `hostPort` to open ports 80 and 443 on the node itself.
 
 Uploads and WebSockets go through the same address. ingress-nginx, which stopped getting releases in March 2026, needs its 1 MiB body size limit raised. Traefik 3 gives each request 60 seconds to arrive in full, so raise `respondingTimeouts.readTimeout` on its entry points for slow uploads. For Envoy Gateway and other Gateway API implementations, set `httpRoute.enabled` and `httpRoute.parentRefs` and turn off `ingress.enabled`.
 
@@ -40,7 +40,7 @@ Uploads and WebSockets go through the same address. ingress-nginx, which stopped
 
 With `bundled`, `voice.expose` decides how clients connect to the media ports.
 
-- `hostPort`, the default, opens both ports on the node that runs the pod. Fluxer finds the node's public address over STUN. Only one pod per node can hold those ports. A second Fluxer release on the same node, or the running LiveKit of a 0.x release, leaves the new pod Pending. A namespace that enforces Pod Security `baseline` or `restricted` refuses host ports, and the pod never starts there. Use `loadBalancer` or `nodePort` in these cases.
+- `hostPort`, the default, opens both ports on the node that runs the pod. ReOverChat finds the node's public address over STUN. Only one pod per node can hold those ports. A second ReOverChat release on the same node, or the running LiveKit of a 0.x release, leaves the new pod Pending. A namespace that enforces Pod Security `baseline` or `restricted` refuses host ports, and the pod never starts there. Use `loadBalancer` or `nodePort` in these cases.
 - `loadBalancer` puts both ports on a second LoadBalancer Service, `<fullname>-voice`, which needs a load balancer that takes TCP and UDP on one Service. Set `voice.service.loadBalancerIP` or `voice.publicIP` to its external address.
 - `nodePort` uses `voice.nodePorts.tcp` and `voice.nodePorts.udp` on every node, and voice tells clients those ports. Give each release on a cluster its own pair.
 
@@ -60,7 +60,7 @@ voice:
 
 ## Settings and secrets
 
-Fluxer creates its own passwords and keys the first time it starts and keeps them on the data volume. The chart needs no Secret for them. Everything else is a setting with the same name as in `fluxer.env` for Docker and systemd, listed at <https://docs.fluxer.com/operator/settings/>. Put settings in `config`, and put passwords in a Secret you manage and set its name in `existingSecret`.
+ReOverChat creates its own passwords and keys the first time it starts and keeps them on the data volume. The chart needs no Secret for them. Everything else is a setting with the same name as in `fluxer.env` for Docker and systemd, listed at <https://docs.fluxer.com/operator/settings/>. Put settings in `config`, and put passwords in a Secret you manage and set its name in `existingSecret`.
 
 ```yaml
 domain: chat.yourdomain.org
@@ -74,7 +74,7 @@ existingSecret: fluxer-mail
 
 A ConfigMap is plain text, and the chart refuses a password or key in `config`. It also refuses settings that a value of its own sets, such as `FLUXER_DOMAIN`. A change to `config` restarts the pod. A change to the Secret doesn't. Restart it yourself with `kubectl rollout restart statefulset/<fullname>`.
 
-To use your own PostgreSQL 14 or later, set `postgres.externalSecret` to a Secret with a connection URL for a database and role that already exist. A CloudNativePG cluster's `<cluster>-app` Secret works as it is. With the default pool sizes, Fluxer opens up to 39 connections to it.
+To use your own PostgreSQL 14 or later, set `postgres.externalSecret` to a Secret with a connection URL for a database and role that already exist. A CloudNativePG cluster's `<cluster>-app` Secret works as it is. With the default pool sizes, ReOverChat opens up to 39 connections to it.
 
 ## Admin accounts
 
@@ -87,7 +87,7 @@ kubectl -n fluxer exec fluxer-0 -- fluxerd users create alex --admin
 
 ## Storage and backups
 
-One PersistentVolumeClaim, `data-<fullname>-0`, holds the database, uploads, the search index, certificates and the keys Fluxer created. Uninstalling the chart keeps it. Take a backup to your machine with
+One PersistentVolumeClaim, `data-<fullname>-0`, holds the database, uploads, the search index, certificates and the keys ReOverChat created. Uninstalling the chart keeps it. Take a backup to your machine with
 
 ```sh
 kubectl -n fluxer exec fluxer-0 -- fluxerd backup --out - > fluxer-backup.tar.zst
@@ -95,7 +95,7 @@ kubectl -n fluxer exec fluxer-0 -- fluxerd backup --out - > fluxer-backup.tar.zs
 
 A VolumeSnapshot of the claim also works.
 
-Set `backup.schedule` to `daily` or `weekly` for backups inside Fluxer, kept in `/var/lib/fluxer/backups`. Fluxer shows a maintenance page while it copies uploads and the search index. Turn on `backup.persistence.enabled` to keep the archives on a second volume, which the chart keeps after an uninstall.
+Set `backup.schedule` to `daily` or `weekly` for backups inside ReOverChat, kept in `/var/lib/fluxer/backups`. ReOverChat shows a maintenance page while it copies uploads and the search index. Turn on `backup.persistence.enabled` to keep the archives on a second volume, which the chart keeps after an uninstall.
 
 The `persistence` values apply at install only. Kubernetes doesn't let a StatefulSet change its claim template, and `helm upgrade` fails on a change to them. To grow the volume on a StorageClass with `allowVolumeExpansion`, resize the claim and replace the StatefulSet without touching the pod, then upgrade with the new size. The third line reads the chart version you run, so the upgrade changes nothing else.
 
@@ -108,7 +108,7 @@ helm upgrade <release> oci://ghcr.io/fluxerapp/charts/fluxer -n fluxer --version
 
 ## Restore a backup
 
-Restoring needs Fluxer stopped, and `maintenance` starts the pod without it. This works for an archive from this chart, from Docker or from systemd. The first line reads the chart version you run. A backup from a newer release only restores on that release or a newer one, and `fluxerd restore` then stops with the version it needs. Run the commands again with `version=<the version it names>` in place of the first line.
+Restoring needs ReOverChat stopped, and `maintenance` starts the pod without it. This works for an archive from this chart, from Docker or from systemd. The first line reads the chart version you run. A backup from a newer release only restores on that release or a newer one, and `fluxerd restore` then stops with the version it needs. Run the commands again with `version=<the version it names>` in place of the first line.
 
 ```sh
 version=$(helm get metadata <release> -n fluxer | awk '/^VERSION:/ {print $2}')
@@ -118,30 +118,30 @@ kubectl -n fluxer exec -i <fullname>-0 -- fluxerd restore - < fluxer-backup.tar.
 helm upgrade <release> oci://ghcr.io/fluxerapp/charts/fluxer -n fluxer --version "$version" --reset-then-reuse-values --set maintenance=false
 ```
 
-On a new cluster, install the chart with `--set maintenance=true` and the same `domain`, restore, then upgrade with `maintenance=false`. Fluxer starts with the restored data.
+On a new cluster, install the chart with `--set maintenance=true` and the same `domain`, restore, then upgrade with `maintenance=false`. ReOverChat starts with the restored data.
 
 ## Upgrades and going back
 
-Fluxer doesn't look for new releases by itself. Set `config.FLUXER_UPDATE_CHECK` to `"true"` and it asks https://fluxer.dev/releases.json once a day for the list of releases. The request holds nothing about your instance. When a newer release is out, the Updates page of the admin panel shows it with this command, with the new version in place of `<version>`.
+ReOverChat doesn't look for new releases by itself. Set `config.FLUXER_UPDATE_CHECK` to `"true"` and it asks https://fluxer.dev/releases.json once a day for the list of releases. The request holds nothing about your instance. When a newer release is out, the Updates page of the admin panel shows it with this command, with the new version in place of `<version>`.
 
 ```sh
 helm upgrade fluxer oci://ghcr.io/fluxerapp/charts/fluxer -n fluxer --version <version> --reset-then-reuse-values
 ```
 
-`--reset-then-reuse-values` needs Helm 3.14 or later, Helm 4 included. It takes the new chart's defaults and keeps the values you set, while `--reuse-values` leaves out any value a newer chart adds. When you set `image.tag` or `image.digest`, Fluxer stays on that image until you change it too. The command in the admin panel adds `--set image.tag=` with the new version, or `--set image.digest=` to clear the digest, when you set one. With Argo CD or Flux CD, change the chart version in your own files instead, and set `config.FLUXER_UPGRADE_COMMAND` to show your own steps in the admin panel, with `{version}` where the version goes.
+`--reset-then-reuse-values` needs Helm 3.14 or later, Helm 4 included. It takes the new chart's defaults and keeps the values you set, while `--reuse-values` leaves out any value a newer chart adds. When you set `image.tag` or `image.digest`, ReOverChat stays on that image until you change it too. The command in the admin panel adds `--set image.tag=` with the new version, or `--set image.digest=` to clear the digest, when you set one. With Argo CD or Flux CD, change the chart version in your own files instead, and set `config.FLUXER_UPGRADE_COMMAND` to show your own steps in the admin panel, with `{version}` where the version goes.
 
-The image tag follows the chart version. Fluxer backs up its database before it starts the newer release. Older code can't run on a newer database. After a `helm rollback` to an older release Fluxer stays up but not ready, and its log says which archive to restore.
+The image tag follows the chart version. ReOverChat backs up its database before it starts the newer release. Older code can't run on a newer database. After a `helm rollback` to an older release ReOverChat stays up but not ready, and its log says which archive to restore.
 
 ```sh
 kubectl -n fluxer logs fluxer-0
 kubectl -n fluxer exec fluxer-0 -- fluxerd restore /var/lib/fluxer/backups/<archive>
 ```
 
-Fluxer then starts in the same pod.
+ReOverChat then starts in the same pod.
 
 ## Moving from the 0.x chart
 
-The 0.x chart ran each part of Fluxer as its own workload and kept its data in PostgreSQL, NATS, Valkey and SeaweedFS. Upgrading a 0.x release with this chart would start an empty instance, and Helm refuses it. Argo CD and `helm template` can't check this. Never point an existing Argo CD application at this chart.
+The 0.x chart ran each part of ReOverChat as its own workload and kept its data in PostgreSQL, NATS, Valkey and SeaweedFS. Upgrading a 0.x release with this chart would start an empty instance, and Helm refuses it. Argo CD and `helm template` can't check this. Never point an existing Argo CD application at this chart.
 
 To move, install this chart under a new release name in the same namespace and copy the data with `fluxerd import`. It reads the 0.x database, Valkey, NATS streams and uploads over the cluster network, keeps the 0.x keys that stored data depends on, and writes one backup archive for `fluxerd restore`. The steps use `fluxer` for the 0.x release, `chat` for the new one and the namespace `fluxer`. The new volume needs room for the uploads and the database twice over.
 
@@ -192,7 +192,7 @@ helm uninstall chat -n fluxer
 kubectl -n fluxer delete networkpolicy fluxer-import
 ```
 
-Once the restore has finished, remove the 0.x release, which keeps its volumes and its Secrets, and start Fluxer.
+Once the restore has finished, remove the 0.x release, which keeps its volumes and its Secrets, and start ReOverChat.
 
 ```sh
 helm uninstall fluxer -n fluxer
@@ -214,14 +214,14 @@ kubectl -n fluxer delete secret fluxer-env fluxer-unfurl-env
 | Name | Description | Default |
 | --- | --- | --- |
 | `domain` | The domain or IP address people open, without `https://`. Required | `""` |
-| `image.repository` | The Fluxer image | `ghcr.io/fluxerapp/fluxer` |
+| `image.repository` | The ReOverChat image | `ghcr.io/fluxerapp/fluxer` |
 | `image.tag` | The image tag. Empty uses the chart's appVersion | `""` |
 | `image.digest` | Pins the image by digest, and wins over the tag | `""` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `imagePullSecrets` | Secrets for a private registry | `[]` |
 | `nameOverride` | Used in place of the chart name | `""` |
 | `fullnameOverride` | Replaces the whole resource name | `""` |
-| `config` | Fluxer settings, with the same keys as `fluxer.env` | `{}` |
+| `config` | ReOverChat settings, with the same keys as `fluxer.env` | `{}` |
 | `existingSecret` | A Secret whose keys become settings, for passwords and keys | `""` |
 | `postgres.externalSecret` | A Secret with the URL of your own PostgreSQL 14 or later. Empty runs PostgreSQL in the pod | `""` |
 | `postgres.externalSecretKey` | The key in that Secret | `uri` |
@@ -229,7 +229,7 @@ kubectl -n fluxer delete secret fluxer-env fluxer-unfurl-env
 | `persistence.storageClass` | StorageClass of the data volume, at install. Empty uses the default | `""` |
 | `persistence.annotations` | Annotations on the data claim, at install | `{}` |
 | `persistence.existingClaim` | A PersistentVolumeClaim to use in place of the chart's own, at install | `""` |
-| `maintenance` | Starts the pod without Fluxer, for a restore | `false` |
+| `maintenance` | Starts the pod without ReOverChat, for a restore | `false` |
 | `edge.mode` | `proxy` behind an Ingress or HTTPRoute, or `bundled` on a LoadBalancer with its own certificate. Empty picks `bundled` when `domain` is an IP address and `proxy` for a domain name. With an IP address and both `ingress.enabled` and `httpRoute.enabled` off, it stays `proxy` so you can route port 8080 yourself | `""` |
 | `edge.trustedProxies` | Addresses allowed to set `X-Forwarded-For` in proxy mode | `private_ranges` |
 | `edge.expose` | `loadBalancer` puts ports 80 and 443 on a LoadBalancer Service in bundled mode, `hostPort` opens them on the node | `loadBalancer` |
@@ -253,16 +253,16 @@ kubectl -n fluxer delete secret fluxer-env fluxer-unfurl-env
 | `voice.advertisedPorts.udp` | The UDP port clients send media to, and the pod listens on, behind a tunnel or port forward. `0` uses 7882, or `voice.nodePorts.udp` with `nodePort` | `0` |
 | `voice.service.annotations` | Annotations on the voice Service | `{}` |
 | `voice.service.loadBalancerIP` | A fixed address for the voice LoadBalancer Service | `""` |
-| `backup.schedule` | `daily` or `weekly` backups inside Fluxer. Empty turns them off | `""` |
+| `backup.schedule` | `daily` or `weekly` backups inside ReOverChat. Empty turns them off | `""` |
 | `backup.keep` | How many scheduled backups to keep | `7` |
 | `backup.hour` | The hour of the day, in UTC, that scheduled backups run | `3` |
 | `backup.persistence.enabled` | Keep the archives on a second volume | `false` |
 | `backup.persistence.size` | Size of the backup volume | `20Gi` |
 | `backup.persistence.storageClass` | StorageClass of the backup volume | `""` |
 | `backup.persistence.existingClaim` | A PersistentVolumeClaim for the archives | `""` |
-| `resources` | CPU and memory for the pod. Fluxer sizes its threads from the CPUs it can use | 250m and 1Gi requested, 3Gi limit |
+| `resources` | CPU and memory for the pod. ReOverChat sizes its threads from the CPUs it can use | 250m and 1Gi requested, 3Gi limit |
 | `shmSize` | Shared memory for PostgreSQL | `256Mi` |
-| `terminationGracePeriodSeconds` | Time for Fluxer to stop every part and PostgreSQL last | `130` |
+| `terminationGracePeriodSeconds` | Time for ReOverChat to stop every part and PostgreSQL last | `130` |
 | `runAsUser`, `runAsGroup`, `fsGroup` | User and group IDs of the pod. `null` leaves one to the cluster | `65532` |
 | `networkPolicy.enabled` | Create a NetworkPolicy for traffic into the pod | `false` |
 | `networkPolicy.from` | Peers allowed to connect to port 8080 in proxy mode. Empty allows everyone | `[]` |
@@ -272,9 +272,9 @@ kubectl -n fluxer delete secret fluxer-env fluxer-unfurl-env
 | `nodeSelector` | Node labels the pod must run on | `{}` |
 | `tolerations` | Tolerations for the pod | `[]` |
 | `affinity` | Affinity rules for the pod | `{}` |
-| `service.annotations` | Annotations on the Service in front of Fluxer, in both edge modes | `{}` |
+| `service.annotations` | Annotations on the Service in front of ReOverChat, in both edge modes | `{}` |
 | `extraEnv` | More environment variables for the container | `[]` |
 | `extraVolumes` | More volumes for the pod | `[]` |
 | `extraVolumeMounts` | More mounts for the container | `[]` |
 | `extraContainers` | More containers in the pod | `[]` |
-| `initContainers` | Containers that run before Fluxer | `[]` |
+| `initContainers` | Containers that run before ReOverChat | `[]` |

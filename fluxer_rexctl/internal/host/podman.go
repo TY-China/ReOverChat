@@ -92,7 +92,7 @@ func lingerStep() (Step, bool) {
 		return Step{}, false
 	}
 	return Step{
-		Do:      "Lets your account's services keep running after you sign out, so Fluxer starts with the machine.",
+		Do:      "Lets your account's services keep running after you sign out, so ReOverChat starts with the machine.",
 		Command: "loginctl enable-linger " + u.Username,
 		Undo:    "loginctl disable-linger " + u.Username,
 		Run: func(ctx context.Context) error {
@@ -432,7 +432,7 @@ func PodmanRestartStep(rootless bool) Step {
 		sys = "systemctl --user"
 	}
 	return Step{
-		Do:      "Turns on Podman's own " + podmanRestartUnit + ", which starts Fluxer's container with the machine.",
+		Do:      "Turns on Podman's own " + podmanRestartUnit + ", which starts ReOverChat's container with the machine.",
 		Command: sys + " enable " + podmanRestartUnit,
 		Undo:    sys + " disable " + podmanRestartUnit,
 		Run: func(ctx context.Context) error {

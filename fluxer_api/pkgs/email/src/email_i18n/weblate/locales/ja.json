@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {請求書（{documentNumber}）をPDFでこのメールに添付しています。} other {領収書（{documentNumber}）をPDFでこのメールに添付しています。}}",
 		"footer_reason": "このメールは、{product_name}で{premiumName}のお支払いをされたため送信されました。",
-		"form_body": "宛先: Fluxer Platform AB、{sellerAddress}、<mail>{sellerEmail}</mail>\n私は、{paidAt, date, long}に購入した{premiumName}の契約を撤回します。\n請求書番号: {invoiceNumber}\n氏名:\n住所:\n日付:\n署名（書面の場合のみ）:",
+		"form_body": "宛先: ReOverChat Platform AB、{sellerAddress}、<mail>{sellerEmail}</mail>\n私は、{paidAt, date, long}に購入した{premiumName}の契約を撤回します。\n請求書番号: {invoiceNumber}\n氏名:\n住所:\n日付:\n署名（書面の場合のみ）:",
 		"form_title": "撤回用の書式",
 		"gift_note": "ギフトリンクは設定の「ギフト」にあります。そこでリンクをコピーし、{premiumName}を贈りたい相手に送ってください。リンクを知っている人なら誰でも引き換えられます。",
 		"heading": "{gift, select, yes {{premiumName}ギフトの領収書} other {{premiumName}の領収書}}",

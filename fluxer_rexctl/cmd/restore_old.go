@@ -130,7 +130,7 @@ func (o *oldLayout) plan(app *App, engineName string) {
 	}
 	items = append(items,
 		ui.PlanItem{Verb: ui.PlanRemove, Text: "Remove the short-lived containers and their volumes"},
-		ui.PlanItem{Verb: ui.PlanRun, Text: "Start Fluxer and check that it works", Detail: "if the conversion fails, rexctl puts the instance back as it was"},
+		ui.PlanItem{Verb: ui.PlanRun, Text: "Start ReOverChat and check that it works", Detail: "if the conversion fails, rexctl puts the instance back as it was"},
 	)
 	app.UI.Plan("rexctl will do this", items...)
 }
@@ -537,7 +537,7 @@ func (c *conversion) run(ctx context.Context, inst *instance.Instance, r rt.Runt
 	}
 	log := migrateOutput(c.app)
 	if err := stopWriters(ctx, rt.FluxerdStack(r)); err != nil {
-		return ui.Wrap(err, "Couldn't pause Fluxer for the conversion.", "Run rexctl restore again with --verbose to see why.")
+		return ui.Wrap(err, "Couldn't pause ReOverChat for the conversion.", "Run rexctl restore again with --verbose to see why.")
 	}
 	if c.old.kv {
 		err := c.app.UI.Step(ctx, "Moving the Valkey data into Postgres", func(ctx context.Context, s *ui.Step) error {

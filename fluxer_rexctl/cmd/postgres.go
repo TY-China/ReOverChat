@@ -29,8 +29,8 @@ func newPostgresCmd(app *App) *cobra.Command {
 	upgrade := &cobra.Command{
 		Use:   "upgrade",
 		Short: "Move the database to a newer PostgreSQL",
-		Long: "Move Fluxer's database to the newest PostgreSQL installed on this machine, or the one --to picks. " +
-			"rexctl backs up first, stops Fluxer, moves the database with pg_upgrade --link and starts Fluxer again. " +
+		Long: "Move ReOverChat's database to the newest PostgreSQL installed on this machine, or the one --to picks. " +
+			"rexctl backs up first, stops ReOverChat, moves the database with pg_upgrade --link and starts ReOverChat again. " +
 			"The old files stay next to the database until you run rexctl postgres upgrade --clean-up. " +
 			"That also lets apt remove the old PostgreSQL when rexctl installed it and nothing else on this machine uses it. " +
 			"Only a systemd install uses the PostgreSQL installed on this machine. A Docker or Podman install uses the PostgreSQL that comes in its container image.",
@@ -61,7 +61,7 @@ func postgresInstance(ctx context.Context, app *App) (*instance.Instance, rt.Run
 		return nil, nil, nil, false, ui.Refused("Only a systemd install uses the PostgreSQL installed on this machine.", "The container image brings its own PostgreSQL, and rexctl upgrade moves to the image that comes next.")
 	}
 	if inst.State.Settings["FLUXER_POSTGRES_URL"] != "" {
-		return nil, nil, nil, false, ui.Refused("Fluxer uses your own PostgreSQL database.", "Upgrade it where it runs.")
+		return nil, nil, nil, false, ui.Refused("ReOverChat uses your own PostgreSQL database.", "Upgrade it where it runs.")
 	}
 	return inst, r, native.New(inst), true, nil
 }
@@ -69,7 +69,7 @@ func postgresInstance(ctx context.Context, app *App) (*instance.Instance, rt.Run
 func upgradeTarget(p native.Postgres, to int) (int, error) {
 	switch {
 	case !p.HasData():
-		return 0, ui.Refused("Fluxer hasn't made its database yet.", "Run rexctl start, and Fluxer makes it with PostgreSQL "+fmt.Sprint(p.Newest())+".")
+		return 0, ui.Refused("ReOverChat hasn't made its database yet.", "Run rexctl start, and ReOverChat makes it with PostgreSQL "+fmt.Sprint(p.Newest())+".")
 	case !p.DataInstalled():
 		return 0, ui.Refused(fmt.Sprintf("The database is PostgreSQL %d, and PostgreSQL %d isn't installed.", p.Data, p.Data),
 			fmt.Sprintf("Install %s (from apt.postgresql.org if this release no longer has it), then run rexctl postgres upgrade again. Or restore your latest backup with rexctl restore.", native.PackageName(p.Data)))
@@ -110,9 +110,9 @@ func runPostgresUpgrade(ctx context.Context, app *App, to int) error {
 		var partial error
 		err = app.UI.Step(ctx, fmt.Sprintf("Moving the database to PostgreSQL %d", target), func(ctx context.Context, s *ui.Step) error {
 			if wasRunning {
-				s.Title("Stopping Fluxer")
+				s.Title("Stopping ReOverChat")
 				if err := n.Halt(ctx); err != nil {
-					return rt.NativeError(err, "Couldn't stop Fluxer.")
+					return rt.NativeError(err, "Couldn't stop ReOverChat.")
 				}
 				s.Title(fmt.Sprintf("Moving the database to PostgreSQL %d", target))
 			}
@@ -133,7 +133,7 @@ func runPostgresUpgrade(ctx context.Context, app *App, to int) error {
 		})
 		if err != nil {
 			if wasRunning {
-				_ = app.UI.Step(context.WithoutCancel(ctx), "Starting Fluxer again", func(ctx context.Context, s *ui.Step) error {
+				_ = app.UI.Step(context.WithoutCancel(ctx), "Starting ReOverChat again", func(ctx context.Context, s *ui.Step) error {
 					return r.Start(ctx, s, rt.StartOptions{})
 				})
 			}
@@ -141,20 +141,20 @@ func runPostgresUpgrade(ctx context.Context, app *App, to int) error {
 		}
 		if partial != nil {
 			app.UI.Detail("%v", partial)
-			app.UI.Warn(fmt.Sprintf("The database is PostgreSQL %d now, but updating its extensions and statistics after the move failed.", target), "Fluxer runs and speeds up as autovacuum catches up. Run rexctl logs if it reports database errors.")
+			app.UI.Warn(fmt.Sprintf("The database is PostgreSQL %d now, but updating its extensions and statistics after the move failed.", target), "ReOverChat runs and speeds up as autovacuum catches up. Run rexctl logs if it reports database errors.")
 		}
 		if err := n.KeepPostgres(ctx, target); err != nil {
 			app.UI.Warn(fmt.Sprintf("Couldn't mark %s as installed by hand, so apt autoremove could take it away.", native.PackageName(target)), "Run apt-mark manual "+native.PackageName(target)+".")
 		}
 		if wasRunning {
-			if err := app.UI.Step(ctx, "Starting Fluxer", func(ctx context.Context, s *ui.Step) error {
+			if err := app.UI.Step(ctx, "Starting ReOverChat", func(ctx context.Context, s *ui.Step) error {
 				return r.Start(ctx, s, rt.StartOptions{})
 			}); err != nil {
 				return err
 			}
 		}
 		app.UI.Info("The PostgreSQL %d files are in %s. They can't start again after the move, so going back means restoring %s.", p.Data, n.OldPostgresDir(p.Data), path)
-		app.UI.Info("Run rexctl postgres upgrade --clean-up once Fluxer runs well, to delete them. apt can then remove PostgreSQL %d if rexctl installed it and nothing else uses it.", p.Data)
+		app.UI.Info("Run rexctl postgres upgrade --clean-up once ReOverChat runs well, to delete them. apt can then remove PostgreSQL %d if rexctl installed it and nothing else uses it.", p.Data)
 		return nil
 	})
 }

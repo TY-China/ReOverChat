@@ -86,7 +86,7 @@ func usersOperator(cf *configFlags, instead string) (operator, error) {
 		return operator{}, err
 	}
 	if voiceOnly(cfg) {
-		return operator{}, errors.New("run this on the Fluxer machine, not on a voice server")
+		return operator{}, errors.New("run this on the ReOverChat machine, not on a voice server")
 	}
 	op := operatorClient(cfg.Layout.OperatorSocket())
 	op.place = cf.runtime

@@ -33,8 +33,8 @@ func newAdoptCmd(app *App) *cobra.Command {
 	var dryRun bool
 	c := &cobra.Command{
 		Use:     "adopt",
-		Short:   "Let rexctl run a Fluxer you run with docker compose",
-		Long:    "Takes a Fluxer that runs from compose.yaml and fluxer.env, such as the files each release publishes or a folder rexctl detach wrote, into rexctl on the same volume. rexctl backs it up, stops it, starts the same release in its own container and checks it. If that doesn't work, rexctl starts it again with docker compose. rexctl detach hands it back.",
+		Short:   "Let rexctl run a ReOverChat you run with docker compose",
+		Long:    "Takes a ReOverChat that runs from compose.yaml and fluxer.env, such as the files each release publishes or a folder rexctl detach wrote, into rexctl on the same volume. rexctl backs it up, stops it, starts the same release in its own container and checks it. If that doesn't work, rexctl starts it again with docker compose. rexctl detach hands it back.",
 		Example: "rexctl adopt --dry-run\nrexctl adopt --dir /opt/fluxer",
 		Args:    noArgs,
 		RunE: func(c *cobra.Command, args []string) error {
@@ -51,7 +51,7 @@ func newTakeoverCmd() *cobra.Command {
 		Hidden: true,
 		Args:   cobra.ArbitraryArgs,
 		RunE: func(c *cobra.Command, args []string) error {
-			return ui.Refused("rexctl takeover is gone.", "For the older layout with one container per service, run rexctl migrate --to docker in its folder. For a Fluxer you run from compose.yaml, run rexctl adopt there.")
+			return ui.Refused("rexctl takeover is gone.", "For the older layout with one container per service, run rexctl migrate --to docker in its folder. For a ReOverChat you run from compose.yaml, run rexctl adopt there.")
 		},
 	}
 }
@@ -84,11 +84,11 @@ func runAdopt(ctx context.Context, app *App, dryRun bool) error {
 	}
 	backups := a.inst.Path(instance.BackupsDir)
 	items := []ui.PlanItem{
-		{Verb: ui.PlanCreate, Text: "Back up Fluxer", Detail: "inside its volume, while it runs"},
-		{Verb: ui.PlanChange, Text: "Stop Fluxer with " + a.tool},
+		{Verb: ui.PlanCreate, Text: "Back up ReOverChat", Detail: "inside its volume, while it runs"},
+		{Verb: ui.PlanChange, Text: "Stop ReOverChat with " + a.tool},
 		{Verb: ui.PlanCreate, Text: "Back up the stopped volume", Detail: backups},
-		{Verb: ui.PlanCreate, Text: fmt.Sprintf("Start Fluxer %s in rexctl's own container on the volume %s", a.inst.State.Release, a.compose.Volume), Detail: ownImageDetail(a.inst)},
-		{Verb: ui.PlanRun, Text: "Check that it works", Detail: "if it doesn't, rexctl removes its container and starts Fluxer again with " + a.tool},
+		{Verb: ui.PlanCreate, Text: fmt.Sprintf("Start ReOverChat %s in rexctl's own container on the volume %s", a.inst.State.Release, a.compose.Volume), Detail: ownImageDetail(a.inst)},
+		{Verb: ui.PlanRun, Text: "Check that it works", Detail: "if it doesn't, rexctl removes its container and starts ReOverChat again with " + a.tool},
 		{Verb: ui.PlanChange, Text: "Move compose.yaml and fluxer.env to " + filepath.Join(dir, instance.StateDirName, adoptedDir)},
 	}
 	if dryRun {
@@ -98,8 +98,8 @@ func runAdopt(ctx context.Context, app *App, dryRun bool) error {
 	}
 	app.UI.Plan("rexctl will do this", items...)
 	ok, err := app.UI.ConfirmWith(ui.Question{
-		Text:   fmt.Sprintf("Let rexctl run Fluxer in %s?", dir),
-		Detail: fmt.Sprintf("rexctl backs up Fluxer, stops it, starts the same release in its own container on the volume %s and checks it. compose.yaml and fluxer.env move to %s/.rexctl/adopted. rexctl detach hands it back.", a.compose.Volume, dir),
+		Text:   fmt.Sprintf("Let rexctl run ReOverChat in %s?", dir),
+		Detail: fmt.Sprintf("rexctl backs up ReOverChat, stops it, starts the same release in its own container on the volume %s and checks it. compose.yaml and fluxer.env move to %s/.rexctl/adopted. rexctl detach hands it back.", a.compose.Volume, dir),
 		Flag:   "yes",
 	})
 	if err != nil {
@@ -122,17 +122,17 @@ func readAdoption(ctx context.Context, app *App, dir string) (*adoption, error) 
 			return nil, err
 		}
 		if inst.State.Detached() && inst.State.MovedFrom != nil {
-			return nil, ui.Refused(fmt.Sprintf("The move to %s isn't finished yet, so rexctl can't take over Fluxer there.", dir), "Once Fluxer works from compose.yaml, run rexctl migrate --clean-up, then run rexctl adopt again.")
+			return nil, ui.Refused(fmt.Sprintf("The move to %s isn't finished yet, so rexctl can't take over ReOverChat there.", dir), "Once ReOverChat works from compose.yaml, run rexctl migrate --clean-up, then run rexctl adopt again.")
 		}
 		if !inst.State.Detached() {
-			return nil, ui.Refused(fmt.Sprintf("rexctl already runs Fluxer in %s.", dir), "Run rexctl status to check it.")
+			return nil, ui.Refused(fmt.Sprintf("rexctl already runs ReOverChat in %s.", dir), "Run rexctl status to check it.")
 		}
 		a.existing = inst
 	default:
 		if problems := instance.HandRunProblems(dir); len(problems) > 0 {
-			return nil, ui.Refused(fmt.Sprintf("rexctl can't take over the Fluxer in %s. %s", dir, strings.Join(problems, " ")), "Run rexctl adopt again after the change.")
+			return nil, ui.Refused(fmt.Sprintf("rexctl can't take over the ReOverChat in %s. %s", dir, strings.Join(problems, " ")), "Run rexctl adopt again after the change.")
 		}
-		return nil, ui.Refused(fmt.Sprintf("There's no Fluxer from compose.yaml in %s.", dir), "Run rexctl adopt in the folder with compose.yaml and fluxer.env.")
+		return nil, ui.Refused(fmt.Sprintf("There's no ReOverChat from compose.yaml in %s.", dir), "Run rexctl adopt in the folder with compose.yaml and fluxer.env.")
 	}
 	c, err := rt.ReadComposeInstall(dir)
 	if err != nil {
@@ -161,10 +161,10 @@ func (a *adoption) check(app *App) error {
 	}
 	tag, ok := c.ReleaseTag()
 	if !ok {
-		return ui.Refused(fmt.Sprintf("rexctl can't tell which files belong to %s, because it isn't a Fluxer release.", cmpDir(c.Image, "the image in compose.yaml")), "Tag your build with the release it is built from, such as "+c.Repo()+":2026.1124.80040, then run this again.")
+		return ui.Refused(fmt.Sprintf("rexctl can't tell which files belong to %s, because it isn't a ReOverChat release.", cmpDir(c.Image, "the image in compose.yaml")), "Tag your build with the release it is built from, such as "+c.Repo()+":2026.1124.80040, then run this again.")
 	}
 	if release.Valid(app.Version) && release.Compare(tag, app.Version) > 0 {
-		return ui.Refused(fmt.Sprintf("Fluxer in %s runs %s, which is newer than this rexctl.", a.dir, tag), "Update rexctl, then run this again.")
+		return ui.Refused(fmt.Sprintf("ReOverChat in %s runs %s, which is newer than this rexctl.", a.dir, tag), "Update rexctl, then run this again.")
 	}
 	if c.Volume == "" {
 		return ui.Refused(fmt.Sprintf("compose.yaml in %s keeps no volume at %s.", a.dir, rt.ContainerData), "Check the file against the one each release publishes, then run this again.")
@@ -176,7 +176,7 @@ func (a *adoption) check(app *App) error {
 	}
 	for _, o := range instance.Others(a.dir) {
 		if o.Project() == name && o.Moved() == nil {
-			return ui.Refused(fmt.Sprintf("The Fluxer in %s already uses the name %s.", o.Dir, name), "Remove it with rexctl uninstall --dir "+shellWord(o.Dir)+" first.")
+			return ui.Refused(fmt.Sprintf("The ReOverChat in %s already uses the name %s.", o.Dir, name), "Remove it with rexctl uninstall --dir "+shellWord(o.Dir)+" first.")
 		}
 	}
 	return nil
@@ -217,9 +217,9 @@ func (a *adoption) connect(ctx context.Context) error {
 	}
 	tool := "docker compose"
 	if lastErr != nil && !errors.Is(lastErr, rt.ErrAdoptUnhealthy) {
-		return rt.ContainerError(lastErr, fmt.Sprintf("rexctl couldn't read how Fluxer in %s runs.", a.dir))
+		return rt.ContainerError(lastErr, fmt.Sprintf("rexctl couldn't read how ReOverChat in %s runs.", a.dir))
 	}
-	return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("Fluxer in %s isn't healthy, and taking it over would hide why.", a.dir), Fix: fmt.Sprintf("Check %s logs, fix it, then run this again.", tool), Err: lastErr}
+	return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("ReOverChat in %s isn't healthy, and taking it over would hide why.", a.dir), Fix: fmt.Sprintf("Check %s logs, fix it, then run this again.", tool), Err: lastErr}
 }
 
 func (a *adoption) build() error {
@@ -298,11 +298,11 @@ func (a *adoption) build() error {
 
 func (a *adoption) run(ctx context.Context, app *App) error {
 	u := app.UI
-	err := u.Step(ctx, "Backing up Fluxer inside its volume", func(ctx context.Context, s *ui.Step) error {
+	err := u.Step(ctx, "Backing up ReOverChat inside its volume", func(ctx context.Context, s *ui.Step) error {
 		if err := rt.LiveBackup(ctx, a.e, a.composed.Name); err != nil {
-			return rt.ContainerError(err, "Couldn't back up Fluxer. rexctl didn't change anything.")
+			return rt.ContainerError(err, "Couldn't back up ReOverChat. rexctl didn't change anything.")
 		}
-		s.Done("Backed up Fluxer inside its volume.")
+		s.Done("Backed up ReOverChat inside its volume.")
 		return nil
 	})
 	if err != nil {
@@ -310,7 +310,7 @@ func (a *adoption) run(ctx context.Context, app *App) error {
 	}
 	restored, err := rt.ReadComposedSecrets(ctx, a.e, a.composed.Name)
 	if err != nil {
-		return rt.ContainerError(err, "Couldn't read Fluxer's secrets from its volume. rexctl didn't change anything.")
+		return rt.ContainerError(err, "Couldn't read ReOverChat's secrets from its volume. rexctl didn't change anything.")
 	}
 	for _, k := range append([]string{setup.TokenKey}, secretKeys()...) {
 		if v := restored[k]; v != "" {
@@ -319,7 +319,7 @@ func (a *adoption) run(ctx context.Context, app *App) error {
 	}
 	modes, err := rt.ReadComposedModes(ctx, a.e, a.composed.Name)
 	if err != nil {
-		return rt.ContainerError(err, "Couldn't read how Fluxer keeps its data from its volume. rexctl didn't change anything.")
+		return rt.ContainerError(err, "Couldn't read how ReOverChat keeps its data from its volume. rexctl didn't change anything.")
 	}
 	for _, m := range migrate.Modes {
 		if _, set := a.inst.State.Settings[m.Key]; !set && strings.TrimSpace(modes[m.Env]) != "" {
@@ -328,7 +328,7 @@ func (a *adoption) run(ctx context.Context, app *App) error {
 	}
 	bg := context.WithoutCancel(ctx)
 	if err := a.composed.Project.Stop(bg); err != nil {
-		return rt.ContainerError(err, "Couldn't stop Fluxer with "+a.tool+". rexctl didn't change anything.")
+		return rt.ContainerError(err, "Couldn't stop ReOverChat with "+a.tool+". rexctl didn't change anything.")
 	}
 	if err := a.takeOver(ctx, app); err != nil {
 		return a.rollBack(ctx, app, err)
@@ -348,7 +348,7 @@ func (a *adoption) run(ctx context.Context, app *App) error {
 		}
 	}
 	app.remember(a.dir)
-	u.OK("rexctl runs Fluxer in %s now. Your old files are in %s/.rexctl/adopted.", a.dir, a.dir)
+	u.OK("rexctl runs ReOverChat in %s now. Your old files are in %s/.rexctl/adopted.", a.dir, a.dir)
 	return nil
 }
 
@@ -376,7 +376,7 @@ func (a *adoption) takeOver(ctx context.Context, app *App) error {
 	if err != nil {
 		return err
 	}
-	return app.UI.Step(ctx, "Starting Fluxer in rexctl's own container", func(ctx context.Context, s *ui.Step) error {
+	return app.UI.Step(ctx, "Starting ReOverChat in rexctl's own container", func(ctx context.Context, s *ui.Step) error {
 		if err := rt.PrepareContainer(ctx, r); err != nil {
 			return err
 		}
@@ -389,7 +389,7 @@ func (a *adoption) takeOver(ctx context.Context, app *App) error {
 		if err := answers(ctx, a.inst, handOverCheckTimeout); err != nil {
 			return err
 		}
-		s.Done("Fluxer %s runs in rexctl's own container.", a.inst.State.Release)
+		s.Done("ReOverChat %s runs in rexctl's own container.", a.inst.State.Release)
 		return nil
 	})
 }
@@ -411,9 +411,9 @@ func (a *adoption) rollBack(ctx context.Context, app *App, cause error) error {
 		u.Detail("%v", err)
 	}
 	if err := a.composed.Project.Start(bg); err != nil {
-		return rt.ContainerError(errors.Join(cause, err), fmt.Sprintf("rexctl couldn't start Fluxer in its own container, and couldn't start it again with %s. Run %s up -d in %s.", a.tool, a.tool, a.dir))
+		return rt.ContainerError(errors.Join(cause, err), fmt.Sprintf("rexctl couldn't start ReOverChat in its own container, and couldn't start it again with %s. Run %s up -d in %s.", a.tool, a.tool, a.dir))
 	}
-	return &ui.ExitError{Code: ui.ExitFailed, Msg: fmt.Sprintf("rexctl couldn't start Fluxer in its own container and started it again with %s. Nothing changed.", a.tool), Fix: "Run rexctl adopt --verbose to see why.", Err: cause}
+	return &ui.ExitError{Code: ui.ExitFailed, Msg: fmt.Sprintf("rexctl couldn't start ReOverChat in its own container and started it again with %s. Nothing changed.", a.tool), Fix: "Run rexctl adopt --verbose to see why.", Err: cause}
 }
 
 func ownImageDetail(inst *instance.Instance) string {

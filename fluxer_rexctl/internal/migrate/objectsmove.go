@@ -29,7 +29,7 @@ const (
 )
 
 var (
-	ErrObjectsRelease = errors.New("migrate: this Fluxer release can't move uploads between plain files and S3")
+	ErrObjectsRelease = errors.New("migrate: this ReOverChat release can't move uploads between plain files and S3")
 	ErrNoObjectsMove  = errors.New("migrate: rexctl migrate didn't move the uploads on this instance")
 	errObjectsUnknown = errors.New("migrate: unknown target for the uploads")
 )
@@ -385,7 +385,7 @@ func (o *ObjectsRun) Execute(ctx context.Context) error {
 	o.note("Copied %d files (%s) with their keys and content types.", t.Objects, ui.Bytes(t.Bytes))
 	missing := rep.missing()
 	if n := len(rep.Skipped) - missing; n > 0 {
-		o.note("Left out %d expired uploads that Fluxer no longer needs.", n)
+		o.note("Left out %d expired uploads that ReOverChat no longer needs.", n)
 	}
 	if missing > 0 {
 		o.note("Left out %d files that the object store listed but couldn't return.", missing)
@@ -421,7 +421,7 @@ func (r objectsRollback) fail(ctx context.Context, f *Failure) error {
 			}
 		}
 		if err != nil {
-			f.Rollback = fmt.Errorf("copying new uploads back failed, and rexctl kept Fluxer on the new storage: %w", err)
+			f.Rollback = fmt.Errorf("copying new uploads back failed, and rexctl kept ReOverChat on the new storage: %w", err)
 			if serr := h.Start(ctx); serr != nil {
 				f.Rollback = errors.Join(f.Rollback, serr)
 			}

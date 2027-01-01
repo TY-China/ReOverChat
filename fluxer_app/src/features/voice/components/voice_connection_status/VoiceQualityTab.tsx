@@ -109,7 +109,7 @@ const REASON_DESCRIPTORS: Record<VoiceQosReason, MessageDescriptor> = {
 		comment: 'Value of the Limited by row in the voice connection details popout.',
 	}),
 	staff: msg({
-		message: 'Fluxer staff',
+		message: 'ReOverChat staff',
 		comment: 'Value of the Limited by row in the voice connection details popout.',
 	}),
 	node_busy: msg({
@@ -139,7 +139,7 @@ const TIER_DESCRIPTORS: Record<Exclude<VoiceQosTier, 'premium'>, MessageDescript
 			'Value of the Quality level row in the voice connection details popout when the community gives everyone in it better quality.',
 	}),
 	staff: msg({
-		message: 'Set by Fluxer staff',
+		message: 'Set by ReOverChat staff',
 		comment: 'Value of the Quality level row in the voice connection details popout.',
 	}),
 };

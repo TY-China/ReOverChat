@@ -347,7 +347,7 @@ func (a AutoUpgrade) service(runAs string) string {
 	}
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	fmt.Fprintf(&b, "Description=Upgrade Fluxer in %s\n", strings.ReplaceAll(a.Dir, "%", "%%"))
+	fmt.Fprintf(&b, "Description=Upgrade ReOverChat in %s\n", strings.ReplaceAll(a.Dir, "%", "%%"))
 	if !a.Rootless {
 		after = append([]string{"network-online.target"}, after...)
 		b.WriteString("Wants=network-online.target\n")
@@ -371,7 +371,7 @@ func (a AutoUpgrade) service(runAs string) string {
 func (a AutoUpgrade) timer(slots []slot) string {
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	fmt.Fprintf(&b, "Description=Upgrade Fluxer in %s %s\n", strings.ReplaceAll(a.Dir, "%", "%%"), every(slots[0].day))
+	fmt.Fprintf(&b, "Description=Upgrade ReOverChat in %s %s\n", strings.ReplaceAll(a.Dir, "%", "%%"), every(slots[0].day))
 	b.WriteString("\n[Timer]\n")
 	for _, s := range slots {
 		b.WriteString("OnCalendar=")
@@ -421,7 +421,7 @@ func (a AutoUpgrade) BackupStart() (string, error) {
 func (a AutoUpgrade) backupService(runAs string) string {
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	fmt.Fprintf(&b, "Description=Back up Fluxer in %s\n", strings.ReplaceAll(a.Dir, "%", "%%"))
+	fmt.Fprintf(&b, "Description=Back up ReOverChat in %s\n", strings.ReplaceAll(a.Dir, "%", "%%"))
 	fmt.Fprintf(&b, "After=%s.service\n", a.Project)
 	b.WriteString("\n[Service]\n")
 	b.WriteString("Type=oneshot\n")
@@ -435,7 +435,7 @@ func (a AutoUpgrade) backupService(runAs string) string {
 func (a AutoUpgrade) backupTimer(at string) string {
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	fmt.Fprintf(&b, "Description=Back up Fluxer in %s once a month\n", strings.ReplaceAll(a.Dir, "%", "%%"))
+	fmt.Fprintf(&b, "Description=Back up ReOverChat in %s once a month\n", strings.ReplaceAll(a.Dir, "%", "%%"))
 	b.WriteString("\n[Timer]\n")
 	fmt.Fprintf(&b, "OnCalendar=*-*-01 %s:00\n", at)
 	b.WriteString("Persistent=true\n")

@@ -31,12 +31,12 @@ func settleRelease(ctx context.Context, app *App) error {
 	}
 	target, moved, err := eng.Settle()
 	if err != nil {
-		return ui.Wrap(err, "Couldn't point Fluxer at "+fluxerName(target)+".", "Run rexctl upgrade --verbose to see why.")
+		return ui.Wrap(err, "Couldn't point ReOverChat at "+fluxerName(target)+".", "Run rexctl upgrade --verbose to see why.")
 	}
 	if !moved {
 		return nil
 	}
-	app.UI.Info("Fluxer starts %s, the release rexctl last recorded.", fluxerName(target))
+	app.UI.Info("ReOverChat starts %s, the release rexctl last recorded.", fluxerName(target))
 	if inst.State.Upgrade != nil {
 		app.UI.Info("Run rexctl upgrade to finish the %s.", pendingWhat(inst.State.Upgrade))
 	}

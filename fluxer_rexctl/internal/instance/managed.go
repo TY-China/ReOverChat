@@ -52,9 +52,9 @@ type MovedError struct {
 
 func (e *MovedError) Error() string {
 	if e.CleanedUp {
-		return "Fluxer moved from " + e.Dir + " to " + e.To + " and runs there in the new layout. The old containers and their volumes are removed."
+		return "ReOverChat moved from " + e.Dir + " to " + e.To + " and runs there in the new layout. The old containers and their volumes are removed."
 	}
-	return "Fluxer moved from " + e.Dir + " to " + e.To + " and runs there in the new layout, so the old containers stay stopped."
+	return "ReOverChat moved from " + e.Dir + " to " + e.To + " and runs there in the new layout, so the old containers stay stopped."
 }
 
 func (i *Instance) Moved() *MovedError {

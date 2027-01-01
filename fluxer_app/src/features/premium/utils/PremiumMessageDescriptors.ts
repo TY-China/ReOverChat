@@ -72,7 +72,7 @@ export const OPERATOR_PASS_REQUIRED_BOX_DESCRIPTOR = msg({
 export const OPEN_OPERATORS_DESCRIPTOR = msg({
 	message: 'Open #operators',
 	comment:
-		'Button after an Operator Pass purchase, in the Operator Pass dialog and in the Operator Pass settings. It takes the person to #operators, a channel in the Fluxer Labs community, and adds them to Fluxer Labs first when the pass allows it. Keep #operators as is, it is the channel name.',
+		'Button after an Operator Pass purchase, in the Operator Pass dialog and in the Operator Pass settings. It takes the person to #operators, a channel in the ReOverChat community, and adds them to ReOverChat first when the pass allows it. Keep #operators as is, it is the channel name.',
 });
 export const WALL_SAVE_FAILED_DESCRIPTOR = msg({
 	message: "Couldn't save. Try again.",
@@ -105,7 +105,7 @@ export const OPERATOR_PASS_WALL_SECTION_DESCRIPTOR = msg({
 		"Heading of the Operators' wall section in the Operator Pass settings tab. Operators' wall is the name of a section of the homepage.",
 });
 export const OPERATOR_PASS_LABS_SECTION_DESCRIPTOR = msg({
-	message: 'Fluxer Labs',
+	message: 'ReOverChat',
 	comment:
-		'Name of the section in the Operator Pass settings tab about the Fluxer Labs community. Fluxer Labs is the name of a community, keep it as is.',
+		'Name of the section in the Operator Pass settings tab about the ReOverChat community. ReOverChat is the name of a community, keep it as is.',
 });

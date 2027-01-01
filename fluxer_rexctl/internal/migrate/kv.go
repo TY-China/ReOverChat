@@ -110,7 +110,7 @@ type handRunHost interface {
 }
 
 func connectionsRefusal(h Host, need, limit, workers int) error {
-	msg := fmt.Sprintf("Postgres accepts %d connections, and Fluxer needs %d once it keeps its key-value data in Postgres. Nothing changed.", limit, need)
+	msg := fmt.Sprintf("Postgres accepts %d connections, and ReOverChat needs %d once it keeps its key-value data in Postgres. Nothing changed.", limit, need)
 	set := fmt.Sprintf("%s=%d", serverMaxConnsVar, need+stack.SpareConnections)
 	pools := []string{stack.KVPoolVar}
 	if workers > 0 {

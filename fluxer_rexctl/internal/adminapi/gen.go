@@ -2144,7 +2144,7 @@ type ConnectionProviderConfigResponse struct {
 	// Issuer Issuer URL, required for oidc
 	Issuer *string `json:"issuer"`
 
-	// Kind How Fluxer signs in to a connection provider
+	// Kind How ReOverChat signs in to a connection provider
 	Kind ConnectionProviderConfigResponseKind `json:"kind"`
 
 	// Name Name shown to people
@@ -2165,7 +2165,7 @@ type ConnectionProviderConfigResponse struct {
 	UserinfoUrl *string `json:"userinfo_url"`
 }
 
-// ConnectionProviderConfigResponseKind How Fluxer signs in to a connection provider
+// ConnectionProviderConfigResponseKind How ReOverChat signs in to a connection provider
 type ConnectionProviderConfigResponseKind string
 
 // ConnectionProviderIdType Connection provider id: lowercase letters, digits, hyphens and underscores, up to 32 characters
@@ -2186,7 +2186,7 @@ type ConnectionProviderUpdate struct {
 	IdPath *string `json:"id_path,omitempty"`
 	Issuer *string `json:"issuer,omitempty"`
 
-	// Kind How Fluxer signs in to a connection provider
+	// Kind How ReOverChat signs in to a connection provider
 	Kind ConnectionProviderUpdateKind `json:"kind"`
 
 	// Name Name shown to people
@@ -2205,7 +2205,7 @@ type ConnectionProviderUpdate struct {
 	UserinfoUrl *string `json:"userinfo_url,omitempty"`
 }
 
-// ConnectionProviderUpdateKind How Fluxer signs in to a connection provider
+// ConnectionProviderUpdateKind How ReOverChat signs in to a connection provider
 type ConnectionProviderUpdateKind string
 
 // CreateRegistrationUrlRequest defines model for CreateRegistrationUrlRequest.
@@ -2353,7 +2353,7 @@ type CreateVoiceServerRequestBody struct {
 	// ApiSecret API secret for authenticating with the voice server
 	ApiSecret string `json:"api_secret"`
 
-	// Backend Voice server software: livekit for LiveKit, fluxer_voice for the Fluxer voice server
+	// Backend Voice server software: livekit for LiveKit, fluxer_voice for the ReOverChat voice server
 	Backend *CreateVoiceServerRequestBodyBackend `json:"backend,omitempty"`
 
 	// Draining Whether placement sends new calls elsewhere while calls on this server finish
@@ -2393,7 +2393,7 @@ type CreateVoiceServerRequestBody struct {
 	VipOnly *bool `json:"vip_only,omitempty"`
 }
 
-// CreateVoiceServerRequestBodyBackend Voice server software: livekit for LiveKit, fluxer_voice for the Fluxer voice server
+// CreateVoiceServerRequestBodyBackend Voice server software: livekit for LiveKit, fluxer_voice for the ReOverChat voice server
 type CreateVoiceServerRequestBodyBackend string
 
 // CreateVoiceServerResponse defines model for CreateVoiceServerResponse.
@@ -2669,7 +2669,7 @@ type ExperimentRolloutCountryCodesSchema = []string
 type FluxerVoiceConfigResponse struct {
 	ConfigVersion int `json:"config_version"`
 	DesktopNative struct {
-		// Enabled Whether the desktop app can use its native voice engine on the Fluxer voice server
+		// Enabled Whether the desktop app can use its native voice engine on the ReOverChat voice server
 		Enabled bool `json:"enabled"`
 
 		// ForcedUserIds Users whose desktop app always uses the native voice engine on a listed platform
@@ -2688,10 +2688,10 @@ type FluxerVoiceConfigResponse struct {
 	// DirectAttemptsMax How many failed direct path attempts, from 1 to 5, one call may make before it stays on the voice server
 	DirectAttemptsMax int `json:"direct_attempts_max"`
 
-	// DirectEnabled Kill switch for direct media on the Fluxer voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies
+	// DirectEnabled Kill switch for direct media on the ReOverChat voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies
 	DirectEnabled bool `json:"direct_enabled"`
 
-	// DirectMesh Whether voice channels pinned to peer-to-peer in guilds on the Fluxer voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies
+	// DirectMesh Whether voice channels pinned to peer-to-peer in guilds on the ReOverChat voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies
 	DirectMesh bool `json:"direct_mesh"`
 
 	// DirectProbeMs How long, in milliseconds from 3000 to 20000, a direct path may take to connect before the call stays on the voice server
@@ -2700,16 +2700,16 @@ type FluxerVoiceConfigResponse struct {
 	// DirectRelayOnly Whether every direct path uses only the relay (TURN) server, so neither person learns the IP address of the other. People can also turn this on for themselves in their privacy settings
 	DirectRelayOnly bool `json:"direct_relay_only"`
 
-	// Enabled Whether new calls can start on the Fluxer voice server, where a call already on it stays there until everyone has left
+	// Enabled Whether new calls can start on the ReOverChat voice server, where a call already on it stays there until everyone has left
 	Enabled bool `json:"enabled"`
 
-	// ExcludedGuildIds Guilds that never start on the Fluxer voice server through forced_guild_ids, even when listed there
+	// ExcludedGuildIds Guilds that never start on the ReOverChat voice server through forced_guild_ids, even when listed there
 	ExcludedGuildIds []string `json:"excluded_guild_ids"`
 
 	// ExcludedUserIds Users who never count as forced users, even when listed in forced_user_ids
 	ExcludedUserIds []string `json:"excluded_user_ids"`
 
-	// ForcedGuildIds Guilds whose voice channels start on the Fluxer voice server while scope_guild_voice is on
+	// ForcedGuildIds Guilds whose voice channels start on the ReOverChat voice server while scope_guild_voice is on
 	ForcedGuildIds []string `json:"forced_guild_ids"`
 
 	// ForcedUserBasisPoints The share of other users, in basis points from 0 to 10000, who count as forced users
@@ -2718,28 +2718,28 @@ type FluxerVoiceConfigResponse struct {
 	// ForcedUserIds Users who always count as forced users
 	ForcedUserIds []string `json:"forced_user_ids"`
 
-	// RoomConnectionsMax The most connections in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report
+	// RoomConnectionsMax The most connections in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report
 	RoomConnectionsMax *int `json:"room_connections_max,omitempty"`
 
-	// RoomUsersMax The most users in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report
+	// RoomUsersMax The most users in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report
 	RoomUsersMax *int `json:"room_users_max,omitempty"`
 
-	// ScopeDm Whether a direct message call starts on the Fluxer voice server when both people are forced users and the caller has a capable app
+	// ScopeDm Whether a direct message call starts on the ReOverChat voice server when both people are forced users and the caller has a capable app
 	ScopeDm bool `json:"scope_dm"`
 
-	// ScopeGroupDm Whether a group direct message call starts on the Fluxer voice server when every member is a forced user and the caller has a capable app
+	// ScopeGroupDm Whether a group direct message call starts on the ReOverChat voice server when every member is a forced user and the caller has a capable app
 	ScopeGroupDm bool `json:"scope_group_dm"`
 
-	// ScopeGuildVoice Whether voice channels in the guilds of forced_guild_ids start on the Fluxer voice server
+	// ScopeGuildVoice Whether voice channels in the guilds of forced_guild_ids start on the ReOverChat voice server
 	ScopeGuildVoice bool `json:"scope_guild_voice"`
 
-	// ScopeGuildVoiceByUser Whether a guild voice channel starts on the Fluxer voice server when a forced user with a capable app is the first to join
+	// ScopeGuildVoiceByUser Whether a guild voice channel starts on the ReOverChat voice server when a forced user with a capable app is the first to join
 	ScopeGuildVoiceByUser bool `json:"scope_guild_voice_by_user"`
 
-	// ScopeP2p Whether a call that asks for peer-to-peer follows the other scopes and can start on the Fluxer voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies
+	// ScopeP2p Whether a call that asks for peer-to-peer follows the other scopes and can start on the ReOverChat voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies
 	ScopeP2p bool `json:"scope_p2p"`
 
-	// SoundboardEnabled Whether the guild soundboard and join sounds are on inside the Fluxer voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the Fluxer voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay
+	// SoundboardEnabled Whether the guild soundboard and join sounds are on inside the ReOverChat voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the ReOverChat voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay
 	SoundboardEnabled bool `json:"soundboard_enabled"`
 
 	// StageLinkShare The share of a voice server egress budget, from 0.01 to 1, that its links to child servers of a stage may use, where a lower share spreads a large stage audience over more servers
@@ -2752,7 +2752,7 @@ type FluxerVoiceConfigResponse struct {
 // FluxerVoiceConfigUpdateRequest defines model for FluxerVoiceConfigUpdateRequest.
 type FluxerVoiceConfigUpdateRequest struct {
 	DesktopNative *struct {
-		// Enabled Whether the desktop app can use its native voice engine on the Fluxer voice server
+		// Enabled Whether the desktop app can use its native voice engine on the ReOverChat voice server
 		Enabled *bool `json:"enabled,omitempty"`
 
 		// ForcedUserIds Users whose desktop app always uses the native voice engine on a listed platform
@@ -2771,10 +2771,10 @@ type FluxerVoiceConfigUpdateRequest struct {
 	// DirectAttemptsMax How many failed direct path attempts, from 1 to 5, one call may make before it stays on the voice server
 	DirectAttemptsMax *int `json:"direct_attempts_max,omitempty"`
 
-	// DirectEnabled Kill switch for direct media on the Fluxer voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies
+	// DirectEnabled Kill switch for direct media on the ReOverChat voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies
 	DirectEnabled *bool `json:"direct_enabled,omitempty"`
 
-	// DirectMesh Whether voice channels pinned to peer-to-peer in guilds on the Fluxer voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies
+	// DirectMesh Whether voice channels pinned to peer-to-peer in guilds on the ReOverChat voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies
 	DirectMesh *bool `json:"direct_mesh,omitempty"`
 
 	// DirectProbeMs How long, in milliseconds from 3000 to 20000, a direct path may take to connect before the call stays on the voice server
@@ -2783,16 +2783,16 @@ type FluxerVoiceConfigUpdateRequest struct {
 	// DirectRelayOnly Whether every direct path uses only the relay (TURN) server, so neither person learns the IP address of the other. People can also turn this on for themselves in their privacy settings
 	DirectRelayOnly *bool `json:"direct_relay_only,omitempty"`
 
-	// Enabled Whether new calls can start on the Fluxer voice server, where a call already on it stays there until everyone has left
+	// Enabled Whether new calls can start on the ReOverChat voice server, where a call already on it stays there until everyone has left
 	Enabled *bool `json:"enabled,omitempty"`
 
-	// ExcludedGuildIds Guilds that never start on the Fluxer voice server through forced_guild_ids, even when listed there
+	// ExcludedGuildIds Guilds that never start on the ReOverChat voice server through forced_guild_ids, even when listed there
 	ExcludedGuildIds *[]string `json:"excluded_guild_ids,omitempty"`
 
 	// ExcludedUserIds Users who never count as forced users, even when listed in forced_user_ids
 	ExcludedUserIds *[]string `json:"excluded_user_ids,omitempty"`
 
-	// ForcedGuildIds Guilds whose voice channels start on the Fluxer voice server while scope_guild_voice is on
+	// ForcedGuildIds Guilds whose voice channels start on the ReOverChat voice server while scope_guild_voice is on
 	ForcedGuildIds *[]string `json:"forced_guild_ids,omitempty"`
 
 	// ForcedUserBasisPoints The share of other users, in basis points from 0 to 10000, who count as forced users
@@ -2801,28 +2801,28 @@ type FluxerVoiceConfigUpdateRequest struct {
 	// ForcedUserIds Users who always count as forced users
 	ForcedUserIds *[]string `json:"forced_user_ids,omitempty"`
 
-	// RoomConnectionsMax The most connections in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report
+	// RoomConnectionsMax The most connections in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report
 	RoomConnectionsMax *int `json:"room_connections_max,omitempty"`
 
-	// RoomUsersMax The most users in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report
+	// RoomUsersMax The most users in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report
 	RoomUsersMax *int `json:"room_users_max,omitempty"`
 
-	// ScopeDm Whether a direct message call starts on the Fluxer voice server when both people are forced users and the caller has a capable app
+	// ScopeDm Whether a direct message call starts on the ReOverChat voice server when both people are forced users and the caller has a capable app
 	ScopeDm *bool `json:"scope_dm,omitempty"`
 
-	// ScopeGroupDm Whether a group direct message call starts on the Fluxer voice server when every member is a forced user and the caller has a capable app
+	// ScopeGroupDm Whether a group direct message call starts on the ReOverChat voice server when every member is a forced user and the caller has a capable app
 	ScopeGroupDm *bool `json:"scope_group_dm,omitempty"`
 
-	// ScopeGuildVoice Whether voice channels in the guilds of forced_guild_ids start on the Fluxer voice server
+	// ScopeGuildVoice Whether voice channels in the guilds of forced_guild_ids start on the ReOverChat voice server
 	ScopeGuildVoice *bool `json:"scope_guild_voice,omitempty"`
 
-	// ScopeGuildVoiceByUser Whether a guild voice channel starts on the Fluxer voice server when a forced user with a capable app is the first to join
+	// ScopeGuildVoiceByUser Whether a guild voice channel starts on the ReOverChat voice server when a forced user with a capable app is the first to join
 	ScopeGuildVoiceByUser *bool `json:"scope_guild_voice_by_user,omitempty"`
 
-	// ScopeP2p Whether a call that asks for peer-to-peer follows the other scopes and can start on the Fluxer voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies
+	// ScopeP2p Whether a call that asks for peer-to-peer follows the other scopes and can start on the ReOverChat voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies
 	ScopeP2p *bool `json:"scope_p2p,omitempty"`
 
-	// SoundboardEnabled Whether the guild soundboard and join sounds are on inside the Fluxer voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the Fluxer voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay
+	// SoundboardEnabled Whether the guild soundboard and join sounds are on inside the ReOverChat voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the ReOverChat voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay
 	SoundboardEnabled *bool `json:"soundboard_enabled,omitempty"`
 
 	// StageLinkShare The share of a voice server egress budget, from 0.01 to 1, that its links to child servers of a stage may use, where a lower share spreads a large stage audience over more servers
@@ -3302,7 +3302,7 @@ type InstanceConfigResponse struct {
 		TokenUrl            *string                                      `json:"token_url"`
 		UserinfoUrl         *string                                      `json:"userinfo_url"`
 
-		// UsernameFromProvider On username instances, each SSO sign-in sets the username from the provider and people can't change it in Fluxer
+		// UsernameFromProvider On username instances, each SSO sign-in sets the username from the provider and people can't change it in ReOverChat
 		UsernameFromProvider bool `json:"username_from_provider"`
 	} `json:"sso"`
 	StageChannels StageChannelsConfigResponse `json:"stage_channels"`
@@ -3374,7 +3374,7 @@ type InstanceConfigUpdateRequest struct {
 			// SymbolUrl Small square mark next to the instance name in the account switcher and the instance list
 			SymbolUrl *string `json:"symbol_url,omitempty"`
 
-			// ThemeColor Hex colour for buttons and highlights in the apps and for the toolbar of phone browsers, or empty for Fluxer's indigo
+			// ThemeColor Hex colour for buttons and highlights in the apps and for the toolbar of phone browsers, or empty for ReOverChat's indigo
 			ThemeColor *string `json:"theme_color,omitempty"`
 
 			// TrustedDomains Domains whose links open without the warning about leaving the app
@@ -3426,7 +3426,7 @@ type InstanceConfigUpdateRequest struct {
 			// Enabled Whether people can connect a Bluesky account to their profile, which also needs a signing key
 			Enabled *bool `json:"enabled,omitempty"`
 
-			// Keys Private keys, each with a key ID, that Fluxer signs its Bluesky sign-in requests with
+			// Keys Private keys, each with a key ID, that ReOverChat signs its Bluesky sign-in requests with
 			Keys *[]struct {
 				Kid        string  `json:"kid"`
 				PrivateKey *string `json:"private_key,omitempty"`
@@ -3607,10 +3607,10 @@ type InstanceConfigUpdateRequest struct {
 		// ButtonLabel Text on the sign-in button, up to 64 characters on one line, or empty for the default label
 		ButtonLabel *string `json:"button_label,omitempty"`
 
-		// ClientId Client ID that your provider gave Fluxer
+		// ClientId Client ID that your provider gave ReOverChat
 		ClientId *string `json:"client_id,omitempty"`
 
-		// ClientSecret Client secret that your provider gave Fluxer
+		// ClientSecret Client secret that your provider gave ReOverChat
 		ClientSecret *string `json:"client_secret,omitempty"`
 
 		// DisplayName Provider name for the sign-in button, which then says "Continue with" and this name
@@ -3643,7 +3643,7 @@ type InstanceConfigUpdateRequest struct {
 		// MigrateIdentities Only for a save that changes the issuer while accounts are linked to the old one. True moves those links to the new issuer, false leaves them on the old one. Applies to this save only and is never stored
 		MigrateIdentities *bool `json:"migrate_identities,omitempty"`
 
-		// Scope Space-separated scopes that Fluxer asks the provider for, or empty for openid email profile
+		// Scope Space-separated scopes that ReOverChat asks the provider for, or empty for openid email profile
 		Scope *string `json:"scope,omitempty"`
 
 		// SessionLifetimeDays Days before a single sign-on session ends, counted as the lifetime mode says, and unused when it is never
@@ -3652,13 +3652,13 @@ type InstanceConfigUpdateRequest struct {
 		// SessionLifetimeMode When single sign-on sessions end: after the set number of days without use, that many days after sign-in, or never
 		SessionLifetimeMode *InstanceConfigUpdateRequestSsoSessionLifetimeMode `json:"session_lifetime_mode,omitempty"`
 
-		// TokenUrl Provider endpoint that Fluxer gets tokens from, or empty to look it up from the issuer
+		// TokenUrl Provider endpoint that ReOverChat gets tokens from, or empty to look it up from the issuer
 		TokenUrl *string `json:"token_url,omitempty"`
 
-		// UserinfoUrl Provider endpoint that Fluxer gets account details from, or empty to look it up from the issuer
+		// UserinfoUrl Provider endpoint that ReOverChat gets account details from, or empty to look it up from the issuer
 		UserinfoUrl *string `json:"userinfo_url,omitempty"`
 
-		// UsernameFromProvider On username instances, each SSO sign-in sets the username from the provider and people can't change it in Fluxer
+		// UsernameFromProvider On username instances, each SSO sign-in sets the username from the provider and people can't change it in ReOverChat
 		UsernameFromProvider *bool `json:"username_from_provider,omitempty"`
 	} `json:"sso,omitempty"`
 	StageChannels *StageChannelsConfigUpdateRequest `json:"stage_channels,omitempty"`
@@ -3967,7 +3967,7 @@ type PushRelayConfigResponse struct {
 
 // PushRelayConfigUpdateRequest defines model for PushRelayConfigUpdateRequest.
 type PushRelayConfigUpdateRequest struct {
-	// RelayConsentAccepted Whether you accept the push relay privacy notice, which the Fluxer mobile apps need to get notifications from your instance
+	// RelayConsentAccepted Whether you accept the push relay privacy notice, which the ReOverChat mobile apps need to get notifications from your instance
 	RelayConsentAccepted *bool `json:"relay_consent_accepted,omitempty"`
 }
 
@@ -4223,7 +4223,7 @@ type UpdateVoiceServerRequestBody struct {
 	// ApiSecret API secret for authenticating with the voice server
 	ApiSecret *string `json:"api_secret,omitempty"`
 
-	// Backend Voice server software: livekit for LiveKit, fluxer_voice for the Fluxer voice server
+	// Backend Voice server software: livekit for LiveKit, fluxer_voice for the ReOverChat voice server
 	Backend *UpdateVoiceServerRequestBodyBackend `json:"backend,omitempty"`
 
 	// Draining Whether placement sends new calls elsewhere while calls on this server finish
@@ -4260,7 +4260,7 @@ type UpdateVoiceServerRequestBody struct {
 	VipOnly *bool `json:"vip_only,omitempty"`
 }
 
-// UpdateVoiceServerRequestBodyBackend Voice server software: livekit for LiveKit, fluxer_voice for the Fluxer voice server
+// UpdateVoiceServerRequestBodyBackend Voice server software: livekit for LiveKit, fluxer_voice for the ReOverChat voice server
 type UpdateVoiceServerRequestBodyBackend string
 
 // UpdateVoiceServerResponse defines model for UpdateVoiceServerResponse.
@@ -4545,7 +4545,7 @@ type VoiceServerAdminResponse struct {
 	// AllowedUserIds User IDs explicitly allowed to use this server
 	AllowedUserIds []SnowflakeStringType `json:"allowed_user_ids"`
 
-	// Backend Voice server software: livekit for LiveKit, fluxer_voice for the Fluxer voice server
+	// Backend Voice server software: livekit for LiveKit, fluxer_voice for the ReOverChat voice server
 	Backend VoiceServerAdminResponseBackend `json:"backend"`
 
 	// CreatedAt ISO 8601 timestamp when the server was created
@@ -4606,7 +4606,7 @@ type VoiceServerAdminResponse struct {
 	VipOnly bool `json:"vip_only"`
 }
 
-// VoiceServerAdminResponseBackend Voice server software: livekit for LiveKit, fluxer_voice for the Fluxer voice server
+// VoiceServerAdminResponseBackend Voice server software: livekit for LiveKit, fluxer_voice for the ReOverChat voice server
 type VoiceServerAdminResponseBackend string
 
 // VoiceServerHealthResponse defines model for VoiceServerHealthResponse.

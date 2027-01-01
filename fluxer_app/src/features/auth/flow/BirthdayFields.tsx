@@ -18,7 +18,7 @@ export const BIRTHDAY_STEP_DESCRIPTOR = msg({
 });
 const BIRTHDAY_STEP_HINT_DESCRIPTOR = msg({
 	message: 'This helps keep {productName} age-appropriate.',
-	comment: 'Text under the heading of the sign-up date of birth step. productName is the app name, such as Fluxer.',
+	comment: 'Text under the heading of the sign-up date of birth step. productName is the app name, such as ReOverChat.',
 });
 const NEVER_SHOWN_PUBLICLY_DESCRIPTOR = msg({
 	message: "We'll never show this publicly.",

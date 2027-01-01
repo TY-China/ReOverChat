@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export const FLUXER_VOICE_HOST_SERVICE_NAME = 'Fluxer Voice';
+export const FLUXER_VOICE_HOST_SERVICE_NAME = 'ReOverChat Voice';
 
 export const FLUXER_VOICE_HOST_OUTPUT_FILE_NAME = 'FluxerVoiceHost.cjs';
 

@@ -101,7 +101,7 @@ func validNetwork(v string) error {
 	case !networkName.MatchString(v):
 		return errors.New("Use the name of a network, like br0, as docker network ls shows it.")
 	case v == "host" || v == "none":
-		return errors.New("Use a network that gives Fluxer's container its own address, like a bridge, macvlan or ipvlan network.")
+		return errors.New("Use a network that gives ReOverChat's container its own address, like a bridge, macvlan or ipvlan network.")
 	}
 	return nil
 }

@@ -83,7 +83,7 @@ func (a *App) timerRun() bool {
 }
 
 func (a *App) sayMoved(from, to string) {
-	a.UI.Info("Fluxer moved from %s to %s. rexctl uses the instance in %s.", from, to, to)
+	a.UI.Info("ReOverChat moved from %s to %s. rexctl uses the instance in %s.", from, to, to)
 }
 
 func movedCommand(dir string) string {

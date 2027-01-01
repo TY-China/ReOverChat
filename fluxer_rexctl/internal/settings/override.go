@@ -61,7 +61,7 @@ func unknownOverride(set *stack.Set, name string) error {
 			Fix:     "Write it as " + OverridePrefix + "PART__SETTING, such as " + OverridePrefix + "MESSAGES__FLUXER_MEDIA_PROXY_ATTACHMENT_URL_SECRETS_BASE64."}
 	}
 	return &Error{Key: name, Err: errUnknownKey,
-		Problem: fmt.Sprintf("Fluxer has no part called %s.", part),
+		Problem: fmt.Sprintf("ReOverChat has no part called %s.", part),
 		Fix:     "The parts are " + ui.JoinAnd(partNames()) + "."}
 }
 

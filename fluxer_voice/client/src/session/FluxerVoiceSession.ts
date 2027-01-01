@@ -380,14 +380,14 @@ export type FluxerVoiceOwnStreamEndReason =
 
 export class FluxerVoiceSessionClosedError extends Error {
 	constructor(readonly outcome: FluxerVoiceOutcome | null) {
-		super(`Fluxer voice session closed before it connected: ${outcome ?? 'closed'}`);
+		super(`ReOverChat voice session closed before it connected: ${outcome ?? 'closed'}`);
 		this.name = 'FluxerVoiceSessionClosedError';
 	}
 }
 
 export class FluxerVoiceSessionStateError extends Error {
 	constructor(readonly state: FluxerVoiceSessionState) {
-		super(`Fluxer voice session cannot connect while ${state}`);
+		super(`ReOverChat voice session cannot connect while ${state}`);
 		this.name = 'FluxerVoiceSessionStateError';
 	}
 }

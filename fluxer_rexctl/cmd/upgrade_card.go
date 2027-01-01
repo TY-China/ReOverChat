@@ -31,9 +31,9 @@ func databaseWords(from, policy string, changed bool) string {
 	case !changed:
 		return "this release doesn't change it"
 	case policy == settings.BackupOff:
-		return "upgraded, and with no backup Fluxer " + from + " can't run on it again"
+		return "upgraded, and with no backup ReOverChat " + from + " can't run on it again"
 	}
-	return "upgraded, so going back to Fluxer " + from + " needs the backup"
+	return "upgraded, so going back to ReOverChat " + from + " needs the backup"
 }
 
 func uploadsRow(rel *release.Release, policy string) (ui.KV, bool) {
@@ -49,7 +49,7 @@ func uploadsRow(rel *release.Release, policy string) (ui.KV, bool) {
 func upgradeCard(ctx context.Context, app *App, inst *instance.Instance, eng *upgrade.Engine, rel *release.Release, from, to, policy string) {
 	var rows []ui.KV
 	if release.Valid(inst.State.Release) {
-		rows = append(rows, ui.KV{Key: "Now on", Value: "Fluxer " + from})
+		rows = append(rows, ui.KV{Key: "Now on", Value: "ReOverChat " + from})
 	}
 	if rt.KindOf(inst) == rt.Container && rt.OwnImage(inst) {
 		rows = append(rows, ui.KV{Key: "Image", Value: ownImageWhere(inst, to)})
@@ -75,7 +75,7 @@ func upgradeCard(ctx context.Context, app *App, inst *instance.Instance, eng *up
 		rows = append(rows, row)
 	}
 	rows = append(rows, ui.KV{Key: "Database", Value: databaseWords(from, policy, rel.SchemaChanged)})
-	app.UI.Card(ui.Card{Title: "Upgrade to Fluxer " + to, Rows: rows})
+	app.UI.Card(ui.Card{Title: "Upgrade to ReOverChat " + to, Rows: rows})
 }
 
 func ownImageWhere(inst *instance.Instance, version string) string {
@@ -91,7 +91,7 @@ func upgradeCheckCard(app *App, inst *instance.Instance, cur string, rel *releas
 	from, to := cur, rel.Version
 	var rows []ui.KV
 	if release.Valid(cur) {
-		rows = append(rows, ui.KV{Key: "Now on", Value: "Fluxer " + from})
+		rows = append(rows, ui.KV{Key: "Now on", Value: "ReOverChat " + from})
 	}
 	policy := ""
 	if inst != nil && !legacyCompose(inst) {
@@ -105,5 +105,5 @@ func upgradeCheckCard(app *App, inst *instance.Instance, cur string, rel *releas
 		}
 	}
 	rows = append(rows, ui.KV{Key: "Database", Value: databaseWords(from, policy, rel.SchemaChanged)})
-	app.UI.Card(ui.Card{Title: "Fluxer " + to + " is available", Rows: rows})
+	app.UI.Card(ui.Card{Title: "ReOverChat " + to + " is available", Rows: rows})
 }

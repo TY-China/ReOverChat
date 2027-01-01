@@ -312,7 +312,7 @@ pub(crate) fn desktop_linux_repo_coordinates() -> Vec<(&'static str, &'static st
 
 pub(crate) fn desktop_release_product(channel: &str) -> Result<&'static str> {
     match channel {
-        "stable" => Ok("Fluxer"),
+        "stable" => Ok("ReOverChat"),
         "canary" => Ok("Fluxer-Canary"),
         other => bail!("Unsupported desktop release channel {other:?}"),
     }

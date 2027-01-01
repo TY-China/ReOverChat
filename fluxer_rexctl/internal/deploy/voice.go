@@ -65,7 +65,7 @@ func BundledVoiceServer(inst *instance.Instance) *instance.VoiceServer {
 		UDPPort:  port(settings.VoiceUDPPort, voice.FirstUDPPort),
 		NodeIP:   strings.TrimSpace(inst.State.Settings[settings.VoicePublicIP]),
 		Edge:     voice.EdgeInstance,
-		Webhook:  "Fluxer's API",
+		Webhook:  "ReOverChat's API",
 	}
 }
 

@@ -85,7 +85,7 @@ func handOver(ctx context.Context, app *App, inst *instance.Instance, o handOver
 		inst.State.MovedFrom.Then = instance.ThenCompose
 	}
 	tool := res.tool
-	err = u.Step(ctx, "Handing Fluxer over to "+tool, func(ctx context.Context, s *ui.Step) error {
+	err = u.Step(ctx, "Handing ReOverChat over to "+tool, func(ctx context.Context, s *ui.Step) error {
 		var err error
 		var unquotable *rt.UnquotableError
 		res.out, err = rt.Detach(ctx, r, do)
@@ -99,29 +99,29 @@ func handOver(ctx context.Context, app *App, inst *instance.Instance, o handOver
 			if o.Move {
 				return handOverFailed(err, tool, inst)
 			}
-			return rt.ContainerError(err, "Couldn't hand Fluxer over to "+tool+". rexctl started its own container again.")
+			return rt.ContainerError(err, "Couldn't hand ReOverChat over to "+tool+". rexctl started its own container again.")
 		case errors.Is(err, rt.ErrDetachLeftStopped):
 			u.Detail("%v", err)
 			if o.Move {
 				fix := fmt.Sprintf("Run rexctl start --dir %s, then rexctl detach --dir %s to try again, or rexctl migrate --undo --dir %s to go back.", shellWord(inst.Dir), shellWord(inst.Dir), shellWord(inst.State.MovedFrom.Dir))
-				return &ui.ExitError{Code: ui.ExitFailed, Msg: "The move worked, but rexctl couldn't hand Fluxer over to " + tool + " and couldn't start its own container again.", Fix: fix, Err: err}
+				return &ui.ExitError{Code: ui.ExitFailed, Msg: "The move worked, but rexctl couldn't hand ReOverChat over to " + tool + " and couldn't start its own container again.", Fix: fix, Err: err}
 			}
-			return rt.ContainerError(err, "Couldn't hand Fluxer over to "+tool+", and couldn't start rexctl's own container again. Run rexctl start --dir "+shellWord(inst.Dir)+".")
+			return rt.ContainerError(err, "Couldn't hand ReOverChat over to "+tool+", and couldn't start rexctl's own container again. Run rexctl start --dir "+shellWord(inst.Dir)+".")
 		case err != nil:
 			u.Detail("%v", err)
 			if o.Move {
 				return handOverFailed(err, tool, inst)
 			}
-			return rt.ContainerError(err, "Couldn't hand Fluxer over to "+tool+". Nothing changed, and Fluxer keeps running.")
+			return rt.ContainerError(err, "Couldn't hand ReOverChat over to "+tool+". Nothing changed, and ReOverChat keeps running.")
 		}
-		s.Done("Fluxer runs from %s.", res.out.ComposeFile)
+		s.Done("ReOverChat runs from %s.", res.out.ComposeFile)
 		return nil
 	})
 	if err != nil {
 		return res, err
 	}
 	if res.out.EnvLeft {
-		u.Detail("couldn't remove %s from Fluxer's volume", rt.ContainerData+"/"+rt.EnvFileName)
+		u.Detail("couldn't remove %s from ReOverChat's volume", rt.ContainerData+"/"+rt.EnvFileName)
 	}
 	removeHostCopy(app, inst)
 	if e, err := app.anyEngine(ctx, inst); err == nil {
@@ -139,7 +139,7 @@ func handOver(ctx context.Context, app *App, inst *instance.Instance, o handOver
 
 func handOverFailed(err error, tool string, inst *instance.Instance) error {
 	fix := fmt.Sprintf("Run rexctl detach --dir %s to try again, or rexctl migrate --undo --dir %s to go back.", shellWord(inst.Dir), shellWord(inst.State.MovedFrom.Dir))
-	return &ui.ExitError{Code: ui.ExitFailed, Msg: fmt.Sprintf("The move worked, but rexctl couldn't hand Fluxer over to %s. Fluxer runs in rexctl's container.", tool), Fix: fix, Err: err}
+	return &ui.ExitError{Code: ui.ExitFailed, Msg: fmt.Sprintf("The move worked, but rexctl couldn't hand ReOverChat over to %s. ReOverChat runs in rexctl's container.", tool), Fix: fix, Err: err}
 }
 
 func stepAway(app *App, inst *instance.Instance) {
@@ -172,7 +172,7 @@ func checkComposed(ctx context.Context, app *App, inst *instance.Instance, out r
 		if err := answers(ctx, inst, handOverCheckTimeout); err != nil {
 			return err
 		}
-		s.Done("Fluxer runs from %s and responds on this machine.", out.ComposeFile)
+		s.Done("ReOverChat runs from %s and responds on this machine.", out.ComposeFile)
 		return nil
 	})
 }
@@ -237,8 +237,8 @@ func confirmMove(app *App, inst *instance.Instance, to, dir string) (bool, error
 		return app.UI.Confirm("Make these changes?", false)
 	}
 	return app.UI.ConfirmWith(ui.Question{
-		Text:   fmt.Sprintf("Move Fluxer to %s?", instance.ComposeTool(string(composeEngine(inst)))),
-		Detail: fmt.Sprintf("rexctl backs up Fluxer, moves it into %s, checks it, then writes compose.yaml and fluxer.env there and starts Fluxer from them. The old containers in %s stay stopped with their data until you run rexctl migrate --clean-up, and rexctl migrate --undo goes back until then. Automatic upgrades stop, and scheduled backups move into Fluxer.", dir, inst.Dir),
+		Text:   fmt.Sprintf("Move ReOverChat to %s?", instance.ComposeTool(string(composeEngine(inst)))),
+		Detail: fmt.Sprintf("rexctl backs up ReOverChat, moves it into %s, checks it, then writes compose.yaml and fluxer.env there and starts ReOverChat from them. The old containers in %s stay stopped with their data until you run rexctl migrate --clean-up, and rexctl migrate --undo goes back until then. Automatic upgrades stop, and scheduled backups move into ReOverChat.", dir, inst.Dir),
 		Flag:   "yes",
 	})
 }
@@ -255,7 +255,7 @@ func resumeHandOver(ctx context.Context, app *App, old *instance.Instance, dryRu
 	app.UI.Info("The move to %s is done, but the hand-over to %s isn't.", moved.Dir, tool)
 	if dryRun {
 		app.UI.Plan("rexctl would do this",
-			ui.PlanItem{Verb: ui.PlanCreate, Text: fmt.Sprintf("Write compose.yaml and fluxer.env to %s and start Fluxer from them with %s", moved.Dir, tool)},
+			ui.PlanItem{Verb: ui.PlanCreate, Text: fmt.Sprintf("Write compose.yaml and fluxer.env to %s and start ReOverChat from them with %s", moved.Dir, tool)},
 			ui.PlanItem{Verb: ui.PlanRun, Text: "Check that it works again"},
 		)
 		app.UI.Info("Dry run. Nothing changed.")
@@ -313,7 +313,7 @@ func takeBack(ctx context.Context, app *App, moved *instance.Instance, res hande
 	}
 	if err != nil {
 		app.UI.Detail("%v", err)
-		return rt.ContainerError(errors.Join(cause, err), "Couldn't hand Fluxer over to "+res.tool+", and couldn't start rexctl's own container again. Run rexctl start --dir "+shellWord(moved.Dir)+".")
+		return rt.ContainerError(errors.Join(cause, err), "Couldn't hand ReOverChat over to "+res.tool+", and couldn't start rexctl's own container again. Run rexctl start --dir "+shellWord(moved.Dir)+".")
 	}
 	return failed
 }
@@ -324,14 +324,14 @@ func handOverCard(app *App, old, moved *instance.Instance, res handedOver) {
 		fmt.Sprintf("The old containers in %s are stopped and still have their data. Don't start them while you try the new one.", old.Dir),
 	}
 	if len(res.out.Differs) == 0 {
-		body = append(body, fmt.Sprintf("compose.yaml is the file from Fluxer %s with the line name: %s added. The upgrade steps in the docs work with it as written.", moved.State.Release, moved.Project()))
+		body = append(body, fmt.Sprintf("compose.yaml is the file from ReOverChat %s with the line name: %s added. The upgrade steps in the docs work with it as written.", moved.State.Release, moved.Project()))
 	} else {
 		body = append(body, fmt.Sprintf("compose.yaml differs from the release file in %s. Keep this file and change only its image line to upgrade.", ui.JoinAnd(res.out.Differs)))
 	}
 	body = append(body, hostCopyLines(moved, res.tool)...)
 	body = append(body, "When your messages and uploads are there, remove the old containers:")
 	app.UI.Card(ui.Card{
-		Title:    "Fluxer runs from " + moved.Dir,
+		Title:    "ReOverChat runs from " + moved.Dir,
 		Body:     body,
 		Commands: []string{"cd " + shellWord(moved.Dir), res.tool + " ps", "rexctl migrate --clean-up --dir " + shellWord(old.Dir)},
 	})
@@ -339,7 +339,7 @@ func handOverCard(app *App, old, moved *instance.Instance, res handedOver) {
 
 func undoHandOver(ctx context.Context, app *App, moved, old *instance.Instance, confirm string) error {
 	backups := moved.Path(instance.BackupsDir)
-	what := fmt.Sprintf("This stops Fluxer in %s, backs it up into %s and starts the old containers in %s again, with the data from before the move. Anything posted after the move is gone from the old one. rexctl keeps the volume of the new instance. Any change rexctl made to Valkey or SeaweedFS before the move stays.", moved.Dir, backups, old.Dir)
+	what := fmt.Sprintf("This stops ReOverChat in %s, backs it up into %s and starts the old containers in %s again, with the data from before the move. Anything posted after the move is gone from the old one. rexctl keeps the volume of the new instance. Any change rexctl made to Valkey or SeaweedFS before the move stays.", moved.Dir, backups, old.Dir)
 	if err := app.UI.ConfirmDestructive(what, moved.Domain(), confirm); err != nil {
 		return err
 	}
@@ -356,16 +356,16 @@ func undoHandOver(ctx context.Context, app *App, moved, old *instance.Instance, 
 	back := schedules{backups: composedSchedule(moved, old)}
 	var undone rt.Undone
 	err = app.Locked(ctx, moved, func() error {
-		return app.UI.Step(ctx, "Stopping and backing up Fluxer in "+moved.Dir, func(ctx context.Context, s *ui.Step) error {
+		return app.UI.Step(ctx, "Stopping and backing up ReOverChat in "+moved.Dir, func(ctx context.Context, s *ui.Step) error {
 			var err error
 			undone, err = rt.UndoHandOver(ctx, r, s, backups, old.Dir)
 			if errors.Is(err, rt.ErrNotHandedOver) {
 				return ui.Refused(fmt.Sprintf("rexctl can't go back from %s, because compose.yaml there no longer runs %s on %s.", moved.Dir, rt.ImageRepo(moved), rt.DataPlace(moved)), "Put back the compose.yaml rexctl wrote there, then run "+migrateCommand+" --undo again.")
 			}
 			if err != nil {
-				return rt.ContainerError(err, "Couldn't stop and back up Fluxer in "+moved.Dir+". rexctl didn't go back.")
+				return rt.ContainerError(err, "Couldn't stop and back up ReOverChat in "+moved.Dir+". rexctl didn't go back.")
 			}
-			s.Done("Stopped Fluxer in %s and backed it up to %s.", moved.Dir, undone.Backup)
+			s.Done("Stopped ReOverChat in %s and backed it up to %s.", moved.Dir, undone.Backup)
 			return nil
 		})
 	})
@@ -385,7 +385,7 @@ func undoHandOver(ctx context.Context, app *App, moved, old *instance.Instance, 
 		app.UI.Info("%s", line)
 	}
 	if len(undone.Renamed) > 0 {
-		app.UI.Info("Renamed compose.yaml and fluxer.env in %s so they don't start Fluxer again.", moved.Dir)
+		app.UI.Info("Renamed compose.yaml and fluxer.env in %s so they don't start ReOverChat again.", moved.Dir)
 	}
 	engineTool := string(composeEngine(moved))
 	if undone.Folder != "" {

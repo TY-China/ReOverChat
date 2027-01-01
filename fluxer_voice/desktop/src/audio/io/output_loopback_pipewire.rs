@@ -214,7 +214,7 @@ fn run_worker(
 fn build_stream_props() -> PropertiesBox {
     properties! {
         *keys::NODE_NAME => OUTPUT_LOOPBACK_STREAM_NAME,
-        *keys::NODE_DESCRIPTION => "Fluxer echo reference",
+        *keys::NODE_DESCRIPTION => "ReOverChat echo reference",
         *keys::MEDIA_TYPE => "Audio",
         *keys::MEDIA_CATEGORY => "Capture",
         *keys::MEDIA_CLASS => "Stream/Input/Audio",

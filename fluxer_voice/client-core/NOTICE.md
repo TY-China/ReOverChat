@@ -151,4 +151,4 @@ as `src/rtp/fec_masks.rs`. They are BSD-3-Clause, and their license is in
 | `zlib-rs` | 0.6.9 | https://github.com/trifectatechfoundation/zlib-rs | Zlib | All |
 | `zmij` | 1.0.23 | https://github.com/dtolnay/zmij | MIT | All |
 
-No Fluxer license notice grants rights to third-party trademarks or brand names.
+No ReOverChat license notice grants rights to third-party trademarks or brand names.

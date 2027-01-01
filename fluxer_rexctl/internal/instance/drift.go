@@ -114,7 +114,7 @@ func (r *EnvDrift) Fix() string {
 	if len(r.Unused) == 0 {
 		return "Run rexctl doctor --fix to keep these values and remove the file, or change them with these commands. rexctl removes the file once you've set each of them:"
 	}
-	unused := fmt.Sprintf("Fluxer doesn't use %s. If you meant another setting, find it with rexctl config list and change it with rexctl config set.", ui.JoinAnd(r.Unused))
+	unused := fmt.Sprintf("ReOverChat doesn't use %s. If you meant another setting, find it with rexctl config list and change it with rexctl config set.", ui.JoinAnd(r.Unused))
 	if len(r.Changes) == 0 {
 		return unused + " Run rexctl doctor --fix to remove the file."
 	}

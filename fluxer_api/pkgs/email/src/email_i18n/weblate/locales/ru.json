@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Счёт {documentNumber} приложен к этому письму в формате PDF.} other {Чек {documentNumber} приложен к этому письму в формате PDF.}}",
 		"footer_reason": "Вы получили это письмо, потому что оплатили {premiumName} в {product_name}.",
-		"form_body": "Кому: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nЯ отказываюсь от договора о покупке {premiumName} от {paidAt, date, long}.\nНомер счёта: {invoiceNumber}\nИмя и фамилия:\nАдрес:\nДата:\nПодпись (только на бумаге):",
+		"form_body": "Кому: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nЯ отказываюсь от договора о покупке {premiumName} от {paidAt, date, long}.\nНомер счёта: {invoiceNumber}\nИмя и фамилия:\nАдрес:\nДата:\nПодпись (только на бумаге):",
 		"form_title": "Форма отказа от покупки",
 		"gift_note": "Ссылка на подарок находится в настройках, в разделе «Подарки». Скопируйте её там и отправьте человеку, которому хотите подарить {premiumName}. Активировать подарок может любой, у кого есть эта ссылка.",
 		"heading": "{gift, select, yes {Чек за ваш подарок {premiumName}} other {Чек за {premiumName}}}",

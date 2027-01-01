@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Lasku {documentNumber} on tämän sähköpostin liitteenä PDF-tiedostona.} other {Kuitti {documentNumber} on tämän sähköpostin liitteenä PDF-tiedostona.}}",
 		"footer_reason": "Sait tämän sähköpostin, koska teit {premiumName}-maksun {product_name}-palvelussa.",
-		"form_body": "Vastaanottaja: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nIlmoitan, että peruutan {paidAt, date, long} ostamaani {premiumName}-palvelua koskevan sopimuksen.\nLaskunumero: {invoiceNumber}\nNimi:\nOsoite:\nPäivämäärä:\nAllekirjoitus (vain paperilla):",
+		"form_body": "Vastaanottaja: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nIlmoitan, että peruutan {paidAt, date, long} ostamaani {premiumName}-palvelua koskevan sopimuksen.\nLaskunumero: {invoiceNumber}\nNimi:\nOsoite:\nPäivämäärä:\nAllekirjoitus (vain paperilla):",
 		"form_title": "Peruuttamislomake",
 		"gift_note": "Lahjalinkkisi löytyy asetuksista kohdasta ”Lahjat”. Kopioi se sieltä ja lähetä henkilölle, jolle haluat antaa {premiumName}-lahjan. Kuka tahansa, jolla on linkki, voi lunastaa sen.",
 		"heading": "{gift, select, yes {Kuitti {premiumName}-lahjastasi} other {{premiumName}-kuitti}}",

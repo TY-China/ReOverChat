@@ -377,7 +377,7 @@ func runVoiceWebhook(ctx context.Context, e *Env) Result {
 	if len(problems) > 0 {
 		fix := "Check that the webhook URL responds, and that no firewall or bot protection in front of the instance blocks it."
 		if fluxerVoiceFailed {
-			fix += " A Fluxer voice server counts from its last start, so restart it once the cause is fixed."
+			fix += " A ReOverChat voice server counts from its last start, so restart it once the cause is fixed."
 		}
 		if rejected {
 			fix = "Put the server's own secret back in the admin panel. It's FLUXER_VOICE_API_SECRET in voice/<id>/.env in " + e.Instance.Dir + "."
@@ -552,7 +552,7 @@ func runVoiceReach(ctx context.Context, e *Env) Result {
 		}
 	}
 	if len(problems) == 0 {
-		return pass("Every Fluxer voice server answers on its public address, signalling and QUIC. This ran from this machine, so check from outside too.")
+		return pass("Every ReOverChat voice server answers on its public address, signalling and QUIC. This ran from this machine, so check from outside too.")
 	}
 	var fixes []string
 	if len(ports) > 0 {

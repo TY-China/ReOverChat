@@ -57,7 +57,7 @@ pub struct VoiceServer {
 
 pub const VOICE_SERVER_BACKENDS: &[(&str, &str)] = &[
     ("livekit", "LiveKit"),
-    ("fluxer_voice", "Fluxer voice server"),
+    ("fluxer_voice", "ReOverChat voice server"),
 ];
 
 pub const FLUXER_VOICE_BACKEND: &str = "fluxer_voice";

@@ -45,7 +45,7 @@ func cmdPostgresUpgrade(args []string) error {
 	}
 	held, err := lock.Acquire(cfg.Layout.LockFile())
 	if err != nil {
-		return fmt.Errorf("stop Fluxer first: %w", err)
+		return fmt.Errorf("stop ReOverChat first: %w", err)
 	}
 	defer held.Release()
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
@@ -73,9 +73,9 @@ func cmdPostgresUpgrade(args []string) error {
 		return err
 	}
 	if err := analyze(ctx, cfg, o); err != nil {
-		return fmt.Errorf("the database is PostgreSQL %d now, but updating its extensions or statistics failed. Fluxer runs without them, slower until autovacuum catches up: %w", target.Major, err)
+		return fmt.Errorf("the database is PostgreSQL %d now, but updating its extensions or statistics failed. ReOverChat runs without them, slower until autovacuum catches up: %w", target.Major, err)
 	}
-	fmt.Fprintf(os.Stderr, "the database is PostgreSQL %d now. The PostgreSQL %d files are in %s and can't start again, so your backup is the way back. Delete them with fluxerd postgres-upgrade --cleanup once Fluxer runs well\n",
+	fmt.Fprintf(os.Stderr, "the database is PostgreSQL %d now. The PostgreSQL %d files are in %s and can't start again, so your backup is the way back. Delete them with fluxerd postgres-upgrade --cleanup once ReOverChat runs well\n",
 		target.Major, from.Major, pg.OldDir(o.DataDir, from.Major))
 	fmt.Println(target.Major)
 	return nil

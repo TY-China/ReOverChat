@@ -31,7 +31,7 @@ pub async fn run_dev_media_doctor(
     if let Some(path) = media_path {
         check_dev_media_path(base_url, path).await?;
     }
-    println!("Fluxer media proxy doctor passed.");
+    println!("ReOverChat media proxy doctor passed.");
     Ok(())
 }
 

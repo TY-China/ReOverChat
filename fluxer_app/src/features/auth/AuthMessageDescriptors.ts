@@ -88,5 +88,5 @@ export const EMAIL_FORMAT_DESCRIPTOR = msg({
 export const CONTINUE_TO_APP_DESCRIPTOR = msg({
 	message: 'Continue to {productName}',
 	comment:
-		'Primary button on a finished or closed screen, such as a verified email or a used gift link. It opens the app or sign-in. productName is the app name, such as Fluxer.',
+		'Primary button on a finished or closed screen, such as a verified email or a used gift link. It opens the app or sign-in. productName is the app name, such as ReOverChat.',
 });

@@ -83,11 +83,11 @@ func (t *moveBase) preflight(ctx context.Context, chosen map[string]string) erro
 		for i, v := range t.inst.State.Voice {
 			ids[i] = v.ID
 		}
-		return noNativeEquivalent(fmt.Sprintf("The voice %s %s %s in %s on this machine and can't move with Fluxer.", oneOrMany(len(ids), "server", "servers"), ui.JoinAnd(ids), oneOrMany(len(ids), "runs", "run"), engineName(t.inst)), "Remove "+oneOrMany(len(ids), "it", "them")+" with rexctl voice remove first.")
+		return noNativeEquivalent(fmt.Sprintf("The voice %s %s %s in %s on this machine and can't move with ReOverChat.", oneOrMany(len(ids), "server", "servers"), ui.JoinAnd(ids), oneOrMany(len(ids), "runs", "run"), engineName(t.inst)), "Remove "+oneOrMany(len(ids), "it", "them")+" with rexctl voice remove first.")
 	}
 	if mode := chosen[settings.EdgeMode]; mode != "" && mode != settings.EdgeBundled {
 		if _, err := native.ProxyListen(chosen[settings.EdgeBind]); err != nil {
-			return noNativeEquivalent(fmt.Sprintf("edge.bind is %s, which isn't an address Fluxer can listen on.", chosen[settings.EdgeBind]), "Run rexctl config set edge.bind=127.0.0.1:9000 first, with the address your proxy sends to, and point your proxy there.")
+			return noNativeEquivalent(fmt.Sprintf("edge.bind is %s, which isn't an address ReOverChat can listen on.", chosen[settings.EdgeBind]), "Run rexctl config set edge.bind=127.0.0.1:9000 first, with the address your proxy sends to, and point your proxy there.")
 		}
 	}
 	entries, err := os.ReadDir(t.dir)
@@ -102,7 +102,7 @@ func (t *moveBase) preflight(ctx context.Context, chosen map[string]string) erro
 	}
 	for _, o := range instance.Others(t.dir) {
 		if instance.RealPath(o.Dir) != instance.RealPath(t.inst.Dir) && o.Project() == t.projectName() && o.Moved() == nil {
-			return ui.Refused(fmt.Sprintf("The Fluxer in %s already uses the name %s.", o.Dir, o.Project()), "Remove it with rexctl uninstall --dir "+shellWord(o.Dir)+" first.")
+			return ui.Refused(fmt.Sprintf("The ReOverChat in %s already uses the name %s.", o.Dir, o.Project()), "Remove it with rexctl uninstall --dir "+shellWord(o.Dir)+" first.")
 		}
 	}
 	return nil
@@ -562,7 +562,7 @@ func (t *moveBase) databaseReach(err error, who, instead, to string) error {
 	t.app.UI.Detail("%s", far.Reason)
 	return &ui.ExitError{
 		Code: ui.ExitRefused,
-		Msg:  far.Sentence(who) + " Fluxer would start on it during the move, and the move can't be undone after that.",
+		Msg:  far.Sentence(who) + " ReOverChat would start on it during the move, and the move can't be undone after that.",
 		Fix:  "Point FLUXER_POSTGRES_URL at " + instead + ", with rexctl config set, then run " + migrateCommand + " --to " + to + " again.",
 		Err:  err,
 	}
@@ -705,22 +705,22 @@ func (t *nativeTarget) download() *native.Stack {
 
 func (t *nativeTarget) Prepare(ctx context.Context) error {
 	d, version := t.download(), t.rel.Version
-	err := t.app.UI.Step(ctx, "Downloading Fluxer "+version, func(ctx context.Context, s *ui.Step) error {
+	err := t.app.UI.Step(ctx, "Downloading ReOverChat "+version, func(ctx context.Context, s *ui.Step) error {
 		if _, err := d.Fetch(ctx, t.rel, s.Progress); err != nil {
 			_ = os.RemoveAll(d.Inst.Dir)
-			return rt.NativeError(err, "Couldn't download Fluxer "+version+". rexctl didn't change anything.")
+			return rt.NativeError(err, "Couldn't download ReOverChat "+version+". rexctl didn't change anything.")
 		}
-		s.Done("Downloaded Fluxer %s.", version)
+		s.Done("Downloaded ReOverChat %s.", version)
 		return nil
 	})
 	if err != nil || dpkgInterrupted(ctx) {
 		return err
 	}
-	return t.app.UI.Step(ctx, "Downloading the system packages Fluxer needs", func(ctx context.Context, s *ui.Step) error {
+	return t.app.UI.Step(ctx, "Downloading the system packages ReOverChat needs", func(ctx context.Context, s *ui.Step) error {
 		if err := d.DownloadPackages(ctx, version, s); err != nil {
-			return rt.NativeError(err, "Couldn't download the system packages Fluxer needs. rexctl didn't change anything.")
+			return rt.NativeError(err, "Couldn't download the system packages ReOverChat needs. rexctl didn't change anything.")
 		}
-		s.Done("The system packages Fluxer needs are on this machine.")
+		s.Done("The system packages ReOverChat needs are on this machine.")
 		return nil
 	})
 }
@@ -738,7 +738,7 @@ func (t *nativeTarget) adoptDownload() {
 		err = os.Rename(d.ReleaseDir(version), n.ReleaseDir(version))
 	}
 	if err != nil {
-		t.app.UI.Detail("moving the download of Fluxer %s: %v", version, err)
+		t.app.UI.Detail("moving the download of ReOverChat %s: %v", version, err)
 	}
 }
 
@@ -747,7 +747,7 @@ func postgresFits(ref string, here int, move string) error {
 	if err != nil || here == 0 || from <= here {
 		return nil
 	}
-	return ui.Refused(fmt.Sprintf("Your database is PostgreSQL %d, and Fluxer on this machine would run PostgreSQL %d, which can't restore it.", from, here),
+	return ui.Refused(fmt.Sprintf("Your database is PostgreSQL %d, and ReOverChat on this machine would run PostgreSQL %d, which can't restore it.", from, here),
 		fmt.Sprintf("Install %s from apt.postgresql.org first, or move to one container with %s.", native.PackageName(from), move))
 }
 
@@ -844,9 +844,9 @@ func (t *containerTarget) readOnlyUnitsNote(ctx context.Context) {
 	if euid() != 0 || !host.SystemUnitsReadOnly() {
 		return
 	}
-	boot := t.engine.Name() + " starts Fluxer's container again after this machine restarts."
+	boot := t.engine.Name() + " starts ReOverChat's container again after this machine restarts."
 	if t.engine == engine.Podman && !host.PodmanRestartOn(ctx, false) {
-		boot = "Podman starts Fluxer's container again after a restart only when podman-restart.service is on."
+		boot = "Podman starts ReOverChat's container again after a restart only when podman-restart.service is on."
 		if host.NixOS() {
 			boot += ` To turn it on, add systemd.services.podman-restart.wantedBy = [ "multi-user.target" ]; to /etc/nixos/configuration.nix.`
 		}
@@ -878,15 +878,15 @@ func (t *containerTarget) Prepare(ctx context.Context) error {
 	version := stack.EmbeddedRelease()
 	_, had, err := e.LocalImage(ctx, rt.ImageRef(nil, version))
 	had = had || err != nil
-	err = t.app.UI.Step(ctx, "Downloading Fluxer "+version, func(ctx context.Context, s *ui.Step) error {
+	err = t.app.UI.Step(ctx, "Downloading ReOverChat "+version, func(ctx context.Context, s *ui.Step) error {
 		if err := rt.FetchImage(ctx, e, nil, version, t.app.progress(s, "Downloading")); err != nil {
 			return err
 		}
-		s.Done("Downloaded Fluxer %s.", version)
+		s.Done("Downloaded ReOverChat %s.", version)
 		return nil
 	})
 	if err != nil {
-		return rt.ContainerError(err, "Couldn't download Fluxer "+version+". rexctl didn't change anything.")
+		return rt.ContainerError(err, "Couldn't download ReOverChat "+version+". rexctl didn't change anything.")
 	}
 	if !t.checksDatabase() {
 		return nil
@@ -894,7 +894,7 @@ func (t *containerTarget) Prepare(ctx context.Context) error {
 	err = t.checkDatabase(ctx, e)
 	if err != nil && !had {
 		if rerr := e.RemoveImages(context.WithoutCancel(ctx), []string{rt.ImageRef(nil, version)}); rerr != nil {
-			t.app.UI.Detail("removing the download of Fluxer %s: %v", version, rerr)
+			t.app.UI.Detail("removing the download of ReOverChat %s: %v", version, rerr)
 		}
 	}
 	return err
@@ -908,7 +908,7 @@ func (t *containerTarget) checkDatabase(ctx context.Context, e *engine.Engine) e
 
 func (t *containerTarget) reportDatabaseCheck(s *ui.Step, err error) error {
 	if errors.Is(err, rt.ErrNoImage) {
-		s.Warned("Skipped the database check, because Fluxer %s isn't on this machine yet and a dry run downloads nothing.", stack.EmbeddedRelease())
+		s.Warned("Skipped the database check, because ReOverChat %s isn't on this machine yet and a dry run downloads nothing.", stack.EmbeddedRelease())
 		return nil
 	}
 	if refused := t.databaseReach(err, "A new container", "an address containers on this machine can connect to, such as "+hostFromContainer(t.engine), string(t.engine)); refused != nil {

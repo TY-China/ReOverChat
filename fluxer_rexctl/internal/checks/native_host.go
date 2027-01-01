@@ -42,11 +42,11 @@ func runFluxerConfig(ctx context.Context, e *Env) Result {
 	case err != nil:
 		return skip("")
 	case p == nil:
-		return pass("fluxerd accepts Fluxer's settings.")
+		return pass("fluxerd accepts ReOverChat's settings.")
 	}
-	msg := "Fluxer won't start, because " + p.Why() + "."
+	msg := "ReOverChat won't start, because " + p.Why() + "."
 	if p.Starts {
-		msg = "Fluxer can't use your object store, because " + p.Why() + "."
+		msg = "ReOverChat can't use your object store, because " + p.Why() + "."
 	}
 	r := fail(msg, p.Advice())
 	r.Details = p.Output
@@ -64,10 +64,10 @@ func runFluxerNamespaces(ctx context.Context, e *Env) Result {
 		return skip("")
 	}
 	if _, ok := e.noNamespacesPath(); !ok {
-		return pass("Fluxer's service runs in its own mount namespace.")
+		return pass("ReOverChat's service runs in its own mount namespace.")
 	}
 	r := fixable(warn(
-		fmt.Sprintf("Fluxer's service runs with %s turned off, because this machine couldn't give it its own mount namespace.", strings.Join(host.NoNamespacesOff, " and ")),
+		fmt.Sprintf("ReOverChat's service runs with %s turned off, because this machine couldn't give it its own mount namespace.", strings.Join(host.NoNamespacesOff, " and ")),
 		"If this is an LXC container, turn on nesting, then run rexctl doctor --fix to turn them back on.",
 	))
 	r.Manual = "If this is an LXC container, turn on nesting, then run rexctl doctor --fix again."
@@ -79,14 +79,14 @@ func fixFluxerNamespaces(ctx context.Context, e *Env) error {
 		return errNoProject
 	}
 	if err := e.run(ctx, host.Step{
-		Do:      "Checks whether this machine can give Fluxer's service its own mount namespace again, and restarts Fluxer with it if so.",
+		Do:      "Checks whether this machine can give ReOverChat's service its own mount namespace again, and restarts ReOverChat with it if so.",
 		Command: "rexctl restart",
 		Run:     func(ctx context.Context) error { return e.Restart(ctx, nil) },
 	}); err != nil || e.dryRun {
 		return err
 	}
 	if _, ok := e.noNamespacesPath(); ok {
-		return errors.New("checks: this machine still can't give Fluxer's service its own mount namespace")
+		return errors.New("checks: this machine still can't give ReOverChat's service its own mount namespace")
 	}
 	return nil
 }
@@ -118,7 +118,7 @@ func runFluxerPorts(ctx context.Context, e *Env) Result {
 		}
 	}
 	if len(busy) == 0 {
-		return pass("The ports Fluxer uses on this machine are free.")
+		return pass("The ports ReOverChat uses on this machine are free.")
 	}
 	var ports, details []string
 	for _, b := range busy {
@@ -127,9 +127,9 @@ func runFluxerPorts(ctx context.Context, e *Env) Result {
 			details = append(details, fmt.Sprintf("Port %d is used by %s.", b.port, b.owner))
 		}
 	}
-	msg := fmt.Sprintf("Another program uses port %s on this machine, which Fluxer needs, so Fluxer can't start.", ports[0])
+	msg := fmt.Sprintf("Another program uses port %s on this machine, which ReOverChat needs, so ReOverChat can't start.", ports[0])
 	if len(ports) > 1 {
-		msg = fmt.Sprintf("Other programs use ports %s on this machine, which Fluxer needs, so Fluxer can't start.", ui.JoinAnd(ports))
+		msg = fmt.Sprintf("Other programs use ports %s on this machine, which ReOverChat needs, so ReOverChat can't start.", ui.JoinAnd(ports))
 	}
 	r := fail(msg, "Stop the program that uses them, then run rexctl start.")
 	r.Details = details
@@ -169,11 +169,11 @@ func runFluxerStopped(ctx context.Context, e *Env) Result {
 	case err != nil && !errors.Is(err, fs.ErrNotExist):
 		return skip("")
 	case present == st.Stopped:
-		return pass("Fluxer's service knows whether you stopped Fluxer.")
+		return pass("ReOverChat's service knows whether you stopped ReOverChat.")
 	case present:
-		return fixable(warn("Fluxer won't start with this machine, because a stopped marker is left over from rexctl stop.", "Run rexctl doctor --fix to remove it."))
+		return fixable(warn("ReOverChat won't start with this machine, because a stopped marker is left over from rexctl stop.", "Run rexctl doctor --fix to remove it."))
 	}
-	return fixable(warn("You stopped Fluxer, but its service would start it again after this machine restarts.", "Run rexctl doctor --fix to keep it stopped, or rexctl start to start it."))
+	return fixable(warn("You stopped ReOverChat, but its service would start it again after this machine restarts.", "Run rexctl doctor --fix to keep it stopped, or rexctl start to start it."))
 }
 
 func fixFluxerStopped(ctx context.Context, e *Env) error {
@@ -184,7 +184,7 @@ func fixFluxerStopped(ctx context.Context, e *Env) error {
 	}
 	if st.Stopped {
 		return e.run(ctx, host.Step{
-			Do:      "Writes " + marker + " so Fluxer stays stopped after this machine restarts.",
+			Do:      "Writes " + marker + " so ReOverChat stays stopped after this machine restarts.",
 			Command: "touch " + marker,
 			Undo:    "rexctl start",
 			Run: func(context.Context) error {
@@ -193,7 +193,7 @@ func fixFluxerStopped(ctx context.Context, e *Env) error {
 		})
 	}
 	return e.run(ctx, host.Step{
-		Do:      "Deletes " + marker + " so Fluxer starts with this machine again.",
+		Do:      "Deletes " + marker + " so ReOverChat starts with this machine again.",
 		Command: "rm " + marker,
 		Undo:    "rexctl stop",
 		Run: func(context.Context) error {

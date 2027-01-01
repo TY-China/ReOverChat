@@ -65,7 +65,7 @@ export interface FluxerVoiceRemoteVideo {
 
 export class FluxerVoiceRemoteAudioSupersededError extends Error {
 	constructor(readonly source: AudioSource) {
-		super(`Fluxer voice remote ${source} playout was superseded before it attached`);
+		super(`ReOverChat voice remote ${source} playout was superseded before it attached`);
 		this.name = 'FluxerVoiceRemoteAudioSupersededError';
 	}
 }
@@ -101,14 +101,14 @@ function remoteAudioId(key: ParticipantKey, source: AudioSource): string {
 
 export class FluxerVoiceRemotePlayoutFailedError extends Error {
 	constructor() {
-		super('Fluxer voice playout failed too often on this audio context');
+		super('ReOverChat voice playout failed too often on this audio context');
 		this.name = 'FluxerVoiceRemotePlayoutFailedError';
 	}
 }
 
 class FluxerVoicePlayoutSupersededError extends Error {
 	constructor() {
-		super('Fluxer voice playout was replaced before it attached');
+		super('ReOverChat voice playout was replaced before it attached');
 		this.name = 'FluxerVoicePlayoutSupersededError';
 	}
 }

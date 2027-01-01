@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Fakturu {documentNumber} najdete v příloze tohoto e-mailu jako PDF.} other {Účtenku {documentNumber} najdete v příloze tohoto e-mailu jako PDF.}}",
 		"footer_reason": "Tento e-mail jste obdrželi, protože jste ve službě {product_name} zaplatili za {premiumName}.",
-		"form_body": "Adresát: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nOznamuji, že tímto odstupuji od smlouvy o nákupu {premiumName} ze dne {paidAt, date, long}.\nČíslo faktury: {invoiceNumber}\nJméno a příjmení:\nAdresa:\nDatum:\nPodpis (pouze v listinné podobě):",
+		"form_body": "Adresát: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nOznamuji, že tímto odstupuji od smlouvy o nákupu {premiumName} ze dne {paidAt, date, long}.\nČíslo faktury: {invoiceNumber}\nJméno a příjmení:\nAdresa:\nDatum:\nPodpis (pouze v listinné podobě):",
 		"form_title": "Formulář pro odstoupení od smlouvy",
 		"gift_note": "Odkaz na dárek najdete v nastavení v části „Dárky“. Zkopírujte ho a pošlete člověku, kterému chcete {premiumName} darovat. Uplatnit ho může kdokoli, kdo odkaz má.",
 		"heading": "{gift, select, yes {Potvrzení o platbě za dárek {premiumName}} other {Potvrzení o platbě za {premiumName}}}",

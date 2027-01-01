@@ -217,7 +217,7 @@ func (h *HandRunFolder) Plan(ctx context.Context, e *engine.Engine, release, set
 	}
 	vals, err := importHandRun(h.Env, set, custom, h.Overlays)
 	if errors.Is(err, errListenConflict) {
-		return nil, handRunRefusal("FLUXER_HTTP_PORT and FLUXER_HTTPS_PORT in .env use different addresses, and rexctl runs Fluxer on one address for both.", "Give FLUXER_HTTP_PORT and FLUXER_HTTPS_PORT in .env the same address, then run this again.")
+		return nil, handRunRefusal("FLUXER_HTTP_PORT and FLUXER_HTTPS_PORT in .env use different addresses, and rexctl runs ReOverChat on one address for both.", "Give FLUXER_HTTP_PORT and FLUXER_HTTPS_PORT in .env the same address, then run this again.")
 	}
 	if err != nil {
 		return nil, err
@@ -225,7 +225,7 @@ func (h *HandRunFolder) Plan(ctx context.Context, e *engine.Engine, release, set
 	if got := stack.OverlaysFor(vals.settings); h.Composed {
 		h.Overlays = sortedOverlays(got)
 	} else if !slices.Equal(sortedOverlays(got), sortedOverlays(h.Overlays)) {
-		return nil, handRunRefusal(fmt.Sprintf("rexctl can't tell how Fluxer runs, because the compose files in %s don't match the settings in .env.", h.Dir), "Check COMPOSE_FILE and the settings for the files it lists, then run this again.")
+		return nil, handRunRefusal(fmt.Sprintf("rexctl can't tell how ReOverChat runs, because the compose files in %s don't match the settings in .env.", h.Dir), "Check COMPOSE_FILE and the settings for the files it lists, then run this again.")
 	}
 	have := true
 	if e != nil {
@@ -317,9 +317,9 @@ func (h *HandRunFolder) match(set *stack.Set, release string, refs map[string]st
 		if name == stack.Caddyfile {
 			fix = "Move your changes into a .caddy file in " + CaddyDropInDir + ", put back the file from the release, then run this again."
 		}
-		msg := fmt.Sprintf("%s differs from the file Fluxer %s shipped.", name, release)
+		msg := fmt.Sprintf("%s differs from the file ReOverChat %s shipped.", name, release)
 		if file != name {
-			msg = fmt.Sprintf("%s differs from %s in Fluxer %s.", file, name, release)
+			msg = fmt.Sprintf("%s differs from %s in ReOverChat %s.", file, name, release)
 		}
 		return &ui.ExitError{Code: ui.ExitRefused, Msg: msg, Fix: fix, Tail: handRunDiff(release, name, file, h.Dir, raw, data), Err: ErrHandRunEdited}
 	}

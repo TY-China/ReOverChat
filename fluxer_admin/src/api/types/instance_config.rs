@@ -564,7 +564,7 @@ impl Default for AppBrandingConfigResponse {
 }
 
 fn default_product_name() -> String {
-    "Fluxer".to_owned()
+    "ReOverChat".to_owned()
 }
 
 fn default_premium_product_name() -> String {

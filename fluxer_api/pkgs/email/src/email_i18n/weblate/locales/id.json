@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Faktur {documentNumber} terlampir di email ini sebagai PDF.} other {Tanda terima {documentNumber} terlampir di email ini sebagai PDF.}}",
 		"footer_reason": "Kamu menerima email ini karena kamu membayar {premiumName} di {product_name}.",
-		"form_body": "Kepada Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nSaya menarik diri dari kontrak saya untuk {premiumName} yang dibeli pada {paidAt, date, long}.\nNomor faktur: {invoiceNumber}\nNama:\nAlamat:\nTanggal:\nTanda tangan (hanya untuk versi kertas):",
+		"form_body": "Kepada ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nSaya menarik diri dari kontrak saya untuk {premiumName} yang dibeli pada {paidAt, date, long}.\nNomor faktur: {invoiceNumber}\nNama:\nAlamat:\nTanggal:\nTanda tangan (hanya untuk versi kertas):",
 		"form_title": "Formulir penarikan diri",
 		"gift_note": "Tautan hadiahmu ada di pengaturan, di bagian \"Hadiah\". Salin dari sana lalu kirimkan ke orang yang ingin kamu beri {premiumName}. Siapa pun yang punya tautannya bisa menukarkannya.",
 		"heading": "{gift, select, yes {Tanda terima hadiah {premiumName}-mu} other {Tanda terima {premiumName}}}",

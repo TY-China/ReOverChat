@@ -160,9 +160,9 @@ fn email_bounce_card(
                     (detail_row("Status", html! {
                         @if user.email_bounced {
                             span class="text-orange-600" { "Bounced" }
-                            ". Fluxer sends no email to this address until the bounce is cleared."
+                            ". ReOverChat sends no email to this address until the bounce is cleared."
                         } @else {
-                            "Cleared. Fluxer sends email to this address again."
+                            "Cleared. ReOverChat sends email to this address again."
                         }
                     }))
                     (detail_row("Bounced", html! {
@@ -206,7 +206,7 @@ fn email_bounce_card(
                         (csrf_input(csrf_token))
                         div class="space-y-3" {
                             p class="text-sm text-neutral-600" {
-                                "Clear bounce removes the bounce so Fluxer sends email to this address again. \
+                                "Clear bounce removes the bounce so ReOverChat sends email to this address again. \
                                  The address stays unverified, so the user can ask for a new verification email."
                             }
                             (internal_note_field("clear-bounce", "Staff only. Saved in the audit log."))

@@ -37,7 +37,7 @@ func (c *ListenConflict) Error() string {
 		parts = append(parts, k+" uses "+c.Addresses[k])
 	}
 	last := len(parts) - 1
-	return strings.Join(parts[:last], ", ") + " and " + parts[last] + ", but Fluxer listens on one address for HTTP and HTTPS."
+	return strings.Join(parts[:last], ", ") + " and " + parts[last] + ", but ReOverChat listens on one address for HTTP and HTTPS."
 }
 
 func (c *ListenConflict) Fix() string {

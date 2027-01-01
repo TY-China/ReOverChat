@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Račun {documentNumber} je temu e-poštnemu sporočilu priložen kot PDF.} other {Potrdilo o plačilu {documentNumber} je temu e-poštnemu sporočilu priloženo kot PDF.}}",
 		"footer_reason": "To sporočilo prejemaš zaradi plačila za {premiumName} v {product_name}.",
-		"form_body": "Za Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nOdstopam od pogodbe za {premiumName}, sklenjene {paidAt, date, long}.\nŠtevilka računa: {invoiceNumber}\nIme:\nNaslov:\nDatum:\nPodpis (samo na papirju):",
+		"form_body": "Za ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nOdstopam od pogodbe za {premiumName}, sklenjene {paidAt, date, long}.\nŠtevilka računa: {invoiceNumber}\nIme:\nNaslov:\nDatum:\nPodpis (samo na papirju):",
 		"form_title": "Obrazec za odstop od pogodbe",
 		"gift_note": "Povezava do darila je v nastavitvah v razdelku „Darila“. Tam jo kopiraj in jo pošlji osebi, ki ji želiš podariti {premiumName}. Unovči jo lahko vsak, ki ima povezavo.",
 		"heading": "{gift, select, yes {Potrdilo o nakupu darila {premiumName}} other {Potrdilo o plačilu za {premiumName}}}",

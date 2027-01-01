@@ -128,7 +128,7 @@ export const VoiceJoinPreviewResponse = z.object({
 		new: z.boolean().describe('Whether the region is created when the server joins'),
 		source: z
 			.enum(['token', 'requested', 'nearest', 'default'])
-			.describe('Why Fluxer picked the region, from the token, region_id, the nearest region or the default region'),
+			.describe('Why ReOverChat picked the region, from the token, region_id, the nearest region or the default region'),
 	}),
 	latitude: z.number().nullable().describe('Server latitude from GeoIP, rounded to 0.1 degrees'),
 	longitude: z.number().nullable().describe('Server longitude from GeoIP, rounded to 0.1 degrees'),
@@ -138,7 +138,7 @@ export const VoiceJoinPreviewResponse = z.object({
 	webhook_url: z.string().describe('URL the server sends LiveKit webhooks to'),
 	events_url: EventsUrlType,
 	api_code_version: z.number().int().describe('Version of the API server code'),
-	release: z.string().describe('Fluxer release of the API, or an empty string for a development build'),
+	release: z.string().describe('ReOverChat release of the API, or an empty string for a development build'),
 	expires_at: z.string().describe('ISO 8601 timestamp when the token stops working'),
 	turn_servers: TurnServersType,
 	direct_turn: VoiceDirectTurn.optional(),

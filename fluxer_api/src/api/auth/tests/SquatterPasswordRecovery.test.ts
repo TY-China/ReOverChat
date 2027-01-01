@@ -79,7 +79,7 @@ describe('An address someone else registered with a password', () => {
 			device,
 			{
 				challenge,
-				rp: {id: 'localhost', name: 'Fluxer'},
+				rp: {id: 'localhost', name: 'ReOverChat'},
 				user: {id: Buffer.from(squatter.userId).toString('base64url'), name: 'squatter', displayName: 'squatter'},
 			} as Parameters<typeof createRegistrationResponse>[1],
 			'Squatter key',

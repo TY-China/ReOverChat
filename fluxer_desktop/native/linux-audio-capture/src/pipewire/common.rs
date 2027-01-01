@@ -19,9 +19,9 @@ use crate::routing::PropMap;
 pub(crate) const READY_TIMEOUT_MS: u64 = 2_000;
 
 pub(crate) const SINK_NODE_NAME: &str = "fluxer-screen-share";
-pub(crate) const SINK_NODE_DESCRIPTION: &str = "Fluxer Screen Share Audio";
+pub(crate) const SINK_NODE_DESCRIPTION: &str = "ReOverChat Screen Share Audio";
 pub(crate) const DIRECT_SINK_PREFIX: &str = "fluxer-direct-capture";
-pub(crate) const DIRECT_SINK_DESCRIPTION: &str = "Fluxer Direct Capture Audio";
+pub(crate) const DIRECT_SINK_DESCRIPTION: &str = "ReOverChat Direct Capture Audio";
 pub(crate) const MEDIA_CLASS_CAPTURE_STREAM: &str = "Stream/Input/Audio";
 pub(crate) const PIN_TARGET_METADATA_KEY: &str = "target.object";
 pub(crate) const PIN_TARGET_METADATA_TYPE: &str = "Spa:String";

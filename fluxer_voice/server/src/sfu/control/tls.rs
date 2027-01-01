@@ -610,7 +610,7 @@ fn optional_qlog_stream(config: &WorkerQlogConfig) -> io::Result<Option<quinn::Q
     let mut qlog_config = quinn::QlogConfig::default();
     qlog_config
         .writer(Box::new(writer))
-        .title(Some("Fluxer voice SFU QUIC".into()))
+        .title(Some("ReOverChat voice SFU QUIC".into()))
         .description(Some(format!("bounded capture: {} bytes", config.max_bytes)));
     let stream = qlog_config
         .into_stream()

@@ -103,7 +103,7 @@ const MESSAGE_100_USES_DESCRIPTOR = msg({
 const INVITE_FRIENDS_DESCRIPTOR = msg({
 	message: 'Invite friends',
 	comment:
-		'Fallback header on the invite modal when no community context is available. Refers to inviting friends to Fluxer.',
+		'Fallback header on the invite modal when no community context is available. Refers to inviting friends to ReOverChat.',
 });
 const INVITE_FRIENDS_TO_DESCRIPTOR = msg({
 	message: 'Invite friends to {guildName}',

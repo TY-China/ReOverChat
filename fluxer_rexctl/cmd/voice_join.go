@@ -48,14 +48,14 @@ func newVoiceJoinCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "join <domain> [token]",
 		Short: "Install a voice server on this machine and connect it to an instance",
-		Long: "Install a standalone voice server on this machine and register it with the Fluxer instance at <domain>. " +
+		Long: "Install a standalone voice server on this machine and register it with the ReOverChat instance at <domain>. " +
 			"The token sets which voice software the server runs. " +
-			"Get the token with rexctl voice token on the Fluxer machine, or with Add a voice server in the admin panel. " +
+			"Get the token with rexctl voice token on the ReOverChat machine, or with Add a voice server in the admin panel. " +
 			"The token works once. rexctl also reads it from " + voiceTokenEnv + " or, with --token-stdin, from standard input. " +
 			"The server offers IPv4 and IPv6 when the machine has both. On a machine with only IPv6, pass --hostname with an AAAA record that points here.",
 		Args: func(c *cobra.Command, args []string) error {
 			if len(args) == 0 {
-				return ui.Usage("Pass the domain of your Fluxer instance.")
+				return ui.Usage("Pass the domain of your ReOverChat instance.")
 			}
 			if len(args) > 2 {
 				return ui.Usage(c.CommandPath() + " takes a domain and a token.")
@@ -147,7 +147,7 @@ func joinToken(c *cobra.Command, app *App, args []string, f *voiceFlags) (string
 	}
 	token = strings.TrimSpace(token)
 	if token == "" && app.UI.Interactive() {
-		field := ui.Field{Title: "Join token", Description: "From rexctl voice token on the Fluxer machine. It starts with fvj_.", Value: &token, Secret: true, Validate: func(v string) error {
+		field := ui.Field{Title: "Join token", Description: "From rexctl voice token on the ReOverChat machine. It starts with fvj_.", Value: &token, Secret: true, Validate: func(v string) error {
 			if !voice.ValidToken(strings.TrimSpace(v)) {
 				return errors.New("that isn't a voice join token. They start with fvj_")
 			}
@@ -190,7 +190,7 @@ func openVoiceMachine(dir string) (*instance.Instance, bool, error) {
 	inst, err := instance.Find(dir)
 	if err == nil {
 		if !inst.State.IsVoice() {
-			return nil, false, ui.Refused(fmt.Sprintf("%s holds a Fluxer instance.", dir), "Run rexctl voice add there, or pass --dir with another folder.")
+			return nil, false, ui.Refused(fmt.Sprintf("%s holds a ReOverChat instance.", dir), "Run rexctl voice add there, or pass --dir with another folder.")
 		}
 		return inst, false, nil
 	}
@@ -240,7 +240,7 @@ func runVoiceJoin(ctx context.Context, app *App, domain, token string, f *voiceF
 	client := &voice.Client{HTTP: hc}
 	disc, err := client.Discover(ctx, domain)
 	if err != nil {
-		return ui.Wrap(err, fmt.Sprintf("rexctl can't read the Fluxer instance at %s.", domain), "Check the domain, and that it has a valid certificate.")
+		return ui.Wrap(err, fmt.Sprintf("rexctl can't read the ReOverChat instance at %s.", domain), "Check the domain, and that it has a valid certificate.")
 	}
 	if !disc.VoiceEnabled {
 		return ui.Refused(fmt.Sprintf("Voice is turned off on %s.", domain), "Turn on voice there first.")
@@ -330,7 +330,7 @@ func joinBesideInstances(f *voiceFlags) error {
 	}
 	for _, dir := range instance.ReadRecord(instance.OwnScope()).Instances {
 		if other, err := instance.Find(dir); err == nil && !other.State.IsVoice() {
-			return ui.Refused(fmt.Sprintf("The Fluxer instance in %s holds ports 80 and 443 on this machine.", dir), "Run rexctl voice add there to give it another voice server, or pass --no-edge and --endpoint to put this one behind your own proxy.")
+			return ui.Refused(fmt.Sprintf("The ReOverChat instance in %s holds ports 80 and 443 on this machine.", dir), "Run rexctl voice add there to give it another voice server, or pass --no-edge and --endpoint to put this one behind your own proxy.")
 		}
 	}
 	return nil
@@ -538,7 +538,7 @@ func finishJoin(ctx context.Context, app *App, client *voice.Client, e *engine.E
 	waitForVoiceOrigin(ctx, app, client, plan.domain, saved.Endpoint)
 	testLocalVoiceServer(ctx, app, voice.HTTPBase(saved.Endpoint), "", saved, false)
 	waitInstanceSees(ctx, app, inst, time.Minute)
-	app.UI.Info("Run rexctl voice test %s on the Fluxer machine to test from outside this network.", saved.ID)
+	app.UI.Info("Run rexctl voice test %s on the ReOverChat machine to test from outside this network.", saved.ID)
 	if saved.NodeIP == "" {
 		app.UI.Info("%s", ipv6OnlyText(saved.ID, len(plan.preview.TurnServers) > 0))
 	}
@@ -550,7 +550,7 @@ func finishJoin(ctx context.Context, app *App, client *voice.Client, e *engine.E
 		app.UI.OK("%s accepts webhooks from %s.", plan.domain, saved.ID)
 	}
 	app.UI.Info("Run rexctl voice status%s to check it later, and rexctl voice remove %s%s to take it away.", dirFlag, saved.ID, dirFlag)
-	app.UI.Info("This machine doesn't upgrade with the Fluxer machine. Run rexctl upgrade%s here after you upgrade Fluxer, or rexctl auto-upgrade on%s to upgrade it every day.", dirFlag, dirFlag)
+	app.UI.Info("This machine doesn't upgrade with the ReOverChat machine. Run rexctl upgrade%s here after you upgrade ReOverChat, or rexctl auto-upgrade on%s to upgrade it every day.", dirFlag, dirFlag)
 	return nil
 }
 
@@ -664,7 +664,7 @@ func joinWithRetries(ctx context.Context, app *App, client *voice.Client, e *eng
 			return joined, nil
 		}
 		if code == voice.CodeEndpointUnreachable && saved.NodeIP == "" {
-			return nil, ui.Failed(fmt.Sprintf("%s couldn't connect to the server's endpoint (%s).", plan.domain, err), "The Fluxer machine may have no IPv6. On it, run rexctl config set network.ipv6 true, then run the same command here again.")
+			return nil, ui.Failed(fmt.Sprintf("%s couldn't connect to the server's endpoint (%s).", plan.domain, err), "The ReOverChat machine may have no IPv6. On it, run rexctl config set network.ipv6 true, then run the same command here again.")
 		}
 		if plan.preview.ServerIDPinned {
 			return nil, pinnedJoinError(err, plan.domain, saved.ID)
@@ -725,14 +725,14 @@ func renameJoinedServer(ctx context.Context, app *App, e *engine.Engine, inst *i
 
 func ipv6OnlyText(id string, turn bool) string {
 	if turn {
-		return fmt.Sprintf("This server offers only IPv6. Callers with IPv6 connect to calls on it directly. Callers with only IPv4 can join through your TURN server when it hands out IPv6 relay addresses and an A record for the hostname points at a machine that forwards ports 80 and 443 here. Run rexctl voice test %s on the Fluxer machine to check.", id)
+		return fmt.Sprintf("This server offers only IPv6. Callers with IPv6 connect to calls on it directly. Callers with only IPv4 can join through your TURN server when it hands out IPv6 relay addresses and an A record for the hostname points at a machine that forwards ports 80 and 443 here. Run rexctl voice test %s on the ReOverChat machine to check.", id)
 	}
 	return "This server offers only IPv6. Callers with IPv6 connect to calls on it. Callers with only IPv4 can't, and your instance gives clients no TURN server."
 }
 
 func pinnedJoinError(err error, domain, id string) error {
 	if code := voice.CodeOf(err); code == voice.CodeIDInUse || code == voice.CodeKeyInUse {
-		return ui.Refused(fmt.Sprintf("%s already has a server called %s.", domain, id), fmt.Sprintf("On the Fluxer machine, run rexctl voice remove %s --forget, or rexctl voice token --id with another server ID for a new token.", id))
+		return ui.Refused(fmt.Sprintf("%s already has a server called %s.", domain, id), fmt.Sprintf("On the ReOverChat machine, run rexctl voice remove %s --forget, or rexctl voice token --id with another server ID for a new token.", id))
 	}
 	return joinError(err, domain, id)
 }
@@ -748,7 +748,7 @@ func joinError(err error, domain, id string) error {
 	}
 	switch api.Code {
 	case voice.CodeTokenInvalid:
-		return ui.Refused("The join token doesn't work. It may be used, expired or revoked.", "Run rexctl voice token on the Fluxer machine for a new one.")
+		return ui.Refused("The join token doesn't work. It may be used, expired or revoked.", "Run rexctl voice token on the ReOverChat machine for a new one.")
 	case voice.CodeTokenBusy:
 		return ui.Refused("Another machine is joining with this token right now.", "Wait two minutes, then try again.")
 	case voice.CodeEndpointUnreachable:
@@ -759,7 +759,7 @@ func joinError(err error, domain, id string) error {
 		}
 		return ui.Refused(fmt.Sprintf("%s doesn't accept the server's endpoint%s.", domain, detail), "Use a hostname that resolves to a public address, or the machine's public IPv4 address.")
 	case voice.CodeKeyMismatch:
-		return ui.Failed(fmt.Sprintf("From %s, the server's endpoint goes to another voice server, not the one on this machine.", domain), fmt.Sprintf("Check where your proxy sends the endpoint, and what its hostname resolves to on the Fluxer machine. Then run the same command again, or rexctl voice remove %s to undo.", id))
+		return ui.Failed(fmt.Sprintf("From %s, the server's endpoint goes to another voice server, not the one on this machine.", domain), fmt.Sprintf("Check where your proxy sends the endpoint, and what its hostname resolves to on the ReOverChat machine. Then run the same command again, or rexctl voice remove %s to undo.", id))
 	case voice.CodeIDInUse, voice.CodeKeyInUse:
 		return ui.Refused(fmt.Sprintf("%s already has a server with this ID or key.", domain), "Pass --id with another ID.")
 	case voice.CodeUnknownRegion:

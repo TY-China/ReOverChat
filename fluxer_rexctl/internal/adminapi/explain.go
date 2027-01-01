@@ -33,17 +33,17 @@ func Explain(err error) error {
 	var banBlocks *BanBlocksDeletionError
 	switch {
 	case errors.Is(err, errSchemaMismatch):
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: "This rexctl and the Fluxer running here don't match.", Fix: "Run rexctl upgrade.", Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: "This rexctl and the ReOverChat running here don't match.", Fix: "Run rexctl upgrade.", Err: err}
 	case errors.Is(err, errNoFullReindex):
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: "The Fluxer release running here can't rebuild search in one go.", Fix: `Run rexctl upgrade, or use the "Reindex" buttons on the admin panel's search index page and "Refresh Channel Messages" on each community's page there.`, Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: "The ReOverChat release running here can't rebuild search in one go.", Fix: `Run rexctl upgrade, or use the "Reindex" buttons on the admin panel's search index page and "Refresh Channel Messages" on each community's page there.`, Err: err}
 	case errors.Is(err, errSearchOff):
 		return &ui.ExitError{Code: ui.ExitFailed, Msg: "Search is turned off on this instance.", Fix: "Run rexctl doctor to see what's wrong.", Err: err}
 	case PermissionDenied(err):
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: "Only root can connect to Fluxer on this machine.", Fix: "Run the command again with sudo.", Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: "Only root can connect to ReOverChat on this machine.", Fix: "Run the command again with sudo.", Err: err}
 	case errors.Is(err, ErrNoRelay):
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: "The Fluxer release running here can't take commands from rexctl.", Fix: "Run rexctl upgrade.", Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: "The ReOverChat release running here can't take commands from rexctl.", Fix: "Run rexctl upgrade.", Err: err}
 	case errors.As(err, &relay):
-		return &ui.ExitError{Code: ui.ExitFailed, Msg: "Couldn't connect to Fluxer on this machine.", Fix: "Run rexctl status to check that it's running.", Err: err}
+		return &ui.ExitError{Code: ui.ExitFailed, Msg: "Couldn't connect to ReOverChat on this machine.", Fix: "Run rexctl status to check that it's running.", Err: err}
 	case errors.As(err, &notFound):
 		return ui.Failed(fmt.Sprintf("There's no account called %s.", notFound.Ref), "Run rexctl users list --search to find it.")
 	case errors.As(err, &ambiguous):
@@ -69,7 +69,7 @@ func Explain(err error) error {
 	case errors.As(err, &api):
 		return explainAPI(api)
 	}
-	return ui.Wrap(err, "Something went wrong talking to Fluxer.", "Run rexctl logs api to see why.")
+	return ui.Wrap(err, "Something went wrong talking to ReOverChat.", "Run rexctl logs api to see why.")
 }
 
 func PermissionDenied(err error) bool {
@@ -90,24 +90,24 @@ func sentence(s string) string {
 func explainAPI(e *APIError) error {
 	switch {
 	case e.Status == http.StatusNotFound && e.Code == "":
-		return &ui.ExitError{Code: ui.ExitFailed, Msg: "The Fluxer running here can't do this yet.", Fix: "Run rexctl upgrade.", Err: e}
+		return &ui.ExitError{Code: ui.ExitFailed, Msg: "The ReOverChat running here can't do this yet.", Fix: "Run rexctl upgrade.", Err: e}
 	case e.Status == http.StatusUnauthorized || e.Status == http.StatusForbidden:
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: "Fluxer turned down the request.", Fix: "Run rexctl upgrade, then try again.", Err: e}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: "ReOverChat turned down the request.", Fix: "Run rexctl upgrade, then try again.", Err: e}
 	case e.Status == http.StatusTooManyRequests:
-		return &ui.ExitError{Code: ui.ExitFailed, Msg: "Fluxer is limiting how fast it takes these requests.", Fix: "Wait a minute, then try again.", Err: e}
+		return &ui.ExitError{Code: ui.ExitFailed, Msg: "ReOverChat is limiting how fast it takes these requests.", Fix: "Wait a minute, then try again.", Err: e}
 	case e.Status >= 500:
-		return &ui.ExitError{Code: ui.ExitFailed, Msg: "Fluxer ran into an error.", Fix: "Run rexctl logs api to see why.", Err: e}
+		return &ui.ExitError{Code: ui.ExitFailed, Msg: "ReOverChat ran into an error.", Fix: "Run rexctl logs api to see why.", Err: e}
 	}
 	msg := sentence(e.Error())
 	if msg == "" {
-		msg = "Fluxer didn't accept that."
+		msg = "ReOverChat didn't accept that."
 	}
 	return &ui.ExitError{Code: ui.ExitFailed, Msg: msg, Fix: fieldFix(e.Fields), Err: e}
 }
 
 const ssoPrivateFix = "If the provider is on your own network, run rexctl config set sso.allow_private_addresses true, then try again."
 
-const ssoHostnameFix = "Check the hostname is spelled right and resolves from the Fluxer server."
+const ssoHostnameFix = "Check the hostname is spelled right and resolves from the ReOverChat server."
 
 const ssoDiscoveryFix = "Check sso.issuer with rexctl config get sso.issuer, or turn on Require SSO once the provider is back."
 

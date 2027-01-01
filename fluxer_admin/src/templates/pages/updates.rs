@@ -32,10 +32,10 @@ pub fn strip(base: &str, report: Option<&Report>) -> Markup {
     };
     let text = match report.newest() {
         Some(top) if !report.outdated => format!(
-            "Fluxer {} is out. This instance runs {}.",
+            "ReOverChat {} is out. This instance runs {}.",
             top.version, report.running
         ),
-        _ => "A newer Fluxer is out.".to_owned(),
+        _ => "A newer ReOverChat is out.".to_owned(),
     };
     html! {
         div class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-blue-800 text-sm" role="status" {
@@ -72,9 +72,9 @@ pub fn updates_content(report: Option<&Report>, now: OffsetDateTime) -> Markup {
             div class="space-y-6" {
                 (page_header("Updates", None))
                 (alert_info(html! {
-                    "Fluxer doesn't look for new releases by itself until you turn the check on with FLUXER_UPDATE_CHECK. "
+                    "ReOverChat doesn't look for new releases by itself until you turn the check on with FLUXER_UPDATE_CHECK. "
                     a href=(DOCS_URL) class=(LINK_CLASS) { "Upgrades and rollbacks" }
-                    " has the steps for every way of running Fluxer."
+                    " has the steps for every way of running ReOverChat."
                 }))
             }
         };
@@ -96,11 +96,11 @@ fn status(report: &Report) -> Markup {
         div class="space-y-2 text-neutral-700 text-sm" {
             @if report.outdated {
                 p {
-                    "This instance runs Fluxer " (report.running) ". A newer release is out, and it lists releases in a format this one doesn't read."
+                    "This instance runs ReOverChat " (report.running) ". A newer release is out, and it lists releases in a format this one doesn't read."
                 }
             } @else if let Some(top) = report.newest() {
                 p {
-                    "This instance runs Fluxer " (report.running) ". Fluxer " (top.version)
+                    "This instance runs ReOverChat " (report.running) ". ReOverChat " (top.version)
                     @if let Some(day) = updates::day(&top.date) { " came out on " (day) }
                     @else { " is out" }
                     "."
@@ -109,9 +109,9 @@ fn status(report: &Report) -> Markup {
                     p { "There are " (report.newer.len()) " releases since this one, and one upgrade takes you straight to the newest." }
                 }
             } @else if !report.latest.is_empty() {
-                p { "This instance runs Fluxer " (report.running) ", the newest release." }
+                p { "This instance runs ReOverChat " (report.running) ", the newest release." }
             } @else {
-                p { "This instance runs Fluxer " (report.running) "." }
+                p { "This instance runs ReOverChat " (report.running) "." }
             }
         }
     }
@@ -147,17 +147,17 @@ fn footer(report: &Report, now: OffsetDateTime) -> String {
             _ => "set FLUXER_UPDATE_CHECK to true",
         };
         let off = format!(
-            "Fluxer doesn't look for new releases by itself. To have it check once a day, {start}."
+            "ReOverChat doesn't look for new releases by itself. To have it check once a day, {start}."
         );
         return match updates::ago(&report.checked_at, now) {
-            Some(ago) => format!("Fluxer last checked {ago}. {off}"),
+            Some(ago) => format!("ReOverChat last checked {ago}. {off}"),
             None => off,
         };
     }
     if report.failures > 0 {
         let span = updates::span(&report.failed_at, now).unwrap_or_else(|| "a while".to_owned());
         return format!(
-            "Fluxer couldn't get the list of releases for the last {span} ({}). It tries again by itself.",
+            "ReOverChat couldn't get the list of releases for the last {span} ({}). It tries again by itself.",
             report.error
         );
     }
@@ -169,7 +169,7 @@ fn footer(report: &Report, now: OffsetDateTime) -> String {
         "Once a day it asks {host} for the list of releases, and the request holds nothing about this instance."
     );
     match updates::ago(&report.checked_at, now) {
-        Some(ago) => format!("Fluxer last checked {ago}. {privacy}"),
-        None => format!("Fluxer checks a few minutes after it starts. {privacy}"),
+        Some(ago) => format!("ReOverChat last checked {ago}. {privacy}"),
+        None => format!("ReOverChat checks a few minutes after it starts. {privacy}"),
     }
 }

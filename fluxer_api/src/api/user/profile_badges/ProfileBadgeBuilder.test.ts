@@ -15,7 +15,7 @@ import {describe, expect, test} from 'vitest';
 const HOSTED: ProfileBadgeEnvironment = {
 	selfHosted: false,
 	premiumTieringActive: true,
-	productName: 'Fluxer',
+	productName: 'ReOverChat',
 	premiumName: 'Plutonium',
 	premiumInfoUrl: null,
 	marketingUrl: 'https://fluxer.example',
@@ -94,7 +94,7 @@ describe('buildProfileBadges', () => {
 				premiumType: UserPremiumTypes.SUBSCRIPTION,
 				premiumSince: new Date('2026-10-31T23:30:00Z'),
 			});
-			expect(build({user})[0]!.label).toBe('Fluxer Plutonium subscriber since October 31, 2026');
+			expect(build({user})[0]!.label).toBe('ReOverChat Plutonium subscriber since October 31, 2026');
 		});
 
 		test('every profile badge key is present and keeps its variables in every locale', () => {

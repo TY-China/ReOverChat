@@ -47,7 +47,7 @@ import {useCallback, useEffect, useMemo, useState} from 'react';
 const AUTOMATIC_DESCRIPTOR = msg({
 	message: 'Automatic',
 	comment:
-		'Voice region option label in the voice settings menu meaning let Fluxer pick the best region automatically.',
+		'Voice region option label in the voice settings menu meaning let ReOverChat pick the best region automatically.',
 });
 const VOICE_REGION_DESCRIPTOR = msg({
 	message: 'Voice region',

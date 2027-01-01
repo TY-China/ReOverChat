@@ -26,7 +26,7 @@ export const PushRelayConfigUpdateRequest = z.object({
 		.boolean()
 		.optional()
 		.describe(
-			'Whether you accept the push relay privacy notice, which the Fluxer mobile apps need to get notifications from your instance',
+			'Whether you accept the push relay privacy notice, which the ReOverChat mobile apps need to get notifications from your instance',
 		),
 });
 

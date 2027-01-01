@@ -72,7 +72,7 @@ type TooOldError struct {
 }
 
 func (e *TooOldError) Error() string {
-	return fmt.Sprintf("Fluxer %s can't upgrade directly to %s.", e.From, e.To)
+	return fmt.Sprintf("ReOverChat %s can't upgrade directly to %s.", e.From, e.To)
 }
 
 func (e *TooOldError) Command() string { return "rexctl upgrade --to " + e.MinFrom }
@@ -85,7 +85,7 @@ type NoNativeBuildError struct {
 }
 
 func (e *NoNativeBuildError) Error() string {
-	return fmt.Sprintf("Fluxer %s has no native build for linux/%s yet.", e.Version, e.Arch)
+	return fmt.Sprintf("ReOverChat %s has no native build for linux/%s yet.", e.Version, e.Arch)
 }
 
 func (e *NoNativeBuildError) Is(target error) bool { return target == ErrNoNativeBuild }

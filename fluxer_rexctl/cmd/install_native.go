@@ -23,7 +23,7 @@ import (
 	"github.com/fluxerapp/fluxer/fluxer_rexctl/internal/ui"
 )
 
-const nativeInstallFix = "Run rexctl install --runtime docker to use one container, or try again after the next Fluxer release."
+const nativeInstallFix = "Run rexctl install --runtime docker to use one container, or try again after the next ReOverChat release."
 
 var nativeComposeFlags = []string{"install-docker", "setup-podman", "data-folder", "network", "network-address"}
 
@@ -45,7 +45,7 @@ func (in *installer) nativeFlags(ctx context.Context) error {
 func (in *installer) nativeTarget() error {
 	dir := in.dir
 	if native.HoldsReleases(dir) && !(in.f.ForMigrate && native.HoldsOnlyDownload(dir, stack.EmbeddedRelease())) {
-		return ui.Refused(fmt.Sprintf("%s already holds a Fluxer that runs as %s.", dir, host.StandaloneNativeUnit), "Pass --dir with another folder, or keep using that install.")
+		return ui.Refused(fmt.Sprintf("%s already holds a ReOverChat that runs as %s.", dir, host.StandaloneNativeUnit), "Pass --dir with another folder, or keep using that install.")
 	}
 	if err := nativeFolder(dir, "--dir"); err != nil {
 		return err
@@ -58,7 +58,7 @@ func (in *installer) nativeMachine(ctx context.Context, c *ui.Checklist) {
 	in.checkRows(ctx, c, "memory", "disk")
 	in.ran["engine"], in.ran["podman-subids"], in.ran["windows-linux-containers"] = true, true, true
 	if !nativeOS(in.host) {
-		in.failed = ui.Refused("Fluxer runs as a systemd service on Debian 12 or later, or Ubuntu 22.04 or later.", "Run rexctl install --runtime docker, or use one of those releases.")
+		in.failed = ui.Refused("ReOverChat runs as a systemd service on Debian 12 or later, or Ubuntu 22.04 or later.", "Run rexctl install --runtime docker, or use one of those releases.")
 		c.Check("system", "System", func(context.Context) (ui.State, string, error) {
 			return ui.StateFail, "a systemd service needs Debian 12 or later, or Ubuntu 22.04 or later", nil
 		})
@@ -73,7 +73,7 @@ func (in *installer) nativeMachine(ctx context.Context, c *ui.Checklist) {
 			return ui.StateFail, ui.Sentence(err.Error()), nil
 		}
 		in.rel = rel
-		return ui.StateOK, "Fluxer " + rel.Version + " has a native build for this machine", nil
+		return ui.StateOK, "ReOverChat " + rel.Version + " has a native build for this machine", nil
 	})
 	c.Check("apt", "Packages", func(ctx context.Context) (ui.State, string, error) {
 		if _, err := exec.LookPath("apt-get"); err != nil {
@@ -84,9 +84,9 @@ func (in *installer) nativeMachine(ctx context.Context, c *ui.Checklist) {
 		}
 		if major := native.ExpectedPostgres(ctx); major > 0 {
 			in.postgres = major
-			return ui.StateOK, fmt.Sprintf("apt installs what Fluxer needs, with PostgreSQL %d", major), nil
+			return ui.StateOK, fmt.Sprintf("apt installs what ReOverChat needs, with PostgreSQL %d", major), nil
 		}
-		return ui.StateOK, "apt installs what Fluxer needs", nil
+		return ui.StateOK, "apt installs what ReOverChat needs", nil
 	})
 	if in.failed != nil {
 		return
@@ -97,11 +97,11 @@ func (in *installer) nativeMachine(ctx context.Context, c *ui.Checklist) {
 func (in *installer) nativePlan() {
 	switch here := native.PostgresHere(); {
 	case here > 0:
-		in.change(ui.PlanRun, fmt.Sprintf("Install the system packages Fluxer needs with apt, and use the PostgreSQL %d on this machine", here), nil)
+		in.change(ui.PlanRun, fmt.Sprintf("Install the system packages ReOverChat needs with apt, and use the PostgreSQL %d on this machine", here), nil)
 	case in.postgres > 0:
-		in.change(ui.PlanRun, fmt.Sprintf("Install the system packages Fluxer needs, like PostgreSQL %d, with apt", in.postgres), nil)
+		in.change(ui.PlanRun, fmt.Sprintf("Install the system packages ReOverChat needs, like PostgreSQL %d, with apt", in.postgres), nil)
 	default:
-		in.change(ui.PlanRun, "Install the system packages Fluxer needs, like PostgreSQL, with apt", nil)
+		in.change(ui.PlanRun, "Install the system packages ReOverChat needs, like PostgreSQL, with apt", nil)
 	}
 	what := "Add the " + native.ServiceUser + " account and " + native.UnitName(in.f.Project)
 	if _, err := user.Lookup(native.ServiceUser); err == nil {
@@ -112,13 +112,13 @@ func (in *installer) nativePlan() {
 }
 
 func (in *installer) nativeTasks() []ui.Task {
-	last := ui.Task{ID: "start", Title: "Starting Fluxer", Run: in.nativeStart}
+	last := ui.Task{ID: "start", Title: "Starting ReOverChat", Run: in.nativeStart}
 	if in.f.NoStart {
-		last = ui.Task{ID: "settings", Title: "Writing Fluxer's settings", Run: in.nativePrepare}
+		last = ui.Task{ID: "settings", Title: "Writing ReOverChat's settings", Run: in.nativePrepare}
 	}
 	return []ui.Task{
-		{ID: "download", Title: "Downloading Fluxer", Run: in.nativeDownload},
-		{ID: "packages", Title: "Installing the system packages Fluxer needs", Run: in.nativePackages},
+		{ID: "download", Title: "Downloading ReOverChat", Run: in.nativeDownload},
+		{ID: "packages", Title: "Installing the system packages ReOverChat needs", Run: in.nativePackages},
 		last,
 	}
 }
@@ -126,15 +126,15 @@ func (in *installer) nativeTasks() []ui.Task {
 func (in *installer) nativeDownload(ctx context.Context, s *ui.Step) error {
 	n := native.New(in.inst)
 	if _, err := n.Fetch(ctx, in.rel, s.Progress); err != nil {
-		return rt.NativeError(err, "Couldn't download Fluxer.")
+		return rt.NativeError(err, "Couldn't download ReOverChat.")
 	}
 	if err := n.Flip(in.rel.Version); err != nil {
-		return rt.NativeError(err, "Couldn't unpack Fluxer.")
+		return rt.NativeError(err, "Couldn't unpack ReOverChat.")
 	}
 	if _, err := n.WriteSettings(in.rel.Version); err != nil {
-		return rt.NativeError(err, "Couldn't read the settings of Fluxer "+in.rel.Version+".")
+		return rt.NativeError(err, "Couldn't read the settings of ReOverChat "+in.rel.Version+".")
 	}
-	s.Done("Downloaded Fluxer %s.", in.rel.Version)
+	s.Done("Downloaded ReOverChat %s.", in.rel.Version)
 	return nil
 }
 
@@ -145,14 +145,14 @@ func (in *installer) nativePackages(ctx context.Context, s *ui.Step) error {
 		if err := repairDpkg(context.WithoutCancel(ctx), s, in.resumeHint()); err != nil {
 			return err
 		}
-		s.Title("Installing the system packages Fluxer needs")
+		s.Title("Installing the system packages ReOverChat needs")
 	}
 	if ctx.Err() != nil {
 		return stopped()
 	}
 	n := native.New(in.inst)
 	if err := n.EnsurePackages(context.WithoutCancel(ctx), in.rel.Version, s); err != nil {
-		return rt.NativeError(err, "Couldn't install the system packages Fluxer needs.")
+		return rt.NativeError(err, "Couldn't install the system packages ReOverChat needs.")
 	}
 	if ctx.Err() != nil {
 		return stopped()
@@ -163,7 +163,7 @@ func (in *installer) nativePackages(ctx context.Context, s *ui.Step) error {
 	if ctx.Err() != nil {
 		return stopped()
 	}
-	s.Done("Installed the system packages Fluxer needs.")
+	s.Done("Installed the system packages ReOverChat needs.")
 	return nil
 }
 
@@ -183,7 +183,7 @@ func (in *installer) nativeStart(ctx context.Context, s *ui.Step) error {
 	}
 	if !in.net.boot {
 		if err := n.Disable(ctx); err != nil {
-			s.Warn("Fluxer still starts when this machine starts.", "Run rexctl boot off to change that.")
+			s.Warn("ReOverChat still starts when this machine starts.", "Run rexctl boot off to change that.")
 		}
 	}
 	inst.State.Stopped = false
@@ -192,7 +192,7 @@ func (in *installer) nativeStart(ctx context.Context, s *ui.Step) error {
 	if err := saveInstance(inst); err != nil {
 		return err
 	}
-	s.Done("Started Fluxer.")
+	s.Done("Started ReOverChat.")
 	return nil
 }
 
@@ -202,12 +202,12 @@ func (in *installer) nativePrepare(ctx context.Context, s *ui.Step) error {
 		return err
 	}
 	if err := native.New(in.inst).Prepare(ctx, set); err != nil {
-		return rt.NativeError(err, "Couldn't write Fluxer's settings.")
+		return rt.NativeError(err, "Couldn't write ReOverChat's settings.")
 	}
 	if err := saveInstance(in.inst); err != nil {
 		return err
 	}
-	s.Done("Wrote Fluxer's settings.")
+	s.Done("Wrote ReOverChat's settings.")
 	return nil
 }
 
@@ -223,7 +223,7 @@ func (in *installer) writeNative(inst *instance.Instance) error {
 	st.Layout = instance.LayoutFHS
 	loopback, err := pickLoopback(inst.Dir)
 	if err != nil {
-		return ui.Wrap(err, "Couldn't find a free internal address for a second Fluxer on this machine.", "Remove a Fluxer you no longer use, then try again.")
+		return ui.Wrap(err, "Couldn't find a free internal address for a second ReOverChat on this machine.", "Remove a ReOverChat you no longer use, then try again.")
 	}
 	st.Loopback = loopback
 	set := settings.NativeSet(in.rel.Version)
@@ -243,7 +243,7 @@ func (in *installer) writeNative(inst *instance.Instance) error {
 	}
 	st.Release = set.Release
 	if err := release.WriteRelease(inst, set); err != nil {
-		return saveFailed(inst, err, fmt.Sprintf("Couldn't write Fluxer's files to %s.", inst.Dir), in.resumeHint())
+		return saveFailed(inst, err, fmt.Sprintf("Couldn't write ReOverChat's files to %s.", inst.Dir), in.resumeHint())
 	}
 	if err := inst.Save(); err != nil {
 		return ui.Wrap(err, fmt.Sprintf("Couldn't save your settings in %s.", inst.Dir), thenAgain("Check that you can write to it", in.resumeHint()))

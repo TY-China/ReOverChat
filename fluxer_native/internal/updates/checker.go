@@ -120,10 +120,10 @@ func (c *Checker) check(ctx context.Context, in Instance) (Report, error) {
 	case fetchErr != nil:
 		f := s.Failed(now, fetchErr)
 		if f.First {
-			c.Log("Couldn't check for new releases at " + in.URL + " (" + fetchErr.Error() + "). Fluxer tries again in " + f.RetryText() + ".")
+			c.Log("Couldn't check for new releases at " + in.URL + " (" + fetchErr.Error() + "). ReOverChat tries again in " + f.RetryText() + ".")
 		}
 		if f.Week {
-			c.Log("Fluxer hasn't been able to check for new releases for 7 days.")
+			c.Log("ReOverChat hasn't been able to check for new releases for 7 days.")
 		}
 	default:
 		s.Succeeded(now, releases, c.Rand)

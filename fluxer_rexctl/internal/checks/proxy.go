@@ -49,7 +49,7 @@ func runProxy(ctx context.Context, e *Env) Result {
 		}
 	}
 	if st, _ := ProbeClientIP(ctx, e.Domain, source); st == ui.StateFail {
-		return warn(fmt.Sprintf("Fluxer sees your %s's address instead of each visitor's.", noun), "Make your "+noun+" set the X-Forwarded-For header. rexctl proxy config shows how.")
+		return warn(fmt.Sprintf("ReOverChat sees your %s's address instead of each visitor's.", noun), "Make your "+noun+" set the X-Forwarded-For header. rexctl proxy config shows how.")
 	}
 	return pass(fmt.Sprintf("https://%s loads through your %s, which passes WebSockets and each visitor's address through.", e.Domain, noun))
 }
@@ -132,9 +132,9 @@ func judgeClientIP(seen netip.Addr, source string, loopbackDomain bool) (ui.Stat
 		return ui.StateSkipped, "not checked, this machine connects to the address over loopback"
 	}
 	if fromSource(seen, source) {
-		return ui.StateFail, "Fluxer sees " + seen.String() + ", the address of your proxy"
+		return ui.StateFail, "ReOverChat sees " + seen.String() + ", the address of your proxy"
 	}
-	return ui.StateOK, "Fluxer sees this machine as " + seen.String()
+	return ui.StateOK, "ReOverChat sees this machine as " + seen.String()
 }
 
 func fromSource(seen netip.Addr, sources string) bool {

@@ -1,12 +1,12 @@
-# Packaging the Fluxer desktop app
+# Packaging the ReOverChat desktop app
 
-This page is for people who build the Fluxer desktop app from source for a Linux distribution, such as nixpkgs, Flathub, the AUR or a Debian-style archive. It lists every dependency, the system libraries each native module links against, which modules the app can start without, and the one command that builds the app with no network access.
+This page is for people who build the ReOverChat desktop app from source for a Linux distribution, such as nixpkgs, Flathub, the AUR or a Debian-style archive. It lists every dependency, the system libraries each native module links against, which modules the app can start without, and the one command that builds the app with no network access.
 
 Our own release pipeline is in `tools/ci` and does more than a distribution needs. You don't have to run or read it. [What our CI does that you can skip](#what-our-ci-does-that-you-can-skip) lists the extra steps.
 
 ## What you build
 
-The desktop app is an Electron app that bundles the Fluxer web app. A desktop build therefore also builds the web app in `fluxer_app`, including three small Rust crates compiled to WebAssembly. There's no way to build the desktop app without the web app.
+The desktop app is an Electron app that bundles the ReOverChat web app. A desktop build therefore also builds the web app in `fluxer_app`, including three small Rust crates compiled to WebAssembly. There's no way to build the desktop app without the web app.
 
 Linux on x64 and arm64 is supported. We build the macOS and Windows apps ourselves.
 
@@ -159,7 +159,7 @@ Each module is a Rust crate in `fluxer_desktop/native/<module>`, built with napi
 | `platform-info` | GPU and system information | Nothing extra | | Required |
 | `webauthn` | Security keys | `libfido2.so.1`, and through it `libcbor`, `libcrypto`, `libz` and `libudev` | libfido2 headers, libclang | Required |
 | `app-store` | Local storage for app state | Nothing extra (bundled SQLite) | C compiler | Optional |
-| `gateway-socket` | Native connection to the Fluxer gateway | Nothing extra (rustls and ring) | C compiler | Optional |
+| `gateway-socket` | Native connection to the ReOverChat gateway | Nothing extra (rustls and ring) | C compiler | Optional |
 | `hardware-encoder` | NVIDIA video encoding | Nothing at link time. It opens `libcuda.so.1` and `libnvidia-encode.so.1` with dlopen when they're installed, so the driver's library directory has to be on the search path. On NixOS that's `/run/opengl-driver/lib`, which `addDriverRunpath` adds. | | Optional |
 | `fluxer-voice` | Voice and screen share on the new voice system | `libasound.so.2` and `libpipewire-0.3.so.0`. FFmpeg with x264, libvpx and SVT-AV1 (and libvpl on x64), and OpenSSL are linked statically. It opens `libva.so.2`, `libva-drm.so.2` and `libdrm.so.2` with dlopen for VA-API video encoding, and without them only VA-API encoding is off | The static FFmpeg and OpenSSL build from `fluxer_voice/desktop/third-party/build-ffmpeg.sh` (cmake, perl, C and C++ compiler, libva and libdrm headers), PipeWire headers, libclang | Optional |
 

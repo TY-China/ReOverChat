@@ -102,7 +102,7 @@ export const RESTORE_EXPIRED_FAILED_DESCRIPTOR = msg({
 export const KEPT_UNTIL_DESCRIPTOR = msg({
 	message: 'Kept until {date}, sending it keeps it longer',
 	comment:
-		'Shown in the favorite editor for a file Fluxer keeps. date is the day the file expires if it is not sent, such as 12 Mar 2027.',
+		'Shown in the favorite editor for a file ReOverChat keeps. date is the day the file expires if it is not sent, such as 12 Mar 2027.',
 });
 export const UPLOAD_AGAIN_DESCRIPTOR = msg({
 	message: 'Upload again',

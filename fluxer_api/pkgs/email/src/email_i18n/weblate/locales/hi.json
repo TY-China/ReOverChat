@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {आपका इनवॉइस {documentNumber} इस ईमेल के साथ PDF के रूप में अटैच है।} other {आपकी रसीद {documentNumber} इस ईमेल के साथ PDF के रूप में अटैच है।}}",
 		"footer_reason": "आपको यह ईमेल इसलिए मिला है क्योंकि आपने {product_name} पर {premiumName} के लिए भुगतान किया था।",
-		"form_body": "प्रति: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nमैं {paidAt, date, long} को खरीदे गए {premiumName} के अपने अनुबंध से हटता/हटती हूँ।\nइनवॉइस नंबर: {invoiceNumber}\nनाम:\nपता:\nतारीख:\nहस्ताक्षर (केवल काग़ज़ पर):",
+		"form_body": "प्रति: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nमैं {paidAt, date, long} को खरीदे गए {premiumName} के अपने अनुबंध से हटता/हटती हूँ।\nइनवॉइस नंबर: {invoiceNumber}\nनाम:\nपता:\nतारीख:\nहस्ताक्षर (केवल काग़ज़ पर):",
 		"form_title": "खरीद से हटने का फ़ॉर्म",
 		"gift_note": "आपका गिफ़्ट लिंक आपकी सेटिंग्स में \"गिफ़्ट\" के अंदर है। उसे वहाँ से कॉपी करें और उस व्यक्ति को भेजें जिसे आप {premiumName} देना चाहते हैं। जिसके पास भी लिंक होगा, वह इसे रिडीम कर सकता है।",
 		"heading": "{gift, select, yes {आपके {premiumName} गिफ़्ट की रसीद} other {{premiumName} की रसीद}}",

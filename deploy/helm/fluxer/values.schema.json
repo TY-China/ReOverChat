@@ -142,7 +142,7 @@
 		},
 		"config": {
 			"type": "object",
-			"description": "Fluxer settings, with the same keys as fluxer.env.",
+			"description": "ReOverChat settings, with the same keys as fluxer.env.",
 			"propertyNames": {
 				"pattern": "^[A-Z][A-Z0-9_]*$"
 			},
@@ -192,7 +192,7 @@
 		},
 		"maintenance": {
 			"type": "boolean",
-			"description": "Starts the pod without Fluxer, for fluxerd restore."
+			"description": "Starts the pod without ReOverChat, for fluxerd restore."
 		},
 		"edge": {
 			"type": "object",

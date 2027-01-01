@@ -11,10 +11,10 @@ import (
 )
 
 const (
-	BackupBuiltIn = "Fluxer backs up its database before it upgrades. Going back needs that backup."
-	BackupRexctl  = "rexctl backs up Fluxer before it upgrades, and goes back by itself when the upgrade fails."
+	BackupBuiltIn = "ReOverChat backs up its database before it upgrades. Going back needs that backup."
+	BackupRexctl  = "rexctl backs up ReOverChat before it upgrades, and goes back by itself when the upgrade fails."
 	BackupOff     = "FLUXER_BACKUP_ON_UPGRADE is false, so run fluxerd backup before you upgrade. Going back needs that backup."
-	BackupOwnDB   = "Fluxer doesn't back up a database it doesn't run, so back up your PostgreSQL before you upgrade."
+	BackupOwnDB   = "ReOverChat doesn't back up a database it doesn't run, so back up your PostgreSQL before you upgrade."
 )
 
 func BackupNote(method string, backupOnUpgrade, ownDatabase bool) string {
@@ -72,12 +72,12 @@ func (r Report) Announce() []string {
 		if r.Announced == outdatedMark {
 			return nil
 		}
-		return []string{"A newer Fluxer is out, and it lists releases in a format this one doesn't read. " + r.Then}
+		return []string{"A newer ReOverChat is out, and it lists releases in a format this one doesn't read. " + r.Then}
 	}
 	if len(r.Newer) == 0 || r.Newer[0].Version == r.Announced {
 		return nil
 	}
-	return []string{fmt.Sprintf("Fluxer %s is available, and this is %s.", r.Newer[0].Version, r.Running), r.upgradeLine()}
+	return []string{fmt.Sprintf("ReOverChat %s is available, and this is %s.", r.Newer[0].Version, r.Running), r.upgradeLine()}
 }
 
 func (r Report) upgradeLine() string {
@@ -94,10 +94,10 @@ func (r Report) upgradeLine() string {
 
 func (r Report) Text(now time.Time) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "Fluxer   %s\n", r.Running)
+	fmt.Fprintf(&b, "ReOverChat   %s\n", r.Running)
 	switch {
 	case r.Outdated:
-		b.WriteString("Newest   newer than this one, in a list format this Fluxer doesn't read\n")
+		b.WriteString("Newest   newer than this one, in a list format this ReOverChat doesn't read\n")
 	case len(r.Newer) > 0:
 		top := r.Newer[0]
 		line := top.Version
@@ -122,7 +122,7 @@ func (r Report) Text(now time.Time) string {
 	switch {
 	case !r.Enabled && r.CheckedAt.IsZero():
 		b.WriteString("Checked  never\n")
-		b.WriteString("         Fluxer looks for new releases only when " + spec.UpdateCheckEnv + " is true or when you run fluxerd version --check\n")
+		b.WriteString("         ReOverChat looks for new releases only when " + spec.UpdateCheckEnv + " is true or when you run fluxerd version --check\n")
 	case r.Failures > 0 && r.Enabled:
 		fmt.Fprintf(&b, "Checked  failed for the last %s (%s), from %s\n", Span(now.Sub(r.FailedAt)), r.Error, r.URL)
 	case r.CheckedAt.IsZero():
@@ -131,7 +131,7 @@ func (r Report) Text(now time.Time) string {
 		fmt.Fprintf(&b, "Checked  %s, from %s\n", Ago(now.Sub(r.CheckedAt)), r.URL)
 	}
 	if !r.Enabled && !r.CheckedAt.IsZero() {
-		b.WriteString("         " + spec.UpdateCheckEnv + " is off, so Fluxer only checks when you run fluxerd version --check\n")
+		b.WriteString("         " + spec.UpdateCheckEnv + " is off, so ReOverChat only checks when you run fluxerd version --check\n")
 	}
 	return b.String()
 }

@@ -362,7 +362,7 @@ export const EMAIL_I18N_MESSAGES = {
 			"The refund button in the app works for 3 days after a payment. It's an extra on top of your right of withdrawal and doesn't replace it.",
 		form_title: 'Withdrawal form',
 		form_body:
-			'To Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nI withdraw from my contract for {premiumName}, bought on {paidAt, date, long}.\nInvoice number: {invoiceNumber}\nName:\nAddress:\nDate:\nSignature (only on paper):',
+			'To ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nI withdraw from my contract for {premiumName}, bought on {paidAt, date, long}.\nInvoice number: {invoiceNumber}\nName:\nAddress:\nDate:\nSignature (only on paper):',
 		seller: '{sellerDetails} Write to us at {sellerAddress} or email <mail>{sellerEmail}</mail>.',
 		seller_short: 'Seller: {sellerLine}, {sellerAddress}, <mail>{sellerEmail}</mail>',
 		manage_link: 'Manage your subscription',

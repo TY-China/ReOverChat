@@ -32,16 +32,16 @@ type nativeSettings struct{ r *nativeRT }
 
 func (nativeSettings) Supports(key string) (bool, string) {
 	if key == settings.DataFolder {
-		return false, key + " only changes where Fluxer's container keeps its data. A systemd instance keeps it in its own data folder, and you can mount another disk there."
+		return false, key + " only changes where ReOverChat's container keeps its data. A systemd instance keeps it in its own data folder, and you can mount another disk there."
 	}
 	if slices.Contains(settings.ContainerNetworkKeys, key) {
-		return false, key + " only changes Fluxer's container, and a systemd instance uses this machine's own network."
+		return false, key + " only changes ReOverChat's container, and a systemd instance uses this machine's own network."
 	}
 	if key == settings.TempMemory {
-		return false, key + " only changes Fluxer's container. Under systemd, mount a tmpfs at the tmp folder in Fluxer's data folder, as in docs.fluxer.com/operator/configuration/#keep-temporary-files-in-memory."
+		return false, key + " only changes ReOverChat's container. Under systemd, mount a tmpfs at the tmp folder in ReOverChat's data folder, as in docs.fluxer.com/operator/configuration/#keep-temporary-files-in-memory."
 	}
 	if key == settings.ImageRepository {
-		return false, key + " only changes the image of Fluxer's container, and a systemd instance runs the release tarball. Build the tarball with your change instead, as in docs.fluxer.com/operator/build-from-source/."
+		return false, key + " only changes the image of ReOverChat's container, and a systemd instance runs the release tarball. Build the tarball with your change instead, as in docs.fluxer.com/operator/build-from-source/."
 	}
 	if settings.DockerOnly(key) {
 		return false, key + " only changes Docker containers, and this instance runs natively without them."
@@ -127,7 +127,7 @@ func (n nativeSettings) checkConfig(ctx context.Context, p *deploy.Prepared) err
 		return nil
 	}
 	return &ui.ExitError{Code: ui.ExitRefused, Err: err, Tail: strings.Split(text, "\n"),
-		Msg: "Fluxer can't start with that change, so rexctl left your settings as they were.",
+		Msg: "ReOverChat can't start with that change, so rexctl left your settings as they were.",
 		Fix: "Fix what fluxerd reports below, then try again."}
 }
 
@@ -149,7 +149,7 @@ func (n nativeSettings) runCheck(ctx context.Context, p *deploy.Prepared, agains
 	}
 	env, secrets, err := n.candidate(p)
 	if err != nil {
-		return "", NativeError(err, "rexctl can't work out Fluxer's settings with that change.")
+		return "", NativeError(err, "rexctl can't work out ReOverChat's settings with that change.")
 	}
 	maps.Copy(env, secrets)
 	path, err := writeCheckEnv(dir, env, uid, gid)
@@ -164,7 +164,7 @@ func (n nativeSettings) runCheck(ctx context.Context, p *deploy.Prepared, agains
 	if against {
 		env, secrets, err := n.r.n.Environment(p.Set)
 		if err != nil {
-			return "", NativeError(err, "rexctl can't work out Fluxer's settings.")
+			return "", NativeError(err, "rexctl can't work out ReOverChat's settings.")
 		}
 		maps.Copy(env, secrets)
 		cur, err := writeCheckEnv(dir, env, uid, gid)
@@ -261,11 +261,11 @@ func (n nativeSettings) Preview(ctx context.Context, p *deploy.Prepared) (Previe
 func (n nativeSettings) restarts(p *deploy.Prepared) (bool, error) {
 	env, secrets, err := n.r.n.Environment(p.Set)
 	if err != nil {
-		return false, NativeError(err, "rexctl can't work out Fluxer's settings.")
+		return false, NativeError(err, "rexctl can't work out ReOverChat's settings.")
 	}
 	nextEnv, nextSecrets, err := n.candidate(p)
 	if err != nil {
-		return false, NativeError(err, "rexctl can't work out Fluxer's settings with that change.")
+		return false, NativeError(err, "rexctl can't work out ReOverChat's settings with that change.")
 	}
 	return !maps.Equal(env, nextEnv) || !maps.Equal(secrets, nextSecrets), nil
 }
@@ -314,7 +314,7 @@ func applyPending(ctx context.Context, inst *instance.Instance, p *deploy.Prepar
 		changed.Restarted = restarted
 		if serr := saveState(inst); serr != nil {
 			if serr = saveState(inst); serr != nil {
-				return changed, ui.Wrap(serr, "Fluxer runs with the new settings, but rexctl couldn't save them. Fluxer goes back to the old ones the next time rexctl starts it or changes a setting.",
+				return changed, ui.Wrap(serr, "ReOverChat runs with the new settings, but rexctl couldn't save them. ReOverChat goes back to the old ones the next time rexctl starts it or changes a setting.",
 					"Check that you can write to "+inst.Dir+", then run the same command again.")
 			}
 		}
@@ -380,7 +380,7 @@ func (n nativeSettings) Render(ctx context.Context, w io.Writer) error {
 	}
 	env, secrets, err := n.r.n.Environment(set)
 	if err != nil {
-		return NativeError(err, "rexctl can't work out Fluxer's settings.")
+		return NativeError(err, "rexctl can't work out ReOverChat's settings.")
 	}
 	var b bytes.Buffer
 	for _, k := range slices.Sorted(maps.Keys(env)) {

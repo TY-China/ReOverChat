@@ -144,7 +144,7 @@ fn server_body_error(body: &serde_json::Value) -> Option<&'static str> {
     let backend = body.get("backend").and_then(|v| v.as_str());
     let has_media_origin = body.get("media_origin").and_then(|v| v.as_str()).is_some();
     match (backend, has_media_origin) {
-        (Some(FLUXER_VOICE_BACKEND), false) => Some("A Fluxer voice server needs a media origin"),
+        (Some(FLUXER_VOICE_BACKEND), false) => Some("A ReOverChat voice server needs a media origin"),
         (Some(backend), true) if backend != FLUXER_VOICE_BACKEND => {
             Some("A LiveKit server can't have a media origin")
         }

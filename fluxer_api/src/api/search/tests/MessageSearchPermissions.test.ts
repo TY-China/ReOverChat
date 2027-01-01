@@ -311,7 +311,7 @@ describe('Message Search Permissions', () => {
 			const searchFromIos = async () => {
 				const result = await createBuilder<MessageSearchResponse>(harness, owner.token)
 					.post('/search/messages')
-					.header('User-Agent', 'Fluxer iOS/1.0.0 (stable)')
+					.header('User-Agent', 'ReOverChat iOS/1.0.0 (stable)')
 					.body({content: 'ios optin nsfw', scope: 'all_guilds', include_nsfw: true})
 					.expect(HTTP_STATUS.OK)
 					.execute();

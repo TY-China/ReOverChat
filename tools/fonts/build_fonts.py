@@ -559,8 +559,8 @@ def _extract_member(archive: object, member: object, name: str, root: Path, is_d
 
 def fluxer_name(value: str) -> str:
     return (
-        value.replace("IBM Plex ", "Fluxer ")
-        .replace("IBMPlex", "Fluxer")
+        value.replace("IBM Plex ", "ReOverChat ")
+        .replace("IBMPlex", "ReOverChat")
         .replace("Noto Sans ", "Fluxer Sans ")
         .replace("NotoSans", "FluxerSans")
     )
@@ -717,8 +717,8 @@ def check_subset(
         if metric_signature(parent) != metric_signature(chunk):
             raise SystemExit(f"{label}: vertical metrics changed")
         check_no_reserved_name(chunk, label)
-        if not (chunk["name"].getDebugName(6) or "").startswith("Fluxer"):
-            raise SystemExit(f"{label}: PostScript name is not a Fluxer name")
+        if not (chunk["name"].getDebugName(6) or "").startswith("ReOverChat"):
+            raise SystemExit(f"{label}: PostScript name is not a ReOverChat name")
 
         chunk_cmap = chunk.getBestCmap()
         expected = {cp for cp in requested if cp in parent.getBestCmap()}
@@ -1618,8 +1618,8 @@ def verify() -> int:
                 check_no_reserved_name(font, rel)
             except SystemExit as exc:
                 failures.append(str(exc))
-            if not (font["name"].getDebugName(6) or "").startswith("Fluxer"):
-                failures.append(f"{rel}: PostScript name is not a Fluxer name")
+            if not (font["name"].getDebugName(6) or "").startswith("ReOverChat"):
+                failures.append(f"{rel}: PostScript name is not a ReOverChat name")
             covered = set(font.getBestCmap())
         finally:
             font.close()

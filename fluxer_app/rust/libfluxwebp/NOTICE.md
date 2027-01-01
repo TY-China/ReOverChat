@@ -11,6 +11,6 @@ license.
 | `simd/xmmintrin.h`, `simd/emmintrin.h` | Emscripten 4.0.15 SSE compatibility headers | MIT or University of Illinois/NCSA, see `simd/LICENSE` |
 
 The SIMD build compiles libwebp's SSE2 code paths through the Emscripten
-headers, unmodified. The headers in `shim/` and `src/shim.rs` are Fluxer code.
+headers, unmodified. The headers in `shim/` and `src/shim.rs` are ReOverChat code.
 
-No Fluxer license notice grants rights to third-party trademarks or brand names.
+No ReOverChat license notice grants rights to third-party trademarks or brand names.

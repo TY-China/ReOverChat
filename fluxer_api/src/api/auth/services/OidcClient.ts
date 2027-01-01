@@ -340,7 +340,7 @@ export async function fetchUserInfo(
 		FetchUtils.discardResponseBody(resp.stream, resp.status);
 		Logger.warn(
 			{userinfo_url: formatUrlForDiagnostics(userInfoUrl)},
-			'The provider sent a signed userinfo response, which Fluxer does not support. Turn off userinfo signing for this client at the provider.',
+			'The provider sent a signed userinfo response, which ReOverChat does not support. Turn off userinfo signing for this client at the provider.',
 		);
 		throw new ProviderExchangeError('userinfo_signed');
 	}

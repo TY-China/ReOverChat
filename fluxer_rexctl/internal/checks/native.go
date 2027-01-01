@@ -39,17 +39,17 @@ func runFluxerService(ctx context.Context, e *Env) Result {
 	running := st.Unit == "active" || st.Unit == "activating" || st.Unit == "reloading"
 	switch {
 	case !running && e.state().Stopped:
-		return pass("Fluxer is stopped, as you asked. Run rexctl start to start it.")
+		return pass("ReOverChat is stopped, as you asked. Run rexctl start to start it.")
 	case st.Unit == "failed":
-		return fixable(fail("Fluxer's service stopped after an error.", "Run rexctl doctor --fix to start it, or rexctl logs to see why."))
+		return fixable(fail("ReOverChat's service stopped after an error.", "Run rexctl doctor --fix to start it, or rexctl logs to see why."))
 	case !running:
-		return fixable(fail("Fluxer's service isn't running.", "Run rexctl doctor --fix to start it."))
+		return fixable(fail("ReOverChat's service isn't running.", "Run rexctl doctor --fix to start it."))
 	case native.CrashLooping(st.Unit, st.Restarts):
-		return fail("Fluxer's service keeps stopping.", "Run rexctl logs to see why.")
+		return fail("ReOverChat's service keeps stopping.", "Run rexctl logs to see why.")
 	case st.PSErr != nil && os.Geteuid() != 0:
-		return warn("Fluxer's service is running, and only root can see its parts.", "Run rexctl doctor with sudo.")
+		return warn("ReOverChat's service is running, and only root can see its parts.", "Run rexctl doctor with sudo.")
 	case st.PSErr != nil:
-		return warn("Fluxer's service is running, and it didn't say which parts are up.", "Run rexctl doctor again in a minute.")
+		return warn("ReOverChat's service is running, and it didn't say which parts are up.", "Run rexctl doctor again in a minute.")
 	}
 	if down := failedChildren(st); len(down) > 0 {
 		return fixable(fail(Services(down, "keeps stopping.", "keep stopping."), "Run rexctl doctor --fix to restart "+pronoun(down)+", or rexctl logs to see why."))
@@ -59,9 +59,9 @@ func runFluxerService(ctx context.Context, e *Env) Result {
 		if st.Restarts == 1 {
 			times = "time"
 		}
-		return warn(fmt.Sprintf("systemd restarted Fluxer's service %d %s since it last started.", st.Restarts, times), "Run rexctl logs to see why.")
+		return warn(fmt.Sprintf("systemd restarted ReOverChat's service %d %s since it last started.", st.Restarts, times), "Run rexctl logs to see why.")
 	}
-	return pass("Fluxer's service is running.")
+	return pass("ReOverChat's service is running.")
 }
 
 func pronoun(names []string) string {
@@ -86,7 +86,7 @@ func fixFluxerService(ctx context.Context, e *Env) error {
 	st := e.stack().Status(ctx)
 	running := st.Unit == "active" || st.Unit == "activating" || st.Unit == "reloading"
 	if !running {
-		return e.run(ctx, host.Step{Do: "Starts Fluxer and waits until it's ready.", Command: "rexctl start", Run: e.Start})
+		return e.run(ctx, host.Step{Do: "Starts ReOverChat and waits until it's ready.", Command: "rexctl start", Run: e.Start})
 	}
 	down := failedChildren(st)
 	if len(down) == 0 {
@@ -98,13 +98,13 @@ func fixFluxerService(ctx context.Context, e *Env) error {
 	}
 	if len(parts) == 0 {
 		return e.run(ctx, host.Step{
-			Do:      "Restarts Fluxer and waits until it's ready.",
+			Do:      "Restarts ReOverChat and waits until it's ready.",
 			Command: "rexctl restart",
 			Run:     func(ctx context.Context) error { return e.Restart(ctx, nil) },
 		})
 	}
 	return e.run(ctx, host.Step{
-		Do:      fmt.Sprintf("Restarts %s and waits until Fluxer is ready.", ui.JoinAnd(parts)),
+		Do:      fmt.Sprintf("Restarts %s and waits until ReOverChat is ready.", ui.JoinAnd(parts)),
 		Command: "rexctl restart " + strings.Join(parts, " "),
 		Run:     func(ctx context.Context) error { return e.Restart(ctx, parts) },
 	})
@@ -116,9 +116,9 @@ func runFluxerBoot(ctx context.Context, e *Env) Result {
 		return skip("")
 	}
 	if e.stack().Enabled(ctx) {
-		return pass("Fluxer starts with this machine.")
+		return pass("ReOverChat starts with this machine.")
 	}
-	return fixable(warn("Fluxer won't start again after this machine restarts.", "Run rexctl doctor --fix to start it with this machine, or rexctl boot off if you don't want that."))
+	return fixable(warn("ReOverChat won't start again after this machine restarts.", "Run rexctl doctor --fix to start it with this machine, or rexctl boot off if you don't want that."))
 }
 
 func fixFluxerBoot(ctx context.Context, e *Env) error {
@@ -127,7 +127,7 @@ func fixFluxerBoot(ctx context.Context, e *Env) error {
 	}
 	n := e.stack()
 	return e.run(ctx, host.Step{
-		Do:      "Starts Fluxer's service with this machine.",
+		Do:      "Starts ReOverChat's service with this machine.",
 		Command: "systemctl enable " + n.Unit(),
 		Undo:    "rexctl boot off",
 		Run:     n.Enable,
@@ -138,16 +138,16 @@ func runServiceAccount(ctx context.Context, e *Env) Result {
 	if _, err := user.Lookup(native.ServiceUser); err != nil {
 		var unknown user.UnknownUserError
 		if errors.As(err, &unknown) {
-			return fixable(fail("The account "+native.ServiceUser+" that runs Fluxer is missing.", "Run rexctl doctor --fix to create it."))
+			return fixable(fail("The account "+native.ServiceUser+" that runs ReOverChat is missing.", "Run rexctl doctor --fix to create it."))
 		}
 		return skip("")
 	}
-	return pass("The account " + native.ServiceUser + " runs Fluxer.")
+	return pass("The account " + native.ServiceUser + " runs ReOverChat.")
 }
 
 func fixServiceAccount(ctx context.Context, e *Env) error {
 	return e.run(ctx, host.Step{
-		Do:      "Creates the system account " + native.ServiceUser + " that runs Fluxer.",
+		Do:      "Creates the system account " + native.ServiceUser + " that runs ReOverChat.",
 		Command: "useradd --system --user-group --no-create-home --shell /usr/sbin/nologin " + native.ServiceUser,
 		Run:     native.EnsureUser,
 	})
@@ -188,13 +188,13 @@ func runNativePackages(ctx context.Context, e *Env) Result {
 	case !ok:
 		return skip("")
 	case len(missing) == 1:
-		return fixable(fail("The system package "+missing[0]+" that Fluxer needs isn't installed.", "Run rexctl doctor --fix to install it."))
+		return fixable(fail("The system package "+missing[0]+" that ReOverChat needs isn't installed.", "Run rexctl doctor --fix to install it."))
 	case len(missing) > 1:
-		r := fixable(fail(fmt.Sprintf("%d system packages that Fluxer needs aren't installed.", len(missing)), "Run rexctl doctor --fix to install them."))
+		r := fixable(fail(fmt.Sprintf("%d system packages that ReOverChat needs aren't installed.", len(missing)), "Run rexctl doctor --fix to install them."))
 		r.Details = missing
 		return r
 	}
-	return pass("The system packages Fluxer needs are installed.")
+	return pass("The system packages ReOverChat needs are installed.")
 }
 
 func fixNativePackages(ctx context.Context, e *Env) error {
@@ -204,7 +204,7 @@ func fixNativePackages(ctx context.Context, e *Env) error {
 	}
 	n := e.stack()
 	return e.run(ctx, host.Step{
-		Do:      "Installs the system packages Fluxer needs with apt.",
+		Do:      "Installs the system packages ReOverChat needs with apt.",
 		Command: "apt-get install",
 		Run:     func(ctx context.Context) error { return n.EnsurePackages(ctx, version, nil) },
 	})
@@ -228,7 +228,7 @@ func (e *Env) nativeFiles() []nativeFile {
 			if got, _, ok := host.OwnerOf(info); ok && got != uid {
 				root := n.Root()
 				out = append(out, nativeFile{
-					problem: fmt.Sprintf("%s isn't owned by %s, so Fluxer can't write its data there.", root, native.ServiceUser),
+					problem: fmt.Sprintf("%s isn't owned by %s, so ReOverChat can't write its data there.", root, native.ServiceUser),
 					fix: host.Step{
 						Do:      "Gives " + native.ServiceUser + " back " + root + " and everything in it.",
 						Command: "chown -R " + owner + " " + root,
@@ -258,7 +258,7 @@ func (e *Env) nativeFiles() []nativeFile {
 	if dir := n.RuntimeDir(); dir != "" {
 		if info, err := os.Stat(dir); err == nil && info.Mode().Perm()&0o002 != 0 {
 			out = append(out, nativeFile{
-				problem: "Every account on this machine can change " + dir + ", where Fluxer keeps its control sockets.",
+				problem: "Every account on this machine can change " + dir + ", where ReOverChat keeps its control sockets.",
 				fix: host.Step{
 					Do:      "Stops other accounts from changing " + dir + ".",
 					Command: "chmod o-w " + dir,
@@ -277,11 +277,11 @@ func runNativeFiles(ctx context.Context, e *Env) Result {
 	files := e.nativeFiles()
 	switch len(files) {
 	case 0:
-		return pass("Fluxer's files have the right owners and permissions.")
+		return pass("ReOverChat's files have the right owners and permissions.")
 	case 1:
 		return fixable(fail(files[0].problem, "Run rexctl doctor --fix to fix it."))
 	}
-	r := fixable(fail(fmt.Sprintf("%d of Fluxer's files have the wrong owner or permissions.", len(files)), "Run rexctl doctor --fix to fix them."))
+	r := fixable(fail(fmt.Sprintf("%d of ReOverChat's files have the wrong owner or permissions.", len(files)), "Run rexctl doctor --fix to fix them."))
 	for _, f := range files {
 		r.Details = append(r.Details, f.problem)
 	}

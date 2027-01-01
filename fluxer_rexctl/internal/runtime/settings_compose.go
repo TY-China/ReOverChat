@@ -20,13 +20,13 @@ type composeSettings struct{ c *compose }
 
 func (composeSettings) Supports(key string) (bool, string) {
 	if key == settings.DataFolder {
-		return false, key + " only changes Fluxer in one container. To keep the data on another disk after the move to one container, pass --data-folder to rexctl migrate."
+		return false, key + " only changes ReOverChat in one container. To keep the data on another disk after the move to one container, pass --data-folder to rexctl migrate."
 	}
 	if key == settings.ImageRepository || key == settings.TempMemory || key == settings.MediaEndpoint {
-		return false, key + " only changes Fluxer in one container. Move to one container first with rexctl migrate --to docker."
+		return false, key + " only changes ReOverChat in one container. Move to one container first with rexctl migrate --to docker."
 	}
 	if slices.Contains(settings.ContainerNetworkKeys, key) {
-		return false, key + " only changes Fluxer in one container. In this layout, add the network to " + instance.CustomCompose + " instead."
+		return false, key + " only changes ReOverChat in one container. In this layout, add the network to " + instance.CustomCompose + " instead."
 	}
 	return true, ""
 }
@@ -90,7 +90,7 @@ func (s composeSettings) Render(ctx context.Context, w io.Writer) error {
 	}
 	proj, err := engine.Load(ctx, sp)
 	if err != nil {
-		return ui.Wrap(err, "rexctl can't read Fluxer's files.", "Run rexctl doctor to see what's wrong.")
+		return ui.Wrap(err, "rexctl can't read ReOverChat's files.", "Run rexctl doctor to see what's wrong.")
 	}
 	out, err := proj.Model.MarshalYAML()
 	if err != nil {
@@ -124,9 +124,9 @@ func ApplyFailure(change *deploy.Change, err error, logPath string) error {
 		if logPath != "" {
 			fix = "Read " + logPath + " to see why."
 		}
-		return &ui.ExitError{Code: ui.ExitFailed, Msg: "Fluxer didn't start with the new settings. rexctl put the old ones back.", Fix: fix, Err: err, LogPath: logPath}
+		return &ui.ExitError{Code: ui.ExitFailed, Msg: "ReOverChat didn't start with the new settings. rexctl put the old ones back.", Fix: fix, Err: err, LogPath: logPath}
 	case change != nil:
-		return &ui.ExitError{Code: ui.ExitFailed, Msg: "Fluxer didn't start with the new settings, and rexctl couldn't put the old ones back.", Fix: "Run rexctl doctor to see what's wrong.", Err: err, LogPath: logPath}
+		return &ui.ExitError{Code: ui.ExitFailed, Msg: "ReOverChat didn't start with the new settings, and rexctl couldn't put the old ones back.", Fix: "Run rexctl doctor to see what's wrong.", Err: err, LogPath: logPath}
 	case errors.As(err, &ee):
 		return err
 	}

@@ -242,11 +242,11 @@ func objectsTitle(to string) string {
 func objectsPlan(inst *instance.Instance, to string, cur objectsState, target map[string]string, planned migrate.ObjectsTotals, buckets []string) []ui.PlanItem {
 	where := "the buckets " + ui.JoinAnd(buckets) + " at " + strings.TrimSpace(target[settings.StorageEndpoint])
 	copyText := fmt.Sprintf("Copy %d files (%s) to %s", planned.Objects, ui.Bytes(planned.Bytes), where)
-	switchText := "Switch Fluxer to the object store at " + strings.TrimSpace(target[settings.StorageEndpoint])
+	switchText := "Switch ReOverChat to the object store at " + strings.TrimSpace(target[settings.StorageEndpoint])
 	keep := ui.PlanItem{Verb: ui.PlanKeep, Text: "Keep the plain files", Detail: "until " + migrateCommand + " --clean-up deletes them"}
 	if to == migrate.ToFiles {
 		copyText = fmt.Sprintf("Copy %d files (%s) from the buckets %s at %s to plain files on this machine", planned.Objects, ui.Bytes(planned.Bytes), ui.JoinAnd(cur.buckets), cur.endpoint)
-		switchText = "Switch Fluxer to plain files"
+		switchText = "Switch ReOverChat to plain files"
 		keep = ui.PlanItem{Verb: ui.PlanKeep, Text: "Keep the files in the buckets " + ui.JoinAnd(cur.buckets), Detail: "rexctl doesn't delete them, even after " + migrateCommand + " --clean-up"}
 	}
 	return []ui.PlanItem{
@@ -254,7 +254,7 @@ func objectsPlan(inst *instance.Instance, to string, cur objectsState, target ma
 		{Verb: ui.PlanChange, Text: copyText, Detail: "stops " + ui.JoinAnd(objectsWriters) + " while the files move"},
 		{Verb: ui.PlanRun, Text: "Check the count and size of every file and the checksums of a sample"},
 		{Verb: ui.PlanChange, Text: switchText},
-		{Verb: ui.PlanRun, Text: "Start Fluxer and check attachments through media-proxy", Detail: "if anything fails, rexctl puts everything back"},
+		{Verb: ui.PlanRun, Text: "Start ReOverChat and check attachments through media-proxy", Detail: "if anything fails, rexctl puts everything back"},
 		keep,
 	}
 }
@@ -267,7 +267,7 @@ func objectsProgress(app *App) func(migrate.Phase) {
 
 func objectsReason(err error) string {
 	if errors.Is(err, migrate.ErrObjectsRelease) {
-		return "This Fluxer release can't move uploads between plain files and S3. Run rexctl upgrade, then try again."
+		return "This ReOverChat release can't move uploads between plain files and S3. Run rexctl upgrade, then try again."
 	}
 	return migrateReason(err)
 }
@@ -347,7 +347,7 @@ func objectsFailure(err error, backup string) error {
 	case fail.Rollback == nil:
 		return ui.Wrap(err, "The move didn't work, and rexctl put your instance back as it was. "+reason, "The backup from before the move is "+backup+".")
 	}
-	return ui.Wrap(err, "The move didn't work, and rexctl couldn't put everything back. "+reason+" "+sentence(migrateReason(fail.Rollback)), "Run rexctl status to check Fluxer, or restore the backup from before the move with rexctl restore "+backup+".")
+	return ui.Wrap(err, "The move didn't work, and rexctl couldn't put everything back. "+reason+" "+sentence(migrateReason(fail.Rollback)), "Run rexctl status to check ReOverChat, or restore the backup from before the move with rexctl restore "+backup+".")
 }
 
 func runObjectsUndo(ctx context.Context, app *App, inst *instance.Instance, to string) error {
@@ -363,9 +363,9 @@ func runObjectsUndo(ctx context.Context, app *App, inst *instance.Instance, to s
 	if !m.Pending() || m.To != to {
 		return ui.Refused(fmt.Sprintf("rexctl migrate didn't move the uploads %s on this instance, or the move is already cleaned up.", objectsDest(to)), "Run "+migrateCommand+" --dry-run --migrate "+to+" to see what's possible.")
 	}
-	what := "This copies the uploads that came in since the move into the plain files, switches Fluxer back to them and deletes the objects in the buckets."
+	what := "This copies the uploads that came in since the move into the plain files, switches ReOverChat back to them and deletes the objects in the buckets."
 	if to == migrate.ToFiles {
-		what = "This copies the uploads that came in since the move into the buckets, switches Fluxer back to the object store and deletes the plain files."
+		what = "This copies the uploads that came in since the move into the buckets, switches ReOverChat back to the object store and deletes the plain files."
 	}
 	app.UI.Info("%s", what)
 	if ok, err := app.UI.Confirm("Go back?", false); err != nil || !ok {
@@ -373,7 +373,7 @@ func runObjectsUndo(ctx context.Context, app *App, inst *instance.Instance, to s
 	}
 	o := &migrate.ObjectsRun{Host: h, To: to, Log: migrateOutput(app), Journal: objectsJournal(inst.Dir), OnPhase: objectsProgress(app)}
 	if err := app.Locked(ctx, inst, func() error { return migrate.UndoObjects(ctx, o, m) }); err != nil {
-		return ui.Wrap(err, "Couldn't go back. Fluxer still uses the storage it moved to.", objectsReason(err))
+		return ui.Wrap(err, "Couldn't go back. ReOverChat still uses the storage it moved to.", objectsReason(err))
 	}
 	for _, n := range o.Notes {
 		app.UI.Info("%s", n)
@@ -393,7 +393,7 @@ func runObjectsCleanUp(ctx context.Context, app *App, inst *instance.Instance, s
 	}
 	m := st.Objects
 	if m.To == migrate.ToS3 {
-		if err := app.UI.ConfirmDestructive(fmt.Sprintf("This deletes the plain files in %s in Fluxer's container, which Fluxer no longer uses since the move to S3. Backups made before the move still have them.", rt.ContainerObjects), inst.Domain(), confirm); err != nil {
+		if err := app.UI.ConfirmDestructive(fmt.Sprintf("This deletes the plain files in %s in ReOverChat's container, which ReOverChat no longer uses since the move to S3. Backups made before the move still have them.", rt.ContainerObjects), inst.Domain(), confirm); err != nil {
 			return err
 		}
 	}

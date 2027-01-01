@@ -44,13 +44,13 @@ func fixPendingChange(ctx context.Context, e *Env) error {
 	if len(st.Pending.Keys) > 0 {
 		what = "the change to " + ui.JoinAnd(st.Pending.Keys)
 	}
-	do := fmt.Sprintf("Puts back the settings from before %s, writes Fluxer's files from them and starts Fluxer.", what)
+	do := fmt.Sprintf("Puts back the settings from before %s, writes ReOverChat's files from them and starts ReOverChat.", what)
 	if st.Stopped {
-		do = fmt.Sprintf("Puts back the settings from before %s and writes Fluxer's files from them.", what)
+		do = fmt.Sprintf("Puts back the settings from before %s and writes ReOverChat's files from them.", what)
 	}
 	var steps []host.Step
 	if deploy.PendingIPv6(st) && !st.Stopped {
-		steps = append(steps, host.Step{Do: "Stops Fluxer and its voice servers first, because the IPv6 setting changes."})
+		steps = append(steps, host.Step{Do: "Stops ReOverChat and its voice servers first, because the IPv6 setting changes."})
 	}
 	return e.run(ctx, append(steps, host.Step{
 		Do: do,

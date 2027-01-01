@@ -38,7 +38,7 @@ type RestoreOptions struct {
 
 func CheckRelease(m *Manifest, release string) error {
 	if c, ok := stamp.Compare(m.Release, release); ok && c > 0 {
-		return fmt.Errorf("backup: this backup is from Fluxer %s, which is newer than this Fluxer %s. Restore it with Fluxer %s or newer", m.Release, release, m.Release)
+		return fmt.Errorf("backup: this backup is from ReOverChat %s, which is newer than this ReOverChat %s. Restore it with ReOverChat %s or newer", m.Release, release, m.Release)
 	}
 	return nil
 }

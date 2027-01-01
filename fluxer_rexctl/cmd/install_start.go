@@ -28,7 +28,7 @@ func (in *installer) tasks() []ui.Task {
 	if in.resuming == nil {
 		_, pre := in.planned()
 		out = append(out, pre...)
-		out = append(out, ui.Task{ID: "save", Title: "Saving Fluxer and its settings", Run: in.save})
+		out = append(out, ui.Task{ID: "save", Title: "Saving ReOverChat and its settings", Run: in.save})
 	}
 	if in.native {
 		out = append(out, in.nativeTasks()...)
@@ -40,7 +40,7 @@ func (in *installer) tasks() []ui.Task {
 	}
 	switch {
 	case in.f.BehindProxy && in.f.Proxy == settings.ProxyInstance && in.net.edge != nil:
-		out = append(out, ui.Task{ID: "proxy", Title: "Adding " + in.f.Domain + " to the Fluxer in " + in.net.edge.Dir, Optional: true, Run: in.routeThroughEdge})
+		out = append(out, ui.Task{ID: "proxy", Title: "Adding " + in.f.Domain + " to the ReOverChat in " + in.net.edge.Dir, Optional: true, Run: in.routeThroughEdge})
 	case in.f.BehindProxy:
 		out = append(out, ui.Task{ID: "proxy", Title: "Writing configs for your proxy", Optional: true, Run: in.writeProxyConfigs})
 	}
@@ -92,7 +92,7 @@ func (in *installer) save(ctx context.Context, s *ui.Step) error {
 		return err
 	}
 	in.app.remember(inst.Dir)
-	s.Done("Saved Fluxer and its settings in %s.", inst.Dir)
+	s.Done("Saved ReOverChat and its settings in %s.", inst.Dir)
 	return nil
 }
 
@@ -166,7 +166,7 @@ func (in *installer) waitCertificate(ctx context.Context, s *ui.Step) error {
 		last := checks.RunIn(ctx, env, checks.Installed, c)
 		switch {
 		case last.Status == checks.Skip:
-			s.Done("Fluxer uses its own certificate for %s.", inst.Domain())
+			s.Done("ReOverChat uses its own certificate for %s.", inst.Domain())
 			return nil
 		case last.Status == checks.Pass:
 			s.Done("Got a certificate for %s.", inst.Domain())
@@ -203,12 +203,12 @@ func refreshBootUnit(ctx context.Context, app *App, inst *instance.Instance, e *
 	if err != nil || len(steps) == 0 {
 		return err
 	}
-	ok, err := confirmHostSteps(app, steps, "Update the service that starts Fluxer with this machine?")
+	ok, err := confirmHostSteps(app, steps, "Update the service that starts ReOverChat with this machine?")
 	if err != nil {
 		return err
 	}
 	if !ok {
-		app.UI.Warn("The service that starts Fluxer with this machine still uses the old rexctl.", "Run rexctl doctor --fix to update it.")
+		app.UI.Warn("The service that starts ReOverChat with this machine still uses the old rexctl.", "Run rexctl doctor --fix to update it.")
 		return nil
 	}
 	return host.RunSteps(ctx, steps)
@@ -244,20 +244,20 @@ func (in *installer) review() ui.Card {
 	if in.resuming == nil {
 		plan = append(plan, ui.PlanItem{Verb: ui.PlanCreate, Text: "Create " + in.dir})
 	}
-	plan = append(plan, ui.PlanItem{Verb: ui.PlanRun, Text: "Download Fluxer " + in.releaseLabel()})
+	plan = append(plan, ui.PlanItem{Verb: ui.PlanRun, Text: "Download ReOverChat " + in.releaseLabel()})
 	items, _ := in.planned()
 	plan = append(plan, items...)
 	switch {
 	case f.BehindProxy && f.Proxy == settings.ProxyInstance && in.net.edge != nil:
-		plan = append(plan, ui.PlanItem{Verb: ui.PlanChange, Text: "Serve plain HTTP on " + f.Bind + " and let the Fluxer in " + in.net.edge.Dir + " serve https://" + f.Domain})
+		plan = append(plan, ui.PlanItem{Verb: ui.PlanChange, Text: "Serve plain HTTP on " + f.Bind + " and let the ReOverChat in " + in.net.edge.Dir + " serve https://" + f.Domain})
 	case f.BehindProxy:
 		plan = append(plan, ui.PlanItem{Verb: ui.PlanChange, Text: "Serve plain HTTP on " + f.Bind + " and leave HTTPS to your " + proxyNoun(f.Proxy)})
 		plan = append(plan, ui.PlanItem{Verb: ui.PlanCreate, Text: "Write " + proxyconf.Path(in.dir, proxyServer(f.Proxy, in.net.server)) + " for you to enable"})
 	}
 	if f.NoStart {
-		plan = append(plan, ui.PlanItem{Verb: ui.PlanKeep, Text: "Leave Fluxer stopped"})
+		plan = append(plan, ui.PlanItem{Verb: ui.PlanKeep, Text: "Leave ReOverChat stopped"})
 	} else {
-		plan = append(plan, ui.PlanItem{Verb: ui.PlanRun, Text: "Start Fluxer at " + in.origin()})
+		plan = append(plan, ui.PlanItem{Verb: ui.PlanRun, Text: "Start ReOverChat at " + in.origin()})
 	}
 	title := ui.RexPlanTitle
 	if f.DryRun {
@@ -349,7 +349,7 @@ func (in *installer) finishStopped(token string) error {
 	if err := inst.Save(); err != nil {
 		return ui.Wrap(err, fmt.Sprintf("Couldn't save your settings in %s.", inst.Dir), "Check that you can write to it, then run rexctl install again.")
 	}
-	u.OK("Saved Fluxer and its settings in %s.", inst.Dir)
+	u.OK("Saved ReOverChat and its settings in %s.", inst.Dir)
 	if in.f.SetupWhere != "terminal" {
 		u.Info("Run %s, then open %s and enter this setup token to create your admin account.", in.asRun("rexctl start"), inst.Origin())
 		u.Highlight(token)

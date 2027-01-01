@@ -122,12 +122,12 @@ func Choose(dataDir string, dataMajor int, hasData bool, installed []Install) (C
 		case newest == 0:
 			return Choice{}, errors.New("postgres: PostgreSQL isn't installed. Run sudo apt install postgresql, or sudo rexctl install")
 		case newest < MinMajor:
-			return Choice{}, fmt.Errorf("postgres: PostgreSQL %d is too old, Fluxer needs %d or later. Install a newer postgresql package from apt.postgresql.org", newest, MinMajor)
+			return Choice{}, fmt.Errorf("postgres: PostgreSQL %d is too old, ReOverChat needs %d or later. Install a newer postgresql package from apt.postgresql.org", newest, MinMajor)
 		}
 		return Choice{Install: installed[0]}, nil
 	}
 	if dataMajor < MinMajor {
-		return Choice{}, fmt.Errorf("postgres: the database in %s is PostgreSQL %d, and Fluxer needs %d or later. Restore your latest backup into a new install", dataDir, dataMajor, MinMajor)
+		return Choice{}, fmt.Errorf("postgres: the database in %s is PostgreSQL %d, and ReOverChat needs %d or later. Restore your latest backup into a new install", dataDir, dataMajor, MinMajor)
 	}
 	for _, in := range installed {
 		if in.Major == dataMajor {

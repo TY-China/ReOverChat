@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Your invoice {documentNumber} is attached to this email as a PDF.} other {Your receipt {documentNumber} is attached to this email as a PDF.}}",
 		"footer_reason": "You received this email because you paid for {premiumName} on {product_name}.",
-		"form_body": "To Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nI withdraw from my contract for {premiumName}, bought on {paidAt, date, long}.\nInvoice number: {invoiceNumber}\nName:\nAddress:\nDate:\nSignature (only if sent on paper):",
+		"form_body": "To ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nI withdraw from my contract for {premiumName}, bought on {paidAt, date, long}.\nInvoice number: {invoiceNumber}\nName:\nAddress:\nDate:\nSignature (only if sent on paper):",
 		"form_title": "Withdrawal form",
 		"gift_note": "Your gift link is in your settings under \"Gifts\". Copy it there and send it to the person you want to give {premiumName} to. Anyone with the link can redeem it.",
 		"heading": "{gift, select, yes {Receipt for your {premiumName} gift} other {Receipt for {premiumName}}}",

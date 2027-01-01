@@ -41,7 +41,7 @@ const (
 	diskHeadroomPct = 110
 )
 
-var ErrNeverStarted = errors.New("backup: Fluxer has never run and has no data yet")
+var ErrNeverStarted = errors.New("backup: ReOverChat has never run and has no data yet")
 
 type CreateOptions struct {
 	Reason   string

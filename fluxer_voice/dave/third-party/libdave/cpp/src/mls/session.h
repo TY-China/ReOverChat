@@ -104,8 +104,8 @@ private:
 
     void ClearPendingState();
 
-    inline static const std::string USER_MEDIA_KEY_BASE_LABEL = "Fluxer DAVE v2 Secure Frames";
-    inline static const std::string STREAM_PREVIEW_KEY_BASE_LABEL = "Fluxer DAVE v2 Stream Preview";
+    inline static const std::string USER_MEDIA_KEY_BASE_LABEL = "ReOverChat DAVE v2 Secure Frames";
+    inline static const std::string STREAM_PREVIEW_KEY_BASE_LABEL = "ReOverChat DAVE v2 Stream Preview";
 
     ProtocolVersion protocolVersion_;
     std::vector<uint8_t> groupId_;

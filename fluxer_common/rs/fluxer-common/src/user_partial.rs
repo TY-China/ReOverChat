@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 pub const FLUXER_SYSTEM_USER_ID: i64 = 0;
 pub const FLUXER_SYSTEM_DISCRIMINATOR: i32 = 0;
-const UPSTREAM_INSTANCE_NAME: &str = "Fluxer";
+const UPSTREAM_INSTANCE_NAME: &str = "ReOverChat";
 const LEGACY_MENTION_FLAGS_MASK: i32 = 0b11;
 
 pub fn default_instance_name() -> String {

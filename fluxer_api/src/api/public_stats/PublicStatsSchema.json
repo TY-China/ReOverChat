@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "{base}/schema.json",
-	"title": "Fluxer public statistics",
+	"title": "ReOverChat public statistics",
 	"description": "Documents served under {base}. Field names are stable and changes only add fields. A breaking change gets a new schema URL and new paths under a version segment such as /v2, and the paths here keep their current form. Every time is UTC in RFC 3339 form. Every series has a CSV form at the same path with .csv in place of .json, as in RFC 4180, with a header row, the row fields in the same order, CRLF line ends, empty fields for null and true or false for complete. A CSV response has no as_of field, its Last-Modified header gives as_of instead.",
 	"$defs": {
 		"time": {

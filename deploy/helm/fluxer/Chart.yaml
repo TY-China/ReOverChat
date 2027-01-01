@@ -1,6 +1,6 @@
 apiVersion: v2
 name: fluxer
-description: Fluxer in one pod. fluxerd runs the database, the app, search and voice inside it.
+description: ReOverChat in one pod. fluxerd runs the database, the app, search and voice inside it.
 type: application
 version: 0.0.0
 appVersion: latest
@@ -10,7 +10,7 @@ icon: https://fluxerstatic.com/marketing/branding/symbol-color.svg
 sources:
   - https://github.com/fluxerapp/fluxer/tree/main/deploy/helm/fluxer
 maintainers:
-  - name: Fluxer Platform AB
+  - name: ReOverChat Platform AB
     url: https://fluxer.com
 keywords:
   - fluxer

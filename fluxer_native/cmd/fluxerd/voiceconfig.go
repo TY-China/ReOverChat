@@ -43,7 +43,7 @@ type voiceConfig struct {
 
 func (v voiceConfig) YAML() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "# LiveKit config for the Fluxer voice server %s.\n", v.ID)
+	fmt.Fprintf(&b, "# LiveKit config for the ReOverChat voice server %s.\n", v.ID)
 	b.WriteString("port: 7880\nlog_level: info\n")
 	fmt.Fprintf(&b, "rtc:\n  tcp_port: %d\n  udp_port: %d\n", v.TCPPort, v.UDPPort)
 	if v.NodeIP != "" {
@@ -98,7 +98,7 @@ func registeredRegion(regions []adminRegion, id string, bundled bool) (adminRegi
 				continue
 			}
 			if bundled && r.IsDefault && id == r.ID+"-server-1" {
-				return adminRegion{}, false, fmt.Errorf("%s is the voice server inside Fluxer, so voice-config can't give it a new config", id)
+				return adminRegion{}, false, fmt.Errorf("%s is the voice server inside ReOverChat, so voice-config can't give it a new config", id)
 			}
 			return r, true, nil
 		}
@@ -195,7 +195,7 @@ func cmdVoiceConfig(args []string) error {
 		return err
 	}
 	if voiceOnly(cfg) {
-		return errors.New("run voice-config on the Fluxer machine, not on a voice server")
+		return errors.New("run voice-config on the ReOverChat machine, not on a voice server")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
@@ -271,7 +271,7 @@ func publicWebhook(ctx context.Context) (string, error) {
 	req.Header.Set("X-Forwarded-For", spec.Loopback)
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return "", fmt.Errorf("Fluxer's API isn't reachable on this machine (%w). Run voice-config where Fluxer runs", err)
+		return "", fmt.Errorf("ReOverChat's API isn't reachable on this machine (%w). Run voice-config where ReOverChat runs", err)
 	}
 	defer resp.Body.Close()
 	var doc struct {
@@ -280,7 +280,7 @@ func publicWebhook(ctx context.Context) (string, error) {
 		} `json:"endpoints"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&doc); err != nil || doc.Endpoints.APIPublic == "" {
-		return "", fmt.Errorf("Fluxer's discovery document has no public API address (HTTP %d)", resp.StatusCode)
+		return "", fmt.Errorf("ReOverChat's discovery document has no public API address (HTTP %d)", resp.StatusCode)
 	}
 	return strings.TrimRight(doc.Endpoints.APIPublic, "/") + "/webhooks/livekit", nil
 }

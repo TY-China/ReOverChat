@@ -152,7 +152,7 @@ func loadError(err error) error {
 	var missing *template.MissingRequiredError
 	if errors.As(err, &missing) {
 		detailf("engine: required variable %s is missing", missing.Variable)
-		return &Error{Op: "load", Class: ClassInvalidConfig, Err: errors.New("a setting Fluxer needs is missing")}
+		return &Error{Op: "load", Class: ClassInvalidConfig, Err: errors.New("a setting ReOverChat needs is missing")}
 	}
 	return &Error{Op: "load", Class: ClassInvalidConfig, Err: err}
 }

@@ -40,7 +40,7 @@ const UPLOAD_TOO_LARGE_DESCRIPTOR = msg({
 });
 const UPLOAD_UNSUPPORTED_DESCRIPTOR = msg({
 	message: "{name} can't be added to Favorites. Choose an image, GIF, video or audio file.",
-	comment: 'Toast when a file chosen for Favorites is not media that Fluxer can show.',
+	comment: 'Toast when a file chosen for Favorites is not media that ReOverChat can show.',
 });
 const UPLOAD_FAILED_DESCRIPTOR = msg({
 	message: "Couldn't add {name} to Favorites. Try again.",

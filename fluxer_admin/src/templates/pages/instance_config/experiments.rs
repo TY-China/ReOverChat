@@ -206,7 +206,7 @@ pub(super) fn voice_p2p_section(
         "Lets selected users start small voice calls that connect the participants directly \
          instead of through the voice servers. A peer-to-peer call only moves to the voice \
          servers when a participant switches it or its region changes. With peer-to-peer calls \
-         on in the Fluxer voice scopes, a call those scopes pick starts on the new voice system \
+         on in the ReOverChat voice scopes, a call those scopes pick starts on the new voice system \
          instead.",
         html! {
             form method="post" action={(base) "/instance-config?action=update_voice_p2p"} {
@@ -507,7 +507,7 @@ pub(super) fn fluxer_voice_section(
                         enabled: true,
                     }.render())
                     p class="text-xs text-neutral-500" {
-                        "Needs Fluxer voice on. Soundboards then show only in communities with the \
+                        "Needs ReOverChat voice on. Soundboards then show only in communities with the \
                          FLUXER_VOICE feature or in the forced communities while those apply to \
                          their voice channels, for forced users while a user scope is on, and play \
                          only in calls on the new voice system. Everywhere else they are hidden and \

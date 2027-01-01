@@ -82,7 +82,7 @@ func checkGeoIPFile(path string) error {
 	}
 	lower := strings.ToLower(kind)
 	if kind != "" && !strings.Contains(lower, "city") && !strings.Contains(lower, "country") && !strings.Contains(lower, "enterprise") {
-		return ui.Refused(fmt.Sprintf("%s is a %s database, and Fluxer needs one that knows countries.", path, kind), "Pass a GeoLite2 or GeoIP2 City or Country database.")
+		return ui.Refused(fmt.Sprintf("%s is a %s database, and ReOverChat needs one that knows countries.", path, kind), "Pass a GeoLite2 or GeoIP2 City or Country database.")
 	}
 	return nil
 }
@@ -253,7 +253,7 @@ func stageGeoIP(ctx context.Context, app *App, inst *instance.Instance, value st
 		if filepath.IsAbs(value) && mountedAsIs(ctx, app, inst, value) {
 			return value, keep, checkGeoIPFile(value)
 		}
-		return "", nil, ui.Refused(fmt.Sprintf("On the older layout, Fluxer's containers can't see %s on this machine.", value),
+		return "", nil, ui.Refused(fmt.Sprintf("On the older layout, ReOverChat's containers can't see %s on this machine.", value),
 			"Mount its folder into api and worker with rexctl config edit --compose and set geoip.database to the path inside the containers, or move to the new layout with rexctl migrate first.")
 	}
 	if !filepath.IsAbs(value) {

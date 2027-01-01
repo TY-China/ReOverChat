@@ -106,7 +106,7 @@ func dropRoot(name string, args []string) error {
 	if creates {
 		for _, dir := range []string{l.Data, l.Runtime} {
 			if err := chownTree(dir, uid, gid); err != nil {
-				return fmt.Errorf("Fluxer started as root and couldn't give %s to uid %d: %w. Start the container as uid %d, with user: \"%d:%d\" in compose or --user %d:%d, or keep the default capabilities of the container", dir, uid, err, uid, uid, gid, uid, gid)
+				return fmt.Errorf("ReOverChat started as root and couldn't give %s to uid %d: %w. Start the container as uid %d, with user: \"%d:%d\" in compose or --user %d:%d, or keep the default capabilities of the container", dir, uid, err, uid, uid, gid, uid, gid)
 			}
 		}
 	}
@@ -115,7 +115,7 @@ func dropRoot(name string, args []string) error {
 		return err
 	}
 	if err := setIDs(uid, gid); err != nil {
-		return fmt.Errorf("Fluxer started as root and couldn't switch to uid %d, the owner of %s: %w. Start the container as uid %d, with user: \"%d:%d\" in compose or --user %d:%d, or keep the default capabilities of the container", uid, l.Data, err, uid, uid, gid, uid, gid)
+		return fmt.Errorf("ReOverChat started as root and couldn't switch to uid %d, the owner of %s: %w. Start the container as uid %d, with user: \"%d:%d\" in compose or --user %d:%d, or keep the default capabilities of the container", uid, l.Data, err, uid, uid, gid, uid, gid)
 	}
 	env := append(os.Environ(), "HOME="+l.Data)
 	return syscall.Exec(self, os.Args, env)
@@ -219,7 +219,7 @@ func checkWritable(name string) error {
 }
 
 func mismatch(folder, path string, owner, group, euid, egid int) error {
-	return fmt.Errorf("%s belongs to uid %d, but Fluxer runs as uid %d and can't use it. Give %s to uid %d by running chown -R %d:%d %s as root in a container with the same data, such as with docker compose run --rm --no-deps --user 0:0 --entrypoint chown fluxer -R %d:%d %s, or run Fluxer as uid %d with user: \"%d:%d\" in compose or --user %d:%d", path, owner, euid, folder, euid, euid, egid, folder, euid, egid, folder, owner, owner, group, owner, group)
+	return fmt.Errorf("%s belongs to uid %d, but ReOverChat runs as uid %d and can't use it. Give %s to uid %d by running chown -R %d:%d %s as root in a container with the same data, such as with docker compose run --rm --no-deps --user 0:0 --entrypoint chown fluxer -R %d:%d %s, or run ReOverChat as uid %d with user: \"%d:%d\" in compose or --user %d:%d", path, owner, euid, folder, euid, euid, egid, folder, euid, egid, folder, owner, owner, group, owner, group)
 }
 
 func tighten(dir string, euid int) {

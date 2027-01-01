@@ -56,7 +56,7 @@ var bucketPrefixPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
 
 func (f *storageFlags) bind(c *cobra.Command) {
 	fl := c.Flags()
-	fl.StringVar(&f.Endpoint, "storage-endpoint", "", "your own S3-compatible object store, like https://s3.example.com. Without it, Fluxer keeps uploads as files in its data folder")
+	fl.StringVar(&f.Endpoint, "storage-endpoint", "", "your own S3-compatible object store, like https://s3.example.com. Without it, ReOverChat keeps uploads as files in its data folder")
 	fl.StringVar(&f.Public, "storage-public-endpoint", "", "the object store's own public address for presigned links, when it differs from --storage-endpoint. Uploads and media are served from --media-endpoint")
 	fl.StringVar(&f.Region, "storage-region", "", "the object store region (found from --storage-endpoint when it can be)")
 	fl.BoolVar(&f.PathStyle, "storage-path-style", true, "put the bucket in the path of object store addresses, like https://s3.example.com/bucket")
@@ -142,7 +142,7 @@ func validStorageEndpoint(v string) error {
 		local = ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsUnspecified()
 	}
 	if local {
-		return setupInputError(fmt.Sprintf("Fluxer's containers can't connect to this machine at %s. Use the object store's domain name or this machine's network IP address.", host))
+		return setupInputError(fmt.Sprintf("ReOverChat's containers can't connect to this machine at %s. Use the object store's domain name or this machine's network IP address.", host))
 	}
 	return nil
 }
@@ -266,7 +266,7 @@ func (in *installer) storageFields() []ui.Field {
 			return ""
 		}, Validate: optional(storageValidator(settings.StorageRegion)), Hide: s3},
 		{Flag: "storage-bucket-prefix", FlagLabel: "--storage-bucket-prefix", Title: "Text to put before each bucket name", Description: "Bucket names are shared by every account on some providers. A prefix like chat- makes them yours.", Value: &f.Prefix, Optional: true, Validate: optional(validBucketPrefix), Hide: s3},
-		{Flag: "storage-public-endpoint", FlagLabel: "--storage-public-endpoint", Title: "Object store's own public address for presigned links, if it's different", Description: "Browsers use it only for presigned links straight to the object store. It isn't where Fluxer serves uploads and media. For that, give a separate hostname under Address.", Value: &f.Public, Optional: true, Validate: optional(validPublicEndpoint), Hide: s3},
+		{Flag: "storage-public-endpoint", FlagLabel: "--storage-public-endpoint", Title: "Object store's own public address for presigned links, if it's different", Description: "Browsers use it only for presigned links straight to the object store. It isn't where ReOverChat serves uploads and media. For that, give a separate hostname under Address.", Value: &f.Public, Optional: true, Validate: optional(validPublicEndpoint), Hide: s3},
 		{
 			Title: "How often should rexctl back up your instance?",
 			Value: &in.backups,
@@ -371,7 +371,7 @@ func (in *installer) checkStorage(ctx context.Context, c *ui.Checklist) error {
 		return nil
 	}
 	if in.f.DryRun {
-		in.change(ui.PlanRun, fmt.Sprintf("Check that Fluxer can use the buckets %s", ui.JoinAnd(in.storage.bucketNames())), nil)
+		in.change(ui.PlanRun, fmt.Sprintf("Check that ReOverChat can use the buckets %s", ui.JoinAnd(in.storage.bucketNames())), nil)
 		return nil
 	}
 	for {
@@ -382,7 +382,7 @@ func (in *installer) checkStorage(ctx context.Context, c *ui.Checklist) error {
 		c.Check("storage", "Object store", func(ctx context.Context) (ui.State, string, error) {
 			err := s.Check(ctx, buckets)
 			if err == nil {
-				return ui.StateOK, "Fluxer can read and write the buckets " + ui.JoinAnd(buckets), nil
+				return ui.StateOK, "ReOverChat can read and write the buckets " + ui.JoinAnd(buckets), nil
 			}
 			var se *objectstore.Error
 			if !errors.As(err, &se) {
@@ -430,7 +430,7 @@ func (in *installer) storageFailure(se *objectstore.Error) storageProblem {
 	case objectstore.Untrusted:
 		return storageProblem{
 			msg: fmt.Sprintf("This machine doesn't trust the certificate of your object store at %s.", host),
-			fix: "Fluxer's containers only trust certificates from public certificate authorities, so trusting it on this machine isn't enough. Give the object store a certificate from a public authority, like Let's Encrypt",
+			fix: "ReOverChat's containers only trust certificates from public certificate authorities, so trusting it on this machine isn't enough. Give the object store a certificate from a public authority, like Let's Encrypt",
 		}
 	case objectstore.WrongName:
 		return storageProblem{
@@ -445,13 +445,13 @@ func (in *installer) storageFailure(se *objectstore.Error) storageProblem {
 		if len(se.Buckets) == 1 {
 			return storageProblem{
 				msg:  fmt.Sprintf("Your object store has no bucket called %s.", se.Buckets[0]),
-				fix:  fmt.Sprintf("Fluxer needs a bucket with exactly this name. Create %s", se.Buckets[0]),
+				fix:  fmt.Sprintf("ReOverChat needs a bucket with exactly this name. Create %s", se.Buckets[0]),
 				hint: in.prefixHint(),
 			}
 		}
 		return storageProblem{
 			msg:  fmt.Sprintf("Your object store doesn't have the buckets %s.", ui.JoinAnd(se.Buckets)),
-			fix:  fmt.Sprintf("Fluxer needs buckets with exactly these names. Create %s", ui.JoinAnd(se.Buckets)),
+			fix:  fmt.Sprintf("ReOverChat needs buckets with exactly these names. Create %s", ui.JoinAnd(se.Buckets)),
 			hint: in.prefixHint(),
 		}
 	case objectstore.Denied:

@@ -45,14 +45,14 @@ func CaddyfileProblem(p *engine.Project) (msg, fix string) {
 		if rel, err := filepath.Rel(p.Dir, v.Source); err == nil && filepath.IsLocal(rel) {
 			shown = "./" + filepath.ToSlash(rel)
 		}
-		msg = "The edge mounts " + shown + " as its Caddyfile, and that is a folder or missing, not a file. Caddy then runs without Fluxer's config and your site doesn't load."
+		msg = "The edge mounts " + shown + " as its Caddyfile, and that is a folder or missing, not a file. Caddy then runs without ReOverChat's config and your site doesn't load."
 		fix = "rexctl keeps the Caddyfile in " + stack.GeneratedDir + ", and Docker makes an empty folder when a mount points at nothing. Remove the " + shown + " line from " + instance.CustomCompose + "."
 		if override {
 			fix += " Also remove !override from services.edge.volumes there. Compose merges mounts by their path in the container, and your own edge mounts still replace the ones at the same path."
 		}
 		return msg, fix
 	}
-	msg = "The edge has no Caddyfile mounted at " + caddyfileTarget + ". Caddy then runs without Fluxer's config and your site doesn't load."
+	msg = "The edge has no Caddyfile mounted at " + caddyfileTarget + ". Caddy then runs without ReOverChat's config and your site doesn't load."
 	if override {
 		return msg, "Remove !override from services.edge.volumes in " + instance.CustomCompose + ". Compose merges mounts by their path in the container, and your own edge mounts still replace the ones at the same path, such as /data and /config. To keep !override, add " + caddyfileLine + " to that list."
 	}

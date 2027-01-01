@@ -89,7 +89,7 @@ func runDNS(ctx context.Context, e *Env) Result {
 	here := "this machine is"
 	listen := e.publicListenIP()
 	if listen != nil {
-		public, here = listen.String(), "Fluxer listens on"
+		public, here = listen.String(), "ReOverChat listens on"
 	} else {
 		public, perr = e.publicAddress(ctx)
 	}
@@ -111,7 +111,7 @@ func runDNS(ctx context.Context, e *Env) Result {
 	}
 	if cloudflare(addrs) && !e.installed() {
 		return warn(fmt.Sprintf("%s points to Cloudflare's proxy, so rexctl can't check yet that it leads to this machine.", e.Domain),
-			fmt.Sprintf("In Cloudflare, point the record at %s and keep the proxy on. rexctl doctor checks it again once Fluxer runs.", public))
+			fmt.Sprintf("In Cloudflare, point the record at %s and keep the proxy on. rexctl doctor checks it again once ReOverChat runs.", public))
 	}
 	forwards, reason := e.forwardsHere(ctx)
 	if forwards {
@@ -122,8 +122,8 @@ func runDNS(ctx context.Context, e *Env) Result {
 	}
 	problem := fmt.Sprintf("%s points to %s and %s %s.", e.Domain, addrs[0].IP, here, public)
 	if e.Migrating && !e.installed() {
-		return warn(fmt.Sprintf("%s Fluxer doesn't run during the move, so rexctl can't check yet that %s forwards to this machine.", problem, addrs[0].IP),
-			fmt.Sprintf("If %s is a proxy that passes ports 80 and 443 through to this machine, you can ignore this. rexctl doctor checks it again once Fluxer runs. If the proxy serves HTTPS itself, run rexctl proxy on --proxy remote after the move and point the proxy at the address you pass with --bind.", addrs[0].IP))
+		return warn(fmt.Sprintf("%s ReOverChat doesn't run during the move, so rexctl can't check yet that %s forwards to this machine.", problem, addrs[0].IP),
+			fmt.Sprintf("If %s is a proxy that passes ports 80 and 443 through to this machine, you can ignore this. rexctl doctor checks it again once ReOverChat runs. If the proxy serves HTTPS itself, run rexctl proxy on --proxy remote after the move and point the proxy at the address you pass with --bind.", addrs[0].IP))
 	}
 	if reason != "" {
 		return fail(problem+" "+reason,
@@ -137,7 +137,7 @@ func (e *Env) checkDomainIP(ctx context.Context, ip netip.Addr) Result {
 		return skip("")
 	}
 	if listen := e.publicListenIP(); listen != nil && listen.Equal(ip.AsSlice()) {
-		return pass(fmt.Sprintf("Fluxer listens on %s.", ip))
+		return pass(fmt.Sprintf("ReOverChat listens on %s.", ip))
 	}
 	public, err := e.publicAddress(ctx)
 	seen, perr := netip.ParseAddr(public)
@@ -253,7 +253,7 @@ func tailnetDomain(domain string) bool {
 	return hasDomainSuffix(strings.ToLower(strings.TrimSuffix(domain, ".")), []string{".ts.net"})
 }
 
-const TailnetCertFix = "On this machine, add TS_PERMIT_CERT_UID=fluxer to /etc/default/tailscaled and run sudo systemctl restart tailscaled, so Fluxer can get its certificate from Tailscale. Also turn on HTTPS certificates under DNS in the Tailscale admin console"
+const TailnetCertFix = "On this machine, add TS_PERMIT_CERT_UID=fluxer to /etc/default/tailscaled and run sudo systemctl restart tailscaled, so ReOverChat can get its certificate from Tailscale. Also turn on HTTPS certificates under DNS in the Tailscale admin console"
 
 func PrivateDomain(domain string) bool { return privateDomain(domain) }
 

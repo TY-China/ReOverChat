@@ -98,7 +98,7 @@ const OPEN_SOFTWARE_CENTER_DESCRIPTOR = msg({
 });
 const OPEN_DESKTOP_DOWNLOADS_DESCRIPTOR = msg({
 	message: 'Open desktop downloads',
-	comment: 'Button label that opens the Fluxer desktop downloads page in a browser.',
+	comment: 'Button label that opens the ReOverChat desktop downloads page in a browser.',
 });
 const UPDATE_CHECK_FAILED_DESCRIPTOR = msg({
 	message: "Couldn't check for updates",

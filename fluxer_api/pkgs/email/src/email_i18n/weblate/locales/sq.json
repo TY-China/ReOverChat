@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Fatura jote {documentNumber} është bashkëngjitur në këtë email si PDF.} other {Dëftesa jote {documentNumber} është bashkëngjitur në këtë email si PDF.}}",
 		"footer_reason": "E more këtë email sepse pagove për {premiumName} në {product_name}.",
-		"form_body": "Për Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nTërhiqem nga kontrata ime për {premiumName}, të blerë më {paidAt, date, long}.\nNumri i faturës: {invoiceNumber}\nEmri:\nAdresa:\nData:\nNënshkrimi (vetëm në letër):",
+		"form_body": "Për ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nTërhiqem nga kontrata ime për {premiumName}, të blerë më {paidAt, date, long}.\nNumri i faturës: {invoiceNumber}\nEmri:\nAdresa:\nData:\nNënshkrimi (vetëm në letër):",
 		"form_title": "Formulari i tërheqjes",
 		"gift_note": "Lidhja e dhuratës është te cilësimet, nën „Dhuratat“. Kopjoje atje dhe dërgoja personit të cilit do t'i dhurosh {premiumName}. Kushdo që ka lidhjen mund ta përdorë.",
 		"heading": "{gift, select, yes {Dëftesë për dhuratën {premiumName}} other {Dëftesë për {premiumName}}}",

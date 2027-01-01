@@ -89,8 +89,8 @@ const FLUXER_TAG_TYPE = z
 	.string()
 	.min(1)
 	.max(37)
-	.refine((value) => FLUXER_TAG_REGEX.test(value), 'Fluxer tag must be in the format username#1234 or username')
-	.describe('A Fluxer username tag in the format username#1234, or a bare username on an instance without user tags');
+	.refine((value) => FLUXER_TAG_REGEX.test(value), 'ReOverChat tag must be in the format username#1234 or username')
+	.describe('A ReOverChat username tag in the format username#1234, or a bare username on an instance without user tags');
 const EuCountryCodeEnum = withOpenApiType(
 	createNamedStringLiteralUnion(
 		[
@@ -259,12 +259,12 @@ const DsaReportFlowBase = z.object({
 const DsaReportMessageTarget = {
 	report_type: z.literal('message').describe('Type of report'),
 	message_link: createStringType(1, 2048).describe('Link to the message being reported'),
-	reported_user_tag: z.optional(FLUXER_TAG_TYPE).describe('Fluxer tag of the user who sent the message'),
+	reported_user_tag: z.optional(FLUXER_TAG_TYPE).describe('ReOverChat tag of the user who sent the message'),
 };
 const DsaReportUserTarget = {
 	report_type: z.literal('user').describe('Type of report'),
 	user_id: SnowflakeType.optional().describe('ID of the user being reported'),
-	user_tag: z.optional(FLUXER_TAG_TYPE).describe('Fluxer tag of the user being reported'),
+	user_tag: z.optional(FLUXER_TAG_TYPE).describe('ReOverChat tag of the user being reported'),
 };
 const DsaReportGuildTarget = {
 	report_type: z.literal('guild').describe('Type of report'),

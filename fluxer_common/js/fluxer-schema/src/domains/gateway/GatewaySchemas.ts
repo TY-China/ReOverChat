@@ -51,7 +51,7 @@ export const VoiceStateResponse = z.object({
 		.boolean()
 		.optional()
 		.describe(
-			"Whether this connection runs on Fluxer's new voice system. The key appears only on voice states in rooms that run on it.",
+			"Whether this connection runs on ReOverChat's new voice system. The key appears only on voice states in rooms that run on it.",
 		),
 });
 

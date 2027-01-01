@@ -35,7 +35,7 @@ func (u nativeUpgrades) Current(ctx context.Context) (string, error) {
 
 func (u nativeUpgrades) Check(ctx context.Context, to *release.Release) error {
 	if _, err := to.DistFor(goruntime.GOARCH); err != nil {
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: err.Error(), Fix: "Try again after the next Fluxer release.", Err: ErrUnsupported}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: err.Error(), Fix: "Try again after the next ReOverChat release.", Err: ErrUnsupported}
 	}
 	return nil
 }
@@ -77,9 +77,9 @@ func (u nativeUpgrades) checkPostgres(version string) error {
 	}
 	cur := u.r.inst.State.Release
 	if release.Compare(version, u.r.inst.State.Release) < 0 {
-		return ui.Refused(fmt.Sprintf("Fluxer %s runs Postgres %d, and your database is on Postgres %d now.", version, want, have), u.r.inst.State.RestoreDatabaseFix())
+		return ui.Refused(fmt.Sprintf("ReOverChat %s runs Postgres %d, and your database is on Postgres %d now.", version, want, have), u.r.inst.State.RestoreDatabaseFix())
 	}
-	return ui.Refused(fmt.Sprintf("Fluxer %s moves your database from Postgres %d to %d, and rexctl can't do that yet.", version, have, want), "Nothing changed. Stay on Fluxer "+cur+" until rexctl can move the database for you.")
+	return ui.Refused(fmt.Sprintf("ReOverChat %s moves your database from Postgres %d to %d, and rexctl can't do that yet.", version, have, want), "Nothing changed. Stay on ReOverChat "+cur+" until rexctl can move the database for you.")
 }
 
 func (u nativeUpgrades) CheckBack(ctx context.Context, to string) error {
@@ -87,7 +87,7 @@ func (u nativeUpgrades) CheckBack(ctx context.Context, to string) error {
 		return err
 	}
 	if u.DataNewer(to) {
-		return ui.Refused(fmt.Sprintf("Fluxer %s has changed your data, so Fluxer %s can't start on it.", u.r.inst.State.Release, to), u.r.inst.State.RestoreDatabaseFix())
+		return ui.Refused(fmt.Sprintf("ReOverChat %s has changed your data, so ReOverChat %s can't start on it.", u.r.inst.State.Release, to), u.r.inst.State.RestoreDatabaseFix())
 	}
 	return nil
 }
@@ -156,7 +156,7 @@ func (u nativeUpgrades) CheckSpace(ctx context.Context, to *release.Release, dow
 			fix = "Free up space there, then run rexctl upgrade again. To upgrade with no backup, run rexctl upgrade --no-backup. If the upgrade then goes wrong, there is no backup from before it to restore."
 		}
 		return ui.Refused(
-			fmt.Sprintf("Fluxer %s needs about %s of free disk space in %s, and %s is free.", to.Version, ui.Bytes(int64(n.bytes)), n.path, ui.Bytes(int64(free))),
+			fmt.Sprintf("ReOverChat %s needs about %s of free disk space in %s, and %s is free.", to.Version, ui.Bytes(int64(n.bytes)), n.path, ui.Bytes(int64(free))),
 			fix,
 		)
 	}
@@ -201,10 +201,10 @@ func (u nativeUpgrades) Prepare(ctx context.Context, s *ui.Step, to *release.Rel
 	}
 	short := to.Version
 	if _, err := u.r.n.Fetch(ctx, to, progressOf(s)); err != nil {
-		return NativeError(err, "Couldn't download Fluxer "+short+".")
+		return NativeError(err, "Couldn't download ReOverChat "+short+".")
 	}
 	if _, err := u.r.n.WriteSettings(to.Version); err != nil {
-		return ui.Wrap(err, fmt.Sprintf("Couldn't write the settings of Fluxer %s to %s.", short, u.r.inst.Dir), "Check that you can write there, then run rexctl upgrade again.")
+		return ui.Wrap(err, fmt.Sprintf("Couldn't write the settings of ReOverChat %s to %s.", short, u.r.inst.Dir), "Check that you can write there, then run rexctl upgrade again.")
 	}
 	if err := u.checkPostgres(to.Version); err != nil {
 		return err
@@ -214,16 +214,16 @@ func (u nativeUpgrades) Prepare(ctx context.Context, s *ui.Step, to *release.Rel
 		apt = s
 	}
 	if err := u.r.n.EnsurePackages(ctx, to.Version, apt); err != nil {
-		return NativeError(err, "Couldn't install the system packages Fluxer "+short+" needs.")
+		return NativeError(err, "Couldn't install the system packages ReOverChat "+short+" needs.")
 	}
 	return NativeError(native.EnsureUser(ctx), "Couldn't create the account "+native.ServiceUser+".")
 }
 
 func (u nativeUpgrades) Switch(ctx context.Context, s *ui.Step, to *release.Release) error {
 	if !u.r.n.Has(to.Version) {
-		return ui.Failed(fmt.Sprintf("Fluxer %s isn't unpacked in %s.", to.Version, u.r.n.ReleasesDir()), "Run rexctl upgrade again.")
+		return ui.Failed(fmt.Sprintf("ReOverChat %s isn't unpacked in %s.", to.Version, u.r.n.ReleasesDir()), "Run rexctl upgrade again.")
 	}
-	return NativeError(u.r.n.Flip(to.Version), "Couldn't switch to Fluxer "+to.Version+".")
+	return NativeError(u.r.n.Flip(to.Version), "Couldn't switch to ReOverChat "+to.Version+".")
 }
 
 func (u nativeUpgrades) StartVerify(ctx context.Context, s *ui.Step) error {
@@ -235,9 +235,9 @@ func (u nativeUpgrades) GoBack(ctx context.Context, s *ui.Step, from string) err
 		return nil
 	}
 	if !u.r.n.Has(from) {
-		return ui.Failed(fmt.Sprintf("Fluxer %s isn't on this machine anymore.", from), "Run rexctl upgrade to start the newer release again instead.")
+		return ui.Failed(fmt.Sprintf("ReOverChat %s isn't on this machine anymore.", from), "Run rexctl upgrade to start the newer release again instead.")
 	}
-	return NativeError(u.r.n.Flip(from), "Couldn't go back to Fluxer "+from+".")
+	return NativeError(u.r.n.Flip(from), "Couldn't go back to ReOverChat "+from+".")
 }
 
 func (u nativeUpgrades) Prune(ctx context.Context, keep []string) error {

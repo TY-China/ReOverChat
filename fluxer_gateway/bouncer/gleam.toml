@@ -1,6 +1,6 @@
 name = "fluxer_bouncer"
 version = "0.1.0"
-description = "Fluxer gateway bouncer tier: directory, bucket leases and the move relay"
+description = "ReOverChat gateway bouncer tier: directory, bucket leases and the move relay"
 licences = ["AGPL-3.0-or-later"]
 target = "erlang"
 gleam = ">= 1.11.0"

@@ -17,7 +17,7 @@ PACKAGING="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 case "${CHANNEL}" in
 stable)
 	app_id=app.fluxer.Fluxer
-	product=Fluxer
+	product=ReOverChat
 	;;
 canary)
 	app_id=app.fluxer.FluxerCanary

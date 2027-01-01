@@ -36,7 +36,7 @@ func turnInstance(app *App) (*instance.Instance, error) {
 		return nil, err
 	}
 	if inst.State.IsVoice() {
-		return nil, ui.Refused("TURN servers belong to the Fluxer instance, and this machine only runs voice servers.", "Run the command on the Fluxer machine. Voice servers here pick up the list on their next upgrade.")
+		return nil, ui.Refused("TURN servers belong to the ReOverChat instance, and this machine only runs voice servers.", "Run the command on the ReOverChat machine. Voice servers here pick up the list on their next upgrade.")
 	}
 	return inst, nil
 }

@@ -24,32 +24,32 @@ export const INSTANCE_ADDRESS_INVALID_DESCRIPTOR = msg({
 		'Instance selector error shown when the typed address cannot be an address at all. Example instance domain is interpolated. Keep the IP address as written.',
 });
 const INSTANCE_UNREACHABLE_DESCRIPTOR = msg({
-	message: "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online.",
-	comment: 'Instance selector error shown when no Fluxer instance answered at the address. Domain is interpolated.',
+	message: "Couldn't connect to a ReOverChat instance at {domain}. Check the address and that the instance is online.",
+	comment: 'Instance selector error shown when no ReOverChat instance answered at the address. Domain is interpolated.',
 });
 const INSTANCE_UNREACHABLE_SELF_SIGNED_DESCRIPTOR = msg({
 	message:
-		"Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again.",
+		"Couldn't connect to a ReOverChat instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again.",
 	comment:
-		'Instance selector error shown when no Fluxer instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.',
+		'Instance selector error shown when no ReOverChat instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.',
 });
 const INSTANCE_NEEDS_NEWER_CLIENT_DESCRIPTOR = msg({
-	message: '{domain} runs a newer version of Fluxer than this app. Update Fluxer, then try again.',
+	message: '{domain} runs a newer version of ReOverChat than this app. Update ReOverChat, then try again.',
 	comment:
 		'Instance selector error shown when the instance speaks a protocol generation this client does not know. Domain is interpolated.',
 });
 const INSTANCE_REDIRECTED_DESCRIPTOR = msg({
-	message: '{domain} redirected the request. Fluxer needs /.well-known/fluxer to respond directly.',
+	message: '{domain} redirected the request. ReOverChat needs /.well-known/fluxer to respond directly.',
 	comment:
-		'Instance selector error shown when the address responded to the discovery request with a redirect, which Fluxer never follows. Domain is interpolated. Keep /.well-known/fluxer as written.',
+		'Instance selector error shown when the address responded to the discovery request with a redirect, which ReOverChat never follows. Domain is interpolated. Keep /.well-known/fluxer as written.',
 });
 const INSTANCE_NOT_JSON_DESCRIPTOR = msg({
-	message: "{domain} didn't return JSON for /.well-known/fluxer. Check that the address points to a Fluxer instance.",
+	message: "{domain} didn't return JSON for /.well-known/fluxer. Check that the address points to a ReOverChat instance.",
 	comment:
 		'Instance selector error shown when the address responded to the discovery request with something other than JSON, such as a web page. Domain is interpolated. Keep /.well-known/fluxer and JSON as written.',
 });
 const INSTANCE_NOT_FOUND_DESCRIPTOR = msg({
-	message: "{domain} doesn't serve /.well-known/fluxer. Check that the address points to a Fluxer instance.",
+	message: "{domain} doesn't serve /.well-known/fluxer. Check that the address points to a ReOverChat instance.",
 	comment:
 		'Instance selector error shown when the address responded to the discovery request with an HTTP error such as 404. Domain is interpolated. Keep /.well-known/fluxer as written.',
 });
@@ -60,7 +60,7 @@ const INSTANCE_API_ELSEWHERE_DESCRIPTOR = msg({
 		'Instance selector error shown when the discovery document at the address declares an API on a different address that does not point back to it. Domain is interpolated.',
 });
 const INSTANCE_CERTIFICATE_DESCRIPTOR = msg({
-	message: "Fluxer couldn't verify the certificate for {domain}. Check the address and try again.",
+	message: "ReOverChat couldn't verify the certificate for {domain}. Check the address and try again.",
 	comment:
 		'Instance selector error shown when the instance certificate failed verification and no details about it are available. Domain is interpolated.',
 });

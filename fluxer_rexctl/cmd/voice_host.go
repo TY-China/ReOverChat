@@ -141,13 +141,13 @@ func ensureNativeVoiceHost(ctx context.Context, inst *instance.Instance, rel *re
 	before, release := n.Running(), inst.State.Release
 	if rel != nil && before != rel.Version {
 		if !n.Has(rel.Version) {
-			s.Title("Downloading Fluxer " + rel.Version)
+			s.Title("Downloading ReOverChat " + rel.Version)
 			if _, err := n.Fetch(ctx, rel, s.Progress); err != nil {
-				return rt.NativeError(err, "Couldn't download Fluxer.")
+				return rt.NativeError(err, "Couldn't download ReOverChat.")
 			}
 		}
 		if err := n.Flip(rel.Version); err != nil {
-			return rt.NativeError(err, "Couldn't unpack Fluxer.")
+			return rt.NativeError(err, "Couldn't unpack ReOverChat.")
 		}
 	}
 	err := startNativeVoiceHost(ctx, inst, n, s)
@@ -160,7 +160,7 @@ func ensureNativeVoiceHost(ctx context.Context, inst *instance.Instance, rel *re
 	if before == "" || before == n.Running() {
 		return err
 	}
-	s.Title("Going back to Fluxer " + before)
+	s.Title("Going back to ReOverChat " + before)
 	back := n.Flip(before)
 	if back == nil {
 		back = startNativeVoiceHost(context.WithoutCancel(ctx), inst, n, s)
@@ -177,7 +177,7 @@ func ensureNativeVoiceHost(ctx context.Context, inst *instance.Instance, rel *re
 
 func startNativeVoiceHost(ctx context.Context, inst *instance.Instance, n *native.Stack, s *ui.Step) error {
 	if err := os.Chmod(inst.Dir, 0o755); err != nil {
-		return ui.Wrap(err, "Couldn't open "+inst.Dir+" to Fluxer's service account.", "Check that root owns it.")
+		return ui.Wrap(err, "Couldn't open "+inst.Dir+" to ReOverChat's service account.", "Check that root owns it.")
 	}
 	if err := os.MkdirAll(inst.Path("voice"), 0o750); err != nil {
 		return err
@@ -224,7 +224,7 @@ func ensureContainerVoiceHost(ctx context.Context, app *App, inst *instance.Inst
 		version = rel.Version
 	}
 	if version == "" {
-		return ui.Failed("rexctl doesn't know which Fluxer release this voice machine runs.", "Run rexctl upgrade.")
+		return ui.Failed("rexctl doesn't know which ReOverChat release this voice machine runs.", "Run rexctl upgrade.")
 	}
 	image := rt.ImageRef(inst, version)
 	if _, found, err := e.LocalImage(ctx, image); err != nil || !found {
@@ -515,7 +515,7 @@ func upgradeVoiceHost(ctx context.Context, app *App, inst *instance.Instance, p 
 	}
 	drained := drainVoiceHost(ctx, app, inst)
 	down := map[string]bool{}
-	err = app.UI.Step(ctx, "Upgrading the voice service to Fluxer "+rel.Version, func(ctx context.Context, s *ui.Step) error {
+	err = app.UI.Step(ctx, "Upgrading the voice service to ReOverChat "+rel.Version, func(ctx context.Context, s *ui.Step) error {
 		err := ensureVoiceHost(ctx, app, inst, rel, s)
 		var back *rt.WentBack
 		wentBack := errors.As(err, &back)
@@ -535,11 +535,11 @@ func upgradeVoiceHost(ctx context.Context, app *App, inst *instance.Instance, p 
 		}
 		switch {
 		case wentBack:
-			return withFix(back.Err, "rexctl went back to Fluxer "+inst.State.Release+". "+upgradeFailedFix(drained, down))
+			return withFix(back.Err, "rexctl went back to ReOverChat "+inst.State.Release+". "+upgradeFailedFix(drained, down))
 		case failed != nil:
 			return withFix(failed, upgradeFailedFix(drained, down))
 		}
-		s.Done("Upgraded the voice service to Fluxer %s.", rel.Version)
+		s.Done("Upgraded the voice service to ReOverChat %s.", rel.Version)
 		return nil
 	})
 	undrainVoiceHost(ctx, app, inst, drained, down)

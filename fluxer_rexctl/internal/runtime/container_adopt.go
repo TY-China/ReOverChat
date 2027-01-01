@@ -201,7 +201,7 @@ func (c *ComposeInstall) readService(file string, svc *yaml.Node, vars map[strin
 					}
 					c.problem(file, vol.Line, "%s has no rexctl setting.", entry)
 				case src == "" || strings.ContainsAny(src[:1], "/.~"):
-					c.problem(file, vol.Line, "Fluxer's data is in a folder, and rexctl keeps it in a volume.")
+					c.problem(file, vol.Line, "ReOverChat's data is in a folder, and rexctl keeps it in a volume.")
 				default:
 					mount = src
 				}

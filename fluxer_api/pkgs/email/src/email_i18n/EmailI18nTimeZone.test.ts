@@ -9,7 +9,7 @@ function render<T extends Parameters<typeof getEmailTemplate>[0]>(
 	variables: Parameters<typeof getEmailTemplate<T>>[2],
 	timeZone: string | null,
 ) {
-	const result = getEmailTemplate(key, locale, variables, 'Fluxer', timeZone);
+	const result = getEmailTemplate(key, locale, variables, 'ReOverChat', timeZone);
 	expect(result.ok).toBe(true);
 	if (!result.ok) throw new Error(result.error.message);
 	return result.value;

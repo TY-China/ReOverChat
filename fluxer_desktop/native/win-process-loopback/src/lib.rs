@@ -531,7 +531,7 @@ fn classify_windows_process_loopback(
                 Some(build) if build < min_build => format!(
                     "Process loopback activation succeeded on Windows build {build}, \
                      below Microsoft's documented {MIN_WINDOWS_VERSION_LABEL}. \
-                     Fluxer is enabling it because the runtime API probe passed."
+                     ReOverChat is enabling it because the runtime API probe passed."
                 ),
                 Some(build) => format!(
                     "Process loopback activation succeeded on Windows build {build} \
@@ -559,7 +559,7 @@ fn classify_windows_process_loopback(
             false,
             format!(
                 "Windows build {build} meets Microsoft's documented \
-                 {MIN_WINDOWS_VERSION_LABEL}, but Fluxer's runtime process-loopback probe \
+                 {MIN_WINDOWS_VERSION_LABEL}, but ReOverChat's runtime process-loopback probe \
                  failed. Per-process audio loopback is unavailable.{probe_detail}"
             ),
         ),
@@ -568,8 +568,8 @@ fn classify_windows_process_loopback(
             format!(
                 "Microsoft documents process loopback as requiring \
                  {MIN_WINDOWS_VERSION_LABEL}. This host reports Windows build {build}, \
-                 and Fluxer's runtime process-loopback probe failed. Fluxer must not use \
-                 system-wide endpoint loopback because it cannot exclude Fluxer's WebRTC \
+                 and ReOverChat's runtime process-loopback probe failed. ReOverChat must not use \
+                 system-wide endpoint loopback because it cannot exclude ReOverChat's WebRTC \
                  playback.{probe_detail}"
             ),
         ),
@@ -605,7 +605,7 @@ fn classify_windows_capabilities(
             "Per-process audio loopback is supported; desktop audio uses process-exclude loopback."
                 .to_owned()
         } else {
-            "Per-process audio loopback include mode is supported; desktop audio uses Fluxer's session mixer fallback."
+            "Per-process audio loopback include mode is supported; desktop audio uses ReOverChat's session mixer fallback."
                 .to_owned()
         }
     } else if include_reason == exclude_reason {
@@ -919,7 +919,7 @@ mod platform {
             if is_self_or_descendant_pid(pid, owner_pid) && !is_excluding_self_system_scope {
                 return Err(Error::new(
                     Status::GenericFailure,
-                    "ProcessLoopback refuses to capture Fluxer's own process tree",
+                    "ProcessLoopback refuses to capture ReOverChat's own process tree",
                 ));
             }
             let endpoints = Arc::new(Mutex::new(options.endpoints.clone()));

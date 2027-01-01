@@ -134,7 +134,7 @@ func (h *HandRunFolder) identify(set *stack.Set, release string, refs map[string
 		if _, ok := overlayNamed(name); !ok && name != CustomCompose {
 			role = same
 			if _, ok := overlayNamed(role); role != "" && !ok {
-				return handRunRefusal(fmt.Sprintf("COMPOSE_FILE in .env lists %s, which is a copy of %s from Fluxer %s and isn't a compose file the older layout uses there.", name, role, release), "Take it out of COMPOSE_FILE in .env, then run this again.")
+				return handRunRefusal(fmt.Sprintf("COMPOSE_FILE in .env lists %s, which is a copy of %s from ReOverChat %s and isn't a compose file the older layout uses there.", name, role, release), "Take it out of COMPOSE_FILE in .env, then run this again.")
 			}
 			if role == "" {
 				role = overlayLike(name)
@@ -185,7 +185,7 @@ func (h *HandRunFolder) mainFile(name, same, release string) error {
 	case h.lookup && isFile(filepath.Join(h.Dir, stack.ComposeFile)):
 		return handRunRefusal(fmt.Sprintf("%s and %s are both in %s, and docker compose uses %s when both are there.", name, stack.ComposeFile, h.Dir, name), "Move "+name+" out of the folder, then run this again.")
 	case same != "":
-		return handRunRefusal(fmt.Sprintf("Your main compose file %s is a copy of %s from Fluxer %s, and the older layout starts from %s.", name, same, release, stack.ComposeFile), "Put back "+stack.ComposeFile+" from the release, list it first in COMPOSE_FILE in .env, then run this again.")
+		return handRunRefusal(fmt.Sprintf("Your main compose file %s is a copy of %s from ReOverChat %s, and the older layout starts from %s.", name, same, release, stack.ComposeFile), "Put back "+stack.ComposeFile+" from the release, list it first in COMPOSE_FILE in .env, then run this again.")
 	}
 	h.Renamed[name] = stack.ComposeFile
 	return nil
@@ -214,7 +214,7 @@ func (hr *HandRun) renamed() map[string]string {
 
 func handRunDiff(release, name, file, dir string, want, have []byte) []string {
 	lines := shortDiff(normalised(want), normalised(have), handRunDiffLines, true)
-	return append([]string{"--- " + name + " from Fluxer " + release, "+++ " + filepath.Join(dir, file)}, lines...)
+	return append([]string{"--- " + name + " from ReOverChat " + release, "+++ " + filepath.Join(dir, file)}, lines...)
 }
 
 func (h *HandRunFolder) RunningAPI(ctx context.Context, e *engine.Engine) (digest, build string, ok bool) {

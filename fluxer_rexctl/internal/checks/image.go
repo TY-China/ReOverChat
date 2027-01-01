@@ -38,10 +38,10 @@ func runImage(ctx context.Context, e *Env) Result {
 	}
 	if !found {
 		return fail(ref+" isn't on this machine.",
-			"Build Fluxer "+st.Release+" with your change and tag it "+ref+", or run rexctl config set "+settings.ImageRepository+"= to use the stock image.")
+			"Build ReOverChat "+st.Release+" with your change and tag it "+ref+", or run rexctl config set "+settings.ImageRepository+"= to use the stock image.")
 	}
 	if c, ok, err := eng.Inspect(ctx, e.Instance.Project()); err == nil && ok && c.Image != ref {
-		return warn("Fluxer's container runs "+c.Image+", and "+settings.ImageRepository+" is "+repo+".", "Run rexctl restart.")
+		return warn("ReOverChat's container runs "+c.Image+", and "+settings.ImageRepository+" is "+repo+".", "Run rexctl restart.")
 	}
-	return pass("Fluxer runs your own build " + ref + ".")
+	return pass("ReOverChat runs your own build " + ref + ".")
 }

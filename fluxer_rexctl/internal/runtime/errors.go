@@ -52,15 +52,15 @@ func NativeError(err error, msg string) error {
 	case errors.As(err, &ee), errors.Is(err, context.Canceled):
 		return err
 	case errors.Is(err, host.ErrStandaloneNative):
-		return ui.Refused("fluxerd.service already runs Fluxer on this machine.", "Run systemctl disable --now fluxerd first, or keep using that install.")
+		return ui.Refused("fluxerd.service already runs ReOverChat on this machine.", "Run systemctl disable --now fluxerd first, or keep using that install.")
 	case errors.Is(err, native.ErrNoApt):
-		return ui.Refused("Fluxer as a systemd service installs its packages with apt, and this machine has no apt.", "Use Debian or Ubuntu, or run rexctl install --runtime docker.")
+		return ui.Refused("ReOverChat as a systemd service installs its packages with apt, and this machine has no apt.", "Use Debian or Ubuntu, or run rexctl install --runtime docker.")
 	case errors.Is(err, native.ErrNotRoot):
 		return needsRoot("A native instance is managed as root.")
 	case errors.Is(err, native.ErrChecksum):
-		return ui.Wrap(err, "The Fluxer download didn't match its checksum.", "Try again.")
+		return ui.Wrap(err, "The ReOverChat download didn't match its checksum.", "Try again.")
 	case errors.Is(err, release.ErrNoNativeBuild):
-		return ui.Refused(err.Error(), "Try again after the next Fluxer release.")
+		return ui.Refused(err.Error(), "Try again after the next ReOverChat release.")
 	}
 	var refused *native.RestoreRefusedError
 	if errors.As(err, &refused) && refused.Reason != "" {
@@ -114,7 +114,7 @@ func EngineError(kind engine.Kind, err error) error {
 	case engine.ClassWindowsContainers:
 		return refused("Docker Desktop is set to Windows containers.", "Switch Docker Desktop to Linux containers, then try again.")
 	case engine.ClassPodmanTooOld:
-		return refused(fmt.Sprintf("Fluxer keeps running, but this needs Podman %s or newer.", strings.TrimSuffix(engine.MinPodman, ".0")),
+		return refused(fmt.Sprintf("ReOverChat keeps running, but this needs Podman %s or newer.", strings.TrimSuffix(engine.MinPodman, ".0")),
 			"Upgrade Podman, or move to Docker with rexctl backup and then rexctl restore <file> --engine docker.")
 	case engine.ClassEngineChanged:
 		other := "another engine"
@@ -126,13 +126,13 @@ func EngineError(kind engine.Kind, err error) error {
 			other = e.Other
 		}
 		if e != nil && e.Replaced {
-			return refused(fmt.Sprintf("The engine Fluxer uses is now %s, which doesn't have this instance's data.", other),
-				"Start the engine Fluxer was installed on. If it was reset or reinstalled, restore a backup with rexctl restore <file>.")
+			return refused(fmt.Sprintf("The engine ReOverChat uses is now %s, which doesn't have this instance's data.", other),
+				"Start the engine ReOverChat was installed on. If it was reset or reinstalled, restore a backup with rexctl restore <file>.")
 		}
 		if desktop {
 			return refused("Docker Desktop isn't running, and "+other+" responds in its place.", "Open Docker Desktop and wait until its engine is running, then try again.")
 		}
-		return refused(fmt.Sprintf("Fluxer runs on %s, but %s responds in its place.", name, other), "Start the engine Fluxer runs on, or point rexctl at it with rexctl config set engine.host.")
+		return refused(fmt.Sprintf("ReOverChat runs on %s, but %s responds in its place.", name, other), "Start the engine ReOverChat runs on, or point rexctl at it with rexctl config set engine.host.")
 	case engine.ClassRateLimit:
 		registry := "The image registry"
 		if e == nil || len(e.Images) == 0 || dockerHub(e.Images) {
@@ -149,9 +149,9 @@ func EngineError(kind engine.Kind, err error) error {
 	case engine.ClassCredentials:
 		return failed("Docker's credential helper on this machine doesn't work.", "Remove credsStore from your Docker config.json, then try again.")
 	case engine.ClassAuth:
-		return failed("The image registry refused to send Fluxer's images.", "Sign in to the registry with docker login, or check images.registry with rexctl config get images.registry.")
+		return failed("The image registry refused to send ReOverChat's images.", "Sign in to the registry with docker login, or check images.registry with rexctl config get images.registry.")
 	case engine.ClassImageNotFound:
-		return failed("The image registry doesn't have an image Fluxer needs.", "Check the image settings with rexctl config list, then try again.")
+		return failed("The image registry doesn't have an image ReOverChat needs.", "Check the image settings with rexctl config list, then try again.")
 	case engine.ClassDNS:
 		return failed("This machine can't look up the image registry.", "Check this machine's DNS settings, then try again.")
 	case engine.ClassTLS:
@@ -163,19 +163,19 @@ func EngineError(kind engine.Kind, err error) error {
 	case engine.ClassDiskFull:
 		return failed("This machine ran out of disk space.", "Free up space, then try again.")
 	case engine.ClassPortInUse:
-		return failed("A port Fluxer needs is already in use on this machine.", "Run rexctl doctor to see which one.")
+		return failed("A port ReOverChat needs is already in use on this machine.", "Run rexctl doctor to see which one.")
 	case engine.ClassAddressPools:
-		return failed("Docker has no free network addresses left for Fluxer.", "Remove the Docker networks you don't use with docker network prune, then try again.")
+		return failed("Docker has no free network addresses left for ReOverChat.", "Remove the Docker networks you don't use with docker network prune, then try again.")
 	case engine.ClassSubIDs:
-		return failed("Your account has no subordinate user IDs, and Podman needs them to run Fluxer.", "Add your account to /etc/subuid and /etc/subgid, run podman system migrate, then try again.")
+		return failed("Your account has no subordinate user IDs, and Podman needs them to run ReOverChat.", "Add your account to /etc/subuid and /etc/subgid, run podman system migrate, then try again.")
 	case engine.ClassDependencyFailed:
-		return failed("A Fluxer service didn't start, and the services that need it didn't start either.", "Run rexctl logs to see why.")
+		return failed("A ReOverChat service didn't start, and the services that need it didn't start either.", "Run rexctl logs to see why.")
 	case engine.ClassVolumeChanged:
-		return refused("A data volume on this machine doesn't match what Fluxer expects, and rexctl left it alone.", "Run rexctl doctor to see what's wrong.")
+		return refused("A data volume on this machine doesn't match what ReOverChat expects, and rexctl left it alone.", "Run rexctl doctor to see what's wrong.")
 	case engine.ClassInvalidConfig:
-		return failed("rexctl can't load Fluxer's compose files.", "Run rexctl doctor to see what's wrong.")
+		return failed("rexctl can't load ReOverChat's compose files.", "Run rexctl doctor to see what's wrong.")
 	case engine.ClassForeignProject:
-		return refused("Another Fluxer instance on this machine uses the same name.", "Run rexctl status --dir with that instance's folder to check it.")
+		return refused("Another ReOverChat instance on this machine uses the same name.", "Run rexctl status --dir with that instance's folder to check it.")
 	}
 	return err
 }

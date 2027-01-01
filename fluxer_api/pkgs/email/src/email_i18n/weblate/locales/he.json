@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {החשבונית {documentNumber} מצורפת לאימייל הזה כקובץ PDF.} other {הקבלה {documentNumber} מצורפת לאימייל הזה כקובץ PDF.}}",
 		"footer_reason": "קיבלת את האימייל הזה כי שילמת עבור {premiumName} ב-{product_name}.",
-		"form_body": "אל: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nאני מודיע/ה על ביטול החוזה שלי ל-{premiumName}, שנרכש ב-{paidAt, date, long}.\nמספר חשבונית: {invoiceNumber}\nשם:\nכתובת:\nתאריך:\nחתימה (רק בטופס מודפס):",
+		"form_body": "אל: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nאני מודיע/ה על ביטול החוזה שלי ל-{premiumName}, שנרכש ב-{paidAt, date, long}.\nמספר חשבונית: {invoiceNumber}\nשם:\nכתובת:\nתאריך:\nחתימה (רק בטופס מודפס):",
 		"form_title": "טופס ביטול עסקה",
 		"gift_note": "הקישור למתנה נמצא בהגדרות שלך, בקטע \"מתנות\". אפשר להעתיק אותו משם ולשלוח אותו למי שיקבל ממך את {premiumName} במתנה. כל מי שיש לו את הקישור יכול לממש את המתנה.",
 		"heading": "{gift, select, yes {קבלה על מתנת ה-{premiumName} שלך} other {קבלה על {premiumName}}}",

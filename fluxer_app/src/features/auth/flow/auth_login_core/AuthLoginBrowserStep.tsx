@@ -60,19 +60,19 @@ const OPEN_BROWSER_AGAIN_DESCRIPTOR = msg({
 const BROWSER_WAIT_STOPPED_DESCRIPTOR = msg({
 	message: "{productName} stopped checking whether the browser approved this sign-in. It didn't lose your code.",
 	comment:
-		'Status shown when browser sign-in status polling gives up after repeated failures. productName is the app name, such as Fluxer.',
+		'Status shown when browser sign-in status polling gives up after repeated failures. productName is the app name, such as ReOverChat.',
 });
 const BROWSER_WAIT_UNREACHABLE_DESCRIPTOR = msg({
 	message:
 		'{productName} couldn\'t connect to {instanceName} to check whether your browser approved this sign-in. Check your connection, then select "Try again".',
 	comment:
-		'Status shown in the desktop app when it stopped checking the browser sign-in because the instance could not be reached. productName is the app name, such as Fluxer. instanceName is the server name. "Try again" is the label of the button below and must match its translation.',
+		'Status shown in the desktop app when it stopped checking the browser sign-in because the instance could not be reached. productName is the app name, such as ReOverChat. instanceName is the server name. "Try again" is the label of the button below and must match its translation.',
 });
 const BROWSER_WRONG_APP_HINT_DESCRIPTOR = msg({
 	message:
 		'If the link opens a different {productName} app, select "Signing in on another device?" and type the code in your browser instead.',
 	comment:
-		'Hint in the desktop app while it waits for the browser, for people with more than one app installed. productName is the app name, such as Fluxer. "Signing in on another device?" is the label of the button below and must match its translation.',
+		'Hint in the desktop app while it waits for the browser, for people with more than one app installed. productName is the app name, such as ReOverChat. "Signing in on another device?" is the label of the button below and must match its translation.',
 });
 const BROWSER_HANDOFF_UNSUPPORTED_INSTANCE_DESCRIPTOR = msg({
 	message: '{instanceName} does not publish a web address, so sign-in cannot be handed to a browser.',
@@ -238,13 +238,13 @@ function WaitingContent({handoff, instanceName, onOtherDevice}: WaitingContentPr
 		);
 	} else if (showCode) {
 		statusText = (
-			<Trans comment="Shown in the desktop app above the code when the browser cannot return the sign-in automatically. instanceName is the server name, such as Fluxer.">
+			<Trans comment="Shown in the desktop app above the code when the browser cannot return the sign-in automatically. instanceName is the server name, such as ReOverChat.">
 				Sign in to {instanceName} in your browser, and check that it shows this code:
 			</Trans>
 		);
 	} else {
 		statusText = (
-			<Trans comment="Shown in the desktop app while it waits for the browser. instanceName is the server name, such as Fluxer.">
+			<Trans comment="Shown in the desktop app while it waits for the browser. instanceName is the server name, such as ReOverChat.">
 				Sign in to {instanceName} in your browser and confirm. This app finishes signing in on its own.
 			</Trans>
 		);

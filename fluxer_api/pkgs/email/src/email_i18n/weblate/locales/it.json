@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {La fattura {documentNumber} è allegata a questa email in PDF.} other {La ricevuta {documentNumber} è allegata a questa email in PDF.}}",
 		"footer_reason": "Hai ricevuto questa email perché hai pagato {premiumName} su {product_name}.",
-		"form_body": "Destinatario: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nCon la presente notifico il recesso dal mio contratto per {premiumName}, acquistato il {paidAt, date, long}.\nNumero di fattura: {invoiceNumber}\nNome:\nIndirizzo:\nData:\nFirma (solo se il modulo è inviato in forma cartacea):",
+		"form_body": "Destinatario: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nCon la presente notifico il recesso dal mio contratto per {premiumName}, acquistato il {paidAt, date, long}.\nNumero di fattura: {invoiceNumber}\nNome:\nIndirizzo:\nData:\nFirma (solo se il modulo è inviato in forma cartacea):",
 		"form_title": "Modulo di recesso",
 		"gift_note": "Trovi il link del regalo nelle impostazioni, alla voce \"Regali\". Copialo da lì e invialo alla persona a cui vuoi regalare {premiumName}. Chiunque abbia il link può riscattarlo.",
 		"heading": "{gift, select, yes {Ricevuta del tuo regalo {premiumName}} other {Ricevuta di {premiumName}}}",

@@ -17,7 +17,7 @@ PACKAGING="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 case "${CHANNEL}" in
 stable)
 	pkgname=fluxer
-	product=Fluxer
+	product=ReOverChat
 	;;
 canary)
 	pkgname=fluxer-canary

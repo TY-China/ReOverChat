@@ -79,7 +79,7 @@ func (t *containerTarget) hostsNote() {
 	if len(t.hosts) == 0 {
 		return
 	}
-	t.app.UI.Info("Fluxer's new container gets the host %s from %s: %s.", oneOrMany(len(t.hosts), "entry", "entries"), instance.CustomCompose, ui.JoinAnd(t.hosts))
+	t.app.UI.Info("ReOverChat's new container gets the host %s from %s: %s.", oneOrMany(len(t.hosts), "entry", "entries"), instance.CustomCompose, ui.JoinAnd(t.hosts))
 }
 
 func hostsLine(entry string) string {
@@ -123,7 +123,7 @@ func (t *nativeTarget) hostsRefusal() error {
 	}
 	return &ui.ExitError{
 		Code: ui.ExitRefused,
-		Msg:  fmt.Sprintf("%s gives the old containers host entries that %s on this machine doesn't have. Under systemd, there's no container to give them to, and Fluxer uses the host entries in %s.", instance.CustomCompose, etcHosts, etcHosts),
+		Msg:  fmt.Sprintf("%s gives the old containers host entries that %s on this machine doesn't have. Under systemd, there's no container to give them to, and ReOverChat uses the host entries in %s.", instance.CustomCompose, etcHosts, etcHosts),
 		Fix:  fmt.Sprintf("Add %s to %s, then run %s again. The old containers still use the entries in %s until the move, so keep them there.", oneOrMany(len(lines), "this line", "these lines"), etcHosts, migrateCommand+" --to "+runtimeSystemd, instance.CustomCompose),
 		Tail: lines,
 		Err:  migrate.ErrNoNativeEquivalent,

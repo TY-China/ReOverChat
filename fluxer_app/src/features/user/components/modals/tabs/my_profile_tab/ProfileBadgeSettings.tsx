@@ -43,7 +43,7 @@ const BADGES_LOAD_FAILED_DESCRIPTOR = msg({
 const SHOW_BADGE_DESCRIPTOR = msg({
 	message: 'Show {badgeLabel} on your profile',
 	comment:
-		'Screen reader label for the switch next to one badge in the "Badges" profile settings. {badgeLabel} is the badge name, such as "Fluxer Staff" or "Operator Pass since November 14, 2026".',
+		'Screen reader label for the switch next to one badge in the "Badges" profile settings. {badgeLabel} is the badge name, such as "ReOverChat Staff" or "Operator Pass since November 14, 2026".',
 });
 const FILTER_BADGES_DESCRIPTOR = msg({
 	message: 'Filter badges',
@@ -69,13 +69,13 @@ const VISIONARY_NUMBER_NEEDS_VISIONARY_DESCRIPTOR = msg({
 const OPERATOR_PASS_LABS_ROLE_NOTE_DESCRIPTOR = msg({
 	message: 'While this badge is hidden, {labsName} shows you without the Operator role, and you keep #operators.',
 	comment:
-		'Note under the Operator Pass badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Operator is the role name and #operators is a channel name, keep both as is.',
+		'Note under the Operator Pass badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as ReOverChat. Operator is the role name and #operators is a channel name, keep both as is.',
 });
 const VISIONARY_LABS_ROLE_NOTE_DESCRIPTOR = msg({
 	message:
 		'While this badge is hidden or masked, {labsName} shows you without the Visionary role, and you keep #operators.',
 	comment:
-		'Note under the Visionary badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Visionary is the role name and #operators is a channel name, keep both as is. Masked means the switch "Mask Visionary as subscription" is on.',
+		'Note under the Visionary badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as ReOverChat. Visionary is the role name and #operators is a channel name, keep both as is. Masked means the switch "Mask Visionary as subscription" is on.',
 });
 const LABS_ROLE_NOTES: Partial<Record<string, MessageDescriptor>> = {
 	operator_pass: OPERATOR_PASS_LABS_ROLE_NOTE_DESCRIPTOR,

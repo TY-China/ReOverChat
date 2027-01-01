@@ -95,11 +95,11 @@ func reportUpgrade(app *App, inst *instance.Instance, res upgrade.Result) error 
 	fromShort, toShort := res.From, res.To
 	switch res.Outcome {
 	case upgrade.Prefetched:
-		app.UI.Info("Run rexctl upgrade to switch to Fluxer %s.", toShort)
+		app.UI.Info("Run rexctl upgrade to switch to ReOverChat %s.", toShort)
 	case upgrade.Upgraded:
 		pruneBackups(app, inst)
-		app.outcome = fmt.Sprintf("Upgraded to Fluxer %s.", toShort)
-		done := ui.Success{Title: fmt.Sprintf("Your instance is on Fluxer %s.", toShort), Next: []string{"rexctl status", "rexctl rollback"}}
+		app.outcome = fmt.Sprintf("Upgraded to ReOverChat %s.", toShort)
+		done := ui.Success{Title: fmt.Sprintf("Your instance is on ReOverChat %s.", toShort), Next: []string{"rexctl status", "rexctl rollback"}}
 		if res.Backup == "" {
 			done.Next = []string{"rexctl status"}
 		}
@@ -126,9 +126,9 @@ func reportUpgrade(app *App, inst *instance.Instance, res upgrade.Result) error 
 			return nil
 		}
 		if res.Log != "" {
-			fixLine(app, fmt.Sprintf("Read %s to see why. Your database stays as Fluxer %s left it.", res.Log, toShort))
+			fixLine(app, fmt.Sprintf("Read %s to see why. Your database stays as ReOverChat %s left it.", res.Log, toShort))
 		} else {
-			fixLine(app, "Run rexctl logs to see why. Your database stays as Fluxer "+toShort+" left it.")
+			fixLine(app, "Run rexctl logs to see why. Your database stays as ReOverChat "+toShort+" left it.")
 		}
 		if res.Backup != "" {
 			fixLine(app, fmt.Sprintf("If %s doesn't work with it, run rexctl rollback --restore-database. That restores the backup from before the upgrade and loses what changed since.", fluxerName(fromShort)))
@@ -141,11 +141,11 @@ func reportUpgrade(app *App, inst *instance.Instance, res upgrade.Result) error 
 func wentBackLine(cause error, toShort, fromShort string) string {
 	switch {
 	case errors.Is(cause, upgrade.ErrInterrupted):
-		return fmt.Sprintf("The upgrade to Fluxer %s stopped before it finished, so rexctl went back to %s.", toShort, fluxerName(fromShort))
+		return fmt.Sprintf("The upgrade to ReOverChat %s stopped before it finished, so rexctl went back to %s.", toShort, fluxerName(fromShort))
 	case errors.Is(cause, upgrade.ErrStart):
-		return fmt.Sprintf("Fluxer %s didn't start, so rexctl went back to %s.", toShort, fluxerName(fromShort))
+		return fmt.Sprintf("ReOverChat %s didn't start, so rexctl went back to %s.", toShort, fluxerName(fromShort))
 	case errors.Is(cause, upgrade.ErrRestore):
 		return fmt.Sprintf("The backup didn't restore, so rexctl went back to %s.", fluxerName(fromShort))
 	}
-	return fmt.Sprintf("rexctl couldn't switch to Fluxer %s, so it went back to %s.", toShort, fluxerName(fromShort))
+	return fmt.Sprintf("rexctl couldn't switch to ReOverChat %s, so it went back to %s.", toShort, fluxerName(fromShort))
 }

@@ -197,7 +197,7 @@ func (b containerBackups) Create(ctx context.Context, s *ui.Step, o BackupOption
 	if !running {
 		return dest, nil
 	}
-	if err := b.r.n.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, "Starting Fluxer again")); err != nil {
+	if err := b.r.n.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, "Starting ReOverChat again")); err != nil {
 		return dest, &StartAgainError{Path: dest, Err: err}
 	}
 	return dest, nil
@@ -213,10 +213,10 @@ func (b containerBackups) create(ctx context.Context, s *ui.Step, o BackupOption
 	}
 	c, ok, err := e.Inspect(ctx, r.name())
 	if err != nil {
-		return "", false, ContainerError(err, "Couldn't read the state of Fluxer's container.")
+		return "", false, ContainerError(err, "Couldn't read the state of ReOverChat's container.")
 	}
 	if !ok {
-		return "", false, ui.Refused("Fluxer's container isn't there, so there is nothing to back up.", "Run rexctl start to create it, then try again.")
+		return "", false, ui.Refused("ReOverChat's container isn't there, so there is nothing to back up.", "Run rexctl start to create it, then try again.")
 	}
 	dir := cmp.Or(o.Dir, r.inst.BackupDir())
 	if err := os.MkdirAll(dir, 0o700); err != nil {
@@ -277,7 +277,7 @@ func (b containerBackups) create(ctx context.Context, s *ui.Step, o BackupOption
 }
 
 func skipUnsupported(release string, err error) error {
-	return &ui.ExitError{Code: ui.ExitRefused, Msg: "Fluxer " + release + " on this instance can't leave parts out of a backup.", Fix: "Run rexctl upgrade, then try again. Or run rexctl backup without --skip.", Err: err}
+	return &ui.ExitError{Code: ui.ExitRefused, Msg: "ReOverChat " + release + " on this instance can't leave parts out of a backup.", Fix: "Run rexctl upgrade, then try again. Or run rexctl backup without --skip.", Err: err}
 }
 
 func copiedLine(skip []string) string {
@@ -330,10 +330,10 @@ func (b containerBackups) Restore(ctx context.Context, s *ui.Step, archive strin
 		}
 	}
 	if err := e.StopSingle(ctx, r.name(), ContainerStop); err != nil {
-		return ContainerError(err, "Couldn't stop Fluxer before the restore.")
+		return ContainerError(err, "Couldn't stop ReOverChat before the restore.")
 	}
 	if err := keepDown(context.WithoutCancel(ctx), e, r.name(), restartPolicy(r.inst)); err != nil {
-		return ContainerError(err, "Couldn't keep Fluxer stopped during the restore.")
+		return ContainerError(err, "Couldn't keep ReOverChat stopped during the restore.")
 	}
 	w := &restoreWatch{out: stepLog{s}}
 	spec := r.oneOff(r.inst.State.Release, []string{"restore", "--config", containerEnvFile, restoreArchive})

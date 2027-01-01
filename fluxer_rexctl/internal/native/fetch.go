@@ -265,7 +265,7 @@ func (s *Stack) previous() string { return s.Inst.Path(PreviousLink) }
 
 func (s *Stack) Flip(version string) error {
 	if !s.Has(version) {
-		return fmt.Errorf("native: Fluxer %s isn't unpacked in %s", version, s.ReleasesDir())
+		return fmt.Errorf("native: ReOverChat %s isn't unpacked in %s", version, s.ReleasesDir())
 	}
 	if old := s.Running(); old != "" && old != version {
 		if err := relink(s.previous(), old); err != nil {

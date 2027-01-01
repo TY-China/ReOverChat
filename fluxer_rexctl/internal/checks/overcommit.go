@@ -21,7 +21,7 @@ const (
 	valkeyHeadroom         = 4
 )
 
-const overcommitOff = "Memory overcommit is off, so Fluxer's cache can fail to save data when memory runs low."
+const overcommitOff = "Memory overcommit is off, so ReOverChat's cache can fail to save data when memory runs low."
 
 func init() {
 	Register(Check{ID: "memory-overcommit", Phases: Preinstall | Installed, Run: runOvercommit, Fix: fixOvercommit})
@@ -33,7 +33,7 @@ func runOvercommit(_ context.Context, e *Env) Result {
 	}
 	state := overcommit()
 	if (state == host.OvercommitOff || state == host.OvercommitLocked) && enoughForValkey(e) {
-		return pass("Memory overcommit is off, and this machine has enough free memory for Fluxer's cache to save its data.")
+		return pass("Memory overcommit is off, and this machine has enough free memory for ReOverChat's cache to save its data.")
 	}
 	switch state {
 	case host.OvercommitUnknown:

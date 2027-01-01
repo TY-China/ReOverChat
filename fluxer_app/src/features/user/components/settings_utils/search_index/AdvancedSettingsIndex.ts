@@ -17,9 +17,9 @@ const MULTIPLE_ACCOUNTS_DESCRIPTOR = msg({
 });
 const MULTIPLE_ACCOUNTS_DESCRIPTION_DESCRIPTOR = msg({
 	message:
-		'Keep several accounts signed in at once, on Fluxer and on other instances, with an account bar, an account switcher and one inbox for all of them. Fluxer restarts to turn this on or off.',
+		'Keep several accounts signed in at once, on ReOverChat and on other instances, with an account bar, an account switcher and one inbox for all of them. ReOverChat restarts to turn this on or off.',
 	comment:
-		'Settings entry description for the multiple accounts setting on desktop. "other instances" means self-hosted Fluxer instances.',
+		'Settings entry description for the multiple accounts setting on desktop. "other instances" means self-hosted ReOverChat instances.',
 });
 const ACCOUNT_BAR_SHOWS_DESCRIPTOR = msg({
 	message: 'Account bar shows',
@@ -30,7 +30,7 @@ const ACCOUNT_BAR_SHOWS_DESCRIPTION_DESCRIPTOR = msg({
 	message:
 		'Show the profile picture of each account in the account bar, or the icon of the instance it is on. Accounts on the same instance keep a small profile picture.',
 	comment:
-		'Settings entry description for choosing what the desktop account bar shows. "instance" means a Fluxer server, such as fluxer.app or a self-hosted one.',
+		'Settings entry description for choosing what the desktop account bar shows. "instance" means a ReOverChat server, such as fluxer.app or a self-hosted one.',
 });
 const DESKTOP_TABS_DESCRIPTOR = msg({
 	message: 'Tabs',
@@ -47,7 +47,7 @@ const GLOBAL_TABS_DESCRIPTOR = msg({
 });
 const GLOBAL_TABS_DESCRIPTION_DESCRIPTOR = msg({
 	message:
-		'Tabs from all your signed-in accounts share one bar, and clicking a tab switches to its account. Fluxer restarts to apply this.',
+		'Tabs from all your signed-in accounts share one bar, and clicking a tab switches to its account. ReOverChat restarts to apply this.',
 	comment: 'Settings entry description for the desktop setting that shows the tabs of every account in one bar.',
 });
 const NEW_TABS_OPEN_DESCRIPTOR = msg({

@@ -46,7 +46,7 @@ const BOWSER_OS_TO_TOKEN: Record<string, OsToken> = {
 	Android: 'android',
 };
 
-const NATIVE_UA_REGEX = /^Fluxer (Android|iOS|Linux|Desktop|Client)(?=[/ ]|$)/;
+const NATIVE_UA_REGEX = /^ReOverChat (Android|iOS|Linux|Desktop|Client)(?=[/ ]|$)/;
 const ELECTRON_UA_REGEX = /\bElectron\/\d+(?:\.\d+)*/;
 const PRODUCT_TOKEN_OS: Record<string, OsToken | null> = {
 	Android: 'android',

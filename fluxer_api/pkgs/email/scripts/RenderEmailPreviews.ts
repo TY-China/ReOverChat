@@ -97,7 +97,7 @@ const locales = values.all ? ['en-US', ...Object.keys(EMAIL_I18N_LOCALE_MESSAGES
 const config: EmailConfig = {
 	enabled: true,
 	fromEmail: 'noreply@m.fluxer.com',
-	fromName: 'Fluxer',
+	fromName: 'ReOverChat',
 	replyTo: 'support@fluxer.com',
 	appBaseUrl: 'https://fluxer.com',
 	apiBaseUrl: 'https://api.fluxer.app',
@@ -105,7 +105,7 @@ const config: EmailConfig = {
 	privacyEmail: 'privacy@fluxer.com',
 	safetyEmail: 'safety@fluxer.com',
 	supportEmail: 'support@fluxer.com',
-	productName: 'Fluxer',
+	productName: 'ReOverChat',
 	marketingBaseUrl: 'https://fluxer.com',
 	staticCdnBaseUrl: values['static-base'],
 	legalAddress: 'Example Company Ltd (reg. no. 000000-0000), 1 Example Street, 100 00 Example City, Exampleland.',
@@ -190,7 +190,7 @@ const REPORT_REFERENCE = {
 	concern: 'other',
 	reportedAt: new Date('2026-10-24T18:12:00Z'),
 	username: '',
-	communityName: 'Fluxer HQ',
+	communityName: 'ReOverChat HQ',
 	channelName: 'general',
 } as const;
 const REPORT_REFERENCE_ACCOUNT = {
@@ -207,7 +207,7 @@ const SUSPENSION_NOTICE: EmailTemplateVariables['enforcement_notice'] = {
 	kind_label: 'suspension',
 	neutral: 'no',
 	summary: 'We suspended your account until Oct 21, 2026, 10:00 AM UTC.',
-	effects: "You can't sign in or use Fluxer anywhere until then. Your account, messages and communities are kept.",
+	effects: "You can't sign in or use ReOverChat anywhere until then. Your account, messages and communities are kept.",
 	rule_title: 'Spam',
 	rule_url: 'https://fluxer.com/guidelines#6-spam-and-service-abuse',
 	facts:
@@ -290,7 +290,7 @@ const previews: Record<string, Preview> = {
 				kind_label: 'ban',
 				neutral: 'yes',
 				summary: 'We banned your account.',
-				effects: "You can't sign in or use Fluxer anywhere. You may not create or use other accounts.",
+				effects: "You can't sign in or use ReOverChat anywhere. You may not create or use other accounts.",
 				rule_title: 'Child safety',
 				rule_url: 'https://fluxer.com/guidelines#4-sexual-content-and-protection-of-minors',
 				facts: 'We found content or activity on your account that breaks our rules on protecting children.',
@@ -307,7 +307,7 @@ const previews: Record<string, Preview> = {
 				kind_label: 'warning',
 				summary: "We're warning you about activity on your account.",
 				effects:
-					'Your account is not restricted. If this happens again, we may limit or suspend it. This decision applies everywhere Fluxer is available.',
+					'Your account is not restricted. If this happens again, we may limit or suspend it. This decision applies everywhere ReOverChat is available.',
 				rule_title: 'Spam',
 				rule_url: null,
 				statement: null,
@@ -326,7 +326,7 @@ const previews: Record<string, Preview> = {
 				kind_label: 'community_removal',
 				summary: 'We removed your community Plant Club.',
 				effects:
-					'The community and its channels and messages are no longer available to anyone. Your own account is not restricted. This decision applies everywhere Fluxer is available.',
+					'The community and its channels and messages are no longer available to anyone. Your own account is not restricted. This decision applies everywhere ReOverChat is available.',
 				facts:
 					'We found content in this community that breaks this rule.\n2 messages posted in #general, between Oct 1, 2026, 9:00 AM UTC and Oct 2, 2026, 6:30 PM UTC.',
 				statement: null,

@@ -95,7 +95,7 @@ const SHOW_IN_APP_MENU_DESCRIPTOR = msg({
 const SHOW_IN_APP_MENU_DESCRIPTION_DESCRIPTOR = msg({
 	message: 'Also lets fluxer:// links open {productName} and lets the launcher icon show unread badges.',
 	comment:
-		'Desktop setting description under the Linux show in app menu toggle. fluxer:// is the link scheme and must stay as written. {productName} is Fluxer.',
+		'Desktop setting description under the Linux show in app menu toggle. fluxer:// is the link scheme and must stay as written. {productName} is ReOverChat.',
 });
 
 const TRAY_ICON_COLOR_DESCRIPTOR = msg({

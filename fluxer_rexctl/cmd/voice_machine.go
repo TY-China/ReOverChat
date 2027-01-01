@@ -18,7 +18,7 @@ import (
 const voiceEdgeName = "edge"
 
 func voiceMachineRefusal(dir string, inst *instance.Instance) error {
-	return ui.Refused(fmt.Sprintf("%s holds voice servers that joined %s, not a Fluxer instance.", dir, voiceInstances(inst)), "On a voice machine, use rexctl voice status, rexctl logs, rexctl restart, rexctl doctor or rexctl upgrade.")
+	return ui.Refused(fmt.Sprintf("%s holds voice servers that joined %s, not a ReOverChat instance.", dir, voiceInstances(inst)), "On a voice machine, use rexctl voice status, rexctl logs, rexctl restart, rexctl doctor or rexctl upgrade.")
 }
 
 func ownVoiceEdge(inst *instance.Instance) bool {
@@ -37,7 +37,7 @@ func voiceMachineLogs(ctx context.Context, app *App, inst *instance.Instance, ar
 	edge := ownVoiceEdge(inst)
 	if len(args) == 1 && args[0] == voiceEdgeName {
 		if !edge {
-			return ui.Refused("The voice servers on this machine don't run an edge of their own.", "Run rexctl logs edge in the folder of the Fluxer instance they use.")
+			return ui.Refused("The voice servers on this machine don't run an edge of their own.", "Run rexctl logs edge in the folder of the ReOverChat instance they use.")
 		}
 		return voiceEdgeLogs(ctx, app, inst, o)
 	}
@@ -106,7 +106,7 @@ func voiceMachineRestart(ctx context.Context, app *App, inst *instance.Instance)
 
 func voiceMachineBackup(app *App, inst *instance.Instance) error {
 	app.UI.Result(fmt.Sprintf("This machine holds only voice servers of %s, so there's nothing to back up.", voiceInstances(inst)))
-	app.UI.Info("If you lose it, run rexctl voice remove <id> --forget on the Fluxer machine, then rexctl voice join on a new machine.")
+	app.UI.Info("If you lose it, run rexctl voice remove <id> --forget on the ReOverChat machine, then rexctl voice join on a new machine.")
 	return nil
 }
 

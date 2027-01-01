@@ -21,7 +21,7 @@ type StartAgainError struct {
 }
 
 func (e *StartAgainError) Error() string {
-	return "runtime: saved " + e.Path + ", then Fluxer didn't start: " + e.Err.Error()
+	return "runtime: saved " + e.Path + ", then ReOverChat didn't start: " + e.Err.Error()
 }
 
 func (e *StartAgainError) Unwrap() error { return e.Err }
@@ -46,13 +46,13 @@ func BackupStageTitle(stage string) string {
 	case backup.StageDatabase:
 		return "Saving the database"
 	case backup.StageStopping:
-		return "Pausing Fluxer to copy uploads"
+		return "Pausing ReOverChat to copy uploads"
 	case backup.StageVolumes:
-		return "Copying uploads and search data while Fluxer is paused"
+		return "Copying uploads and search data while ReOverChat is paused"
 	case backup.StageStarting:
-		return "Starting Fluxer again"
+		return "Starting ReOverChat again"
 	case backup.StageCompressing:
-		return "Compressing the backup while Fluxer runs"
+		return "Compressing the backup while ReOverChat runs"
 	}
 	return ""
 }
@@ -64,11 +64,11 @@ func backupStageDone(stage string) string {
 	case backup.StageDatabase:
 		return "Saved the database"
 	case backup.StageStopping:
-		return "Paused Fluxer"
+		return "Paused ReOverChat"
 	case backup.StageVolumes:
 		return "Copied uploads and search data"
 	case backup.StageStarting:
-		return "Started Fluxer again"
+		return "Started ReOverChat again"
 	case backup.StageCompressing:
 		return "Compressed the backup"
 	}
@@ -186,7 +186,7 @@ func (b composeBackups) Create(ctx context.Context, s *ui.Step, o BackupOptions)
 	if !paused {
 		return info.Path, nil
 	}
-	if err := p.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, "Starting Fluxer again"), down...); err != nil {
+	if err := p.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, "Starting ReOverChat again"), down...); err != nil {
 		return info.Path, &StartAgainError{Path: info.Path, Err: err}
 	}
 	if len(down) > 0 && s != nil {
@@ -212,9 +212,9 @@ func (c *compose) createError(err error) error {
 
 func leftStopped(parts []string) string {
 	if len(parts) == 1 {
-		return "Fluxer's " + parts[0] + " part wasn't running before the backup, so rexctl left it stopped."
+		return "ReOverChat's " + parts[0] + " part wasn't running before the backup, so rexctl left it stopped."
 	}
-	return "Fluxer's " + ui.JoinAnd(parts) + " parts weren't running before the backup, so rexctl left them stopped."
+	return "ReOverChat's " + ui.JoinAnd(parts) + " parts weren't running before the backup, so rexctl left them stopped."
 }
 
 func (composeBackups) Verify(ctx context.Context, archive string) (*backup.Manifest, error) {
@@ -245,13 +245,13 @@ func RestoreStageTitle(stage string) string {
 	case backup.StageFiles:
 		return "Restoring your settings"
 	case backup.StagePulling:
-		return "Downloading Fluxer"
+		return "Downloading ReOverChat"
 	case backup.StageDatabase:
 		return "Restoring the database"
 	case backup.StageVolumes:
 		return "Restoring uploads and search data"
 	case backup.StageStarting:
-		return "Starting Fluxer"
+		return "Starting ReOverChat"
 	}
 	return ""
 }

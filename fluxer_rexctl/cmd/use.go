@@ -21,7 +21,7 @@ func newUseCmd(app *App) *cobra.Command {
 			"rexctl remembers each instance it installs. You only need this with more than one instance or one installed by an older rexctl.\n\n" +
 			"Each account makes its own choice, and the choice root makes also applies to any account that has no instance of its own.\n\n" +
 			"As root, rexctl refuses an instance folder that other accounts can write to. It still uses a folder you pick when other accounts can change a folder above it, and it warns you about that. " +
-			"The services rexctl sets up for starting and upgrading Fluxer always pass their own folder, and this choice doesn't change them.",
+			"The services rexctl sets up for starting and upgrading ReOverChat always pass their own folder, and this choice doesn't change them.",
 		Args: maxArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if len(args) == 0 {
@@ -37,7 +37,7 @@ func runUseShow(app *App) error {
 	var several *instance.SeveralError
 	switch {
 	case errors.As(err, &several):
-		app.UI.Info("This machine has Fluxer instances in %s, and none of them is the default.", ui.JoinAnd(several.Dirs))
+		app.UI.Info("This machine has ReOverChat instances in %s, and none of them is the default.", ui.JoinAnd(several.Dirs))
 		app.UI.Info("Run rexctl use <folder> to pick one.")
 		return nil
 	case err != nil:
@@ -48,8 +48,8 @@ func runUseShow(app *App) error {
 	}
 	app.warnShared(l)
 	if _, err := instance.Find(l.Dir); errors.Is(err, instance.ErrNotFound) {
-		app.UI.Info("There's no Fluxer instance in %s (%s).", l.Dir, l.Why())
-		app.UI.Info("Run rexctl use <folder> with the folder Fluxer is in.")
+		app.UI.Info("There's no ReOverChat instance in %s (%s).", l.Dir, l.Why())
+		app.UI.Info("Run rexctl use <folder> with the folder ReOverChat is in.")
 		return nil
 	}
 	app.UI.Result(fmt.Sprintf("Using %s (%s).", l.Dir, l.Why()))
@@ -71,9 +71,9 @@ func runUse(app *App, arg string) error {
 	switch _, err := instance.Find(dir); {
 	case err == nil, errors.Is(err, instance.ErrLegacy):
 	case errors.Is(err, instance.ErrNotFound):
-		return ui.Refused(fmt.Sprintf("There's no Fluxer instance in %s.", dir), "Pass the folder your instance is in.")
+		return ui.Refused(fmt.Sprintf("There's no ReOverChat instance in %s.", dir), "Pass the folder your instance is in.")
 	default:
-		return ui.Wrap(err, fmt.Sprintf("rexctl can't read the instance in %s.", dir), "Run rexctl as the account that installed Fluxer.")
+		return ui.Wrap(err, fmt.Sprintf("rexctl can't read the instance in %s.", dir), "Run rexctl as the account that installed ReOverChat.")
 	}
 	if err := instance.Remember(s, dir, true); err != nil {
 		return ui.Wrap(untrustedRefusal(err), fmt.Sprintf("Couldn't save %s.", instance.RecordPath(s)), "Check that you can write to it, then try again.")

@@ -140,7 +140,7 @@ func Prepare(inst *instance.Instance, changes map[string]*string) (*Prepared, er
 		if differs := (v == nil && had) || (v != nil && (!had || current != *v)); differs {
 			if k.Stateful && !broken {
 				return nil, ui.Refused(
-					fmt.Sprintf("rexctl doesn't change %s once Fluxer has stored data with it.", name),
+					fmt.Sprintf("rexctl doesn't change %s once ReOverChat has stored data with it.", name),
 					"Restore a backup made with the value you want with rexctl restore.")
 			}
 			changed = append(changed, name)
@@ -153,7 +153,7 @@ func Prepare(inst *instance.Instance, changes map[string]*string) (*Prepared, er
 		return nil, ui.Refused("storage.secret_key only applies to your own object store.", "Set storage.endpoint in the same command, for example rexctl config set storage.endpoint=https://s3.example.com storage.secret_key=-.")
 	}
 	if stack.ExternalMeilisearch(next) && strings.TrimSpace(next[stack.SearchURLVar]) == "" && slices.ContainsFunc(changed, searchSetting) {
-		return nil, ui.Refused(stack.MeilisearchBundledVar+" is false, so Fluxer needs the address of your own Meilisearch.",
+		return nil, ui.Refused(stack.MeilisearchBundledVar+" is false, so ReOverChat needs the address of your own Meilisearch.",
 			"Set "+stack.SearchURLVar+" in the same command, for example rexctl config set "+stack.MeilisearchBundledVar+"=false "+stack.SearchURLVar+"=https://search.example.com.")
 	}
 	if st.Upgrade != nil && !repairs {
@@ -282,7 +282,7 @@ func SetPrepared(ctx context.Context, inst *instance.Instance, e *engine.Engine,
 	oldP, newP, live, ipv6 := pl.oldP, pl.newP, pl.live, pl.ipv6
 	preview = pl.preview
 	if pr.planned != nil && grew(*pr.planned, preview) {
-		return nil, ui.Refused("The newest Fluxer images restart more of Fluxer than rexctl showed you, so nothing changed.",
+		return nil, ui.Refused("The newest ReOverChat images restart more of ReOverChat than rexctl showed you, so nothing changed.",
 			"Run the same command again to see what it restarts now.")
 	}
 
@@ -410,7 +410,7 @@ func preflight(ctx context.Context, inst *instance.Instance, e *engine.Engine, p
 	pl.newP, err = e.Load(ctx, engine.Spec{Name: inst.Project(), Dir: inst.Dir, Files: composeFiles(inst, pr.Settings), Env: newEnv})
 	if err != nil {
 		return pl, &ui.ExitError{Code: ui.ExitRefused, Err: err,
-			Msg: "Fluxer can't start with that value.",
+			Msg: "ReOverChat can't start with that value.",
 			Fix: fmt.Sprintf("Run rexctl config get %s to see what it takes, then try again.", pr.Keys[0])}
 	}
 	if pl.oldP, err = e.Load(ctx, engine.Spec{Name: inst.Project(), Dir: inst.Dir, Files: composeFiles(inst, st.Settings), Env: oldEnv}); err != nil {
@@ -539,7 +539,7 @@ func stageOverlays(inst *instance.Instance, rs *stack.Set, chosen map[string]str
 			for _, p := range created {
 				os.Remove(p)
 			}
-			return nil, ui.Wrap(err, "Couldn't write Fluxer's files.", "Check that you can write to "+inst.Dir+", then try again.")
+			return nil, ui.Wrap(err, "Couldn't write ReOverChat's files.", "Check that you can write to "+inst.Dir+", then try again.")
 		}
 		created = append(created, target)
 	}

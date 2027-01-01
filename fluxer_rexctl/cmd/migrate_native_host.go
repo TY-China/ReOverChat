@@ -149,7 +149,7 @@ func (h *nativeHost) hold(ctx context.Context, held []string) error {
 }
 
 func (h *nativeHost) Check(ctx context.Context) error {
-	return h.app.UI.Check(ctx, "Checking Fluxer", func(ctx context.Context, s *ui.Step) error {
+	return h.app.UI.Check(ctx, "Checking ReOverChat", func(ctx context.Context, s *ui.Step) error {
 		return rt.NativeWait(ctx, h.n, s, "Starting")
 	})
 }
@@ -186,7 +186,7 @@ func (h *nativeHost) CheckTarget(_ context.Context, changes map[string]string) e
 	if changes[settings.RustProcess] == settings.RustSingle {
 		bin := filepath.Join(h.n.Current(), "bin", "fluxer-server")
 		if _, err := os.Stat(bin); err != nil {
-			return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("This Fluxer release has no %s, which one Rust process needs.", bin), Fix: "Run rexctl upgrade, then try again.", Err: err}
+			return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("This ReOverChat release has no %s, which one Rust process needs.", bin), Fix: "Run rexctl upgrade, then try again.", Err: err}
 		}
 	}
 	return nil

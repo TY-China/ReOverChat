@@ -351,7 +351,7 @@ func (r *containerRT) Status(ctx context.Context) (Status, error) {
 	}
 	c, ok, err := e.Inspect(ctx, r.name())
 	if err != nil {
-		return st, ContainerError(err, "Couldn't read the state of Fluxer's container.")
+		return st, ContainerError(err, "Couldn't read the state of ReOverChat's container.")
 	}
 	if !ok {
 		return st, nil
@@ -664,7 +664,7 @@ func (r *containerRT) apply(ctx context.Context, mode applyMode) (containerAppli
 	}
 	spec, err := r.spec(set, r.inst.State.Release)
 	if err != nil {
-		return a, ContainerError(err, "rexctl can't work out Fluxer's settings.")
+		return a, ContainerError(err, "rexctl can't work out ReOverChat's settings.")
 	}
 	c, ok, err := e.Inspect(ctx, spec.Name)
 	if err != nil {
@@ -734,14 +734,14 @@ func (r *containerRT) save() error {
 		return err
 	}
 	if err := RemoveHostCopy(r.inst); err != nil {
-		r.u.Warn("rexctl couldn't remove its old copy of fluxer.env, which Fluxer doesn't read.", "Delete "+hostCopy(r.inst)+".")
+		r.u.Warn("rexctl couldn't remove its old copy of fluxer.env, which ReOverChat doesn't read.", "Delete "+hostCopy(r.inst)+".")
 	}
 	return nil
 }
 
 func (r *containerRT) Prepare(ctx context.Context) error {
 	_, err := r.apply(ctx, applyCreate)
-	return ContainerError(err, "Couldn't set up Fluxer's container.")
+	return ContainerError(err, "Couldn't set up ReOverChat's container.")
 }
 
 func (r *containerRT) wait(ctx context.Context, s *ui.Step, title string) error {
@@ -752,10 +752,10 @@ func (r *containerRT) wait(ctx context.Context, s *ui.Step, title string) error 
 	fix := "Run rexctl logs to see why."
 	var nr *engine.NotReadyError
 	if errors.As(err, &nr) {
-		msg := "Fluxer didn't become ready in time."
+		msg := "ReOverChat didn't become ready in time."
 		switch {
 		case nr.Fatal || slices.Contains(nr.Crashing, native.Supervisor):
-			msg = "Fluxer's container keeps stopping."
+			msg = "ReOverChat's container keeps stopping."
 		case len(nr.Crashing) == 1:
 			msg = PartOf(nr.Crashing[0]) + " keeps stopping."
 		case len(nr.Crashing) > 1:
@@ -763,14 +763,14 @@ func (r *containerRT) wait(ctx context.Context, s *ui.Step, title string) error 
 		}
 		return ui.Wrap(err, msg, fix)
 	}
-	return ui.Wrap(err, "Fluxer didn't start.", fix)
+	return ui.Wrap(err, "ReOverChat didn't start.", fix)
 }
 
 func startTimeout() time.Duration { return engine.DefaultReadyTimeout }
 
 func (r *containerRT) Start(ctx context.Context, s *ui.Step, o StartOptions) error {
 	if _, err := r.apply(ctx, applyChanges); err != nil {
-		return ContainerError(err, "Couldn't start Fluxer's container.")
+		return ContainerError(err, "Couldn't start ReOverChat's container.")
 	}
 	if err := r.n.StartStopped(ctx); err != nil && !o.NoWait {
 		r.u.Detail("%v", err)
@@ -778,7 +778,7 @@ func (r *containerRT) Start(ctx context.Context, s *ui.Step, o StartOptions) err
 	if o.NoWait {
 		return nil
 	}
-	return r.wait(ctx, s, "Starting Fluxer")
+	return r.wait(ctx, s, "Starting ReOverChat")
 }
 
 func (r *containerRT) Stop(ctx context.Context, s *ui.Step) error {
@@ -791,10 +791,10 @@ func (r *containerRT) Stop(ctx context.Context, s *ui.Step) error {
 		return err
 	}
 	if err := e.StopSingle(context.WithoutCancel(ctx), r.name(), ContainerStop); err != nil {
-		return ContainerError(err, "Couldn't stop Fluxer.")
+		return ContainerError(err, "Couldn't stop ReOverChat.")
 	}
 	if err := keepDown(context.WithoutCancel(ctx), e, r.name(), restartPolicy(r.inst)); err != nil {
-		return ContainerError(err, "Couldn't keep Fluxer stopped after a restart of this machine.")
+		return ContainerError(err, "Couldn't keep ReOverChat stopped after a restart of this machine.")
 	}
 	return nil
 }
@@ -823,12 +823,12 @@ func (r *containerRT) Restart(ctx context.Context, s *ui.Step, parts []string) e
 		if err := r.n.Restart(ctx, children...); err != nil {
 			return ContainerError(err, "Couldn't restart "+ui.JoinAnd(parts)+".")
 		}
-		return r.wait(ctx, s, "Restarting Fluxer")
+		return r.wait(ctx, s, "Restarting ReOverChat")
 	}
 	if _, err := r.apply(ctx, applyRestart); err != nil {
-		return ContainerError(err, "Couldn't restart Fluxer's container.")
+		return ContainerError(err, "Couldn't restart ReOverChat's container.")
 	}
-	return r.wait(ctx, s, "Restarting Fluxer")
+	return r.wait(ctx, s, "Restarting ReOverChat")
 }
 
 func (r *containerRT) Down(ctx context.Context, s *ui.Step) error { return r.Stop(ctx, s) }
@@ -958,10 +958,10 @@ func (r *containerRT) Uninstall(ctx context.Context, s *ui.Step, o UninstallOpti
 	ctx = context.WithoutCancel(ctx)
 	for _, name := range []string{r.name(), PreviousName(r.inst)} {
 		if err := e.StopSingle(ctx, name, ContainerStop); err != nil {
-			return &ui.ExitError{Code: ui.ExitFailed, Msg: "Couldn't stop Fluxer, so rexctl removed nothing.", Fix: "Run rexctl stop, then run rexctl uninstall again.", Err: err}
+			return &ui.ExitError{Code: ui.ExitFailed, Msg: "Couldn't stop ReOverChat, so rexctl removed nothing.", Fix: "Run rexctl stop, then run rexctl uninstall again.", Err: err}
 		}
 		if err := e.RemoveSingle(ctx, name); err != nil {
-			return ContainerError(err, "Couldn't remove Fluxer's container.")
+			return ContainerError(err, "Couldn't remove ReOverChat's container.")
 		}
 	}
 	var left []string
@@ -1005,7 +1005,7 @@ func (b containerBoot) State(ctx context.Context) (BootState, error) {
 		return BootState{}, err
 	}
 	on := ok && c.Restart == restartPolicy(b.r.inst)
-	detail := "Fluxer keeps running until you stop it or this machine restarts."
+	detail := "ReOverChat keeps running until you stop it or this machine restarts."
 	if b.podman() {
 		on = on && host.PodmanRestartOn(ctx, b.r.rootless())
 	}
@@ -1046,7 +1046,7 @@ func (b containerBoot) steps(ctx context.Context, enable bool) ([]host.Step, err
 		tool = "podman"
 	}
 	if !enable {
-		return []host.Step{{Do: "Stops starting the container " + name + " with the machine. Fluxer keeps running.", Command: tool + " update --restart " + restartNever + " " + name, Run: func(ctx context.Context) error { return b.set(ctx, false) }}}, nil
+		return []host.Step{{Do: "Stops starting the container " + name + " with the machine. ReOverChat keeps running.", Command: tool + " update --restart " + restartNever + " " + name, Run: func(ctx context.Context) error { return b.set(ctx, false) }}}, nil
 	}
 	steps := []host.Step{{Do: "Starts the container " + name + " with the machine from now on.", Command: tool + " update --restart " + restartPolicy(b.r.inst) + " " + name, Run: func(ctx context.Context) error { return b.set(ctx, true) }}}
 	if b.podman() && !host.PodmanRestartOn(ctx, b.r.rootless()) {
@@ -1058,11 +1058,11 @@ func (b containerBoot) steps(ctx context.Context, enable bool) ([]host.Step, err
 }
 
 func (b containerBoot) Enable(ctx context.Context, s *ui.Step) error {
-	return ContainerError(b.set(ctx, true), "Couldn't make Fluxer start with this machine.")
+	return ContainerError(b.set(ctx, true), "Couldn't make ReOverChat start with this machine.")
 }
 
 func (b containerBoot) Disable(ctx context.Context, s *ui.Step) error {
-	return ContainerError(b.set(ctx, false), "Couldn't stop Fluxer starting with this machine.")
+	return ContainerError(b.set(ctx, false), "Couldn't stop ReOverChat starting with this machine.")
 }
 
 func (r *containerRT) Admin(ctx context.Context) (adminapi.Transport, error) {

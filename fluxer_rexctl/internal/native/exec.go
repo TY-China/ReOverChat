@@ -126,7 +126,7 @@ const fluxerdNoSpace = 4
 
 func (s *Stack) spoolDir() string { return filepath.Join(s.Root(), backupsDirName) }
 
-var errSpoolNotDir = errors.New("native: Fluxer's backup folder isn't a plain folder")
+var errSpoolNotDir = errors.New("native: ReOverChat's backup folder isn't a plain folder")
 
 func (s *Stack) openSpool(create bool) (*os.Root, error) {
 	data, err := os.OpenRoot(s.Root())
@@ -174,7 +174,7 @@ func (s *Stack) Backup(ctx context.Context, set *stack.Set, dir, reason string, 
 		return "", errors.Join(ErrSkipUnsupported, err)
 	}
 	if errors.Is(err, errUnknownFlag) {
-		fmt.Fprintln(log, "This fluxerd is too old to put rexctl's own files in the backup. The backup holds Fluxer's data and settings, and restores into this instance.")
+		fmt.Fprintln(log, "This fluxerd is too old to put rexctl's own files in the backup. The backup holds ReOverChat's data and settings, and restores into this instance.")
 		out, err = s.run(ctx, set, log, args...)
 	}
 	if err != nil {

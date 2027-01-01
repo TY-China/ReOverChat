@@ -67,7 +67,7 @@ export const StageInstanceUpdateRequest = z.object({
 export type StageInstanceUpdateRequest = z.infer<typeof StageInstanceUpdateRequest>;
 
 export const StageInstanceDeleteQuery = z.object({
-	disconnect_all: QueryBooleanType.describe('Fluxer extension. Also disconnects everyone in the stage'),
+	disconnect_all: QueryBooleanType.describe('ReOverChat extension. Also disconnects everyone in the stage'),
 });
 
 export type StageInstanceDeleteQuery = z.infer<typeof StageInstanceDeleteQuery>;

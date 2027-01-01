@@ -86,7 +86,7 @@ func (t *ExecTransport) Do(ctx context.Context, req Request) (*Response, error) 
 	}
 	if err != nil {
 		if missing := stderr.String(); strings.Contains(missing, "Cannot find module") && strings.Contains(missing, relayPath) {
-			return nil, &RelayError{Detail: "this Fluxer release has no " + relayPath, Err: ErrNoRelay}
+			return nil, &RelayError{Detail: "this ReOverChat release has no " + relayPath, Err: ErrNoRelay}
 		}
 		return nil, &RelayError{Detail: firstLine(stderr.String(), err.Error()), Err: err}
 	}
@@ -277,7 +277,7 @@ func (e *APIError) Error() string {
 	if len(e.Fields) > 0 {
 		f := e.Fields[0]
 		if f.Path != "" {
-			msg = fmt.Sprintf("Fluxer didn't accept the value for %s. %s", fieldName(f.Path), f.Message)
+			msg = fmt.Sprintf("ReOverChat didn't accept the value for %s. %s", fieldName(f.Path), f.Message)
 		} else {
 			msg = f.Message
 		}
@@ -298,8 +298,8 @@ func fieldName(path string) string {
 	return path
 }
 
-var ErrNoRelay = errors.New("adminapi: this Fluxer release has no operator relay")
+var ErrNoRelay = errors.New("adminapi: this ReOverChat release has no operator relay")
 
 var errBadRequest = errors.New("adminapi: the request can't be sent")
 
-var errSchemaMismatch = errors.New("adminapi: rexctl and Fluxer versions differ")
+var errSchemaMismatch = errors.New("adminapi: rexctl and ReOverChat versions differ")

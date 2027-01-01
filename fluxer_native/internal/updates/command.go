@@ -75,7 +75,7 @@ func Command(method, override, version, goarch string, podman bool) (command, th
 		return "version=" + version + " && curl -fLO https://github.com/fluxerapp/fluxer/releases/download/fluxer-release%40$version/fluxer-$version-linux-" + goarch + ".tar.zst",
 			"Then follow the upgrade steps at " + manualURL + "."
 	case MethodContainer:
-		return "", "Change the image to " + image + " where you set Fluxer up, such as compose.yaml, your docker run line or your container panel, and start the container again from it. See " + DocsURL + " for the steps for each."
+		return "", "Change the image to " + image + " where you set ReOverChat up, such as compose.yaml, your docker run line or your container panel, and start the container again from it. See " + DocsURL + " for the steps for each."
 	}
 	return "", "See " + DocsURL + " for the steps."
 }

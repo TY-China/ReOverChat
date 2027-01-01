@@ -273,13 +273,13 @@ export class BillingEmailService {
 			}
 			Logger.error(
 				{billingDocumentAlert: true, invoiceId},
-				'A paid invoice is not a subscription or a registered product; no Fluxer document was issued',
+				'A paid invoice is not a subscription or a registered product; no ReOverChat document was issued',
 			);
 			await alertSupport({
 				dedupeKey: `unknown-invoice:${invoiceId}`,
-				subject: `Paid invoice ${invoiceId} has no Fluxer document`,
+				subject: `Paid invoice ${invoiceId} has no ReOverChat document`,
 				summary:
-					'A paid Stripe invoice is not a subscription or a registered product, so no Fluxer document was issued. Check what was sold and issue the document by hand.',
+					'A paid Stripe invoice is not a subscription or a registered product, so no ReOverChat document was issued. Check what was sold and issue the document by hand.',
 				facts: {
 					invoiceId,
 					amountMinor: invoice.total,
@@ -306,7 +306,7 @@ export class BillingEmailService {
 				dedupeKey: `unregistered-product:${invoiceId}`,
 				subject: `No receipt sent for ${document.number}`,
 				summary:
-					'A paid subscription invoice has no registered product. The Fluxer document was issued, but no receipt was emailed to the buyer. Send the document to the buyer from the help desk.',
+					'A paid subscription invoice has no registered product. The ReOverChat document was issued, but no receipt was emailed to the buyer. Send the document to the buyer from the help desk.',
 				facts: {
 					invoiceId,
 					userId: user?.id ?? null,

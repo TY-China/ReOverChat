@@ -285,7 +285,7 @@ func guardOldMounts(ctx context.Context, app *App, inst *instance.Instance) erro
 		return nil
 	}
 	om := &oldMountsError{
-		Msg: driftLines(drifts) + " rexctl didn't start the old containers, because Fluxer would look like a new instance.",
+		Msg: driftLines(drifts) + " rexctl didn't start the old containers, because ReOverChat would look like a new instance.",
 		Fix: "Put back the lines in " + instance.CustomCompose + " that mount the data the containers ran on, with rexctl config edit --compose, then try again.",
 	}
 	return &ui.ExitError{Code: ui.ExitRefused, Msg: om.Msg, Fix: om.Fix, Err: om}
@@ -347,8 +347,8 @@ func objectsMountProblem(m *types.Project) error {
 			"Remove that mount with rexctl config edit --compose, then try again.")
 	}
 	if len(lost) > 0 {
-		return ui.Refused(fmt.Sprintf("%s replaces the volumes of %s, so after the move off SeaweedFS Fluxer wouldn't find the uploaded files there.", instance.CustomCompose, ui.JoinAnd(lost)),
-			"Remove !override from the volumes of "+ui.JoinAnd(lost)+" with rexctl config edit --compose, so the mounts listed there add to Fluxer's own, then try again.")
+		return ui.Refused(fmt.Sprintf("%s replaces the volumes of %s, so after the move off SeaweedFS ReOverChat wouldn't find the uploaded files there.", instance.CustomCompose, ui.JoinAnd(lost)),
+			"Remove !override from the volumes of "+ui.JoinAnd(lost)+" with rexctl config edit --compose, so the mounts listed there add to ReOverChat's own, then try again.")
 	}
 	return nil
 }

@@ -483,7 +483,7 @@ func registerBundledVoiceServer(ctx context.Context, app *App, inst *instance.In
 				return nil
 			}
 			if s.Backend == adminapi.VoiceServerAdminResponseBackendFluxerVoice {
-				return ui.Failed(fmt.Sprintf("%s in the region %s is a Fluxer voice server, not the bundled LiveKit server, so rexctl left it unchanged.", id, r.Id), fmt.Sprintf("To resync it, run rexctl voice resync %s on the machine that runs it.", id))
+				return ui.Failed(fmt.Sprintf("%s in the region %s is a ReOverChat voice server, not the bundled LiveKit server, so rexctl left it unchanged.", id, r.Id), fmt.Sprintf("To resync it, run rexctl voice resync %s on the machine that runs it.", id))
 			}
 			if _, err := api.UpdateVoiceServer(ctx, r.Id, id, adminapi.UpdateVoiceServerRequestBody{ApiKey: &srv.Key, ApiSecret: &srv.Secret, Endpoint: &srv.Endpoint}); err != nil {
 				return adminapi.Explain(err)

@@ -67,7 +67,7 @@ export const VOICE_SERVER_BACKENDS = ['livekit', 'fluxer_voice'] as const;
 
 const VoiceServerBackendType = z
 	.enum(VOICE_SERVER_BACKENDS)
-	.describe('Voice server software: livekit for LiveKit, fluxer_voice for the Fluxer voice server');
+	.describe('Voice server software: livekit for LiveKit, fluxer_voice for the ReOverChat voice server');
 
 const VoiceMediaOriginType = z
 	.url({protocol: /^https$/})

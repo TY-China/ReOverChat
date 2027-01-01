@@ -28,7 +28,7 @@ impl Config {
     pub fn from_env(env: &EnvMap) -> anyhow::Result<Self> {
         let app = AppProxyConfig::from_env(env);
         let csp = CompiledCspPolicy::from_config(&app)
-            .context("failed to compile the Fluxer app proxy content security policy")?;
+            .context("failed to compile the ReOverChat app proxy content security policy")?;
         Ok(Self { app, csp })
     }
 }
@@ -36,16 +36,16 @@ impl Config {
 pub async fn run(config: Config, shutdown: CancellationToken) -> anyhow::Result<()> {
     let addr = format!("{}:{}", config.app.host, config.app.port);
     let http_client =
-        build_http_client().context("failed to build Fluxer app proxy HTTP client")?;
+        build_http_client().context("failed to build ReOverChat app proxy HTTP client")?;
     let state = AppState::load(Arc::new(config.app), Arc::new(config.csp), http_client)
         .await
-        .context("failed to load the Fluxer app proxy static directory")?;
+        .context("failed to load the ReOverChat app proxy static directory")?;
 
     let router = routes::build_router(state).layer(CurrentSpanLayer::new());
     let listener = TcpListener::bind(&addr)
         .await
-        .with_context(|| format!("failed to bind Fluxer app proxy on {addr}"))?;
-    tracing::info!(%addr, "starting Fluxer app proxy");
+        .with_context(|| format!("failed to bind ReOverChat app proxy on {addr}"))?;
+    tracing::info!(%addr, "starting ReOverChat app proxy");
 
     axum::serve(listener, router)
         .with_graceful_shutdown(shutdown.cancelled_owned())

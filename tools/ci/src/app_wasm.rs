@@ -905,7 +905,7 @@ fn libfluxcore_package_json_content() -> String {
 fn libfluxcore_readme_content() -> &'static str {
     "<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->\n\
 # libfluxcore\n\n\
-Rust WebAssembly helpers for Fluxer media processing.\n"
+Rust WebAssembly helpers for ReOverChat media processing.\n"
 }
 
 #[cfg(test)]

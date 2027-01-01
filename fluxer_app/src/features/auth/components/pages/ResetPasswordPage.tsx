@@ -55,7 +55,7 @@ const INVALID_RESET_TOKEN_DESCRIPTOR = msg({
 const NEW_PASSWORD_HINT_DESCRIPTOR = msg({
 	message: "You'll use it to sign in to {productName}.",
 	comment:
-		'Text under the heading of the screen where people choose a new password. productName is the app name, such as Fluxer.',
+		'Text under the heading of the screen where people choose a new password. productName is the app name, such as ReOverChat.',
 });
 
 type TokenStatus = 'validating' | 'valid' | 'invalid';
@@ -206,7 +206,7 @@ const ResetPasswordPageContent = observer(function ResetPasswordPageContent({
 							}}
 							data-flx="auth.reset-password-page.button.continue"
 						>
-							<Trans comment="Button after a new password was saved. It opens the app signed in. productName is the app name, such as Fluxer.">
+							<Trans comment="Button after a new password was saved. It opens the app signed in. productName is the app name, such as ReOverChat.">
 								Continue to {productName}
 							</Trans>
 						</Button>

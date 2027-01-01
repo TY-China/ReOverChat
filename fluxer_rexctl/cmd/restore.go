@@ -205,7 +205,7 @@ func partialRestorePlan(m *backup.Manifest, domain, dir, made string) string {
 	}
 	what := fmt.Sprintf("This restores %s in %s from the backup made on %s. The backup leaves out %s, so those start empty.", domain, dir, made, lacks)
 	if noDB {
-		what += " With no database in the backup, this restores only the other parts, and Fluxer starts with an empty database."
+		what += " With no database in the backup, this restores only the other parts, and ReOverChat starts with an empty database."
 	}
 	return what
 }
@@ -303,14 +303,14 @@ func runRestore(ctx context.Context, app *App, arg string, f restoreFlags) error
 		}
 		if r.Kind() == rt.Native {
 			if engineFlag != "" {
-				return ui.Usage("A Fluxer that runs as a systemd service restores without --engine.")
+				return ui.Usage("A ReOverChat that runs as a systemd service restores without --engine.")
 			}
 			if native.New(existing).Running() != "" {
 				return restoreNativeInstance(ctx, app, existing, r, path, m, f)
 			}
 			if nativeHasData(existing) {
 				return ui.Refused(
-					fmt.Sprintf("The Fluxer in %s is only partly installed as a systemd service, so rexctl can't back it up before the restore.", dir),
+					fmt.Sprintf("The ReOverChat in %s is only partly installed as a systemd service, so rexctl can't back it up before the restore.", dir),
 					"Run sudo rexctl install to finish it, then run rexctl restore again. To restore without keeping it, run rexctl uninstall first.",
 				)
 			}
@@ -326,7 +326,7 @@ func runRestore(ctx context.Context, app *App, arg string, f restoreFlags) error
 	switch {
 	case na.Native && na.State == nil:
 		return ui.Refused(
-			fmt.Sprintf("This backup of %s comes from a Fluxer set up without rexctl, and it doesn't hold rexctl's settings for it.", m.Domain),
+			fmt.Sprintf("This backup of %s comes from a ReOverChat set up without rexctl, and it doesn't hold rexctl's settings for it.", m.Domain),
 			fmt.Sprintf("Run rexctl install --runtime systemd --domain %s in %s first, then run this again.", m.Domain, dir),
 		)
 	case existing == nil && !f.native && na.Native && engineFlag == "" && runtime.GOOS == "linux" && euid() != 0:
@@ -383,7 +383,7 @@ func runRestore(ctx context.Context, app *App, arg string, f restoreFlags) error
 		what = fmt.Sprintf("This finishes restoring %s in %s from the backup made on %s. Uploads stay as they are.", m.Domain, dir, made)
 	}
 	if toDocker && old.Kind == string(engine.Podman) {
-		what += " Fluxer stops on Podman and starts on Docker. Podman keeps its copy of your data."
+		what += " ReOverChat stops on Podman and starts on Docker. Podman keeps its copy of your data."
 	}
 	if err := confirmRestore(app, existing != nil, what, domain, f); errors.Is(err, errDeclined) {
 		nothingChanged(app, err)
@@ -461,7 +461,7 @@ func oldEngineRef(inst *instance.Instance) instance.EngineRef {
 }
 
 func stopOnOldEngine(ctx context.Context, app *App, inst *instance.Instance, old instance.EngineRef) {
-	err := app.UI.Step(ctx, "Stopping Fluxer on "+engine.Kind(old.Kind).Name(), func(ctx context.Context, s *ui.Step) error {
+	err := app.UI.Step(ctx, "Stopping ReOverChat on "+engine.Kind(old.Kind).Name(), func(ctx context.Context, s *ui.Step) error {
 		e, err := engine.Connect(ctx, engine.ConnectOptions{Host: old.Host, ID: old.ID, AllowOld: true})
 		if err != nil {
 			return err
@@ -470,7 +470,7 @@ func stopOnOldEngine(ctx context.Context, app *App, inst *instance.Instance, old
 		if err := e.Named(inst.Project(), inst.Dir).Stop(context.WithoutCancel(ctx)); err != nil {
 			return err
 		}
-		s.Done("Stopped Fluxer on %s.", engine.Kind(old.Kind).Name())
+		s.Done("Stopped ReOverChat on %s.", engine.Kind(old.Kind).Name())
 		return nil
 	})
 	if err != nil && !errors.Is(err, context.Canceled) {
@@ -526,18 +526,18 @@ func restoreInto(ctx context.Context, app *App, e *engine.Engine, path, dir stri
 	}
 	restoreBootUnit(ctx, app, inst, e, p, existing, old)
 	app.remember(inst.Dir)
-	err = app.UI.Step(ctx, "Starting Fluxer", func(ctx context.Context, s *ui.Step) error {
-		if err := p.WaitReady(ctx, restoreReadyTimeout, rt.ShowReadiness(s, "Starting Fluxer")); err != nil {
+	err = app.UI.Step(ctx, "Starting ReOverChat", func(ctx context.Context, s *ui.Step) error {
+		if err := p.WaitReady(ctx, restoreReadyTimeout, rt.ShowReadiness(s, "Starting ReOverChat")); err != nil {
 			return err
 		}
-		s.Done("Started Fluxer.")
+		s.Done("Started ReOverChat.")
 		return nil
 	})
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
 			return err
 		}
-		return ui.Wrap(err, "Fluxer didn't start after the restore.", "Run rexctl doctor to find the problem.")
+		return ui.Wrap(err, "ReOverChat didn't start after the restore.", "Run rexctl doctor to find the problem.")
 	}
 	restoreVoiceServers(ctx, app, e, p, inst, before)
 	app.UI.Rex("Your instance is back the way it was on " + backupTime(m.CreatedAt) + ".")
@@ -629,19 +629,19 @@ func restoreBootUnit(ctx context.Context, app *App, inst *instance.Instance, e *
 			steps, err := prev.RemoveSteps(ctx)
 			if err == nil {
 				var ok bool
-				ok, err = confirmHostSteps(app, steps, "Remove the old service that started Fluxer with this machine?")
+				ok, err = confirmHostSteps(app, steps, "Remove the old service that started ReOverChat with this machine?")
 				if err == nil && ok {
 					err = host.RunSteps(ctx, steps)
 				}
 			}
 			if err != nil {
 				app.UI.Detail("%v", err)
-				app.UI.Warn("The old service that started Fluxer with this machine is still there.", "")
+				app.UI.Warn("The old service that started ReOverChat with this machine is still there.", "")
 			}
 		}
 	}
 	if err := setupBootService(ctx, app, inst, e, p, ""); err != nil {
-		app.UI.Warn("Fluxer won't start again after this machine restarts.", "Run rexctl boot on to start it with the machine.")
+		app.UI.Warn("ReOverChat won't start again after this machine restarts.", "Run rexctl boot on to start it with the machine.")
 		app.UI.Detail("%v", err)
 	}
 }
@@ -743,7 +743,7 @@ func restoreErr(path string, err error, logPath string) error {
 		if engine.ClassOf(pull.Err) != engine.ClassOther {
 			return rt.EngineError("", pull.Err)
 		}
-		return ui.Wrap(pull.Err, "Couldn't download Fluxer.", "Run rexctl restore again with --verbose to see why.")
+		return ui.Wrap(pull.Err, "Couldn't download ReOverChat.", "Run rexctl restore again with --verbose to see why.")
 	case errors.Is(err, backup.ErrUploadsNotHere):
 		return uploadsNotHere(nil, "", "", err)
 	case errors.Is(err, backup.ErrArchiveReplaced):
@@ -760,16 +760,16 @@ func restoreErr(path string, err error, logPath string) error {
 	case errors.Is(err, backup.ErrNativeWithoutUploads):
 		return ui.Refused("This backup leaves out uploads, and a systemd install restores only backups that have them.", "Restore a backup made with rexctl backup.")
 	case errors.Is(err, backup.ErrNativeExternalDB):
-		return ui.Refused("This backup leaves out the database, which ran outside Fluxer, and a systemd install keeps its own database.", "Restore a backup that has the database in it.")
+		return ui.Refused("This backup leaves out the database, which ran outside ReOverChat, and a systemd install keeps its own database.", "Restore a backup that has the database in it.")
 	case errors.As(err, &inUse):
 		return ui.Refused(
-			fmt.Sprintf("Another Fluxer instance on this machine is in %s.", inUse.Dir),
+			fmt.Sprintf("Another ReOverChat instance on this machine is in %s.", inUse.Dir),
 			"Restore into that folder with --dir, or uninstall it first.",
 		)
 	case errors.As(err, &part) && part.Part == "database":
 		return ui.Wrap(fmt.Errorf("%w %s", err, part.Output), "Couldn't restore the database.", partFix)
 	case errors.As(err, &part) && part.Part == "containers":
-		return ui.Wrap(fmt.Errorf("%w %s", err, part.Output), "Couldn't set up Fluxer from the backup.", partFix)
+		return ui.Wrap(fmt.Errorf("%w %s", err, part.Output), "Couldn't set up ReOverChat from the backup.", partFix)
 	case errors.As(err, &part):
 		return ui.Wrap(fmt.Errorf("%w %s", err, part.Output), "Couldn't restore uploads and search data.", partFix)
 	case errors.Is(err, backup.ErrDamaged), errors.Is(err, backup.ErrNotBackup), errors.Is(err, backup.ErrNewer):
@@ -786,14 +786,14 @@ func restoreErr(path string, err error, logPath string) error {
 }
 
 func nativePackagesStep(ctx context.Context, app *App, n *native.Stack, version string) error {
-	return app.UI.Step(ctx, "Installing the system packages Fluxer needs", func(ctx context.Context, s *ui.Step) error {
+	return app.UI.Step(ctx, "Installing the system packages ReOverChat needs", func(ctx context.Context, s *ui.Step) error {
 		if err := n.EnsurePackages(ctx, version, s); err != nil {
-			return rt.NativeError(err, "Couldn't install the system packages Fluxer needs.")
+			return rt.NativeError(err, "Couldn't install the system packages ReOverChat needs.")
 		}
 		if err := native.EnsureUser(ctx); err != nil {
 			return rt.NativeError(err, "Couldn't create the account "+native.ServiceUser+".")
 		}
-		s.Done("Installed the system packages Fluxer needs.")
+		s.Done("Installed the system packages ReOverChat needs.")
 		return nil
 	})
 }
@@ -812,17 +812,17 @@ func runNativeRestoreFresh(ctx context.Context, app *App, dir, path string, m *b
 	_, found := instance.Find(dir)
 	fresh := errors.Is(found, instance.ErrNotFound)
 	if fresh && native.HoldsReleases(dir) {
-		return ui.Refused(fmt.Sprintf("%s already holds a Fluxer that runs as %s.", dir, host.StandaloneNativeUnit), "Restore into another folder with --dir.")
+		return ui.Refused(fmt.Sprintf("%s already holds a ReOverChat that runs as %s.", dir, host.StandaloneNativeUnit), "Restore into another folder with --dir.")
 	}
 	if fresh {
 		if o := sameDomain(dir, m.Domain); o != nil {
-			return ui.Refused(fmt.Sprintf("The Fluxer in %s already serves %s.", o.Dir, m.Domain), "Restore into it with --dir "+shellWord(o.Dir)+".")
+			return ui.Refused(fmt.Sprintf("The ReOverChat in %s already serves %s.", o.Dir, m.Domain), "Restore into it with --dir "+shellWord(o.Dir)+".")
 		}
 	}
 	have := stack.EmbeddedRelease()
 	if release.Valid(m.Release) && release.Valid(have) && release.Compare(m.Release, have) > 0 {
 		return ui.Refused(
-			fmt.Sprintf("This backup comes from Fluxer %s, which is newer than Fluxer %s that this rexctl installs.", m.Release, have),
+			fmt.Sprintf("This backup comes from ReOverChat %s, which is newer than ReOverChat %s that this rexctl installs.", m.Release, have),
 			"Download the latest rexctl, then run rexctl restore again.",
 		)
 	}
@@ -843,7 +843,7 @@ func runNativeRestoreFresh(ctx context.Context, app *App, dir, path string, m *b
 	}
 	what := fmt.Sprintf("This restores %s in %s from the backup made on %s, and runs it without containers.", m.Domain, dir, backupTime(m.CreatedAt))
 	if len(m.Omitted) > 0 {
-		what = partialRestorePlan(m, m.Domain, dir, backupTime(m.CreatedAt)) + " Fluxer runs without containers."
+		what = partialRestorePlan(m, m.Domain, dir, backupTime(m.CreatedAt)) + " ReOverChat runs without containers."
 	}
 	if layout != nil {
 		what += layout.sentence()
@@ -854,14 +854,14 @@ func runNativeRestoreFresh(ctx context.Context, app *App, dir, path string, m *b
 	} else if err != nil {
 		return err
 	}
-	rel, err := nativeRelease(ctx, have, "Restore it on a machine Fluxer has a native build for, or into an instance that runs in containers.")
+	rel, err := nativeRelease(ctx, have, "Restore it on a machine ReOverChat has a native build for, or into an instance that runs in containers.")
 	if err != nil {
 		return err
 	}
 	var old *release.TooOldError
 	if err := release.CheckPath(m.Release, rel); errors.As(err, &old) {
 		return ui.Refused(
-			fmt.Sprintf("This backup comes from Fluxer %s, which is too old to restore straight onto Fluxer %s.", old.From, old.To),
+			fmt.Sprintf("This backup comes from ReOverChat %s, which is too old to restore straight onto ReOverChat %s.", old.From, old.To),
 			fmt.Sprintf("Restore it with rexctl %s, then run rexctl upgrade.", old.MinFrom),
 		)
 	}
@@ -903,11 +903,11 @@ func runNativeRestoreFresh(ctx context.Context, app *App, dir, path string, m *b
 		st.Layout = instance.LayoutFHS
 		if nameTaken(st.Project, dir, true) || native.ReservedName(st.Project) {
 			if st.Project = freeName(dir, true, true); st.Project == "" {
-				return ui.Refused("Every name rexctl tries is taken on this machine.", "Remove a Fluxer you no longer use, then try again.")
+				return ui.Refused("Every name rexctl tries is taken on this machine.", "Remove a ReOverChat you no longer use, then try again.")
 			}
 		}
 		if st.Loopback, err = pickLoopback(dir); err != nil {
-			return ui.Wrap(err, "Couldn't find a free internal address for a second Fluxer on this machine.", "Remove a Fluxer you no longer use, then try again.")
+			return ui.Wrap(err, "Couldn't find a free internal address for a second ReOverChat on this machine.", "Remove a ReOverChat you no longer use, then try again.")
 		}
 		if err := restoredEdge(app, inst); err != nil {
 			return err
@@ -919,7 +919,7 @@ func runNativeRestoreFresh(ctx context.Context, app *App, dir, path string, m *b
 	st.Stopped = false
 	st.Release = rel.Version
 	if err := release.WriteRelease(inst, settings.NativeSet(rel.Version)); err != nil {
-		return saveFailed(inst, err, fmt.Sprintf("Couldn't write Fluxer's files to %s.", inst.Dir), "rexctl restore")
+		return saveFailed(inst, err, fmt.Sprintf("Couldn't write ReOverChat's files to %s.", inst.Dir), "rexctl restore")
 	}
 	if err := saveInstance(inst); err != nil {
 		return err
@@ -932,17 +932,17 @@ func runNativeRestoreFresh(ctx context.Context, app *App, dir, path string, m *b
 	}
 	return app.Locked(ctx, inst, func() error {
 		n := native.New(inst)
-		err := app.UI.Step(ctx, "Downloading Fluxer", func(ctx context.Context, s *ui.Step) error {
+		err := app.UI.Step(ctx, "Downloading ReOverChat", func(ctx context.Context, s *ui.Step) error {
 			if _, err := n.Fetch(ctx, rel, s.Progress); err != nil {
-				return rt.NativeError(err, "Couldn't download Fluxer.")
+				return rt.NativeError(err, "Couldn't download ReOverChat.")
 			}
 			if err := n.Flip(rel.Version); err != nil {
-				return rt.NativeError(err, "Couldn't unpack Fluxer.")
+				return rt.NativeError(err, "Couldn't unpack ReOverChat.")
 			}
 			if _, err := n.WriteSettings(rel.Version); err != nil {
-				return rt.NativeError(err, "Couldn't read the settings of Fluxer "+rel.Version+".")
+				return rt.NativeError(err, "Couldn't read the settings of ReOverChat "+rel.Version+".")
 			}
-			s.Done("Downloaded Fluxer %s.", rel.Version)
+			s.Done("Downloaded ReOverChat %s.", rel.Version)
 			return nil
 		})
 		if err != nil {
@@ -956,7 +956,7 @@ func runNativeRestoreFresh(ctx context.Context, app *App, dir, path string, m *b
 			return err
 		}
 		if _, err := n.Render(nset); err != nil {
-			return rt.NativeError(err, "Couldn't write Fluxer's settings.")
+			return rt.NativeError(err, "Couldn't write ReOverChat's settings.")
 		}
 		r, err := app.Runtime(ctx, inst)
 		if err != nil {
@@ -1153,7 +1153,7 @@ func sameUploads(inst *instance.Instance, volumes []string) error {
 	for _, v := range volumes {
 		if (v == stack.SeaweedFSVolume || v == stack.ObjectsVolume) && v != want {
 			return ui.Refused(
-				fmt.Sprintf("This backup keeps uploads in %s, and %s keeps them in %s, so restoring it would leave your uploads where Fluxer can't find them.", v, inst.Domain(), want),
+				fmt.Sprintf("This backup keeps uploads in %s, and %s keeps them in %s, so restoring it would leave your uploads where ReOverChat can't find them.", v, inst.Domain(), want),
 				"Restore it into an empty folder with --dir, then point your domain at that instance.",
 			)
 		}
@@ -1218,11 +1218,11 @@ func restoreNativeData(ctx context.Context, app *App, inst *instance.Instance, r
 		}
 		return err
 	}
-	err = app.UI.Step(ctx, "Starting Fluxer", func(ctx context.Context, s *ui.Step) error {
+	err = app.UI.Step(ctx, "Starting ReOverChat", func(ctx context.Context, s *ui.Step) error {
 		if err := r.Start(ctx, s, rt.StartOptions{}); err != nil {
 			return err
 		}
-		s.Done("Started Fluxer.")
+		s.Done("Started ReOverChat.")
 		return nil
 	})
 	if err != nil {
@@ -1269,15 +1269,15 @@ func markRestoring(inst *instance.Instance, path string) error {
 }
 
 func startAfterFailedRestore(ctx context.Context, app *App, r rt.Runtime) {
-	err := app.UI.Step(ctx, "Starting Fluxer again", func(ctx context.Context, s *ui.Step) error {
+	err := app.UI.Step(ctx, "Starting ReOverChat again", func(ctx context.Context, s *ui.Step) error {
 		if err := r.Start(context.WithoutCancel(ctx), s, rt.StartOptions{}); err != nil {
 			return err
 		}
-		s.Done("Fluxer is running again.")
+		s.Done("ReOverChat is running again.")
 		return nil
 	})
 	if err != nil {
-		app.UI.Warn("Fluxer didn't start again after the failed restore.", "Run rexctl doctor to see why.")
+		app.UI.Warn("ReOverChat didn't start again after the failed restore.", "Run rexctl doctor to see why.")
 	}
 }
 

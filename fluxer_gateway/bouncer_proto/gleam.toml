@@ -1,6 +1,6 @@
 name = "bouncer_proto"
 version = "0.1.0"
-description = "Messages, keys, leases and blob framing shared by the Fluxer bouncer tier and its workers"
+description = "Messages, keys, leases and blob framing shared by the ReOverChat bouncer tier and its workers"
 licences = ["AGPL-3.0-or-later"]
 target = "erlang"
 gleam = ">= 1.11.0"

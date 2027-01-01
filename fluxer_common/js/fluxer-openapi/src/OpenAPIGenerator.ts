@@ -38,9 +38,9 @@ interface GeneratorSettings {
 function createGeneratorSettings(options: OpenAPIGeneratorOptions): GeneratorSettings {
 	return {
 		basePath: options.basePath,
-		title: options.title ?? 'Fluxer API',
+		title: options.title ?? 'ReOverChat API',
 		version: options.version ?? '1.0.0',
-		description: options.description ?? 'The Fluxer API',
+		description: options.description ?? 'The ReOverChat API',
 		serverUrl: options.serverUrl ?? 'https://api.fluxer.app',
 		routeScope: options.routeScope ?? 'public',
 		schemaTarget: options.schemaTarget ?? 'draft-2020-12',

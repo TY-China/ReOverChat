@@ -849,7 +849,7 @@ mod tests {
 
     #[test]
     fn branded_head_values_cannot_break_out_of_their_markup() {
-        let html = r#"<head><title>Fluxer</title><meta name="apple-mobile-web-app-title" content="Fluxer"><link rel="icon" type="image/png" href="/web/favicon-32x32.png"><link rel="apple-touch-icon" href="/web/apple-touch-icon.png"></head>"#;
+        let html = r#"<head><title>ReOverChat</title><meta name="apple-mobile-web-app-title" content="ReOverChat"><link rel="icon" type="image/png" href="/web/favicon-32x32.png"><link rel="apple-touch-icon" href="/web/apple-touch-icon.png"></head>"#;
         let branding = BrandingSnapshot {
             product_name: Some(Arc::from(r#"A & B</title><script>x()</script>""#)),
             favicon_url: Some(Arc::from(r#"https://example.test/"><script>x()</script>"#)),

@@ -14,7 +14,7 @@ func (i *Instance) RestoreUnfinished() (msg, fix string, ok bool) {
 	if i == nil || i.State == nil || i.State.Restoring == "" {
 		return "", "", false
 	}
-	return "A restore didn't finish, so Fluxer's data may be only partly restored.",
+	return "A restore didn't finish, so ReOverChat's data may be only partly restored.",
 		"Run " + RestoreCommand(i.Dir, i.State.Restoring) + " again to finish it.", true
 }
 

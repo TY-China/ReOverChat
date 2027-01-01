@@ -2,9 +2,9 @@
 	"openapi": "3.1.0",
 	"security": [],
 	"info": {
-		"title": "Fluxer API",
+		"title": "ReOverChat API",
 		"version": "1.0.0",
-		"description": "API for Fluxer, a free and open source instant messaging and VoIP chat app built for friends, groups, and communities.",
+		"description": "API for ReOverChat, a free and open source instant messaging and VoIP chat app built for friends, groups, and communities.",
 		"license": {"name": "AGPL-3.0", "url": "https://www.gnu.org/licenses/agpl-3.0.html"}
 	},
 	"servers": [{"url": "https://api.fluxer.app/v1", "description": "Production API"}],
@@ -18416,11 +18416,11 @@
 						"in": "query",
 						"required": false,
 						"schema": {
-							"description": "Fluxer extension. Also disconnects everyone in the stage",
+							"description": "ReOverChat extension. Also disconnects everyone in the stage",
 							"default": "false",
 							"type": "string"
 						},
-						"description": "Fluxer extension. Also disconnects everyone in the stage"
+						"description": "ReOverChat extension. Also disconnects everyone in the stage"
 					}
 				]
 			}
@@ -22611,7 +22611,7 @@
 					}
 				},
 				"summary": "Favorite an uploaded file",
-				"description": "Favorites a file from your device. The request body is the file itself, with its type in Content-Type and an optional URL-encoded name in X-Filename. The file must be an image, GIF, video or audio file, and the usual attachment size limit applies. Fluxer keeps the file. Uploading a file that is already a favorite returns that favorite with status 200.",
+				"description": "Favorites a file from your device. The request body is the file itself, with its type in Content-Type and an optional URL-encoded name in X-Filename. The file must be an image, GIF, video or audio file, and the usual attachment size limit applies. ReOverChat keeps the file. Uploading a file that is already a favorite returns that favorite with status 200.",
 				"security": [{"sessionToken": []}]
 			}
 		},
@@ -28563,7 +28563,7 @@
 					}
 				},
 				"summary": "Report how a voice session ended",
-				"description": "Records which voice engine a session ran on, why the desktop native engine was not used or stopped, how the session ended and how smooth it was. The report identifies the voice connection it is about, which must come from a Fluxer voice server grant given to the caller in the last 24 hours, and each connection is counted by how its session ended: a later report for the same connection replaces one that reported a failure, and a connection whose session ended cleanly takes no further report. It has no user content and no per-user audio levels, and Fluxer counts it by engine, reason, outcome and operating system with no connection or user in the counts.",
+				"description": "Records which voice engine a session ran on, why the desktop native engine was not used or stopped, how the session ended and how smooth it was. The report identifies the voice connection it is about, which must come from a ReOverChat voice server grant given to the caller in the last 24 hours, and each connection is counted by how its session ended: a later report for the same connection replaces one that reported a failure, and a connection whose session ended cleanly takes no further report. It has no user content and no per-user audio levels, and ReOverChat counts it by engine, reason, outcome and operating system with no connection or user in the counts.",
 				"security": [{"botToken": []}, {"sessionToken": []}],
 				"requestBody": {
 					"required": true,
@@ -28624,7 +28624,7 @@
 					}
 				},
 				"summary": "Check whether a voice server is up",
-				"description": "Checks the health of the Fluxer voice server a voice connection is resuming to, within one second, so a client whose resume does not open can distinguish a slow server from one that is gone. A server found down is no longer used for new placements, so a rejoin goes to another server. The connection must come from a Fluxer voice server grant given to the caller in the last 24 hours, and the endpoint must be the server that grant placed it on, the server that last reported it joined, or a server it was given a Go Live stream connection on in the last 24 hours. The check changes nothing about the connection or its voice state.",
+				"description": "Checks the health of the ReOverChat voice server a voice connection is resuming to, within one second, so a client whose resume does not open can distinguish a slow server from one that is gone. A server found down is no longer used for new placements, so a rejoin goes to another server. The connection must come from a ReOverChat voice server grant given to the caller in the last 24 hours, and the endpoint must be the server that grant placed it on, the server that last reported it joined, or a server it was given a Go Live stream connection on in the last 24 hours. The check changes nothing about the connection or its voice state.",
 				"security": [{"botToken": []}, {"sessionToken": []}],
 				"requestBody": {
 					"required": true,
@@ -31636,7 +31636,7 @@
 							"source": {
 								"type": "string",
 								"enum": ["token", "requested", "nearest", "default"],
-								"description": "Why Fluxer picked the region, from the token, region_id, the nearest region or the default region"
+								"description": "Why ReOverChat picked the region, from the token, region_id, the nearest region or the default region"
 							}
 						},
 						"required": ["id", "name", "distance_km", "new", "source"],
@@ -31669,7 +31669,7 @@
 					},
 					"release": {
 						"type": "string",
-						"description": "Fluxer release of the API, or an empty string for a development build"
+						"description": "ReOverChat release of the API, or an empty string for a development build"
 					},
 					"expires_at": {"type": "string", "description": "ISO 8601 timestamp when the token stops working"},
 					"turn_servers": {
@@ -31770,7 +31770,7 @@
 				"type": "object",
 				"properties": {
 					"connection_id": {
-						"description": "The voice connection whose server is checked, as given in its join grant. It must come from a Fluxer voice server grant given to the caller",
+						"description": "The voice connection whose server is checked, as given in its join grant. It must come from a ReOverChat voice server grant given to the caller",
 						"type": "string"
 					},
 					"endpoint": {
@@ -35064,7 +35064,7 @@
 					"status": {"$ref": "#/components/schemas/FavoriteItemStatus"},
 					"stored": {
 						"type": "boolean",
-						"description": "Whether the file is kept by Fluxer, for saved media copies and restored files"
+						"description": "Whether the file is kept by ReOverChat, for saved media copies and restored files"
 					},
 					"kept_until": {
 						"anyOf": [
@@ -38942,7 +38942,7 @@
 						"type": "boolean"
 					},
 					"fluxer_voice": {
-						"description": "Whether this connection runs on Fluxer's new voice system. The key appears only on voice states in rooms that run on it.",
+						"description": "Whether this connection runs on ReOverChat's new voice system. The key appears only on voice states in rooms that run on it.",
 						"type": "boolean"
 					}
 				},
@@ -43907,7 +43907,7 @@
 						"type": "boolean"
 					},
 					"install_method": {
-						"description": "Present only while a self-hosted instance is unconfigured. How Fluxer was installed, or null when it is unknown",
+						"description": "Present only while a self-hosted instance is unconfigured. How ReOverChat was installed, or null when it is unknown",
 						"anyOf": [
 							{"type": "string", "enum": ["rexctl", "systemd", "helm", "compose", "docker", "podman", "container"]},
 							{"type": "null"}
@@ -45616,7 +45616,7 @@
 					"Guild is verified",
 					"Guild has VIP voice features",
 					"Guild has end-to-end encryption for voice channel calls",
-					"Every voice channel in this community runs on Fluxer's new voice system (staff only).",
+					"Every voice channel in this community runs on ReOverChat's new voice system (staff only).",
 					"Guild is unavailable for everyone",
 					"Guild is unavailable except for staff",
 					"Guild is hidden when it is force unavailable",
@@ -50083,7 +50083,7 @@
 					"report_type": {"type": "string", "const": "user", "description": "Type of report"},
 					"user_id": {"description": "ID of the user being reported", "$ref": "#/components/schemas/SnowflakeType"},
 					"user_tag": {
-						"description": "Fluxer tag of the user being reported",
+						"description": "ReOverChat tag of the user being reported",
 						"type": "string",
 						"minLength": 1,
 						"maxLength": 37
@@ -50135,7 +50135,7 @@
 					"report_type": {"type": "string", "const": "message", "description": "Type of report"},
 					"message_link": {"description": "Link to the message being reported", "type": "string"},
 					"reported_user_tag": {
-						"description": "Fluxer tag of the user who sent the message",
+						"description": "ReOverChat tag of the user who sent the message",
 						"type": "string",
 						"minLength": 1,
 						"maxLength": 37
@@ -52534,7 +52534,7 @@
 					"Remove the followed channels posting here before converting it to an announcement channel.",
 					"Channels with threads can't be converted to announcement channels.",
 					"Only text and announcement channels can be converted into each other.",
-					"This version of the Fluxer app is out of date. Download the latest version from fluxer.com/download",
+					"This version of the ReOverChat app is out of date. Download the latest version from fluxer.com/download",
 					"Communication is disabled.",
 					"A community you share with this person has turned off direct messages between members who aren't friends.",
 					"A connection of this type with this identifier already exists.",
@@ -52749,7 +52749,7 @@
 					"To buy a pass, confirm that you are 18 or older, or that you have permission from a parent or guardian.",
 					"This pass cannot be passed on to that account right now.",
 					"Another offer from your account is still being sent. Try again in a moment.",
-					"You can only pass this on to one of your friends on Fluxer.",
+					"You can only pass this on to one of your friends on ReOverChat.",
 					"This pass cannot be passed on. A pass you received, or one that comes with Visionary, stays with you.",
 					"This is your only pass. Confirm that passing it on removes your badge and your name on the Operators' wall.",
 					"Unknown Operator Pass offer.",
@@ -52859,7 +52859,7 @@
 					"Validation failed.",
 					"Voice channel is full.",
 					"The voice server endpoint isn't allowed.",
-					"Fluxer couldn't connect to the voice server endpoint.",
+					"ReOverChat couldn't connect to the voice server endpoint.",
 					"The voice server rejected its API key and secret.",
 					"Another voice server is joining with this token right now.",
 					"The voice join token is not valid.",

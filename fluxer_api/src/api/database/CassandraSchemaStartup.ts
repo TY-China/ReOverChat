@@ -102,7 +102,7 @@ export function logMissingCassandraKeyspace(
 	}
 	logger.error(
 		{keyspace},
-		`The Cassandra keyspace "${keyspace}" does not exist. Create it before you start Fluxer, for example with CREATE KEYSPACE ${cqlKeyspace(keyspace)} WITH replication = {'class': 'NetworkTopologyStrategy', '${localDc}': 3}, and use 1 instead of 3 on a single node. On Scylla, add AND tablets = {'enabled': false} to that statement, because Fluxer needs lightweight transactions and secondary indexes, which tablets support only on Scylla 2025.4 or later with rf_rack_valid_keyspaces turned on. Fluxer creates the tables in it.`,
+		`The Cassandra keyspace "${keyspace}" does not exist. Create it before you start ReOverChat, for example with CREATE KEYSPACE ${cqlKeyspace(keyspace)} WITH replication = {'class': 'NetworkTopologyStrategy', '${localDc}': 3}, and use 1 instead of 3 on a single node. On Scylla, add AND tablets = {'enabled': false} to that statement, because ReOverChat needs lightweight transactions and secondary indexes, which tablets support only on Scylla 2025.4 or later with rf_rack_valid_keyspaces turned on. ReOverChat creates the tables in it.`,
 	);
 }
 
@@ -296,7 +296,7 @@ export async function ensureCassandraSchema({
 		if (statements.length > 0 && (await scyllaTabletsEnabled(client, keyspace))) {
 			const reason = await scyllaTabletsRefusal(client, keyspace, logger);
 			if (reason) {
-				const message = `The Scylla keyspace "${keyspace}" has tablets turned on, and this Scylla server refused the lightweight transactions or secondary indexes Fluxer needs on them, so Fluxer stopped before changing its schema. Drop the keyspace, create it again with AND tablets = {'enabled': false} at the end of the CREATE KEYSPACE statement, then start again. On Scylla 2025.4 or later you can keep tablets and turn on rf_rack_valid_keyspaces instead.`;
+				const message = `The Scylla keyspace "${keyspace}" has tablets turned on, and this Scylla server refused the lightweight transactions or secondary indexes ReOverChat needs on them, so ReOverChat stopped before changing its schema. Drop the keyspace, create it again with AND tablets = {'enabled': false} at the end of the CREATE KEYSPACE statement, then start again. On Scylla 2025.4 or later you can keep tablets and turn on rf_rack_valid_keyspaces instead.`;
 				logger.error({keyspace, reason}, message);
 				throw new Error(message);
 			}

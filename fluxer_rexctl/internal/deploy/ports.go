@@ -243,7 +243,7 @@ func checkPortsDistinct(ports []portRole) error {
 	for _, p := range ports {
 		if prev, ok := byPort[p.Port]; ok && prev.noun != p.noun {
 			return ui.Refused(
-				fmt.Sprintf("%s would use port %d, which Fluxer already uses for %s.", p.subject, p.Number, prev.noun),
+				fmt.Sprintf("%s would use port %d, which ReOverChat already uses for %s.", p.subject, p.Number, prev.noun),
 				fmt.Sprintf("Pick a different port with %s.", p.setting))
 		}
 		byPort[p.Port] = p

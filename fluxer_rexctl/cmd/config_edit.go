@@ -48,7 +48,7 @@ func newConfigEditCmd(app *App) *cobra.Command {
 		Use:   "edit",
 		Short: "Edit your settings in an editor, check them and apply them",
 		Long: "Opens the settings you changed from their defaults as setting=value lines in $VISUAL or $EDITOR. Add a line for any other setting rexctl config set takes, or remove one to go back to its default. rexctl checks them as rexctl config set does, says what restarts and applies them once you agree.\n\n" +
-			"Nothing changes until your draft passes the check. With --compose, it opens " + instance.CustomCompose + " instead, for changes to Fluxer's containers that no setting covers.",
+			"Nothing changes until your draft passes the check. With --compose, it opens " + instance.CustomCompose + " instead, for changes to ReOverChat's containers that no setting covers.",
 		Example: `rexctl config edit
 EDITOR=vim rexctl config edit
 rexctl config edit --compose`,
@@ -362,7 +362,7 @@ func risksOf(ctx context.Context, inst *instance.Instance, draft string) (custom
 			r.changes = append(r.changes, fmt.Sprintf("%s runs %s instead of %s", name, m.Image, b.Image))
 		}
 		if !slices.Equal(m.Command, b.Command) || !slices.Equal(m.Entrypoint, b.Entrypoint) {
-			r.changes = append(r.changes, fmt.Sprintf("%s runs another command than the one Fluxer ships", name))
+			r.changes = append(r.changes, fmt.Sprintf("%s runs another command than the one ReOverChat ships", name))
 		}
 		for k, v := range m.Environment {
 			if !strings.HasPrefix(k, "FLUXER_") {
@@ -380,7 +380,7 @@ func risksOf(ctx context.Context, inst *instance.Instance, draft string) (custom
 func confirmRisks(ctx context.Context, app *App, inst *instance.Instance, draft string) error {
 	r, err := risksOf(ctx, inst, draft)
 	if err != nil {
-		return ui.Wrap(err, fmt.Sprintf("rexctl can't compare %s with Fluxer's own files.", instance.CustomCompose), "Run rexctl config edit --compose --verbose to see why.")
+		return ui.Wrap(err, fmt.Sprintf("rexctl can't compare %s with ReOverChat's own files.", instance.CustomCompose), "Run rexctl config edit --compose --verbose to see why.")
 	}
 	for _, line := range r.changes {
 		app.UI.Warn(fmt.Sprintf("With your change, %s.", line), "")
@@ -389,10 +389,10 @@ func confirmRisks(ctx context.Context, app *App, inst *instance.Instance, draft 
 		app.UI.Warn(fmt.Sprintf("Your change sets %s, which rexctl manages.", ui.JoinAnd(r.env)), "Change these with rexctl config set, so upgrades and checks know about them.")
 	}
 	if len(r.removals) > 0 {
-		app.UI.Warn(fmt.Sprintf("With your change, %s.", ui.JoinAnd(r.removals)), "Fluxer may lose data or stop working without them.")
+		app.UI.Warn(fmt.Sprintf("With your change, %s.", ui.JoinAnd(r.removals)), "ReOverChat may lose data or stop working without them.")
 		ok, err := askEdit(app.UI, "Remove them anyway?", false)
 		if errors.Is(err, errNotAsked) {
-			return ui.Refused(fmt.Sprintf("rexctl doesn't remove volumes or networks of Fluxer's services without asking. Kept %s as it was.", instance.CustomCompose), "Run rexctl config edit --compose in a terminal, without --yes, to confirm.")
+			return ui.Refused(fmt.Sprintf("rexctl doesn't remove volumes or networks of ReOverChat's services without asking. Kept %s as it was.", instance.CustomCompose), "Run rexctl config edit --compose in a terminal, without --yes, to confirm.")
 		}
 		if err != nil {
 			return err
@@ -433,9 +433,9 @@ func planLines(plan *engine.Plan) []string {
 
 func startFailure(existed bool) string {
 	if existed {
-		return fmt.Sprintf("Fluxer didn't start with your change. rexctl put the old %s back.", instance.CustomCompose)
+		return fmt.Sprintf("ReOverChat didn't start with your change. rexctl put the old %s back.", instance.CustomCompose)
 	}
-	return fmt.Sprintf("Fluxer didn't start with your change. rexctl removed the new %s.", instance.CustomCompose)
+	return fmt.Sprintf("ReOverChat didn't start with your change. rexctl removed the new %s.", instance.CustomCompose)
 }
 
 func unchangedSince(path string, start []byte, existed bool) error {
@@ -484,14 +484,14 @@ func applyCustom(ctx context.Context, app *App, inst *instance.Instance, e *engi
 			return nil
 		})
 		if err != nil {
-			return ui.Wrap(err, fmt.Sprintf("Couldn't download the images your change needs. Fluxer still runs as it was, and %s didn't change.", instance.CustomCompose), "Check the image names and this machine's internet connection, then try again.")
+			return ui.Wrap(err, fmt.Sprintf("Couldn't download the images your change needs. ReOverChat still runs as it was, and %s didn't change.", instance.CustomCompose), "Check the image names and this machine's internet connection, then try again.")
 		}
 	}
 	if err := envfile.WriteFileAtomic(path, data, false); err != nil {
 		return ui.Wrap(err, fmt.Sprintf("Couldn't save %s.", instance.CustomCompose), "Check that you can write to "+inst.Dir+", then try again.")
 	}
 	if inst.State.Stopped {
-		app.UI.OK("Saved %s. Fluxer uses it the next time it starts.", instance.CustomCompose)
+		app.UI.OK("Saved %s. ReOverChat uses it the next time it starts.", instance.CustomCompose)
 		return nil
 	}
 	err = app.UI.Step(ctx, "Applying "+instance.CustomCompose, func(ctx context.Context, s *ui.Step) error {
@@ -511,7 +511,7 @@ func applyCustom(ctx context.Context, app *App, inst *instance.Instance, e *engi
 	if restore != nil {
 		return errors.Join(err, restore)
 	}
-	app.UI.Warn(startFailure(existed), "Run rexctl restart to start Fluxer with the file as it was.")
+	app.UI.Warn(startFailure(existed), "Run rexctl restart to start ReOverChat with the file as it was.")
 	return err
 }
 

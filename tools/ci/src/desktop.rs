@@ -3145,16 +3145,16 @@ struct VelopackAssetIndexEntry {
 
 fn windows_package_config(build_channel: &str, arch: &str) -> Result<WindowsPackageConfig> {
     let (pack_id, pack_title, artifact_prefix, icon_dir) = match build_channel {
-        "stable" => ("fluxer_desktop", "Fluxer", "Fluxer", "icons-stable"),
+        "stable" => ("fluxer_desktop", "ReOverChat", "ReOverChat", "icons-stable"),
         "canary" => (
             "fluxer_desktop_canary",
-            "Fluxer Canary",
+            "ReOverChat Canary",
             "Fluxer-Canary",
             "icons-canary",
         ),
         "development" => (
             "fluxer_desktop_development",
-            "Fluxer Development",
+            "ReOverChat Development",
             "Fluxer-Development",
             "icons-development",
         ),
@@ -3237,7 +3237,7 @@ fn pack_and_validate_windows_velopack(
         "--packTitle",
         config.pack_title,
         "--packAuthors",
-        "Fluxer Platform AB",
+        "ReOverChat Platform AB",
         "--shortcuts",
         "Desktop,StartMenu",
         "--runtime",
@@ -3263,7 +3263,7 @@ fn remove_velopack_portable_archives(output_dir: &Path) -> Result<()> {
         }
         fs::remove_file(&path).with_context(|| format!("Failed to remove {}", path.display()))?;
         println!(
-            "Removed Velopack portable archive {}. Fluxer publishes its own portable ZIP built from the signed application tree.",
+            "Removed Velopack portable archive {}. ReOverChat publishes its own portable ZIP built from the signed application tree.",
             path.display()
         );
     }
@@ -3601,7 +3601,7 @@ fn create_portable_zip_windows_step() -> Result<()> {
     Ok(())
 }
 
-const FLUXER_WINDOWS_SIGNER_COMMON_NAME: &str = "Fluxer Platform AB";
+const FLUXER_WINDOWS_SIGNER_COMMON_NAME: &str = "ReOverChat Platform AB";
 const THIRD_PARTY_WINDOWS_SIGNATURE_ALLOWLIST: &[(&str, &str)] = &[
     (
         "d3dcompiler_47.dll",
@@ -8512,7 +8512,7 @@ esac
         }
 
         let entries =
-            velopack_path_lengths(&archive_path, Path::new(r"C:\Users\a\AppData\Local\Fluxer"))
+            velopack_path_lengths(&archive_path, Path::new(r"C:\Users\a\AppData\Local\ReOverChat"))
                 .unwrap();
 
         assert_eq!(entries[0].name, "deep/path/with/long/file.txt");
@@ -8524,19 +8524,19 @@ esac
         let stable = windows_package_config("stable", "x64").unwrap();
         assert_eq!(stable.pack_id, "fluxer_desktop");
         assert_eq!(stable.runtime, "win-x64");
-        assert_eq!(stable.main_exe, "Fluxer.exe");
+        assert_eq!(stable.main_exe, "ReOverChat.exe");
 
         let canary = windows_package_config("canary", "arm64").unwrap();
         assert_eq!(canary.pack_id, "fluxer_desktop_canary");
         assert_eq!(canary.runtime, "win-arm64");
-        assert_eq!(canary.main_exe, "Fluxer Canary.exe");
+        assert_eq!(canary.main_exe, "ReOverChat Canary.exe");
 
         let development = windows_package_config("development", "x64").unwrap();
         assert_eq!(development.pack_id, "fluxer_desktop_development");
-        assert_eq!(development.pack_title, "Fluxer Development");
+        assert_eq!(development.pack_title, "ReOverChat Development");
         assert_eq!(development.artifact_prefix, "Fluxer-Development");
         assert_eq!(development.icon_dir, "icons-development");
-        assert_eq!(development.main_exe, "Fluxer Development.exe");
+        assert_eq!(development.main_exe, "ReOverChat Development.exe");
 
         assert!(windows_package_config("nightly", "x64").is_err());
     }
@@ -8549,7 +8549,7 @@ esac
             ("arm64", false),
             ("arm64", true),
         ] {
-            let inventory = expected_windows_pe_inventory(arch, "Fluxer.exe", voice_addon);
+            let inventory = expected_windows_pe_inventory(arch, "ReOverChat.exe", voice_addon);
             for stem in ["app-store", "gateway-socket"] {
                 let expected = format!("{stem}.win32-{arch}-msvc.node");
                 assert!(

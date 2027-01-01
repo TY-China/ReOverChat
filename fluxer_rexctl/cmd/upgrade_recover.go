@@ -47,11 +47,11 @@ func pendingWhat(u *instance.Upgrade) string {
 	toShort := u.To
 	switch {
 	case u.From == u.To:
-		return "restore on Fluxer " + toShort
+		return "restore on ReOverChat " + toShort
 	case upgrade.Rollback(u):
-		return "move back to Fluxer " + toShort
+		return "move back to ReOverChat " + toShort
 	}
-	return "upgrade to Fluxer " + toShort
+	return "upgrade to ReOverChat " + toShort
 }
 
 func recoveryPlan(app *App, eng *upgrade.Engine, u *instance.Upgrade) string {
@@ -62,18 +62,18 @@ func recoveryPlan(app *App, eng *upgrade.Engine, u *instance.Upgrade) string {
 		app.UI.Info("The %s finished, and rexctl records it first.", what)
 		return u.To
 	case release.PhaseRecreated:
-		app.UI.Info("The %s didn't finish. rexctl checks that Fluxer %s runs first, and goes back to %s if it doesn't.", what, toShort, fluxerName(fromShort))
+		app.UI.Info("The %s didn't finish. rexctl checks that ReOverChat %s runs first, and goes back to %s if it doesn't.", what, toShort, fluxerName(fromShort))
 		return u.To
 	case release.PhaseRestoring:
 		app.UI.Info("The %s didn't finish. rexctl restores the backup again from the start.", what)
 		return u.To
 	case release.PhaseGoingBack:
 		if u.BackFailed && !eng.Has(u.From) {
-			app.UI.Info("The %s didn't finish, and %s isn't on this machine anymore. rexctl starts Fluxer %s again first.", what, fluxerName(fromShort), toShort)
+			app.UI.Info("The %s didn't finish, and %s isn't on this machine anymore. rexctl starts ReOverChat %s again first.", what, fluxerName(fromShort), toShort)
 			return u.To
 		}
 		if eng.NoWayBack(u) {
-			app.UI.Info("The %s didn't finish, and Fluxer %s already updated the data with no backup from before. rexctl starts Fluxer %s again first.", what, toShort, toShort)
+			app.UI.Info("The %s didn't finish, and ReOverChat %s already updated the data with no backup from before. rexctl starts ReOverChat %s again first.", what, toShort, toShort)
 			return u.To
 		}
 		app.UI.Info("The %s didn't finish. rexctl goes back to %s first.", what, fluxerName(fromShort))
@@ -94,17 +94,17 @@ func reportRecovery(app *App, inst *instance.Instance, res upgrade.Result) {
 		app.UI.Info("The %s stopped before it changed anything, so %s keeps running.", what, fluxerName(fromShort))
 	case upgrade.Upgraded:
 		if res.From == res.To {
-			app.UI.OK("Finished restoring the backup on Fluxer %s.", toShort)
+			app.UI.OK("Finished restoring the backup on ReOverChat %s.", toShort)
 			return
 		}
 		if upgrade.Rollback(&instance.Upgrade{From: res.From, To: res.To}) {
-			app.outcome = fmt.Sprintf("Went back to Fluxer %s.", toShort)
-			app.UI.OK("Went back to Fluxer %s.", toShort)
+			app.outcome = fmt.Sprintf("Went back to ReOverChat %s.", toShort)
+			app.UI.OK("Went back to ReOverChat %s.", toShort)
 			return
 		}
 		pruneBackups(app, inst)
-		app.outcome = fmt.Sprintf("Upgraded to Fluxer %s.", toShort)
-		app.UI.OK("Finished the upgrade to Fluxer %s.", toShort)
+		app.outcome = fmt.Sprintf("Upgraded to ReOverChat %s.", toShort)
+		app.UI.OK("Finished the upgrade to ReOverChat %s.", toShort)
 	case upgrade.WentBack:
 		app.UI.OK("Went back to %s.", fluxerName(fromShort))
 	}

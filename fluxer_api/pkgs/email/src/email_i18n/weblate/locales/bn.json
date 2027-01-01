@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {আপনার ইনভয়েস {documentNumber} এই ইমেইলের সঙ্গে PDF হিসেবে যুক্ত আছে।} other {আপনার রসিদ {documentNumber} এই ইমেইলের সঙ্গে PDF হিসেবে যুক্ত আছে।}}",
 		"footer_reason": "আপনি {product_name}-এ {premiumName}-এর জন্য পেমেন্ট করেছেন বলে এই ইমেইল পেয়েছেন।",
-		"form_body": "প্রাপক: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nআমি {paidAt, date, long}-এ কেনা {premiumName}-এর চুক্তি প্রত্যাহার করছি।\nইনভয়েস নম্বর: {invoiceNumber}\nনাম:\nঠিকানা:\nতারিখ:\nস্বাক্ষর (শুধু কাগজে):",
+		"form_body": "প্রাপক: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nআমি {paidAt, date, long}-এ কেনা {premiumName}-এর চুক্তি প্রত্যাহার করছি।\nইনভয়েস নম্বর: {invoiceNumber}\nনাম:\nঠিকানা:\nতারিখ:\nস্বাক্ষর (শুধু কাগজে):",
 		"form_title": "প্রত্যাহারের ফর্ম",
 		"gift_note": "আপনার উপহারের লিঙ্ক আপনার সেটিংসে “উপহার”-এর মধ্যে আছে। সেখান থেকে কপি করে যাকে {premiumName} উপহার দিতে চান তাঁকে পাঠান। লিঙ্কটি যার কাছে থাকবে, তিনিই এটি রিডিম করতে পারবেন।",
 		"heading": "{gift, select, yes {আপনার {premiumName} উপহারের রসিদ} other {{premiumName}-এর রসিদ}}",

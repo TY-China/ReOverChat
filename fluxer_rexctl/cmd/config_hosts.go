@@ -19,8 +19,8 @@ import (
 func newConfigHostsCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "hosts",
-		Short: "List, add or remove host entries for Fluxer's container",
-		Long: "List the host entries of Fluxer's container. A host entry gives a hostname an address inside the container, such as your own database server when DNS doesn't know it. " +
+		Short: "List, add or remove host entries for ReOverChat's container",
+		Long: "List the host entries of ReOverChat's container. A host entry gives a hostname an address inside the container, such as your own database server when DNS doesn't know it. " +
 			"Write each one as name:address, with an IPv4 or IPv6 address, or with host-gateway for this machine. rexctl recreates the container when you add or remove one.\n\n" +
 			"This works for an instance in one container. Under systemd, add the entries to /etc/hosts instead.",
 		Example: `rexctl config hosts
@@ -38,8 +38,8 @@ rexctl config hosts remove postgres.example.com`,
 func newConfigHostsAddCmd(app *App) *cobra.Command {
 	return &cobra.Command{
 		Use:     "add <name:address>...",
-		Short:   "Add host entries to Fluxer's container",
-		Long:    "Add host entries to Fluxer's container, then recreate it. Write each one as name:address, with an IPv4 or IPv6 address, or with host-gateway for this machine.",
+		Short:   "Add host entries to ReOverChat's container",
+		Long:    "Add host entries to ReOverChat's container, then recreate it. Write each one as name:address, with an IPv4 or IPv6 address, or with host-gateway for this machine.",
 		Example: "rexctl config hosts add postgres.example.com:fd00:30::129\nrexctl config hosts add auth.example.com:host-gateway",
 		Args:    hostArgs,
 		RunE: func(c *cobra.Command, args []string) error {
@@ -60,7 +60,7 @@ func newConfigHostsAddCmd(app *App) *cobra.Command {
 					}
 				}
 				return hosts
-			}, "Fluxer's container already has these host entries. Nothing changed.")
+			}, "ReOverChat's container already has these host entries. Nothing changed.")
 		},
 	}
 }
@@ -68,8 +68,8 @@ func newConfigHostsAddCmd(app *App) *cobra.Command {
 func newConfigHostsRemoveCmd(app *App) *cobra.Command {
 	return &cobra.Command{
 		Use:     "remove <name or name:address>...",
-		Short:   "Remove host entries from Fluxer's container",
-		Long:    "Remove host entries from Fluxer's container, then recreate it. Pass a hostname to remove every entry for it, or name:address to remove one.",
+		Short:   "Remove host entries from ReOverChat's container",
+		Long:    "Remove host entries from ReOverChat's container, then recreate it. Pass a hostname to remove every entry for it, or name:address to remove one.",
 		Example: "rexctl config hosts remove postgres.example.com\nrexctl config hosts remove postgres.example.com:192.0.2.10",
 		Args:    hostArgs,
 		RunE: func(c *cobra.Command, args []string) error {
@@ -77,7 +77,7 @@ func newConfigHostsRemoveCmd(app *App) *cobra.Command {
 				return slices.DeleteFunc(hosts, func(h string) bool {
 					return slices.ContainsFunc(args, func(a string) bool { return hostMatches(h, a) })
 				})
-			}, "Fluxer's container has no host entries that match. Nothing changed.")
+			}, "ReOverChat's container has no host entries that match. Nothing changed.")
 		},
 	}
 }
@@ -121,7 +121,7 @@ func listHosts(ctx context.Context, app *App) error {
 		return app.UI.JSON(map[string][]string{"hosts": append([]string{}, hosts...)})
 	}
 	if len(hosts) == 0 {
-		app.UI.Info("Fluxer's container has no host entries. Add one with rexctl config hosts add name:address.")
+		app.UI.Info("ReOverChat's container has no host entries. Add one with rexctl config hosts add name:address.")
 		return nil
 	}
 	for _, h := range hosts {
@@ -155,7 +155,7 @@ func changeHosts(ctx context.Context, app *App, change func([]string) []string, 
 			return nil
 		}
 		if running(inst) {
-			ok, err := app.UI.ConfirmWith(ui.Question{Text: "Recreate Fluxer's container with these host entries?", Detail: "Fluxer is down until the new container is ready.", Default: true})
+			ok, err := app.UI.ConfirmWith(ui.Question{Text: "Recreate ReOverChat's container with these host entries?", Detail: "ReOverChat is down until the new container is ready.", Default: true})
 			if err != nil {
 				return err
 			}
@@ -173,14 +173,14 @@ func changeHosts(ctx context.Context, app *App, change func([]string) []string, 
 			return err
 		}
 		if !running(inst) {
-			app.UI.OK("Saved the host entries. Fluxer's container gets them when it starts.")
+			app.UI.OK("Saved the host entries. ReOverChat's container gets them when it starts.")
 			return nil
 		}
-		return app.UI.Step(ctx, "Recreating Fluxer's container", func(ctx context.Context, s *ui.Step) error {
+		return app.UI.Step(ctx, "Recreating ReOverChat's container", func(ctx context.Context, s *ui.Step) error {
 			if err := r.Restart(ctx, s, nil); err != nil {
 				return err
 			}
-			s.Done("Recreated Fluxer's container with the new host entries.")
+			s.Done("Recreated ReOverChat's container with the new host entries.")
 			return nil
 		})
 	})

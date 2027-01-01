@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Factuur {documentNumber} zit als pdf in de bijlage van deze e-mail.} other {Betaalbewijs {documentNumber} zit als pdf in de bijlage van deze e-mail.}}",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat je hebt betaald voor {premiumName} op {product_name}.",
-		"form_body": "Aan Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nHierbij herroep ik mijn overeenkomst voor {premiumName}, gekocht op {paidAt, date, long}.\nFactuurnummer: {invoiceNumber}\nNaam:\nAdres:\nDatum:\nHandtekening (alleen op papier):",
+		"form_body": "Aan ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nHierbij herroep ik mijn overeenkomst voor {premiumName}, gekocht op {paidAt, date, long}.\nFactuurnummer: {invoiceNumber}\nNaam:\nAdres:\nDatum:\nHandtekening (alleen op papier):",
 		"form_title": "Modelformulier voor herroeping",
 		"gift_note": "Je cadeaulink staat in je instellingen onder \"Cadeaus\". Kopieer hem daar en stuur hem naar de persoon aan wie je {premiumName} wilt geven. Iedereen met de link kan hem inwisselen.",
 		"heading": "{gift, select, yes {Betaalbewijs voor je {premiumName}-cadeau} other {Betaalbewijs voor {premiumName}}}",

@@ -636,7 +636,7 @@ func (e *edgeState) setMaintenance(on bool) error {
 	if on {
 		e.out.Logf(logs.PrioInfo, "the edge shows the maintenance page")
 	} else {
-		e.out.Logf(logs.PrioInfo, "the edge serves Fluxer again")
+		e.out.Logf(logs.PrioInfo, "the edge serves ReOverChat again")
 	}
 	return e.apply()
 }
@@ -807,9 +807,9 @@ func cmdSetupToken(args []string) error {
 	token := strings.TrimSpace(cfg.Env[secrets.SetupToken])
 	if token == "" {
 		if starting(cfg.Layout.LockFile()) {
-			return errors.New("the setup token isn't made yet, because Fluxer is still starting. Run this again in a minute")
+			return errors.New("the setup token isn't made yet, because ReOverChat is still starting. Run this again in a minute")
 		}
-		return fmt.Errorf("there is no setup token in %s. Fluxer makes one when it first starts, so start Fluxer and check that --config and %s point at this instance", cfg.Layout.SecretsFile(), spec.DataDirEnv)
+		return fmt.Errorf("there is no setup token in %s. ReOverChat makes one when it first starts, so start ReOverChat and check that --config and %s point at this instance", cfg.Layout.SecretsFile(), spec.DataDirEnv)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
@@ -1326,7 +1326,7 @@ func cmdRestore(args []string) error {
 		if err := pg.Swap(dir, aside); err != nil {
 			return err
 		}
-		fmt.Fprintf(os.Stderr, "restore: the PostgreSQL %d database that was in %s is in %s now. Delete it with sudo rexctl postgres upgrade --cleanup, or fluxerd postgres-upgrade --cleanup without rexctl, once Fluxer runs well\n", aside, dir, pg.OldDir(dir, aside))
+		fmt.Fprintf(os.Stderr, "restore: the PostgreSQL %d database that was in %s is in %s now. Delete it with sudo rexctl postgres upgrade --cleanup, or fluxerd postgres-upgrade --cleanup without rexctl, once ReOverChat runs well\n", aside, dir, pg.OldDir(dir, aside))
 	}
 	if err := stamp.Write(cfg.Layout.Data, m.Release); err != nil {
 		return err

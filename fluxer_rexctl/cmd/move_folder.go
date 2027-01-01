@@ -35,9 +35,9 @@ func newMoveFolderCmd(app *App) *cobra.Command {
 	return &cobra.Command{
 		Use:   "move-folder <folder>",
 		Short: "Move your instance to another folder",
-		Long: "Stop Fluxer, move its folder to the one you pass and start it from there. rexctl updates every place that has the old folder, " +
+		Long: "Stop ReOverChat, move its folder to the one you pass and start it from there. rexctl updates every place that has the old folder, " +
 			"such as its list of instances, the timers for scheduled backups and automatic upgrades, and other instances that go through this one. " +
-			"If Fluxer doesn't start from the new folder, rexctl moves everything back. The new folder must be missing or empty, or be the folder this instance moved from with rexctl migrate. " +
+			"If ReOverChat doesn't start from the new folder, rexctl moves everything back. The new folder must be missing or empty, or be the folder this instance moved from with rexctl migrate. " +
 			"This works for an instance that runs in one container.",
 		Example: "rexctl move-folder /opt/fluxer\nrexctl move-folder /srv/fluxer --dir /opt/fluxer-container",
 		Args:    exactArgs("the new folder"),
@@ -75,23 +75,23 @@ func runMoveFolder(ctx context.Context, app *App, to string) error {
 		}
 		how = "copies it to the other disk, checks the copy and then deletes the old folder"
 	}
-	items := []ui.PlanItem{{Verb: ui.PlanChange, Text: "Stop Fluxer"}}
+	items := []ui.PlanItem{{Verb: ui.PlanChange, Text: "Stop ReOverChat"}}
 	if !folderFree(dest) {
 		items = append(items, ui.PlanItem{Verb: ui.PlanChange, Text: "Put the old files in " + dest + " aside", Detail: "its backups move into the instance, and rexctl deletes the record of the old instance"})
 	}
 	items = append(items, ui.PlanItem{Verb: ui.PlanChange, Text: "Move " + inst.Dir + " to " + dest, Detail: how})
 	switch data := rt.DataFolder(inst); {
 	case dataInside(inst, dest) != "" && !folderFree(dest):
-		items = append(items, ui.PlanItem{Verb: ui.PlanKeep, Text: "Keep Fluxer's data in " + data, Detail: "the folder stays at the same path when rexctl puts the old files aside"})
+		items = append(items, ui.PlanItem{Verb: ui.PlanKeep, Text: "Keep ReOverChat's data in " + data, Detail: "the folder stays at the same path when rexctl puts the old files aside"})
 	case dataInside(inst, inst.Dir) != "":
-		items = append(items, ui.PlanItem{Verb: ui.PlanChange, Text: "Move Fluxer's data to " + filepath.Join(dest, dataInside(inst, inst.Dir)), Detail: "the data folder moves with the instance folder, and rexctl updates data.folder"})
+		items = append(items, ui.PlanItem{Verb: ui.PlanChange, Text: "Move ReOverChat's data to " + filepath.Join(dest, dataInside(inst, inst.Dir)), Detail: "the data folder moves with the instance folder, and rexctl updates data.folder"})
 	}
 	items = append(items,
 		ui.PlanItem{Verb: ui.PlanChange, Text: "Update the folder in rexctl's records", Detail: "the list of instances, scheduled backups and automatic upgrades"},
-		ui.PlanItem{Verb: ui.PlanRun, Text: "Start Fluxer and check that it works", Detail: "if it doesn't, rexctl moves everything back"},
+		ui.PlanItem{Verb: ui.PlanRun, Text: "Start ReOverChat and check that it works", Detail: "if it doesn't, rexctl moves everything back"},
 	)
 	app.UI.Plan("rexctl will do this", items...)
-	ok, err := app.UI.Confirm("Move Fluxer to "+dest+"?", true)
+	ok, err := app.UI.Confirm("Move ReOverChat to "+dest+"?", true)
 	if err != nil {
 		return err
 	}
@@ -108,7 +108,7 @@ func runMoveFolder(ctx context.Context, app *App, to string) error {
 		app.UI.Detail("%v", err)
 		app.UI.Warn("rexctl still lists "+from+" in "+instance.RecordPath(instance.OwnScope())+".", "Run rexctl use "+shellWord(dest)+" to pick the new folder.")
 	}
-	app.UI.OK("Fluxer runs from %s now.", dest)
+	app.UI.OK("ReOverChat runs from %s now.", dest)
 	return nil
 }
 
@@ -123,7 +123,7 @@ func moveFolderAllowed(inst *instance.Instance) error {
 		return err
 	}
 	if m := inst.State.MovedFrom; m != nil {
-		return ui.Refused(fmt.Sprintf("Fluxer moved here from %s with rexctl migrate, and that move isn't finished.", m.Dir), "Run rexctl migrate --clean-up to finish it, or rexctl migrate --undo to go back, then move the folder.")
+		return ui.Refused(fmt.Sprintf("ReOverChat moved here from %s with rexctl migrate, and that move isn't finished.", m.Dir), "Run rexctl migrate --clean-up to finish it, or rexctl migrate --undo to go back, then move the folder.")
 	}
 	if st, err := migrate.LoadState(inst.Dir); err == nil && (st.Docker != nil || st.Storage.Pending() || st.KV.Pending()) {
 		return ui.Refused("A change from rexctl migrate isn't finished on this instance.", "Run rexctl migrate to see it, then move the folder.")
@@ -143,7 +143,7 @@ func moveFolderTarget(inst *instance.Instance, to string) (string, error) {
 	from := instance.RealPath(inst.Dir)
 	switch real := instance.RealPath(dest); {
 	case real == from:
-		return "", ui.Refused("Fluxer is already in "+dest+".", "Pass another folder.")
+		return "", ui.Refused("ReOverChat is already in "+dest+".", "Pass another folder.")
 	case strings.HasPrefix(real, from+string(filepath.Separator)):
 		return "", ui.Refused(dest+" is inside the instance folder "+inst.Dir+".", "Pass a folder outside it.")
 	case strings.HasPrefix(from, real+string(filepath.Separator)):
@@ -151,7 +151,7 @@ func moveFolderTarget(inst *instance.Instance, to string) (string, error) {
 	}
 	parent := filepath.Dir(dest)
 	if info, err := os.Stat(parent); err != nil || !info.IsDir() {
-		return "", ui.Refused("There's no folder "+parent+" to move Fluxer into.", "Create it first, or pass another folder.")
+		return "", ui.Refused("There's no folder "+parent+" to move ReOverChat into.", "Create it first, or pass another folder.")
 	}
 	if !folderFree(dest) && !movedHere(dest, inst) {
 		return "", ui.Refused(dest+" already has files in it.", "Pass a folder that is missing or empty.")
@@ -168,19 +168,19 @@ func moveDataAllowed(inst *instance.Instance, dest string) error {
 		return nil
 	}
 	if within(instance.RealPath(data), instance.RealPath(dest)) {
-		return ui.Refused(dest+" is inside Fluxer's data folder "+data+".", "Pass a folder outside it.")
+		return ui.Refused(dest+" is inside ReOverChat's data folder "+data+".", "Pass a folder outside it.")
 	}
 	rel := dataInside(inst, inst.Dir)
 	if rel == "" && !folderFree(dest) {
 		rel = dataInside(inst, dest)
 		if rel != "" {
 			if _, err := os.Lstat(filepath.Join(inst.Dir, rel)); err == nil {
-				return ui.Refused(fmt.Sprintf("Fluxer's data folder has to stay at %s, but the instance folder already has %s.", data, filepath.Join(inst.Dir, rel)), "Move "+filepath.Join(inst.Dir, rel)+" out of the instance folder, then try again.")
+				return ui.Refused(fmt.Sprintf("ReOverChat's data folder has to stay at %s, but the instance folder already has %s.", data, filepath.Join(inst.Dir, rel)), "Move "+filepath.Join(inst.Dir, rel)+" out of the instance folder, then try again.")
 			}
 		}
 	}
 	if rel != "" && !sameDisk(data, filepath.Dir(data)) {
-		return ui.Refused("Fluxer's data folder "+data+" is a disk mounted inside the folder rexctl moves, and rexctl can't move a mounted disk.", "Pass another folder.")
+		return ui.Refused("ReOverChat's data folder "+data+" is a disk mounted inside the folder rexctl moves, and rexctl can't move a mounted disk.", "Pass another folder.")
 	}
 	return nil
 }
@@ -265,7 +265,7 @@ func moveFolder(ctx context.Context, app *App, inst *instance.Instance, r rt.Run
 	}
 	m := &folderMove{app: app, inst: inst, from: inst.Dir, dest: dest, keep: dataInside(inst, dest), before: before, timers: readSchedules(ctx, app, inst)}
 	wasStopped := inst.State.Stopped
-	if err := app.UI.Step(ctx, "Stopping Fluxer", func(ctx context.Context, s *ui.Step) error { return r.Stop(ctx, s) }); err != nil {
+	if err := app.UI.Step(ctx, "Stopping ReOverChat", func(ctx context.Context, s *ui.Step) error { return r.Stop(ctx, s) }); err != nil {
 		return err
 	}
 	err = app.UI.Step(ctx, "Moving the folder", func(ctx context.Context, s *ui.Step) error {
@@ -523,20 +523,20 @@ func (m *folderMove) rollback(ctx context.Context, cause error, wasStopped bool)
 	}
 	if !wasStopped {
 		if err := migrateStart(ctx, app, m.inst); err != nil {
-			return ui.Wrap(cause, "The move didn't work. rexctl put Fluxer back in "+m.from+", but it didn't start there either.", "Run rexctl doctor --dir "+shellWord(m.from)+" to see why.")
+			return ui.Wrap(cause, "The move didn't work. rexctl put ReOverChat back in "+m.from+", but it didn't start there either.", "Run rexctl doctor --dir "+shellWord(m.from)+" to see why.")
 		}
 	}
 	if errors.Is(cause, context.Canceled) {
-		return &ui.ExitError{Code: ui.ExitInterrupted, Msg: "Stopped the move before it finished, and rexctl put Fluxer back in " + m.from + ".", Err: cause}
+		return &ui.ExitError{Code: ui.ExitInterrupted, Msg: "Stopped the move before it finished, and rexctl put ReOverChat back in " + m.from + ".", Err: cause}
 	}
-	return ui.Wrap(cause, "The move didn't work, and rexctl put Fluxer back in "+m.from+".", "Run "+moveFolderCommand+" "+shellWord(m.dest)+" --verbose to see why.")
+	return ui.Wrap(cause, "The move didn't work, and rexctl put ReOverChat back in "+m.from+".", "Run "+moveFolderCommand+" "+shellWord(m.dest)+" --verbose to see why.")
 }
 
 func (m *folderMove) finish() {
 	if m.copied {
 		if err := os.RemoveAll(m.from); err != nil {
 			m.app.UI.Detail("%v", err)
-			m.app.UI.Warn("Couldn't delete the old folder "+m.from+".", "Delete it yourself. Fluxer runs from "+m.dest+".")
+			m.app.UI.Warn("Couldn't delete the old folder "+m.from+".", "Delete it yourself. ReOverChat runs from "+m.dest+".")
 		}
 	}
 	if m.aside == "" {

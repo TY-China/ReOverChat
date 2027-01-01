@@ -132,35 +132,35 @@ export const getMentionConfirmLabel = () => (
 	<Trans comment="Action label for confirming a mass mention that may notify many people.">Confirm</Trans>
 );
 export const getTokenWarningTitle = () => (
-	<Trans comment="Warning title before sending a message that looks like it contains a Fluxer token.">
+	<Trans comment="Warning title before sending a message that looks like it contains a ReOverChat token.">
 		Send this token?
 	</Trans>
 );
 export const getTokenWarningDescription = (tokenKind: AuthTokenKind) => {
 	if (tokenKind === 'bot') {
 		return (
-			<Trans comment="Warning text before sending a message that looks like it contains a Fluxer bot token.">
-				This message looks like it contains a Fluxer bot token. Anyone who sees it could control your bot. Send it
+			<Trans comment="Warning text before sending a message that looks like it contains a ReOverChat bot token.">
+				This message looks like it contains a ReOverChat bot token. Anyone who sees it could control your bot. Send it
 				anyway?
 			</Trans>
 		);
 	}
 	if (tokenKind === 'oauth2') {
 		return (
-			<Trans comment="Warning text before sending a message that looks like it contains an access token that Fluxer gave to a third-party app.">
-				This message looks like it contains a Fluxer app access token. Anyone who sees it could use your account through
+			<Trans comment="Warning text before sending a message that looks like it contains an access token that ReOverChat gave to a third-party app.">
+				This message looks like it contains a ReOverChat app access token. Anyone who sees it could use your account through
 				that app. Send it anyway?
 			</Trans>
 		);
 	}
 	return (
-		<Trans comment="Warning text before sending a message that looks like it contains a Fluxer login token.">
-			This message looks like it contains a Fluxer login token. Anyone who sees it could sign in as you. Send it anyway?
+		<Trans comment="Warning text before sending a message that looks like it contains a ReOverChat login token.">
+			This message looks like it contains a ReOverChat login token. Anyone who sees it could sign in as you. Send it anyway?
 		</Trans>
 	);
 };
 export const getTokenWarningConfirmLabel = () => (
-	<Trans comment="Action label for sending a message that looks like it contains a Fluxer token.">Send anyway</Trans>
+	<Trans comment="Action label for sending a message that looks like it contains a ReOverChat token.">Send anyway</Trans>
 );
 export const MentionEveryonePopout = ({
 	title,

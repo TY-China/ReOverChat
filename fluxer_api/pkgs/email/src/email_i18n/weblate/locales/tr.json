@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {{documentNumber} numaralı fatura bu e-postaya PDF olarak eklenmiştir.} other {{documentNumber} numaralı makbuz bu e-postaya PDF olarak eklenmiştir.}}",
 		"footer_reason": "Bu e-postayı, {product_name} üzerinde {premiumName} için ödeme yaptığınız için aldınız.",
-		"form_body": "Kime: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\n{paidAt, date, long} tarihinde satın aldığım {premiumName} sözleşmesinden caydığımı bildiririm.\nFatura numarası: {invoiceNumber}\nAd soyad:\nAdres:\nTarih:\nİmza (yalnızca kâğıt üzerinde):",
+		"form_body": "Kime: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\n{paidAt, date, long} tarihinde satın aldığım {premiumName} sözleşmesinden caydığımı bildiririm.\nFatura numarası: {invoiceNumber}\nAd soyad:\nAdres:\nTarih:\nİmza (yalnızca kâğıt üzerinde):",
 		"form_title": "Cayma formu",
 		"gift_note": "Hediye bağlantınız ayarlarınızda \"Hediyeler\" bölümünde yer alıyor. Bağlantıyı oradan kopyalayın ve {premiumName} hediye etmek istediğiniz kişiye gönderin. Bağlantıya sahip olan herkes hediyeyi kullanabilir.",
 		"heading": "{gift, select, yes {{premiumName} hediyenizin makbuzu} other {{premiumName} makbuzu}}",

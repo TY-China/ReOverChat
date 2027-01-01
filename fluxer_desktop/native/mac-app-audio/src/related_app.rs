@@ -94,8 +94,8 @@ mod tests {
         assert!(!looks_related_by_strings(
             "app.fluxer.canary",
             "app.fluxer",
-            "Fluxer Canary",
-            "Fluxer",
+            "ReOverChat Canary",
+            "ReOverChat",
         ));
         assert!(!looks_related_by_strings(
             "org.mozilla.nightly",

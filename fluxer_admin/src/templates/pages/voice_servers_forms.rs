@@ -233,7 +233,7 @@ pub fn create_server_form(config: &AdminConfig, region_id: &str, csrf_token: &st
     })
 }
 
-const MEDIA_ORIGIN_HELPER: &str = "Required for a Fluxer voice server: the https origin of its media \
+const MEDIA_ORIGIN_HELPER: &str = "Required for a ReOverChat voice server: the https origin of its media \
      port, such as https://voice.example.com:7900. Leave it empty for a LiveKit server.";
 
 fn backend_fields(id_prefix: &str, backend: &str, media_origin: &str) -> Markup {
@@ -255,7 +255,7 @@ fn backend_fields(id_prefix: &str, backend: &str, media_origin: &str) -> Markup 
                 }
             }
             (form_field_with_helper(
-                "Media origin (required for a Fluxer voice server)",
+                "Media origin (required for a ReOverChat voice server)",
                 &format!("{id_prefix}-media-origin"),
                 "media_origin",
                 "url",
@@ -267,9 +267,9 @@ fn backend_fields(id_prefix: &str, backend: &str, media_origin: &str) -> Markup 
     }
 }
 
-const PUBLIC_IP_HELPER: &str = "The address the LiveKit server gives to clients. Fluxer shows it here, and rexctl voice test uses it to choose which address families to test. Leave it empty if you don't know it.";
+const PUBLIC_IP_HELPER: &str = "The address the LiveKit server gives to clients. ReOverChat shows it here, and rexctl voice test uses it to choose which address families to test. Leave it empty if you don't know it.";
 
-const INTERNAL_URL_HELPER: &str = "Fluxer uses this address for the LiveKit control API and health checks. Leave it empty to use the endpoint.";
+const INTERNAL_URL_HELPER: &str = "ReOverChat uses this address for the LiveKit control API and health checks. Leave it empty to use the endpoint.";
 
 fn form_field_with_helper(
     label: &str,

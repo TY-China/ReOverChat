@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Рахунок {documentNumber} додано до цього листа у форматі PDF.} other {Квитанцію {documentNumber} додано до цього листа у форматі PDF.}}",
 		"footer_reason": "Ви отримали цей лист, тому що оплатили {premiumName} у {product_name}.",
-		"form_body": "Кому: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nЯ відмовляюся від договору про придбання {premiumName} від {paidAt, date, long}.\nНомер рахунку: {invoiceNumber}\nІм'я та прізвище:\nАдреса:\nДата:\nПідпис (лише на папері):",
+		"form_body": "Кому: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nЯ відмовляюся від договору про придбання {premiumName} від {paidAt, date, long}.\nНомер рахунку: {invoiceNumber}\nІм'я та прізвище:\nАдреса:\nДата:\nПідпис (лише на папері):",
 		"form_title": "Форма відмови від договору",
 		"gift_note": "Посилання на подарунок є в налаштуваннях, у розділі «Подарунки». Скопіюйте його там і надішліть людині, якій хочете подарувати {premiumName}. Активувати подарунок може будь-хто, у кого є це посилання.",
 		"heading": "{gift, select, yes {Квитанція за ваш подарунок {premiumName}} other {Квитанція за {premiumName}}}",

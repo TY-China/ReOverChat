@@ -43,7 +43,7 @@ const FluxerVoiceRoomLimitSchema = z
 	.optional();
 
 const desktopNativeFields = {
-	enabled: z.boolean().describe('Whether the desktop app can use its native voice engine on the Fluxer voice server'),
+	enabled: z.boolean().describe('Whether the desktop app can use its native voice engine on the ReOverChat voice server'),
 	platforms: z
 		.array(FluxerVoiceNativePlatformSchema)
 		.max(FluxerVoiceNativePlatformSchema.options.length)
@@ -71,41 +71,41 @@ const fluxerVoiceConfigFields = {
 	enabled: z
 		.boolean()
 		.describe(
-			'Whether new calls can start on the Fluxer voice server, where a call already on it stays there until everyone has left',
+			'Whether new calls can start on the ReOverChat voice server, where a call already on it stays there until everyone has left',
 		),
 	config_version: z.number().int().min(0),
 	scope_guild_voice: z
 		.boolean()
-		.describe('Whether voice channels in the guilds of forced_guild_ids start on the Fluxer voice server'),
+		.describe('Whether voice channels in the guilds of forced_guild_ids start on the ReOverChat voice server'),
 	scope_guild_voice_by_user: z
 		.boolean()
 		.describe(
-			'Whether a guild voice channel starts on the Fluxer voice server when a forced user with a capable app is the first to join',
+			'Whether a guild voice channel starts on the ReOverChat voice server when a forced user with a capable app is the first to join',
 		),
 	scope_dm: z
 		.boolean()
 		.describe(
-			'Whether a direct message call starts on the Fluxer voice server when both people are forced users and the caller has a capable app',
+			'Whether a direct message call starts on the ReOverChat voice server when both people are forced users and the caller has a capable app',
 		),
 	scope_group_dm: z
 		.boolean()
 		.describe(
-			'Whether a group direct message call starts on the Fluxer voice server when every member is a forced user and the caller has a capable app',
+			'Whether a group direct message call starts on the ReOverChat voice server when every member is a forced user and the caller has a capable app',
 		),
 	scope_p2p: z
 		.boolean()
 		.describe(
-			'Whether a call that asks for peer-to-peer follows the other scopes and can start on the Fluxer voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies',
+			'Whether a call that asks for peer-to-peer follows the other scopes and can start on the ReOverChat voice server, end-to-end encrypted, where off keeps it on the older peer-to-peer path. With direct_enabled, two people on the desktop app who agreed to peer-to-peer then send their media directly to each other. A call with someone on the web always stays on the voice server, because browsers cannot open a direct path. The peer-to-peer experiment assignment still applies',
 		),
 	direct_enabled: z
 		.boolean()
 		.describe(
-			'Kill switch for direct media on the Fluxer voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies',
+			'Kill switch for direct media on the ReOverChat voice server. When on, a call with exactly two people on the desktop app who both agreed to peer-to-peer sends its media directly between them, still end-to-end encrypted, and moves back to the voice server without anyone doing anything when a third person joins, the direct path fails or the server moves the call. A call with someone on the web stays on the voice server and shows that it does. Turning it off moves every direct call back to the voice server at once and disconnects members of channels pinned to peer-to-peer. Needs scope_p2p, and the peer-to-peer experiment assignment still applies',
 		),
 	direct_mesh: z
 		.boolean()
 		.describe(
-			'Whether voice channels pinned to peer-to-peer in guilds on the Fluxer voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies',
+			'Whether voice channels pinned to peer-to-peer in guilds on the ReOverChat voice server connect every member directly to every other member, up to the peer-to-peer participant cap, with only signalling and encryption keys going through the voice server. People on the web are refused with a request to join from the desktop app. Needs direct_enabled, and the peer-to-peer experiment assignment still applies',
 		),
 	direct_relay_only: z
 		.boolean()
@@ -129,10 +129,10 @@ const fluxerVoiceConfigFields = {
 			`How many failed direct path attempts, from ${FLUXER_VOICE_DIRECT_ATTEMPTS_MAX_MIN} to ${FLUXER_VOICE_DIRECT_ATTEMPTS_MAX_MAX}, one call may make before it stays on the voice server`,
 		),
 	forced_guild_ids: FluxerVoiceTargetIdsSchema.describe(
-		'Guilds whose voice channels start on the Fluxer voice server while scope_guild_voice is on',
+		'Guilds whose voice channels start on the ReOverChat voice server while scope_guild_voice is on',
 	),
 	excluded_guild_ids: FluxerVoiceTargetIdsSchema.describe(
-		'Guilds that never start on the Fluxer voice server through forced_guild_ids, even when listed there',
+		'Guilds that never start on the ReOverChat voice server through forced_guild_ids, even when listed there',
 	),
 	forced_user_ids: FluxerVoiceTargetIdsSchema.describe('Users who always count as forced users'),
 	forced_user_basis_points: FluxerVoiceBasisPointsSchema.describe(
@@ -145,15 +145,15 @@ const fluxerVoiceConfigFields = {
 		'Users who never count as forced users, even when listed in forced_user_ids',
 	),
 	room_users_max: FluxerVoiceRoomLimitSchema.describe(
-		'The most users in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report',
+		'The most users in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report',
 	),
 	room_connections_max: FluxerVoiceRoomLimitSchema.describe(
-		'The most connections in one room on the Fluxer voice server, or null for no limit beyond what its voice servers report',
+		'The most connections in one room on the ReOverChat voice server, or null for no limit beyond what its voice servers report',
 	),
 	soundboard_enabled: z
 		.boolean()
 		.describe(
-			'Whether the guild soundboard and join sounds are on inside the Fluxer voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the Fluxer voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay',
+			'Whether the guild soundboard and join sounds are on inside the ReOverChat voice server rollout: for guilds with the FLUXER_VOICE feature or in forced_guild_ids while scope_guild_voice is on, for forced users while a user scope is on, and for calls on the ReOverChat voice server. Needs enabled. Everywhere else soundboards are hidden and refused, stored sounds are kept, and the old entrance sounds stay',
 		),
 	stage_link_share: z
 		.number()

@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {인보이스 {documentNumber}을(를) PDF로 이 이메일에 첨부했습니다.} other {영수증 {documentNumber}을(를) PDF로 이 이메일에 첨부했습니다.}}",
 		"footer_reason": "{product_name}에서 {premiumName}을(를) 결제하셔서 이 이메일을 받으셨습니다.",
-		"form_body": "수신: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\n본인은 {paidAt, date, long}에 구매한 {premiumName} 계약의 청약을 철회합니다.\n인보이스 번호: {invoiceNumber}\n이름:\n주소:\n날짜:\n서명(서면으로 제출하는 경우에만):",
+		"form_body": "수신: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\n본인은 {paidAt, date, long}에 구매한 {premiumName} 계약의 청약을 철회합니다.\n인보이스 번호: {invoiceNumber}\n이름:\n주소:\n날짜:\n서명(서면으로 제출하는 경우에만):",
 		"form_title": "청약 철회 양식",
 		"gift_note": "선물 링크는 설정의 \"선물\"에 있습니다. 거기서 링크를 복사해 {premiumName}을(를) 선물하고 싶은 분께 보내 주세요. 링크만 있으면 누구나 사용할 수 있습니다.",
 		"heading": "{gift, select, yes {{premiumName} 선물 영수증} other {{premiumName} 영수증}}",

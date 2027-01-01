@@ -30,7 +30,7 @@ const (
 	dataHeadroom = 110
 )
 
-var errDataCopy = errors.New("runtime: the copy of Fluxer's data doesn't match the original")
+var errDataCopy = errors.New("runtime: the copy of ReOverChat's data doesn't match the original")
 
 func DataFolder(inst *instance.Instance) string {
 	if inst == nil || inst.State == nil {
@@ -134,7 +134,7 @@ func (c containerSettings) dataProblem(ctx context.Context, p *deploy.Prepared) 
 		return ui.Usage("Change data.folder on its own, without other settings.")
 	}
 	if from := DataFolder(r.inst); from != "" && to != "" && (inside(to, from) || inside(from, to)) {
-		return ui.Refused(fmt.Sprintf("%s and %s are inside each other, and Fluxer's data needs a folder of its own.", from, to), "Pick a folder outside "+from+".")
+		return ui.Refused(fmt.Sprintf("%s and %s are inside each other, and ReOverChat's data needs a folder of its own.", from, to), "Pick a folder outside "+from+".")
 	}
 	if r.inst.State.Upgrade != nil {
 		return ui.Refused("An upgrade of this instance didn't finish.", "Run rexctl upgrade to finish it, then try again.")
@@ -149,7 +149,7 @@ func (c containerSettings) dataProblem(ctx context.Context, p *deploy.Prepared) 
 			return ContainerError(err, "Couldn't check the volume "+VolumeName(r.inst)+".")
 		}
 		if taken {
-			return ui.Refused(fmt.Sprintf("The volume %s still holds an older copy of Fluxer's data.", VolumeName(r.inst)),
+			return ui.Refused(fmt.Sprintf("The volume %s still holds an older copy of ReOverChat's data.", VolumeName(r.inst)),
 				fmt.Sprintf("Check that you don't need it, remove it with %s volume rm %s, then try again.", r.kindTool(), VolumeName(r.inst)))
 		}
 	} else if msg, fix := checks.NewDataFolderProblem(to, r.inst.State.ForcedFolder == to); msg != "" {
@@ -157,7 +157,7 @@ func (c containerSettings) dataProblem(ctx context.Context, p *deploy.Prepared) 
 	}
 	used, err := r.dataUsage(ctx, e)
 	if err != nil {
-		return ContainerError(err, "Couldn't measure Fluxer's data.")
+		return ContainerError(err, "Couldn't measure ReOverChat's data.")
 	}
 	where := to
 	if where == "" {
@@ -168,7 +168,7 @@ func (c containerSettings) dataProblem(ctx context.Context, p *deploy.Prepared) 
 		return nil
 	}
 	if need := uint64(used) * dataHeadroom / 100; free < need {
-		return ui.Refused(fmt.Sprintf("%s has %s free, and Fluxer's data needs %s there.", where, ui.Bytes(int64(free)), ui.Bytes(int64(need))),
+		return ui.Refused(fmt.Sprintf("%s has %s free, and ReOverChat's data needs %s there.", where, ui.Bytes(int64(free)), ui.Bytes(int64(need))),
 			"Free up space on that disk, or pick a folder on a bigger disk.")
 	}
 	return nil
@@ -196,13 +196,13 @@ func (c containerSettings) moveData(ctx context.Context, s *ui.Step, p *deploy.P
 	}
 	cur, ok, err := e.Inspect(ctx, r.name())
 	if err != nil {
-		return nil, ContainerError(err, "Couldn't check the state of Fluxer's container.")
+		return nil, ContainerError(err, "Couldn't check the state of ReOverChat's container.")
 	}
 	running := ok && cur.Running() && !st.Stopped
 	if ok {
-		s.Title("Stopping Fluxer")
+		s.Title("Stopping ReOverChat")
 		if err := e.StopSingle(ctx, r.name(), ContainerStop); err != nil {
-			return nil, ContainerError(err, "Couldn't stop Fluxer.")
+			return nil, ContainerError(err, "Couldn't stop ReOverChat.")
 		}
 	}
 	bg := context.WithoutCancel(ctx)
@@ -212,9 +212,9 @@ func (c containerSettings) moveData(ctx context.Context, s *ui.Step, p *deploy.P
 		}
 		if c, ok, err := e.Inspect(bg, r.name()); running && err == nil && ok && !c.Running() {
 			if err := e.StartSingle(bg, r.name()); err != nil {
-				r.u.Detail("starting Fluxer again: %v", err)
-			} else if err := r.wait(bg, s, "Starting Fluxer again"); err != nil {
-				r.u.Detail("starting Fluxer again: %v", err)
+				r.u.Detail("starting ReOverChat again: %v", err)
+			} else if err := r.wait(bg, s, "Starting ReOverChat again"); err != nil {
+				r.u.Detail("starting ReOverChat again: %v", err)
 			}
 		}
 		return nil, ui.Wrap(cause, msg, "Run the command again with --verbose to see why.")
@@ -222,17 +222,17 @@ func (c containerSettings) moveData(ctx context.Context, s *ui.Step, p *deploy.P
 	if err := r.makeData(ctx, e, to); err != nil {
 		return back(err, fmt.Sprintf("Couldn't create %s.", dataPlace(r.inst, to)))
 	}
-	s.Title("Copying Fluxer's data to " + dataPlace(r.inst, to))
+	s.Title("Copying ReOverChat's data to " + dataPlace(r.inst, to))
 	var out bytes.Buffer
 	if err := e.RunOnce(ctx, r.dataHelper(from, to, copyScript()), nil, &out, stepLog{s}); err != nil {
-		return back(err, "Couldn't copy Fluxer's data. It stays where it was.")
+		return back(err, "Couldn't copy ReOverChat's data. It stays where it was.")
 	}
 	was, now, err := parseCounts(out.String())
 	if err == nil && was != now {
 		err = fmt.Errorf("%w: %d files and folders with %d bytes, and the copy has %d with %d bytes", errDataCopy, was.entries, was.bytes, now.entries, now.bytes)
 	}
 	if err != nil {
-		return back(err, "The copy of Fluxer's data didn't match the original. The data stays where it was.")
+		return back(err, "The copy of ReOverChat's data didn't match the original. The data stays where it was.")
 	}
 	s.Item("copy", fmt.Sprintf("Copied %d files and folders (%s)", now.entries, ui.Bytes(now.bytes)), ui.StateOK, "")
 	oldSettings, oldSecrets := st.Settings, st.Secrets
@@ -242,7 +242,7 @@ func (c containerSettings) moveData(ctx context.Context, s *ui.Step, p *deploy.P
 		if rerr := r.startData(bg, s, running); rerr != nil {
 			err = errors.Join(err, rerr)
 		}
-		return back(err, fmt.Sprintf("Fluxer didn't start from %s. rexctl put it back on %s.", dataPlace(r.inst, to), dataPlace(r.inst, from)))
+		return back(err, fmt.Sprintf("ReOverChat didn't start from %s. rexctl put it back on %s.", dataPlace(r.inst, to), dataPlace(r.inst, from)))
 	}
 	r.u.Info("%s", OldDataLine(r.inst, from, r.kindTool()))
 	return &deploy.Change{Keys: p.Preview.Keys, Applied: true, Restarted: []string{"all"}}, nil
@@ -250,9 +250,9 @@ func (c containerSettings) moveData(ctx context.Context, s *ui.Step, p *deploy.P
 
 func OldDataLine(inst *instance.Instance, from, tool string) string {
 	if from == "" {
-		return fmt.Sprintf("The old copy of the data stays in the volume %s. Remove it with %s volume rm %s once Fluxer works from its new folder.", VolumeName(inst), tool, VolumeName(inst))
+		return fmt.Sprintf("The old copy of the data stays in the volume %s. Remove it with %s volume rm %s once ReOverChat works from its new folder.", VolumeName(inst), tool, VolumeName(inst))
 	}
-	return fmt.Sprintf("The old copy of the data stays in %s. Delete that folder once Fluxer works from its new place.", from)
+	return fmt.Sprintf("The old copy of the data stays in %s. Delete that folder once ReOverChat works from its new place.", from)
 }
 
 func (r *containerRT) dataGone() error {
@@ -267,7 +267,7 @@ func (r *containerRT) dataGone() error {
 	if slices.ContainsFunc(entries, func(d os.DirEntry) bool { return d.Name() != "lost+found" && !host.SkipSnapshot(d) }) {
 		return nil
 	}
-	return ui.Refused(fmt.Sprintf("Fluxer's data folder %s is empty, and Fluxer would start there as a new instance.", folder),
+	return ui.Refused(fmt.Sprintf("ReOverChat's data folder %s is empty, and ReOverChat would start there as a new instance.", folder),
 		"If it's on another disk, mount that disk there again, then try again.")
 }
 
@@ -307,5 +307,5 @@ func (r *containerRT) startData(ctx context.Context, s *ui.Step, running bool) e
 		r.inst.State.Stopped = true
 		return saveState(r.inst)
 	}
-	return r.wait(ctx, s, "Starting Fluxer")
+	return r.wait(ctx, s, "Starting ReOverChat")
 }

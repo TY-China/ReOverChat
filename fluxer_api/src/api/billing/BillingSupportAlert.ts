@@ -62,7 +62,7 @@ function billingSupportAlertText({summary, facts}: Pick<BillingSupportAlert, 'su
 		['Stripe subscription', facts.subscriptionId],
 		['Store', facts.storeProvider],
 		['Store order', facts.storeOrderId],
-		['Fluxer user', facts.userId?.toString()],
+		['ReOverChat user', facts.userId?.toString()],
 		['Document', facts.documentNumber],
 		['Series', facts.series],
 		['Amount', amount ? `${amount} (${facts.currency?.toUpperCase()})` : null],

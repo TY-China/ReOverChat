@@ -18,7 +18,7 @@ type SearchReindexStatus struct {
 }
 
 var (
-	errNoFullReindex = errors.New("adminapi: this Fluxer release can't rebuild every search index at once")
+	errNoFullReindex = errors.New("adminapi: this ReOverChat release can't rebuild every search index at once")
 	errSearchOff     = errors.New("adminapi: search is turned off")
 )
 

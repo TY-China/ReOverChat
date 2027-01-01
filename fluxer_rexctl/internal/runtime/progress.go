@@ -208,7 +208,7 @@ func (pr *progress) showContainers() {
 		}
 	}
 	slices.Sort(waiting)
-	showWaiting(pr.step, pr.verb+" Fluxer", started, len(pr.containers), "services started", waiting)
+	showWaiting(pr.step, pr.verb+" ReOverChat", started, len(pr.containers), "services started", waiting)
 }
 
 func (pr *progress) pullTitle() string {
@@ -218,7 +218,7 @@ func (pr *progress) pullTitle() string {
 			done++
 		}
 	}
-	title := fmt.Sprintf("Downloading Fluxer, %d of %d images", done, len(pr.images))
+	title := fmt.Sprintf("Downloading ReOverChat, %d of %d images", done, len(pr.images))
 	if pr.unpacking() {
 		title += ", unpacking"
 	}

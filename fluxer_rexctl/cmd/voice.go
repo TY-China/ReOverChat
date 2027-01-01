@@ -35,7 +35,7 @@ func newVoiceCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "voice",
 		Short: "Run extra voice servers here or on other machines",
-		Long: "Run extra voice servers next to Fluxer with rexctl voice add, " +
+		Long: "Run extra voice servers next to ReOverChat with rexctl voice add, " +
 			"or on other machines with rexctl voice token and rexctl voice join.\n\n" +
 			"To run without the bundled voice server, run rexctl config set voice.bundled false, " +
 			"or install with rexctl install --no-bundled-voice. Calls then go only to the servers you add. " +
@@ -586,7 +586,7 @@ func voiceStatusOf(inst *instance.Instance, srv *instance.VoiceServer, state str
 func showVoiceStatus(app *App, v voiceStatus) {
 	u := app.UI
 	if v.Bundled {
-		u.Info("Voice server %s, bundled with Fluxer", v.ID)
+		u.Info("Voice server %s, bundled with ReOverChat", v.ID)
 	} else {
 		u.Info("Voice server %s", v.ID)
 	}
@@ -647,7 +647,7 @@ func newVoiceTestCmd(app *App) *cobra.Command {
 		Use:   "test [id]",
 		Short: "Test that calls can connect to a voice server over UDP and TCP",
 		Long: "Join a throwaway room on a voice server and report which transports connect. " +
-			"On the Fluxer machine it can test any server of the instance, including servers on other machines.",
+			"On the ReOverChat machine it can test any server of the instance, including servers on other machines.",
 		Example: "  rexctl voice test\n  rexctl voice test ams-server-1",
 		Args:    maxArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -849,7 +849,7 @@ func newVoiceHostnameCmd(app *App) *cobra.Command {
 			}
 			inst, srv := findVoiceServer(inst, args[0])
 			if srv != nil && srv.Edge == voice.EdgeInstance {
-				return ui.Refused(fmt.Sprintf("%s uses the domain of the Fluxer instance on this machine.", srv.ID), "rexctl voice hostname applies only to a server with its own edge.")
+				return ui.Refused(fmt.Sprintf("%s uses the domain of the ReOverChat instance on this machine.", srv.ID), "rexctl voice hostname applies only to a server with its own edge.")
 			}
 			if srv == nil || srv.Edge != voice.EdgeOwn {
 				return ui.Refused(fmt.Sprintf("%s isn't a voice server with its own edge on this machine.", args[0]), "Run rexctl voice list to see the servers.")
@@ -936,7 +936,7 @@ func newVoiceRemoveCmd(app *App) *cobra.Command {
 				return err
 			}
 			if len(args) == 1 && args[0] == deploy.BundledVoiceServerID(inst) && inst.State.VoiceServer(args[0]) == nil {
-				return ui.Refused(fmt.Sprintf("%s is the voice server bundled with Fluxer.", args[0]), "Run rexctl config set voice.bundled false to run without it.")
+				return ui.Refused(fmt.Sprintf("%s is the voice server bundled with ReOverChat.", args[0]), "Run rexctl config set voice.bundled false to run without it.")
 			}
 			if all && !inst.State.IsVoice() {
 				return ui.Refused("--all works on a voice machine.", "Pass the ID of the server to remove.")
@@ -972,14 +972,14 @@ func newVoiceRemoveCmd(app *App) *cobra.Command {
 
 func forgetVoiceServer(c *cobra.Command, app *App, inst *instance.Instance, args []string) error {
 	if inst.State.IsVoice() {
-		return ui.Refused("--forget works on the Fluxer machine.", "Run rexctl voice remove "+args[0]+" here to remove the server from this machine.")
+		return ui.Refused("--forget works on the ReOverChat machine.", "Run rexctl voice remove "+args[0]+" here to remove the server from this machine.")
 	}
 	id := args[0]
 	if inst.State.VoiceServer(id) != nil {
 		return ui.Refused(fmt.Sprintf("%s runs on this machine.", id), "Run rexctl voice remove "+id+" without --forget.")
 	}
 	if id == deploy.BundledVoiceServerID(inst) {
-		return ui.Refused(fmt.Sprintf("%s is the voice server bundled with Fluxer.", id), "Run rexctl config set voice.bundled false to run without it.")
+		return ui.Refused(fmt.Sprintf("%s is the voice server bundled with ReOverChat.", id), "Run rexctl config set voice.bundled false to run without it.")
 	}
 	if err := confirmVoice(app, "Remove "+id+" from your instance? Calls on it end."); err != nil {
 		return err
@@ -1135,7 +1135,7 @@ func waitInstanceSees(ctx context.Context, app *App, inst *instance.Instance, li
 				return nil
 			}
 			if time.Now().After(deadline) {
-				app.UI.Warn(fmt.Sprintf("%s doesn't see %s up yet.", who, ui.JoinAnd(down)), "Run rexctl voice test "+down[0]+" on the Fluxer machine to see why.")
+				app.UI.Warn(fmt.Sprintf("%s doesn't see %s up yet.", who, ui.JoinAnd(down)), "Run rexctl voice test "+down[0]+" on the ReOverChat machine to see why.")
 				return nil
 			}
 			select {

@@ -137,12 +137,12 @@ const PASS_WITHDRAW_BODY_DESCRIPTOR = msg({
 const LAST_PASS_DESCRIPTOR = msg({
 	message: 'Your badge, wall listing and #operators go too.',
 	comment:
-		"Sentence in the Operator Pass withdrawal dialogs, shown only when the withdrawal ends the last Operator Pass on the account. The badge is the Operator badge on the profile, the wall listing is the spot on the Operators' wall, and #operators is the channel name in Fluxer Labs, kept as is. Together they stand for everything else that comes with the pass.",
+		"Sentence in the Operator Pass withdrawal dialogs, shown only when the withdrawal ends the last Operator Pass on the account. The badge is the Operator badge on the profile, the wall listing is the spot on the Operators' wall, and #operators is the channel name in ReOverChat, kept as is. Together they stand for everything else that comes with the pass.",
 });
 const LAST_PASS_VISIONARY_DESCRIPTOR = msg({
 	message: 'Your badge and wall listing go too. You keep #operators through your Visionary.',
 	comment:
-		"Sentence in the Operator Pass withdrawal dialogs, shown instead of the usual one when the withdrawal ends the last Operator Pass on the account and you have Visionary. The badge is the Operator badge on the profile and the wall listing is the spot on the Operators' wall. #operators is the channel name in Fluxer Labs and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms.",
+		"Sentence in the Operator Pass withdrawal dialogs, shown instead of the usual one when the withdrawal ends the last Operator Pass on the account and you have Visionary. The badge is the Operator badge on the profile and the wall listing is the spot on the Operators' wall. #operators is the channel name in ReOverChat and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms.",
 });
 export const PLUTONIUM_SUBSCRIPTION_CONTRACT_DESCRIPTOR = msg({
 	message: '{premiumProductName} subscription, paid on {date}.',

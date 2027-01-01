@@ -11,6 +11,6 @@ initializeConfig(Config);
 initializeLogger(Logger);
 
 startWorkerMain().catch((error) => {
-	Logger.fatal({error}, 'Failed to start Fluxer API worker');
+	Logger.fatal({error}, 'Failed to start ReOverChat API worker');
 	process.exit(1);
 });

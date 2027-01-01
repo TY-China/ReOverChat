@@ -13,7 +13,7 @@ import {type ReactNode, useMemo} from 'react';
 const CREATE_ACCOUNT_QUESTION_DESCRIPTOR = msg({
 	message: 'Create a {productName} account?',
 	comment:
-		'Heading of the step shown after someone types an email that no account uses yet. Nothing is created yet. productName is the app name, such as Fluxer.',
+		'Heading of the step shown after someone types an email that no account uses yet. Nothing is created yet. productName is the app name, such as ReOverChat.',
 });
 const NO_ACCOUNT_YET_DESCRIPTOR = msg({
 	message: 'No account uses this email yet. It only takes a minute to set one up.',

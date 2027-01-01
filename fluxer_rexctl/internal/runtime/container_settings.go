@@ -92,7 +92,7 @@ func (c containerSettings) Validate(ctx context.Context, p *deploy.Prepared) err
 		return nil
 	}
 	return &ui.ExitError{Code: ui.ExitRefused, Err: err, Tail: strings.Split(text, "\n"),
-		Msg: "Fluxer can't start with that change, so rexctl left your settings as they were.",
+		Msg: "ReOverChat can't start with that change, so rexctl left your settings as they were.",
 		Fix: "Fix what fluxerd reports below, then try again."}
 }
 
@@ -112,7 +112,7 @@ func (c containerSettings) imageProblem(ctx context.Context, p *deploy.Prepared)
 		if err := r.checkImage(ctx, s, next, version); err != nil {
 			return err
 		}
-		s.Done("%s is Fluxer %s.", ref, version)
+		s.Done("%s is ReOverChat %s.", ref, version)
 		return nil
 	})
 }
@@ -139,15 +139,15 @@ func (c containerSettings) networkProblem(ctx context.Context, p *deploy.Prepare
 func (c containerSettings) bundledProblem(p *deploy.Prepared) error {
 	env, _, err := c.candidate(p)
 	if err != nil {
-		return ContainerError(err, "rexctl can't work out Fluxer's settings with that change.")
+		return ContainerError(err, "rexctl can't work out ReOverChat's settings with that change.")
 	}
 	get := func(k string) string { return strings.TrimSpace(env[k]) }
 	if get(stack.KVModeVar) == settings.KVStandalone && get("FLUXER_KV_URL") == "" {
-		return ui.Refused("Fluxer's container has no Valkey, so kv.mode standalone needs your own Valkey server in FLUXER_KV_URL.",
+		return ui.Refused("ReOverChat's container has no Valkey, so kv.mode standalone needs your own Valkey server in FLUXER_KV_URL.",
 			"Set kv.mode to postgres, or set FLUXER_KV_URL to your Valkey server.")
 	}
 	if get("FLUXER_STORAGE_BACKEND") == settings.StorageS3 && get("FLUXER_S3_ENDPOINT") == "" {
-		return ui.Refused("Fluxer's container has no SeaweedFS, so storage.backend s3 needs your own object store in storage.endpoint.",
+		return ui.Refused("ReOverChat's container has no SeaweedFS, so storage.backend s3 needs your own object store in storage.endpoint.",
 			"Set storage.backend to filesystem, or set storage.endpoint to your object store.")
 	}
 	return nil
@@ -160,11 +160,11 @@ func (c containerSettings) hostPath(p *deploy.Prepared) error {
 		}
 		for _, w := range strings.Fields(p.Settings[k]) {
 			if strings.HasPrefix(w, "/") && !native.MappedPath(w) && k == settings.GeoIPVar {
-				return ui.Refused(k+" points at "+w+" on this machine, and Fluxer's container can't see files outside its own folders.",
+				return ui.Refused(k+" points at "+w+" on this machine, and ReOverChat's container can't see files outside its own folders.",
 					"Run rexctl config set "+settings.GeoIPDatabase+"="+w+" instead, and rexctl copies the file into the instance.")
 			}
 			if strings.HasPrefix(w, "/") && !native.MappedPath(w) {
-				return ui.Refused(k+" points at "+w+" on this machine, and Fluxer's container can't see files outside its own folders.",
+				return ui.Refused(k+" points at "+w+" on this machine, and ReOverChat's container can't see files outside its own folders.",
 					"Copy the file into "+c.r.inst.Path(instance.CertsDir)+", then set "+k+" to /certs/"+filepath.Base(w)+".")
 			}
 		}
@@ -198,7 +198,7 @@ func (c containerSettings) runCheck(ctx context.Context, p *deploy.Prepared, aga
 	}
 	env, secrets, err := c.candidate(p)
 	if err != nil {
-		return "", ContainerError(err, "rexctl can't work out Fluxer's settings with that change.")
+		return "", ContainerError(err, "rexctl can't work out ReOverChat's settings with that change.")
 	}
 	data, err := checkEnvData(env, secrets)
 	if err != nil {
@@ -209,7 +209,7 @@ func (c containerSettings) runCheck(ctx context.Context, p *deploy.Prepared, aga
 	if against {
 		env, secrets, err := r.n.Environment(p.Set)
 		if err != nil {
-			return "", ContainerError(err, "rexctl can't work out Fluxer's settings.")
+			return "", ContainerError(err, "rexctl can't work out ReOverChat's settings.")
 		}
 		data, err := checkEnvData(env, secrets)
 		if err != nil {
@@ -245,11 +245,11 @@ func (c containerSettings) Preview(ctx context.Context, p *deploy.Prepared) (Pre
 	}
 	env, secrets, err := c.r.n.Environment(p.Set)
 	if err != nil {
-		return pv, ContainerError(err, "rexctl can't work out Fluxer's settings.")
+		return pv, ContainerError(err, "rexctl can't work out ReOverChat's settings.")
 	}
 	nextEnv, nextSecrets, err := c.candidate(p)
 	if err != nil {
-		return pv, ContainerError(err, "rexctl can't work out Fluxer's settings with that change.")
+		return pv, ContainerError(err, "rexctl can't work out ReOverChat's settings with that change.")
 	}
 	if networkChanged(c.r.inst.State.Settings, p.Settings) || imageChanged(c.r.inst.State.Settings, p.Settings) {
 		pv.Restarts = []string{"all"}
@@ -303,7 +303,7 @@ func (c containerSettings) Apply(ctx context.Context, s *ui.Step, p *deploy.Prep
 func (r *containerRT) applySettings(ctx context.Context, s *ui.Step, title string) ([]string, error) {
 	a, err := r.apply(ctx, applyChanges)
 	if err != nil {
-		return nil, ContainerError(err, "Couldn't apply the settings to Fluxer's container.")
+		return nil, ContainerError(err, "Couldn't apply the settings to ReOverChat's container.")
 	}
 	if a.Created || a.Started || a.Restarted {
 		return []string{"all"}, r.wait(ctx, s, title)
@@ -322,7 +322,7 @@ func (c containerSettings) Render(ctx context.Context, w io.Writer) error {
 	}
 	env, secrets, err := c.r.n.Environment(set)
 	if err != nil {
-		return ContainerError(err, "rexctl can't work out Fluxer's settings.")
+		return ContainerError(err, "rexctl can't work out ReOverChat's settings.")
 	}
 	var b bytes.Buffer
 	for _, k := range slices.Sorted(maps.Keys(env)) {

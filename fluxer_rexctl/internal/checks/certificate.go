@@ -47,18 +47,18 @@ func runCertificate(ctx context.Context, e *Env) Result {
 				fmt.Sprintf("Check that the certificate file you set in FLUXER_EDGE_TLS covers %s, hasn't expired and comes from a public certificate authority. Run rexctl logs edge to see whether the edge could load it.", e.Domain))
 		}
 		if _, ip := settings.DomainIP(e.Domain); ip && e.servesInternal(dialCtx) {
-			return fixable(fail(fmt.Sprintf("%s still uses the certificate Fluxer signs itself, so browsers show a warning.", e.Domain), FirewallFix+", then run rexctl restart to ask Let's Encrypt again."))
+			return fixable(fail(fmt.Sprintf("%s still uses the certificate ReOverChat signs itself, so browsers show a warning.", e.Domain), FirewallFix+", then run rexctl restart to ask Let's Encrypt again."))
 		}
 		problem := fmt.Sprintf("Couldn't get a certificate for %s.", e.Domain)
 		if tailnetDomain(e.Domain) && e.Container {
-			return fail(problem, fmt.Sprintf("Fluxer in a container can't get a certificate from Tailscale. Run rexctl proxy on, then sudo tailscale serve --bg http://%s, then run rexctl doctor.", cmp.Or(e.setting(settings.EdgeBind), settings.DefaultBind)))
+			return fail(problem, fmt.Sprintf("ReOverChat in a container can't get a certificate from Tailscale. Run rexctl proxy on, then sudo tailscale serve --bg http://%s, then run rexctl doctor.", cmp.Or(e.setting(settings.EdgeBind), settings.DefaultBind)))
 		}
 		if tailnetDomain(e.Domain) {
 			return fail(problem, TailnetCertFix+", then run rexctl doctor.")
 		}
 		switch LookupDomain(ctx, e.Domain).Points {
 		case PointsElsewhere, PointsNowhere:
-			return fail(problem, fmt.Sprintf("Fluxer gets one once %s points to this machine. Run rexctl doctor to see what is wrong with its DNS record.", e.Domain))
+			return fail(problem, fmt.Sprintf("ReOverChat gets one once %s points to this machine. Run rexctl doctor to see what is wrong with its DNS record.", e.Domain))
 		}
 		ca := e.acmeCA()
 		return fail(problem, classifyACME(e.edgeLogs(ctx), ca).fix(e.Domain, ca))
@@ -113,7 +113,7 @@ func internalIssuer(cn string) bool {
 }
 
 func ownAuthority(cn, suffix string) bool {
-	return strings.HasSuffix(cn, suffix) && (strings.HasPrefix(cn, "Caddy Local Authority") || strings.HasPrefix(cn, "Fluxer"))
+	return strings.HasSuffix(cn, suffix) && (strings.HasPrefix(cn, "Caddy Local Authority") || strings.HasPrefix(cn, "ReOverChat"))
 }
 
 func runLocalCertificate(ctx context.Context, e *Env) Result {
@@ -144,12 +144,12 @@ func localChainResult(domain, edgeTLS string, chain []*x509.Certificate) Result 
 		if edgeTLS != "" && !strings.EqualFold(edgeTLS, "internal") {
 			fix = "Run rexctl config unset FLUXER_EDGE_TLS, then run rexctl restart."
 		}
-		return fail(fmt.Sprintf("The certificate for %s comes from %s, so devices that trust this instance's Fluxer root certificate still show a warning.", domain, cmp.Or(leaf.Issuer.CommonName, "an unknown issuer")), fix)
+		return fail(fmt.Sprintf("The certificate for %s comes from %s, so devices that trust this instance's ReOverChat root certificate still show a warning.", domain, cmp.Or(leaf.Issuer.CommonName, "an unknown issuer")), fix)
 	}
 	if leaf.VerifyHostname(settings.BareHost(domain)) != nil {
-		return fail(fmt.Sprintf("The certificate the edge sends doesn't include %s, so browsers show a warning.", domain), "Run rexctl restart so Fluxer signs a new certificate for "+domain+".")
+		return fail(fmt.Sprintf("The certificate the edge sends doesn't include %s, so browsers show a warning.", domain), "Run rexctl restart so ReOverChat signs a new certificate for "+domain+".")
 	}
-	return pass(fmt.Sprintf("The certificate for %s comes from this instance's Fluxer root certificate.", domain))
+	return pass(fmt.Sprintf("The certificate for %s comes from this instance's ReOverChat root certificate.", domain))
 }
 
 func fixCertificate(ctx context.Context, e *Env) error {
@@ -157,7 +157,7 @@ func fixCertificate(ctx context.Context, e *Env) error {
 		return errNoFix
 	}
 	return e.run(ctx, host.Step{
-		Do:      "Restarts Fluxer, which deletes the certificate it signed itself and asks Let's Encrypt for one.",
+		Do:      "Restarts ReOverChat, which deletes the certificate it signed itself and asks Let's Encrypt for one.",
 		Command: "rexctl restart",
 		Run:     func(ctx context.Context) error { return e.Restart(ctx, nil) },
 	})

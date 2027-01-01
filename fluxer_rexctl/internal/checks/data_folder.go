@@ -58,41 +58,41 @@ func runDataFolder(_ context.Context, e *Env) Result {
 		if fsName, _ := dataFS(dir); fsName != "" {
 			return warn(fsProblem(dir, fsName)+" You chose this folder with --force.", localDiskFix)
 		}
-		return pass(fmt.Sprintf("Fluxer will keep its data in %s.", dir))
+		return pass(fmt.Sprintf("ReOverChat will keep its data in %s.", dir))
 	}
 	info, err := os.Stat(dir)
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
-		return fail(fmt.Sprintf("Fluxer's data folder %s is missing.", dir), "Mount the disk that holds it again, then run rexctl start.")
+		return fail(fmt.Sprintf("ReOverChat's data folder %s is missing.", dir), "Mount the disk that holds it again, then run rexctl start.")
 	case err != nil:
-		return fail(fmt.Sprintf("rexctl can't open Fluxer's data folder %s.", dir), "Check that the disk that holds it is mounted and that you can read it.")
+		return fail(fmt.Sprintf("rexctl can't open ReOverChat's data folder %s.", dir), "Check that the disk that holds it is mounted and that you can read it.")
 	case !info.IsDir():
-		return fail(fmt.Sprintf("Fluxer's data folder %s isn't a folder.", dir), "Set data.folder to a folder with rexctl config set.")
+		return fail(fmt.Sprintf("ReOverChat's data folder %s isn't a folder.", dir), "Set data.folder to a folder with rexctl config set.")
 	}
 	if entries, err := os.ReadDir(dir); err == nil && !slices.ContainsFunc(entries, func(d os.DirEntry) bool { return !slices.Contains(folderAllowed, d.Name()) && !host.SkipSnapshot(d) }) {
-		return fail(fmt.Sprintf("Fluxer's data folder %s is empty.", dir), "If it's on another disk, mount that disk there again, then run rexctl start.")
+		return fail(fmt.Sprintf("ReOverChat's data folder %s is empty.", dir), "If it's on another disk, mount that disk there again, then run rexctl start.")
 	}
 	var risky string
 	if fsName, forcible := dataFS(dir); fsName != "" {
 		if !forcible || !e.forcedDataFolder(dir) {
-			return fail("Fluxer's data folder "+fsProblem(dir, fsName), moveDataFix)
+			return fail("ReOverChat's data folder "+fsProblem(dir, fsName), moveDataFix)
 		}
-		risky = "Fluxer's data folder " + fsProblem(dir, fsName) + " You chose this folder with --force."
+		risky = "ReOverChat's data folder " + fsProblem(dir, fsName) + " You chose this folder with --force."
 	}
 	if e.Instance != nil && !e.Instance.State.Engine.Rootless() {
 		if path, uid := foreignOwner(dir, info); path != "" {
-			what := fmt.Sprintf("%s in Fluxer's data folder", path)
+			what := fmt.Sprintf("%s in ReOverChat's data folder", path)
 			if path == dir {
-				what = fmt.Sprintf("Fluxer's data folder %s", dir)
+				what = fmt.Sprintf("ReOverChat's data folder %s", dir)
 			}
-			return fail(fmt.Sprintf("%s belongs to user %d, and rexctl runs Fluxer's container as user %d.", what, uid, native.ContainerUID),
+			return fail(fmt.Sprintf("%s belongs to user %d, and rexctl runs ReOverChat's container as user %d.", what, uid, native.ContainerUID),
 				fmt.Sprintf("Run chown -R %d:%d %s, then run rexctl restart.", native.ContainerUID, native.ContainerUID, dir))
 		}
 	}
 	if risky != "" {
 		return warn(risky, moveDataFix)
 	}
-	return pass(fmt.Sprintf("Fluxer keeps its data in %s, on a local disk.", dir))
+	return pass(fmt.Sprintf("ReOverChat keeps its data in %s, on a local disk.", dir))
 }
 
 func foreignOwner(dir string, info fs.FileInfo) (string, int) {
@@ -118,7 +118,7 @@ func NewDataFolderProblem(dir string, force bool) (msg, fix string) {
 	case err != nil:
 		return fmt.Sprintf("rexctl can't open %s.", dir), "Check that you can read it, or pick another folder."
 	case slices.ContainsFunc(entries, func(d os.DirEntry) bool { return !slices.Contains(folderAllowed, d.Name()) && !host.SkipSnapshot(d) }):
-		return fmt.Sprintf("%s already has files in it, and Fluxer's data needs an empty folder.", dir), "Pick an empty or new folder."
+		return fmt.Sprintf("%s already has files in it, and ReOverChat's data needs an empty folder.", dir), "Pick an empty or new folder."
 	}
 	switch fsName, forcible := dataFS(dir); {
 	case fsName == "", forcible && force:

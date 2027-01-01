@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Το τιμολόγιο {documentNumber} επισυνάπτεται σε αυτό το email ως PDF.} other {Η απόδειξη {documentNumber} επισυνάπτεται σε αυτό το email ως PDF.}}",
 		"footer_reason": "Λάβατε αυτό το email επειδή πληρώσατε για το {premiumName} στο {product_name}.",
-		"form_body": "Προς: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nΥπαναχωρώ από τη σύμβασή μου για το {premiumName}, που αγοράστηκε στις {paidAt, date, long}.\nΑριθμός τιμολογίου: {invoiceNumber}\nΟνοματεπώνυμο:\nΔιεύθυνση:\nΗμερομηνία:\nΥπογραφή (μόνο σε έντυπη μορφή):",
+		"form_body": "Προς: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nΥπαναχωρώ από τη σύμβασή μου για το {premiumName}, που αγοράστηκε στις {paidAt, date, long}.\nΑριθμός τιμολογίου: {invoiceNumber}\nΟνοματεπώνυμο:\nΔιεύθυνση:\nΗμερομηνία:\nΥπογραφή (μόνο σε έντυπη μορφή):",
 		"form_title": "Έντυπο υπαναχώρησης",
 		"gift_note": "Ο σύνδεσμος του δώρου σας βρίσκεται στις ρυθμίσεις, στην ενότητα «Δώρα». Αντιγράψτε τον από εκεί και στείλτε τον στο άτομο στο οποίο θέλετε να χαρίσετε το {premiumName}. Όποιος έχει τον σύνδεσμο μπορεί να εξαργυρώσει το δώρο.",
 		"heading": "{gift, select, yes {Απόδειξη για το δώρο {premiumName}} other {Απόδειξη για το {premiumName}}}",

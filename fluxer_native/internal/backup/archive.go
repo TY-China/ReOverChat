@@ -63,7 +63,7 @@ const (
 )
 
 var (
-	ErrNotBackup = errors.New("backup: not a Fluxer backup")
+	ErrNotBackup = errors.New("backup: not a ReOverChat backup")
 	ErrDamaged   = errors.New("backup: damaged")
 	ErrNewer     = errors.New("backup: made by a newer version")
 )

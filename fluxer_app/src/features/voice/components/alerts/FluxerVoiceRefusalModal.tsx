@@ -36,7 +36,7 @@ const DESKTOP_APP_TOO_OLD_DESCRIPTOR = msg({
 const INSECURE_ORIGIN_DESCRIPTOR = msg({
 	message: 'This call needs a secure (HTTPS) connection to this instance.',
 	comment:
-		'Shown when a self-hosted instance is opened over plain HTTP and a call needs HTTPS. HTTPS is a technical term, keep it as is. An instance is a self-hosted Fluxer site.',
+		'Shown when a self-hosted instance is opened over plain HTTP and a call needs HTTPS. HTTPS is a technical term, keep it as is. An instance is a self-hosted ReOverChat site.',
 });
 const BROWSER_UNSUPPORTED_DESCRIPTOR = msg({
 	message: "This browser can't join this call. Try a current version of Chrome, Edge, Firefox or Safari.",
@@ -52,7 +52,7 @@ const INSTANCE_VOICE_PORT_DESCRIPTOR = msg({
 	message:
 		"This instance's voice port may also be closed. If you run this instance, open the UDP port of its voice server and run rexctl doctor.",
 	comment:
-		'Second line of the blocked UDP message, shown only on self-hosted instances. An instance is a self-hosted Fluxer site. UDP is a technical term and rexctl doctor is a command name, keep both as they are.',
+		'Second line of the blocked UDP message, shown only on self-hosted instances. An instance is a self-hosted ReOverChat site. UDP is a technical term and rexctl doctor is a command name, keep both as they are.',
 });
 const CSP_BLOCKED_DESCRIPTOR = msg({
 	message:

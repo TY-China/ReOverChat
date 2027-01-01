@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Die Rechnung {documentNumber} findest du als PDF im Anhang.} other {Den Beleg {documentNumber} findest du als PDF im Anhang.}}",
 		"footer_reason": "Du hast diese E-Mail erhalten, weil du {premiumName} bei {product_name} bezahlt hast.",
-		"form_body": "An Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nHiermit widerrufe ich meinen Vertrag über {premiumName}, gekauft am {paidAt, date, long}.\nRechnungsnummer: {invoiceNumber}\nName:\nAnschrift:\nDatum:\nUnterschrift (nur bei Mitteilung auf Papier):",
+		"form_body": "An ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nHiermit widerrufe ich meinen Vertrag über {premiumName}, gekauft am {paidAt, date, long}.\nRechnungsnummer: {invoiceNumber}\nName:\nAnschrift:\nDatum:\nUnterschrift (nur bei Mitteilung auf Papier):",
 		"form_title": "Widerrufsformular",
 		"gift_note": "Deinen Geschenklink findest du in deinen Einstellungen unter „Geschenke“. Kopiere ihn dort und schick ihn der Person, der du {premiumName} schenken möchtest. Wer den Link hat, kann ihn einlösen.",
 		"heading": "{gift, select, yes {Beleg für dein {premiumName}-Geschenk} other {Beleg für {premiumName}}}",

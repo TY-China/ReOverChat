@@ -26,8 +26,8 @@ func newUninstallCmd(app *App) *cobra.Command {
 	var confirm string
 	c := &cobra.Command{
 		Use:     "uninstall",
-		Short:   "Remove Fluxer from this machine",
-		Long:    "Remove Fluxer from this machine, with its data unless you pass --keep-data. rexctl asks whether to keep your backups, and they stay unless you choose to delete them or pass --delete-backups. It lists what goes and what stays before it changes anything. If you only want to stop Fluxer and keep everything, run rexctl stop or rexctl down.",
+		Short:   "Remove ReOverChat from this machine",
+		Long:    "Remove ReOverChat from this machine, with its data unless you pass --keep-data. rexctl asks whether to keep your backups, and they stay unless you choose to delete them or pass --delete-backups. It lists what goes and what stays before it changes anything. If you only want to stop ReOverChat and keep everything, run rexctl stop or rexctl down.",
 		Example: "rexctl uninstall\nrexctl uninstall --keep-data\nrexctl uninstall --confirm chat.example.com --delete-backups",
 		Args:    noArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -68,7 +68,7 @@ func runUninstall(ctx context.Context, app *App, keepData, deleteBackups bool, c
 	plan := rt.PlanUninstall(ctx, bare(r), o)
 	if r.Kind() == rt.Compose && rt.UninstallEngine(bare(r)) == nil {
 		if kind := engine.Kind(inst.State.Engine.Kind); engineOnMachine(kind) {
-			return ui.Refused(fmt.Sprintf("rexctl can't connect to %s, so it can't stop and remove Fluxer's containers.", kind.Name()), fmt.Sprintf("Start %s, then run rexctl uninstall again.", kind.Name()))
+			return ui.Refused(fmt.Sprintf("rexctl can't connect to %s, so it can't stop and remove ReOverChat's containers.", kind.Name()), fmt.Sprintf("Start %s, then run rexctl uninstall again.", kind.Name()))
 		}
 	}
 	if plan.Account != "" {
@@ -90,10 +90,10 @@ func runUninstall(ctx context.Context, app *App, keepData, deleteBackups bool, c
 		plan.Stays = append(plan.Stays, ui.KV{Key: "rexctl", Value: bin})
 	}
 	for _, o := range routedThrough(inst) {
-		app.UI.Warn(fmt.Sprintf("The Fluxer in %s goes through this one, and %s stops working once this one is gone.", o.Dir, o.Domain()), "Afterwards, run rexctl proxy on --dir "+shellWord(o.Dir)+" and point a proxy at it.")
+		app.UI.Warn(fmt.Sprintf("The ReOverChat in %s goes through this one, and %s stops working once this one is gone.", o.Dir, o.Domain()), "Afterwards, run rexctl proxy on --dir "+shellWord(o.Dir)+" and point a proxy at it.")
 	}
 	if !keepData {
-		card := ui.DestructiveCard{Title: "Remove Fluxer from " + inst.Domain(), Goes: plan.Goes, Stays: plan.Stays}
+		card := ui.DestructiveCard{Title: "Remove ReOverChat from " + inst.Domain(), Goes: plan.Goes, Stays: plan.Stays}
 		if err := app.UI.Destructive(card, inst.Domain(), confirm); err != nil {
 			return err
 		}
@@ -105,8 +105,8 @@ func runUninstall(ctx context.Context, app *App, keepData, deleteBackups bool, c
 		for _, kv := range plan.Stays {
 			items = append(items, ui.PlanItem{Verb: ui.PlanKeep, Text: kv.Key, Detail: kv.Value})
 		}
-		app.UI.Plan("Remove Fluxer from "+inst.Domain(), items...)
-		ok, err := app.UI.ConfirmWith(ui.Question{Text: "Stop and remove Fluxer and keep your data?"})
+		app.UI.Plan("Remove ReOverChat from "+inst.Domain(), items...)
+		ok, err := app.UI.ConfirmWith(ui.Question{Text: "Stop and remove ReOverChat and keep your data?"})
 		if err != nil {
 			return err
 		}
@@ -116,20 +116,20 @@ func runUninstall(ctx context.Context, app *App, keepData, deleteBackups bool, c
 		}
 	}
 	err = app.Locked(ctx, inst, func() error {
-		return app.UI.Step(ctx, "Removing Fluxer", func(ctx context.Context, s *ui.Step) error {
+		return app.UI.Step(ctx, "Removing ReOverChat", func(ctx context.Context, s *ui.Step) error {
 			if err := r.Uninstall(ctx, s, o); err != nil {
 				return err
 			}
 			unrouteFromEdge(context.WithoutCancel(ctx), app, inst)
 			if _, err := removeAutoUpgrade(context.WithoutCancel(ctx), inst, rt.UninstallEngine(bare(r))); err != nil {
 				app.UI.Detail("removing automatic upgrades: %v", err)
-				s.Warn("The timer that upgrades Fluxer by itself is still on this machine.", timersLeftFix(err))
+				s.Warn("The timer that upgrades ReOverChat by itself is still on this machine.", timersLeftFix(err))
 			}
 			if err := removeBackupSchedule(context.WithoutCancel(ctx), inst); err != nil && !errors.Is(err, host.ErrNoScheduler) {
 				app.UI.Detail("removing scheduled backups: %v", err)
-				s.Warn("The timer that backs up Fluxer by itself is still on this machine.", timersLeftFix(err))
+				s.Warn("The timer that backs up ReOverChat by itself is still on this machine.", timersLeftFix(err))
 			}
-			s.Done("Removed Fluxer.")
+			s.Done("Removed ReOverChat.")
 			return nil
 		})
 	})
@@ -165,7 +165,7 @@ func runUninstall(ctx context.Context, app *App, keepData, deleteBackups bool, c
 		return nil
 	}
 	app.UI.OK("%s", done)
-	app.UI.Rex("All cleaned up. Run rexctl install whenever you want Fluxer back.")
+	app.UI.Rex("All cleaned up. Run rexctl install whenever you want ReOverChat back.")
 	return nil
 }
 
@@ -185,7 +185,7 @@ func keepBackups(app *App, dir string, deleteThem bool) (bool, error) {
 	case app.UI.Yes() || !app.UI.Interactive():
 		return true, nil
 	}
-	return app.UI.ConfirmWith(ui.Question{Text: "Keep the backups in " + dir + "?", Detail: "You can restore Fluxer from them later.", Default: true})
+	return app.UI.ConfirmWith(ui.Question{Text: "Keep the backups in " + dir + "?", Detail: "You can restore ReOverChat from them later.", Default: true})
 }
 
 func removeAllBut(dir, keep string) error {
@@ -234,7 +234,7 @@ func leaveDir(dir string) {
 func bringBack(r rt.Runtime, inst *instance.Instance) string {
 	switch r.Kind() {
 	case rt.Native:
-		return "Run sudo rexctl restore with one of them to bring Fluxer back."
+		return "Run sudo rexctl restore with one of them to bring ReOverChat back."
 	case rt.Container:
 		kind := engine.Kind(inst.State.Engine.Kind)
 		if kind == "" {
@@ -244,7 +244,7 @@ func bringBack(r rt.Runtime, inst *instance.Instance) string {
 		if ranWithSudo() {
 			rexctl = "sudo rexctl"
 		}
-		return fmt.Sprintf("To bring Fluxer back, run %s install --runtime %s, then %s restore with one of them.", rexctl, kind, rexctl)
+		return fmt.Sprintf("To bring ReOverChat back, run %s install --runtime %s, then %s restore with one of them.", rexctl, kind, rexctl)
 	}
-	return "Run rexctl restore with one of them to bring Fluxer back."
+	return "Run rexctl restore with one of them to bring ReOverChat back."
 }

@@ -24,7 +24,7 @@ pub struct RenderIdentity {
 
 pub const VOICE_CHAT_IDENTITY: RenderIdentity = RenderIdentity {
     session_guid: VOICE_CHAT_SESSION_GUID,
-    display_name: "Fluxer voice chat",
+    display_name: "ReOverChat voice chat",
     node_name: "fluxer-voice-chat",
     media_name: "Voice chat",
     node_group: None,
@@ -32,7 +32,7 @@ pub const VOICE_CHAT_IDENTITY: RenderIdentity = RenderIdentity {
 
 pub const STREAMS_IDENTITY: RenderIdentity = RenderIdentity {
     session_guid: STREAMS_SESSION_GUID,
-    display_name: "Fluxer streams",
+    display_name: "ReOverChat streams",
     node_name: "fluxer-streams",
     media_name: "Streams",
     node_group: Some("fluxer-streams"),

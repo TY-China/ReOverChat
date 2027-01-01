@@ -99,7 +99,7 @@ func runServices(ctx context.Context, e *Env) Result {
 		if e.Project == nil {
 			return skip("")
 		}
-		r := fail("rexctl can't see which Fluxer services are running.", "Run rexctl doctor --verbose to see why.")
+		r := fail("rexctl can't see which ReOverChat services are running.", "Run rexctl doctor --verbose to see why.")
 		r.Details = []string{err.Error()}
 		return r
 	}
@@ -132,9 +132,9 @@ func runServices(ctx context.Context, e *Env) Result {
 		r = fail("The install didn't finish.", "Run rexctl install again to finish it.")
 		r.Details = append(never, missing...)
 	case running == 0 && ejected:
-		return fail("Fluxer isn't running.", ej.Start())
+		return fail("ReOverChat isn't running.", ej.Start())
 	case running == 0:
-		return fixable(fail("Fluxer isn't running.", "Run rexctl start."))
+		return fixable(fail("ReOverChat isn't running.", "Run rexctl start."))
 	case len(down) > 0 && len(never) == len(down):
 		r = fixable(fail(Services(never, "was never started.", "were never started."), startHint(never)))
 		r.Details = never
@@ -150,10 +150,10 @@ func runServices(ctx context.Context, e *Env) Result {
 			"Run rexctl logs "+unhealthy[0]+" to see why, then run rexctl doctor --fix."))
 		r.Details = unhealthy
 	case len(starting) > 0:
-		r = warn("Fluxer is still starting.", "Wait a minute, then run rexctl doctor.")
+		r = warn("ReOverChat is still starting.", "Wait a minute, then run rexctl doctor.")
 		r.Details = starting
 	default:
-		return pass("Fluxer is running.")
+		return pass("ReOverChat is running.")
 	}
 	return r
 }
@@ -189,7 +189,7 @@ func fixServices(ctx context.Context, e *Env) error {
 		return err
 	}
 	return e.run(ctx, host.Step{
-		Do: "Waits up to 5 minutes for Fluxer to be ready.",
+		Do: "Waits up to 5 minutes for ReOverChat to be ready.",
 		Run: func(ctx context.Context) error {
 			_ = e.Project.WaitReady(ctx, 5*time.Minute, nil)
 			return ctx.Err()

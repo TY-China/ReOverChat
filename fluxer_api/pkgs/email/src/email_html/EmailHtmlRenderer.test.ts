@@ -28,7 +28,7 @@ const LOCALES = ['en-US', ...Object.keys(EMAIL_I18N_LOCALE_MESSAGES)];
 const CONFIG: EmailConfig = {
 	enabled: true,
 	fromEmail: 'noreply@example.com',
-	fromName: 'Fluxer',
+	fromName: 'ReOverChat',
 	appBaseUrl: 'https://web.example.com',
 	apiBaseUrl: 'https://api.example.com',
 	replyTo: 'support@fluxer.com',
@@ -36,7 +36,7 @@ const CONFIG: EmailConfig = {
 	privacyEmail: 'privacy@fluxer.com',
 	safetyEmail: 'safety@fluxer.com',
 	supportEmail: 'support@fluxer.com',
-	productName: 'Fluxer',
+	productName: 'ReOverChat',
 	marketingBaseUrl: 'https://example.com',
 	staticCdnBaseUrl: 'https://static.example.com/',
 	legalAddress: 'Example Hosting Ltd, 1 Example Street, London, United Kingdom',
@@ -73,7 +73,7 @@ const ENFORCEMENT_NOTICE: EmailTemplateVariables['enforcement_notice'] = {
 	kind_label: 'suspension',
 	neutral: 'no',
 	summary: 'We suspended your account until Nov 8, 2026, 12:00 PM UTC.',
-	effects: "You can't sign in or use Fluxer anywhere until then.",
+	effects: "You can't sign in or use ReOverChat anywhere until then.",
 	rule_title: 'Spam',
 	rule_url: RULE_URL,
 	facts: 'We found that your account sent unwanted messages in bulk.\n2 messages in #general of Plant Club.',
@@ -630,7 +630,7 @@ describe('email text renderer', () => {
 				outcome: 'no_violation',
 				appeals_email: null,
 			},
-			'Fluxer',
+			'ReOverChat',
 			(template) => reportResolvedSlots(template, '123', ''),
 			{format},
 		);
@@ -660,7 +660,7 @@ describe('email text renderer', () => {
 					outcome: 'no_violation',
 					appeals_email: null,
 				},
-				'Fluxer',
+				'ReOverChat',
 				(template) => reportResolvedSlots(template, '123', ''),
 				{format: 'plain'},
 			);
@@ -690,7 +690,7 @@ describe('email text renderer', () => {
 					outcome: 'support_offered',
 					appeals_email: null,
 				},
-				'Fluxer',
+				'ReOverChat',
 				(slots) => reportResolvedSlots(slots, '123', ''),
 				{format: 'plain'},
 			);
@@ -721,7 +721,7 @@ describe('email text renderer', () => {
 					outcome: 'no_violation',
 					appeals_email: 'appeals@example.com',
 				},
-				'Fluxer',
+				'ReOverChat',
 				(template) => reportResolvedSlots(template, '123', ''),
 				{format},
 			);

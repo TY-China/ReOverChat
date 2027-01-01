@@ -37,7 +37,7 @@ async function requestFromApp(
 	if (debounced.length > 0) await harness.kvProvider.del(...debounced);
 	await createBuilder(harness, account.token)
 		.get('/users/@me')
-		.header('user-agent', 'Fluxer iOS/2026.10.100 (beta)')
+		.header('user-agent', 'ReOverChat iOS/2026.10.100 (beta)')
 		.header('x-fluxer-client-properties', Buffer.from(JSON.stringify(properties)).toString('base64'))
 		.expect(HTTP_STATUS.OK)
 		.execute();

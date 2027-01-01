@@ -28,10 +28,10 @@ func postgresVersion(p native.Postgres) Result {
 		return fail(fmt.Sprintf("pg_upgrade stopped part way through moving the PostgreSQL %d database, so it can't start again.", p.Data),
 			"Restore the backup from before the move with rexctl restore.")
 	case p.Data < native.MinPostgres:
-		return fail(fmt.Sprintf("The database is PostgreSQL %d, and Fluxer needs %d or later.", p.Data, native.MinPostgres),
+		return fail(fmt.Sprintf("The database is PostgreSQL %d, and ReOverChat needs %d or later.", p.Data, native.MinPostgres),
 			"Restore your latest backup into a new install on a machine with a newer PostgreSQL.")
 	case !p.DataInstalled():
-		return fail(fmt.Sprintf("The database is PostgreSQL %d, which isn't installed any more, so Fluxer can't start.", p.Data),
+		return fail(fmt.Sprintf("The database is PostgreSQL %d, which isn't installed any more, so ReOverChat can't start.", p.Data),
 			fmt.Sprintf("Install %s (from apt.postgresql.org if this release no longer has it), then run rexctl postgres upgrade. Or restore your latest backup with rexctl restore.", native.PackageName(p.Data)))
 	case p.Upgradable():
 		return warn(fmt.Sprintf("The database is PostgreSQL %d, and PostgreSQL %d is installed too.", p.Data, p.Newest()),

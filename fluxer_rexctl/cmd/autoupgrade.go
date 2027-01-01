@@ -70,23 +70,23 @@ func (n *upgradeNotice) fill() {
 	n.Content, n.Message, n.Body = n.Text, n.Text, n.Text
 	switch n.Status {
 	case "upgraded":
-		n.Title, n.Type = "Fluxer upgraded", "success"
+		n.Title, n.Type = "ReOverChat upgraded", "success"
 	case "failed":
-		n.Title, n.Type = "Fluxer upgrade failed", "failure"
+		n.Title, n.Type = "ReOverChat upgrade failed", "failure"
 	case "needs-move":
-		n.Title, n.Type = "Fluxer upgrade waits for you", "warning"
+		n.Title, n.Type = "ReOverChat upgrade waits for you", "warning"
 	case noticeReadOnlyStatus:
-		n.Title, n.Type = "Uploads on Fluxer are read-only", "info"
+		n.Title, n.Type = "Uploads on ReOverChat are read-only", "info"
 	default:
-		n.Title, n.Type = "Fluxer test notice", "info"
+		n.Title, n.Type = "ReOverChat test notice", "info"
 	}
 }
 
 func newAutoUpgradeCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "auto-upgrade",
-		Short: "Show whether rexctl upgrades Fluxer by itself",
-		Long:  "Show whether rexctl upgrades Fluxer, or the voice servers on a voice machine, by itself, when it runs next and how the last run went. Each run is rexctl upgrade --yes and works like an upgrade you run yourself.",
+		Short: "Show whether rexctl upgrades ReOverChat by itself",
+		Long:  "Show whether rexctl upgrades ReOverChat, or the voice servers on a voice machine, by itself, when it runs next and how the last run went. Each run is rexctl upgrade --yes and works like an upgrade you run yourself.",
 		Args:  noArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			return runAutoUpgradeShow(c.Context(), app)
@@ -96,7 +96,7 @@ func newAutoUpgradeCmd(app *App) *cobra.Command {
 	var o autoUpgradeOptions
 	on := &cobra.Command{
 		Use:   "on",
-		Short: "Upgrade Fluxer by itself every day or once a week",
+		Short: "Upgrade ReOverChat by itself every day or once a week",
 		Long: "Run rexctl upgrade --yes by itself with a systemd timer, or with cron on machines without systemd. On a terminal rexctl asks how often, at what time, what the backup before each upgrade holds and where to send notices. Scripts can pass those choices as flags, and a flag you leave out keeps what you chose before.\n\n" +
 			"Each run backs up your instance first, and goes back to the release you had when the new one doesn't start. A scheduled run is skipped while another rexctl command is changing the instance, and the next one tries again.\n\n" +
 			"With --notify, rexctl posts JSON to the address when an upgrade installs a new release, fails, or waits for something from you first.\n\n" +
@@ -118,8 +118,8 @@ func newAutoUpgradeCmd(app *App) *cobra.Command {
 	on.Flags().StringVar(&o.Notify, "notify", "", "web address rexctl posts to when an upgrade installs a new release, fails or waits for you, or off")
 	off := &cobra.Command{
 		Use:   "off",
-		Short: "Stop upgrading Fluxer by itself",
-		Long:  "Stop upgrading Fluxer by itself, along with the monthly full backup from --full-backup.",
+		Short: "Stop upgrading ReOverChat by itself",
+		Long:  "Stop upgrading ReOverChat by itself, along with the monthly full backup from --full-backup.",
 		Args:  noArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			return runAutoUpgradeOff(c.Context(), app)
@@ -182,7 +182,7 @@ func autoUpgradeScope(ctx context.Context, app *App, inst *instance.Instance, ne
 }
 
 func noScheduler() error {
-	return ui.Refused("rexctl can upgrade Fluxer by itself only on Linux with systemd or cron.", "Run rexctl upgrade --yes every day from your own scheduler.")
+	return ui.Refused("rexctl can upgrade ReOverChat by itself only on Linux with systemd or cron.", "Run rexctl upgrade --yes every day from your own scheduler.")
 }
 
 type autoUpgradeOptions struct {
@@ -326,7 +326,7 @@ func runAutoUpgradeOn(ctx context.Context, app *App, c *cobra.Command, o autoUpg
 		notify = o.Notify
 	}
 	fields := []ui.Field{
-		{Title: "How often should rexctl upgrade Fluxer?", Value: &often, Kind: ui.KindSelect, Options: []ui.Option{{Label: "Every day", Value: "daily"}, {Label: "Once a week", Value: "weekly"}}, Hide: func() bool { return c.Flags().Changed("day") }},
+		{Title: "How often should rexctl upgrade ReOverChat?", Value: &often, Kind: ui.KindSelect, Options: []ui.Option{{Label: "Every day", Value: "daily"}, {Label: "Once a week", Value: "weekly"}}, Hide: func() bool { return c.Flags().Changed("day") }},
 		{Flag: "day", FlagLabel: "--day", Title: "On which day?", Value: &o.Day, Default: "sun", Validate: func(v string) error { _, err := parseDay(v); return err }, Hide: func() bool { return often != "weekly" }},
 		{Flag: "at", FlagLabel: "--at", Title: "At what time?", Value: &o.At, Validate: func(v string) error { _, err := parseTimes(v); return err }, Description: "In this machine's time zone, like 04:00."},
 	}
@@ -640,7 +640,7 @@ func autoUpgradeTarget(inst *instance.Instance) string {
 	if inst.State.IsVoice() {
 		return "the voice servers on this machine"
 	}
-	return "Fluxer"
+	return "ReOverChat"
 }
 
 func autoUpgradeWhen(s host.Scheduler, day, at string) string {
@@ -762,7 +762,7 @@ func notifyUpgrade(ctx context.Context, app *App, runErr error) {
 		n.Text = legacyNeedsMoveLine(inst.State.Release, app.moveNotice) + " Run rexctl migrate."
 		inst.State.MoveNotice = app.moveNotice
 		if err := inst.Save(); err != nil {
-			app.UI.Detail("recording the notice for Fluxer %s: %v", app.moveNotice, err)
+			app.UI.Detail("recording the notice for ReOverChat %s: %v", app.moveNotice, err)
 		}
 	case runErr != nil:
 		n.Status, n.Text = "failed", noticeText(runErr)

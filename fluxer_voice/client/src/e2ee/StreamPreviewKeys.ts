@@ -10,7 +10,7 @@ import {
 export const STREAM_PREVIEW_SECRET_BYTES = 48;
 export const STREAM_PREVIEW_EPOCHS_KEPT = 4;
 
-const KEY_LABEL = new TextEncoder().encode('Fluxer DAVE v2 Stream Preview key');
+const KEY_LABEL = new TextEncoder().encode('ReOverChat DAVE v2 Stream Preview key');
 const FIELD_BYTES_MAX = 0xffff;
 
 interface EpochSecret {

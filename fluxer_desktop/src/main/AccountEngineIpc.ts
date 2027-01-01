@@ -64,7 +64,7 @@ const powerSubscriptions: Array<() => void> = [];
 
 function forkEngine(): AccountEngineProcess {
 	const child = utilityProcess.fork(getDesktopDistributionPath('engine', 'AccountEngine.cjs'), [], {
-		serviceName: 'Fluxer account engine',
+		serviceName: 'ReOverChat account engine',
 		stdio: 'pipe',
 		...(process.platform === 'darwin' && !app.isPackaged ? {allowLoadingUnsignedLibraries: true} : {}),
 	});

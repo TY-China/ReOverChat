@@ -62,7 +62,7 @@ func runDisk(ctx context.Context, e *Env) Result {
 		}
 		switch {
 		case dataFound && data.Free < data.Need+growth:
-			r = warn(fmt.Sprintf("%s Fluxer's logs, database write-ahead log, upload spool and message queue can then use up to %s more as it runs, plus the space for messages and uploads.", has(data), size(growth)),
+			r = warn(fmt.Sprintf("%s ReOverChat's logs, database write-ahead log, upload spool and message queue can then use up to %s more as it runs, plus the space for messages and uploads.", has(data), size(growth)),
 				fmt.Sprintf("Free up about %s more on the disk that holds %s.", size(data.Need+growth-data.Free), data.Path))
 		case imgFound && img.Free < img.Need+next:
 			r = warn(fmt.Sprintf("%s The next upgrade needs about %s more to download the new release.", has(img), size(next)),
@@ -123,7 +123,7 @@ func (e *Env) reserveDisk(spaces []Space) Result {
 	}
 	r := pass(fmt.Sprintf("%s has %s of free disk space.", e.diskRole(lowest.Path), size(lowest.Free)))
 	if lowest.Free < diskReserve {
-		r = fail(fmt.Sprintf("%s has only %s of free disk space left. Fluxer needs at least %s free so the database can keep saving changes.", e.diskRole(lowest.Path), size(lowest.Free), size(diskReserve)),
+		r = fail(fmt.Sprintf("%s has only %s of free disk space left. ReOverChat needs at least %s free so the database can keep saving changes.", e.diskRole(lowest.Path), size(lowest.Free), size(diskReserve)),
 			fmt.Sprintf("Free up space on the disk that holds %s, then run rexctl doctor.", lowest.Path))
 	}
 	e.noteVMDisk(&r)
@@ -143,7 +143,7 @@ func (e *Env) diskRole(path string) string {
 		return fmt.Sprintf("%s, the instance folder,", path)
 	}
 	if path == e.dataFolder() {
-		return fmt.Sprintf("%s, Fluxer's data folder,", path)
+		return fmt.Sprintf("%s, ReOverChat's data folder,", path)
 	}
 	stores := e.stores()
 	keeps := "keeps"
@@ -152,11 +152,11 @@ func (e *Env) diskRole(path string) string {
 	}
 	switch {
 	case path == stores.Images && sameDisk(stores.Images, stores.Data):
-		return fmt.Sprintf("%s, where the container engine %s Fluxer's images and data,", path, keeps)
+		return fmt.Sprintf("%s, where the container engine %s ReOverChat's images and data,", path, keeps)
 	case path == stores.Images:
-		return fmt.Sprintf("%s, where the container engine %s Fluxer's images,", path, keeps)
+		return fmt.Sprintf("%s, where the container engine %s ReOverChat's images,", path, keeps)
 	case path == stores.Data:
-		return fmt.Sprintf("%s, where the container engine %s Fluxer's data,", path, keeps)
+		return fmt.Sprintf("%s, where the container engine %s ReOverChat's data,", path, keeps)
 	}
 	return fmt.Sprintf("%s, the backup folder,", path)
 }

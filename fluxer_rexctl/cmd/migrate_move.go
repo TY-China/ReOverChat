@@ -104,7 +104,7 @@ func releaseLacks(inst *instance.Instance) []migrate.Option {
 }
 
 func oldReleaseRefusal(inst *instance.Instance) error {
-	return ui.Refused(fmt.Sprintf("Fluxer %s is too old to make this change itself.", inst.State.Release),
+	return ui.Refused(fmt.Sprintf("ReOverChat %s is too old to make this change itself.", inst.State.Release),
 		fmt.Sprintf("The move to the new layout makes it for you. Run %s --to %s --dry-run to see the move.", migrateCommand, moveChoices(inst)[0].to))
 }
 
@@ -115,17 +115,17 @@ func movePlan(inst *instance.Instance, to, dir string, modes []migrate.Option, o
 	}
 	tool := instance.ComposeTool(string(composeEngine(inst)))
 	return append(items,
-		ui.PlanItem{Verb: ui.PlanCreate, Text: fmt.Sprintf("Write compose.yaml and fluxer.env to %s and start Fluxer from them with %s", dir, tool)},
+		ui.PlanItem{Verb: ui.PlanCreate, Text: fmt.Sprintf("Write compose.yaml and fluxer.env to %s and start ReOverChat from them with %s", dir, tool)},
 		ui.PlanItem{Verb: ui.PlanRun, Text: "Check that it works again"},
 	)
 }
 
 func movePlanTo(inst *instance.Instance, to, dir string, modes []migrate.Option, oneWay bool) []ui.PlanItem {
-	where := "Fluxer in one container"
+	where := "ReOverChat in one container"
 	if to == runtimeSystemd {
 		where = "the systemd service"
 	}
-	items := []ui.PlanItem{{Verb: ui.PlanCreate, Text: "Download Fluxer " + stack.EmbeddedRelease()}}
+	items := []ui.PlanItem{{Verb: ui.PlanCreate, Text: "Download ReOverChat " + stack.EmbeddedRelease()}}
 	for _, o := range modes {
 		item := ui.PlanItem{Verb: ui.PlanChange, Text: o.Title(), Detail: "on the running instance first, and it stays if you undo the move"}
 		if oneWay {
@@ -138,16 +138,16 @@ func movePlanTo(inst *instance.Instance, to, dir string, modes []migrate.Option,
 	}
 	items = append(items,
 		backupWithoutUploads(inst),
-		ui.PlanItem{Verb: ui.PlanChange, Text: "Stop Fluxer's containers", Detail: "they and their volumes stay"},
+		ui.PlanItem{Verb: ui.PlanChange, Text: "Stop ReOverChat's containers", Detail: "they and their volumes stay"},
 	)
 	_, during := moveModesOf(inst)
 	for _, o := range during {
-		detail := fmt.Sprintf("while Fluxer is stopped, because Fluxer %s can't make this change itself", inst.State.Release)
+		detail := fmt.Sprintf("while ReOverChat is stopped, because ReOverChat %s can't make this change itself", inst.State.Release)
 		if s := inst.Shared(); s != nil {
-			detail = "while Fluxer is stopped, so the old containers stay as the compose files in " + s.Dir + " describe them"
+			detail = "while ReOverChat is stopped, so the old containers stay as the compose files in " + s.Dir + " describe them"
 		}
 		if o == migrate.OptStorage {
-			detail = "while Fluxer is stopped, and it needs free space for a second copy of the uploads"
+			detail = "while ReOverChat is stopped, and it needs free space for a second copy of the uploads"
 		}
 		items = append(items, ui.PlanItem{Verb: ui.PlanChange, Text: o.Title(), Detail: detail})
 	}
@@ -164,21 +164,21 @@ func movePlanTo(inst *instance.Instance, to, dir string, modes []migrate.Option,
 	edge := ui.PlanItem{Verb: ui.PlanKeep, Text: "Copy the edge's certificates to " + dir}
 	if localCA(inst) {
 		edge.Text = "Copy the edge's certificates and local authority to " + dir
-		edge.Detail = "devices that trust its root certificate keep trusting Fluxer"
+		edge.Detail = "devices that trust its root certificate keep trusting ReOverChat"
 	}
 	items = append(items, edge)
 	check := ui.PlanItem{Verb: ui.PlanRun, Text: "Check that it works", Detail: "if it doesn't, rexctl removes the new instance and starts the old containers"}
 	if oneWay {
-		check.Detail = "Fluxer " + stack.EmbeddedRelease() + " updates your own PostgreSQL database when it starts, so the move can't be undone after that"
+		check.Detail = "ReOverChat " + stack.EmbeddedRelease() + " updates your own PostgreSQL database when it starts, so the move can't be undone after that"
 	}
-	return append(items, ui.PlanItem{Verb: ui.PlanRun, Text: "Restore the backup and start Fluxer at " + inst.Origin()}, check)
+	return append(items, ui.PlanItem{Verb: ui.PlanRun, Text: "Restore the backup and start ReOverChat at " + inst.Origin()}, check)
 }
 
 func pickMoveTarget(app *App, inst *instance.Instance) (string, error) {
 	choices := moveChoices(inst)
 	if len(choices) == 1 || !app.UI.Interactive() {
 		if !app.UI.Interactive() {
-			return "", ui.Usage("Pass --to docker, podman, compose or systemd to say where Fluxer should run.")
+			return "", ui.Usage("Pass --to docker, podman, compose or systemd to say where ReOverChat should run.")
 		}
 		return choices[0].to, nil
 	}
@@ -186,7 +186,7 @@ func pickMoveTarget(app *App, inst *instance.Instance) (string, error) {
 	for i, c := range choices {
 		items[i] = ui.PickItem{Value: c.to, Label: c.label}
 	}
-	return app.UI.Pick("Where should Fluxer run?", items, choices[0].to)
+	return app.UI.Pick("Where should ReOverChat run?", items, choices[0].to)
 }
 
 func runMove(ctx context.Context, app *App, inst *instance.Instance, f *migrateFlags) error {
@@ -261,7 +261,7 @@ func runMove(ctx context.Context, app *App, inst *instance.Instance, f *migrateF
 			return err
 		}
 		if !ok {
-			app.UI.Info("Nothing changed. Fluxer %s keeps running.", inst.State.Release)
+			app.UI.Info("Nothing changed. ReOverChat %s keeps running.", inst.State.Release)
 			return nil
 		}
 	}
@@ -273,7 +273,7 @@ func runMove(ctx context.Context, app *App, inst *instance.Instance, f *migrateF
 		if err := saveInstance(inst); err != nil {
 			return err
 		}
-		app.UI.OK("Created %s, which Fluxer %s needs. The old containers don't use %s.", ui.JoinAnd(added), stack.EmbeddedRelease(), oneOrMany(len(added), "it", "them"))
+		app.UI.OK("Created %s, which ReOverChat %s needs. The old containers don't use %s.", ui.JoinAnd(added), stack.EmbeddedRelease(), oneOrMany(len(added), "it", "them"))
 	}
 	if err := target.Prepare(ctx); err != nil {
 		return unchanged(err)
@@ -312,7 +312,7 @@ func runMove(ctx context.Context, app *App, inst *instance.Instance, f *migrateF
 		return err
 	}
 	if moved.State.MovedFrom.HandsOver() {
-		app.UI.OK("Fluxer %s runs from %s. The backup from before the move is %s.", moved.State.Release, moved.Dir, r.Moved)
+		app.UI.OK("ReOverChat %s runs from %s. The backup from before the move is %s.", moved.State.Release, moved.Dir, r.Moved)
 		finishShared(ctx, app, inst, moved)
 		return finishHandOver(ctx, app, inst, moved, readSchedules(ctx, app, inst))
 	}
@@ -322,13 +322,13 @@ func runMove(ctx context.Context, app *App, inst *instance.Instance, f *migrateF
 			return err
 		}
 	}
-	app.UI.OK("Fluxer %s runs from %s. The backup from before the move is %s.", moved.State.Release, moved.Dir, r.Moved)
+	app.UI.OK("ReOverChat %s runs from %s. The backup from before the move is %s.", moved.State.Release, moved.Dir, r.Moved)
 	finishShared(ctx, app, inst, moved)
 	if len(folders) > 0 {
 		app.UI.Info("The old containers kept their data in %s on this machine. rexctl leaves these folders as they are, also after rexctl migrate --clean-up, so delete them yourself once you no longer need them.", ui.JoinAnd(folders))
 	}
 	if oneWayMove(inst, moved.State.Release) {
-		app.UI.Info("The old containers are stopped and stay until rexctl migrate --clean-up. Fluxer %s has updated your own PostgreSQL database, so the move can't be undone.", moved.State.Release)
+		app.UI.Info("The old containers are stopped and stay until rexctl migrate --clean-up. ReOverChat %s has updated your own PostgreSQL database, so the move can't be undone.", moved.State.Release)
 		return nil
 	}
 	app.UI.Info("The old containers are stopped and stay until rexctl migrate --clean-up. To go back, run rexctl migrate --undo. If you undo, anything posted after the move is lost.")
@@ -355,7 +355,7 @@ func moveSecrets(inst *instance.Instance) (map[string]string, []string, error) {
 			return nil, nil, lostSecrets(inst, lost)
 		}
 	case err != nil:
-		return nil, nil, ui.Wrap(err, fmt.Sprintf("Couldn't create the secrets Fluxer %s needs. Nothing changed.", stack.EmbeddedRelease()), "Run "+migrateCommand+" --verbose to see why.")
+		return nil, nil, ui.Wrap(err, fmt.Sprintf("Couldn't create the secrets ReOverChat %s needs. Nothing changed.", stack.EmbeddedRelease()), "Run "+migrateCommand+" --verbose to see why.")
 	}
 	return next, added, nil
 }
@@ -381,7 +381,7 @@ func lostSecrets(inst *instance.Instance, keys []string) error {
 
 func secretsPlanItem(added []string) ui.PlanItem {
 	it := oneOrMany(len(added), "it", "them")
-	return ui.PlanItem{Verb: ui.PlanCreate, Text: "Create " + ui.JoinAnd(added), Detail: fmt.Sprintf("Fluxer %s needs %s, and the old containers don't use %s", stack.EmbeddedRelease(), it, it)}
+	return ui.PlanItem{Verb: ui.PlanCreate, Text: "Create " + ui.JoinAnd(added), Detail: fmt.Sprintf("ReOverChat %s needs %s, and the old containers don't use %s", stack.EmbeddedRelease(), it, it)}
 }
 
 func unchanged(err error) error {
@@ -570,7 +570,7 @@ func movedPair(inst *instance.Instance) (*instance.Instance, *instance.Instance,
 
 func runUndoMove(ctx context.Context, app *App, inst *instance.Instance, confirm string) error {
 	if moved := inst.Moved(); moved != nil && moved.Composed {
-		return ui.Refused(moved.Error(), "There's nothing to go back to. Fluxer runs from compose.yaml in "+inst.State.MovedTo+".")
+		return ui.Refused(moved.Error(), "There's nothing to go back to. ReOverChat runs from compose.yaml in "+inst.State.MovedTo+".")
 	}
 	if inst.State.MovedTo != "" {
 		if _, err := instance.Find(inst.State.MovedTo); errors.Is(err, instance.ErrNotFound) {
@@ -591,12 +591,12 @@ func runUndoMove(ctx context.Context, app *App, inst *instance.Instance, confirm
 		return ui.Refused("Going back needs root.", "Run "+sudoAgain(moved.Dir)+".")
 	}
 	if oneWayMove(old, moved.State.Release) {
-		return ui.Refused(fmt.Sprintf("Fluxer %s has already updated your own PostgreSQL database, and the old containers on Fluxer %s can't run on it, so rexctl can't go back.", moved.State.Release, old.State.Release), "Keep the new instance and run rexctl status to check it. The backup from before the move is in "+old.BackupDir()+".")
+		return ui.Refused(fmt.Sprintf("ReOverChat %s has already updated your own PostgreSQL database, and the old containers on ReOverChat %s can't run on it, so rexctl can't go back.", moved.State.Release, old.State.Release), "Keep the new instance and run rexctl status to check it. The backup from before the move is in "+old.BackupDir()+".")
 	}
 	if moved.State.Detached() && moved.State.MovedFrom.HandsOver() {
 		return undoHandOver(ctx, app, moved, old, confirm)
 	}
-	what := fmt.Sprintf("This removes Fluxer from %s and starts the old containers in %s again, with the data from before the move. rexctl backs up the new instance first, but anything posted after the move is gone from the old one. Any change rexctl made to Valkey or SeaweedFS before the move stays.", moved.Dir, old.Dir)
+	what := fmt.Sprintf("This removes ReOverChat from %s and starts the old containers in %s again, with the data from before the move. rexctl backs up the new instance first, but anything posted after the move is gone from the old one. Any change rexctl made to Valkey or SeaweedFS before the move stays.", moved.Dir, old.Dir)
 	if err := app.UI.ConfirmDestructive(what, moved.Domain(), confirm); err != nil {
 		return err
 	}
@@ -674,7 +674,7 @@ func finishUndo(ctx context.Context, app *App, old *instance.Instance, rules []i
 			if e, err := app.Engine(ctx, old); err == nil {
 				if err := undoBootUnit(ctx, app, old, e); err != nil {
 					app.UI.Detail("%v", err)
-					app.UI.Warn("Couldn't put back the service that starts Fluxer with this machine.", "Run rexctl doctor --fix --dir "+shellWord(old.Dir)+".")
+					app.UI.Warn("Couldn't put back the service that starts ReOverChat with this machine.", "Run rexctl doctor --fix --dir "+shellWord(old.Dir)+".")
 				}
 			}
 		}
@@ -682,7 +682,7 @@ func finishUndo(ctx context.Context, app *App, old *instance.Instance, rules []i
 			return err
 		}
 		applySchedules(ctx, app, old, s)
-		app.UI.OK("Fluxer %s runs from the old containers in %s again.", old.State.Release, old.Dir)
+		app.UI.OK("ReOverChat %s runs from the old containers in %s again.", old.State.Release, old.Dir)
 		return nil
 	})
 }
@@ -709,7 +709,7 @@ func runCleanUpMove(ctx context.Context, app *App, inst *instance.Instance, conf
 	}
 	if from, finish := unrecordedMove(moved); finish != "" {
 		if moveUnderWay(from) {
-			return ui.Refused(fmt.Sprintf("Fluxer is moving here from %s.", from), "Run "+migrateCommand+" --clean-up again when the move is done.")
+			return ui.Refused(fmt.Sprintf("ReOverChat is moving here from %s.", from), "Run "+migrateCommand+" --clean-up again when the move is done.")
 		}
 		return ui.Refused(fmt.Sprintf("The move from %s stopped before rexctl recorded it.", from), "Run "+finish+" first, then run "+migrateCommand+" --clean-up again.")
 	}
@@ -729,7 +729,7 @@ func runCleanUpMove(ctx context.Context, app *App, inst *instance.Instance, conf
 			what += fmt.Sprintf(" rexctl doesn't delete %s, the %s the old containers kept data in.", ui.JoinAnd(folders), oneOrMany(len(folders), "folder", "folders"))
 		}
 		if handsOver {
-			what += fmt.Sprintf(" rexctl then removes its own files from %s and leaves Fluxer there to you.", moved.Dir)
+			what += fmt.Sprintf(" rexctl then removes its own files from %s and leaves ReOverChat there to you.", moved.Dir)
 		}
 		if err := app.UI.ConfirmDestructive(what, moved.Domain(), confirm); err != nil {
 			return err
@@ -846,7 +846,7 @@ func (h *containerHost) Halt(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	return h.app.UI.Step(ctx, "Stopping Fluxer", func(ctx context.Context, s *ui.Step) error { return r.Stop(ctx, s) })
+	return h.app.UI.Step(ctx, "Stopping ReOverChat", func(ctx context.Context, s *ui.Step) error { return r.Stop(ctx, s) })
 }
 
 const (
@@ -881,22 +881,22 @@ func (h *containerHost) checkConfig(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	return h.app.UI.Check(ctx, "Checking Fluxer's settings", func(ctx context.Context, s *ui.Step) error {
+	return h.app.UI.Check(ctx, "Checking ReOverChat's settings", func(ctx context.Context, s *ui.Step) error {
 		rejected, err := rt.CheckConfig(ctx, r)
 		if err != nil {
 			h.app.UI.Detail("checking the settings before the start: %v", err)
-			s.Done("Skipped the check of Fluxer's settings.")
+			s.Done("Skipped the check of ReOverChat's settings.")
 			return nil
 		}
 		if len(rejected) > 0 {
-			ee := &ui.ExitError{Code: ui.ExitFailed, Msg: "Fluxer doesn't accept its settings in the new layout.", Tail: rejected}
+			ee := &ui.ExitError{Code: ui.ExitFailed, Msg: "ReOverChat doesn't accept its settings in the new layout.", Tail: rejected}
 			h.writeLog(ee, moveStartLog, func(w io.Writer) error {
 				_, err := io.WriteString(w, strings.Join(rejected, "\n")+"\n")
 				return err
 			})
 			return ee
 		}
-		s.Done("Fluxer accepts its settings.")
+		s.Done("ReOverChat accepts its settings.")
 		return nil
 	})
 }
@@ -934,7 +934,7 @@ func (h *containerHost) Check(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	return h.app.UI.Check(ctx, "Checking Fluxer", func(ctx context.Context, s *ui.Step) error {
+	return h.app.UI.Check(ctx, "Checking ReOverChat", func(ctx context.Context, s *ui.Step) error {
 		st, err := r.Status(ctx)
 		if err != nil {
 			return err
@@ -947,7 +947,7 @@ func (h *containerHost) Check(ctx context.Context) error {
 				return h.partFailed(ctx, r, p.Name, fmt.Sprintf("%s is %s", p.Name, p.State))
 			}
 		}
-		s.Done("Fluxer runs in its container.")
+		s.Done("ReOverChat runs in its container.")
 		return nil
 	})
 }

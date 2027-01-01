@@ -293,7 +293,7 @@ const EnforcementDecisionSummary = z.object({
 		.enum(['lifted', 'reversed', 'expired', 'superseded'])
 		.nullable()
 		.describe(
-			'Expired is recorded by Fluxer when a temporary suspension runs out. Superseded means a new decision with a changed reason took over',
+			'Expired is recorded by ReOverChat when a temporary suspension runs out. Superseded means a new decision with a changed reason took over',
 		),
 	ended_at: z.string().nullable(),
 	ended_by: SnowflakeStringType.nullable(),

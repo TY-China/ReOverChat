@@ -18,10 +18,10 @@ use maud::{Markup, html};
 
 const HOSTED_ONLY: &[&str] = &["VIP_VOICE"];
 
-const FLUXER_VOICE_DESCRIPTION: &str = "Needs a registered Fluxer voice server. New calls in every \
+const FLUXER_VOICE_DESCRIPTION: &str = "Needs a registered ReOverChat voice server. New calls in every \
      voice channel of this community use it while its master switch is on in the instance config, \
      except channels pinned to peer-to-peer. Other peer-to-peer calls use it only while the \
-     peer-to-peer scope is on there. The mobile apps, Fluxer Oxygen, old desktop app versions, Safari \
+     peer-to-peer scope is on there. The mobile apps, ReOverChat Oxygen, old desktop app versions, Safari \
      before 26.4 and Firefox for Android can't join them. Bots join them only when their library \
      supports the new voice system.";
 

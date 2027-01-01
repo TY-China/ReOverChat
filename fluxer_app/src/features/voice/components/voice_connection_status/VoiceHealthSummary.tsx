@@ -38,7 +38,7 @@ const MOVING_DETAIL_DESCRIPTOR = msg({
 	comment: 'Explains the voice connection details popout headline while the call moves to another voice server.',
 });
 const RECONNECTING_DETAIL_DESCRIPTOR = msg({
-	message: 'The connection dropped for a moment. Fluxer is getting you back in.',
+	message: 'The connection dropped for a moment. ReOverChat is getting you back in.',
 	comment: 'Explains the voice connection details popout headline while the call reconnects after a drop.',
 });
 const MEASURING_DETAIL_DESCRIPTOR = msg({

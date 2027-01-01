@@ -3,9 +3,9 @@
 import {BUILD_CHANNEL, type BuildChannel} from '@electron/common/BuildChannel';
 
 const DESKTOP_APP_NAMES: Record<BuildChannel, string> = {
-	stable: 'Fluxer',
-	canary: 'Fluxer Canary',
-	development: 'Fluxer Development',
+	stable: 'ReOverChat',
+	canary: 'ReOverChat Canary',
+	development: 'ReOverChat Development',
 };
 const MACOS_BUNDLE_IDS: Record<BuildChannel, string> = {
 	stable: 'app.fluxer',
@@ -33,9 +33,9 @@ const WINDOWS_VELOPACK_IDS: Record<BuildChannel, string> = {
 	development: 'fluxer_desktop_development',
 };
 const WINDOWS_APP_USER_MODEL_IDS: Record<BuildChannel, string> = {
-	stable: 'Fluxer.Fluxer',
-	canary: 'Fluxer.Fluxer.Canary',
-	development: 'Fluxer.Fluxer.Development',
+	stable: 'ReOverChat.Fluxer',
+	canary: 'ReOverChat.Fluxer.Canary',
+	development: 'ReOverChat.Fluxer.Development',
 };
 const WINDOWS_TOAST_ACTIVATOR_CLSIDS: Record<BuildChannel, string> = {
 	stable: '{48EEF21B-F3AE-431E-8CF2-386FFB2143F2}',
@@ -55,7 +55,7 @@ export const OTHER_CHANNEL_LINUX_DESKTOP_FILES: ReadonlySet<string> = new Set(
 		.flatMap((channel) => [LINUX_DESKTOP_ENTRY_IDS[channel], LEGACY_LINUX_DESKTOP_ENTRY_IDS[channel]])
 		.map((id) => `${id}.desktop`),
 );
-export const WINDOWS_SHORTCUT_AUTHOR = 'Fluxer Platform AB';
+export const WINDOWS_SHORTCUT_AUTHOR = 'ReOverChat Platform AB';
 export const WINDOWS_VELOPACK_ID = WINDOWS_VELOPACK_IDS[BUILD_CHANNEL];
 export const WINDOWS_LEGACY_SQUIRREL_ID = 'fluxer_app';
 export const WINDOWS_APP_USER_MODEL_ID = WINDOWS_APP_USER_MODEL_IDS[BUILD_CHANNEL];

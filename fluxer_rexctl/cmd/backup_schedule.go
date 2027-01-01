@@ -88,7 +88,7 @@ func twoSchedules(r rt.Runtime, inst *instance.Instance, changes map[string]*str
 	if every == host.ScheduleOff {
 		return nil
 	}
-	return ui.Refused("rexctl already backs up this instance "+every+", so Fluxer's own schedule would back it up twice.", "Run rexctl backup schedule off first, or leave "+fluxerdScheduleVar+" off.")
+	return ui.Refused("rexctl already backs up this instance "+every+", so ReOverChat's own schedule would back it up twice.", "Run rexctl backup schedule off first, or leave "+fluxerdScheduleVar+" off.")
 }
 
 const (
@@ -96,7 +96,7 @@ const (
 	fluxerdKeepVar     = "FLUXER_BACKUP_KEEP"
 	fluxerdHourVar     = "FLUXER_BACKUP_HOUR"
 	fluxerdSkipVar     = "FLUXER_BACKUP_SKIP"
-	inFluxerd          = ", inside Fluxer"
+	inFluxerd          = ", inside ReOverChat"
 )
 
 func fluxerdSchedule(inst *instance.Instance) string {
@@ -120,7 +120,7 @@ func setFluxerdSchedule(ctx context.Context, app *App, inst *instance.Instance, 
 	if err != nil {
 		return err
 	}
-	_, err = applyDeployment(ctx, app, inst, r, changes, "Changing when Fluxer backs itself up")
+	_, err = applyDeployment(ctx, app, inst, r, changes, "Changing when ReOverChat backs itself up")
 	return err
 }
 
@@ -139,7 +139,7 @@ func fluxerdScheduleChanges(inst *instance.Instance, every string, skip []string
 		return nil, err
 	}
 	if !slices.Contains(set.Vars, fluxerdSkipVar) {
-		return nil, ui.Refused("Leaving parts out of Fluxer's own backups needs a newer Fluxer.", "Run rexctl upgrade first.")
+		return nil, ui.Refused("Leaving parts out of ReOverChat's own backups needs a newer ReOverChat.", "Run rexctl upgrade first.")
 	}
 	list := strings.Join(skip, ",")
 	changes[fluxerdSkipVar] = &list
@@ -182,7 +182,7 @@ func runBackupScheduleShow(ctx context.Context, app *App) error {
 var errTimersByHand = errors.New("backup schedule: the timers have to be added by hand")
 
 func noBackupScheduler() error {
-	return ui.Refused("rexctl can back up Fluxer by itself only on Linux with systemd or cron.", "Run rexctl backup from your own scheduler.")
+	return ui.Refused("rexctl can back up ReOverChat by itself only on Linux with systemd or cron.", "Run rexctl backup from your own scheduler.")
 }
 
 func runBackupSchedule(ctx context.Context, app *App, arg string, skip []string) error {
@@ -210,10 +210,10 @@ func runBackupSchedule(ctx context.Context, app *App, arg string, skip []string)
 		}
 		if inside {
 			if every == host.ScheduleOff {
-				app.UI.OK("Fluxer no longer backs itself up.")
+				app.UI.OK("ReOverChat no longer backs itself up.")
 				return nil
 			}
-			app.UI.OK("Fluxer backs itself up %s.", fluxerdWords(inst, every))
+			app.UI.OK("ReOverChat backs itself up %s.", fluxerdWords(inst, every))
 			leftOut(app, fluxerdSkip(inst))
 			app.UI.Info("Those backups stay in %s. rexctl backup list copies them to %s, and rexctl backup copy-to sends the newest one to another machine.", rt.DataPlace(inst), inst.BackupDir())
 			return nil
@@ -314,7 +314,7 @@ func setBackupSchedule(ctx context.Context, app *App, inst *instance.Instance, e
 		off := host.ScheduleOff
 		changes := map[string]*string{fluxerdScheduleVar: &off}
 		clearFluxerdSkip(inst, changes)
-		if _, err := applyDeployment(ctx, app, inst, r, changes, "Turning off Fluxer's own backup schedule"); err != nil {
+		if _, err := applyDeployment(ctx, app, inst, r, changes, "Turning off ReOverChat's own backup schedule"); err != nil {
 			return false, err
 		}
 	}

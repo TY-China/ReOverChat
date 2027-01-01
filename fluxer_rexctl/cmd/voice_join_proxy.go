@@ -30,7 +30,7 @@ func checkJoinEndpoint(domain, endpoint string) error {
 		return nil
 	}
 	return ui.Refused(
-		fmt.Sprintf("%s goes to the voice server inside Fluxer on %s, not to this machine.", endpoint, domain),
+		fmt.Sprintf("%s goes to the voice server inside ReOverChat on %s, not to this machine.", endpoint, domain),
 		"The single container already includes voice, so calls work without another server. To add this machine as a second voice server, use a hostname or path that your proxy sends to this machine, such as wss://voice.example.com.",
 	)
 }

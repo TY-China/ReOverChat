@@ -78,7 +78,7 @@ function assertValidSequence(sequence: number): bigint {
 
 function assertValidRelativeTimestamp(relativeTimestamp: bigint): void {
 	if (relativeTimestamp < 0n) {
-		throw new Error('Timestamp must be on or after the Fluxer epoch');
+		throw new Error('Timestamp must be on or after the ReOverChat epoch');
 	}
 }
 

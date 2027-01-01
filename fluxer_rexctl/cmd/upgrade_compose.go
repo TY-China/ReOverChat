@@ -105,15 +105,15 @@ func (c *composeUpgrader) Switch(ctx context.Context, s *ui.Step, rel *release.R
 	c.search = runningImage(ctx, e.Named(inst.Project(), inst.Dir), searchService)
 	next, err := release.SnapshotState(inst, rel.Version)
 	if err != nil {
-		return ui.Wrap(err, fmt.Sprintf("Couldn't read the settings for Fluxer %s.", toShort), "Run rexctl doctor to see what's wrong.")
+		return ui.Wrap(err, fmt.Sprintf("Couldn't read the settings for ReOverChat %s.", toShort), "Run rexctl doctor to see what's wrong.")
 	}
 	set, err := release.LoadSet(inst, rel.Version)
 	if err != nil {
-		return ui.Wrap(err, fmt.Sprintf("Couldn't read the files for Fluxer %s.", toShort), "Run rexctl doctor to see what's wrong.")
+		return ui.Wrap(err, fmt.Sprintf("Couldn't read the files for ReOverChat %s.", toShort), "Run rexctl doctor to see what's wrong.")
 	}
 	r, err := inst.Render(set, stack.OverlaysFor(next.Settings), next.Images.Refs)
 	if err != nil {
-		return ui.Wrap(err, fmt.Sprintf("Couldn't write the files for Fluxer %s.", toShort), "Run rexctl upgrade --verbose to see why.")
+		return ui.Wrap(err, fmt.Sprintf("Couldn't write the files for ReOverChat %s.", toShort), "Run rexctl upgrade --verbose to see why.")
 	}
 	st := inst.State
 	st.Images, st.Settings, st.Secrets, st.Rendered = next.Images, next.Settings, next.Secrets, r.Hashes
@@ -143,7 +143,7 @@ func (c *composeUpgrader) StartVerify(ctx context.Context, s *ui.Step) error {
 			c.waiting = notRunning(context.WithoutCancel(ctx), p)
 		}
 		if len(c.waiting) > 0 {
-			return ui.Wrap(err, fmt.Sprintf("Fluxer %s didn't start because %s", short, checks.Services(c.waiting, "isn't ready.", "aren't ready.")), "")
+			return ui.Wrap(err, fmt.Sprintf("ReOverChat %s didn't start because %s", short, checks.Services(c.waiting, "isn't ready.", "aren't ready.")), "")
 		}
 		return err
 	}
@@ -184,7 +184,7 @@ func (c *composeUpgrader) CheckBack(ctx context.Context, to string) error {
 	}
 	if errors.Is(release.CheckPostgres(postgresRef(c.inst.State), postgresRef(snap)), release.ErrPostgresMajor) {
 		cur, prev := c.inst.State.Release, to
-		return ui.Refused(fmt.Sprintf("Fluxer %s uses a different database version than %s.", prev, cur), c.inst.State.RestoreDatabaseFix())
+		return ui.Refused(fmt.Sprintf("ReOverChat %s uses a different database version than %s.", prev, cur), c.inst.State.RestoreDatabaseFix())
 	}
 	return nil
 }
@@ -256,7 +256,7 @@ func (c *composeUpgrader) Finished(ctx context.Context, res upgrade.Result) {
 	if loaded, err := deploy.Load(ctx, inst, e); err == nil {
 		if err := refreshBootUnit(ctx, c.app, inst, e, loaded); err != nil {
 			c.app.UI.Detail("%v", err)
-			c.app.UI.Warn("rexctl couldn't update the service that starts Fluxer with this machine.", "Run rexctl doctor --fix to update it.")
+			c.app.UI.Warn("rexctl couldn't update the service that starts ReOverChat with this machine.", "Run rexctl doctor --fix to update it.")
 		}
 	}
 	for _, pin := range c.pins {

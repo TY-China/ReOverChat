@@ -142,7 +142,7 @@ func composedSame(user, own *types.Project, dir string) error {
 	}
 	fix := "Change your files to match the list below, or put your own changes in " + CustomCompose + " and list it last in COMPOSE_FILE in .env, then run this again."
 	if mounts {
-		fix += " The move copies the certificates, Caddy files and CA certificates of Fluxer only from the folders the release mounts, so a path in a file in another folder has to point back there, such as ../certs."
+		fix += " The move copies the certificates, Caddy files and CA certificates of ReOverChat only from the folders the release mounts, so a path in a file in another folder has to point back there, such as ../certs."
 	}
 	return &ui.ExitError{
 		Code: ui.ExitRefused,

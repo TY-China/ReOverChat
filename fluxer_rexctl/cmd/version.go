@@ -22,7 +22,7 @@ type versionJSON struct {
 	Go       string  `json:"go"`
 	OS       string  `json:"os"`
 	Arch     string  `json:"arch"`
-	Fluxer   *string `json:"fluxer"`
+	ReOverChat   *string `json:"fluxer"`
 	Installs string  `json:"installs"`
 	Runtime  string  `json:"runtime,omitempty"`
 
@@ -34,8 +34,8 @@ type versionJSON struct {
 func newVersionCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "version",
-		Short: "Show the rexctl and Fluxer versions",
-		Long:  "Show the version of rexctl, the Fluxer release it installs, and the Fluxer release and runtime of the instance in this folder, if there is one.",
+		Short: "Show the rexctl and ReOverChat versions",
+		Long:  "Show the version of rexctl, the ReOverChat release it installs, and the ReOverChat release and runtime of the instance in this folder, if there is one.",
 		Example: "rexctl version\n" +
 			"rexctl version --json",
 		Args: noArgs,
@@ -74,10 +74,10 @@ func runVersion(ctx context.Context, app *App) error {
 	}
 	rows := []ui.KV{{Key: "rexctl", Value: rexctl}}
 	if v.Fluxer != nil {
-		rows = append(rows, ui.KV{Key: "Fluxer", Value: *v.Fluxer}, ui.KV{Key: "Runs on", Value: label})
+		rows = append(rows, ui.KV{Key: "ReOverChat", Value: *v.Fluxer}, ui.KV{Key: "Runs on", Value: label})
 	}
 	if v.Installs != "" && (v.Fluxer == nil || *v.Fluxer != v.Installs) {
-		rows = append(rows, ui.KV{Key: "Installs", Value: "Fluxer " + v.Installs})
+		rows = append(rows, ui.KV{Key: "Installs", Value: "ReOverChat " + v.Installs})
 	}
 	rows = append(rows, ui.KV{Key: "Built with", Value: v.Go + ", " + v.OS + "/" + v.Arch})
 	app.UI.Card(ui.Card{Title: "Versions", Rows: rows})

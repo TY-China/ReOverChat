@@ -253,10 +253,10 @@ func HasBinary(binDir, name string) bool {
 func CheckBundled(binDir string, env map[string]string) error {
 	valkey, weed := Bundled(env)
 	if valkey && !HasBinary(binDir, ValkeyBinary) {
-		return fmt.Errorf("%w: this Fluxer has no Valkey server, so %s=%s needs %s. Set %s=%s, or set %s to your Valkey server", ErrModeCombination, KVModeEnv, KVStandalone, KVURLEnv, KVModeEnv, KVPostgres, KVURLEnv)
+		return fmt.Errorf("%w: this ReOverChat has no Valkey server, so %s=%s needs %s. Set %s=%s, or set %s to your Valkey server", ErrModeCombination, KVModeEnv, KVStandalone, KVURLEnv, KVModeEnv, KVPostgres, KVURLEnv)
 	}
 	if weed && !HasBinary(binDir, WeedBinary) {
-		return fmt.Errorf("%w: this Fluxer has no SeaweedFS, so %s=%s needs %s. Set %s=%s, or set %s to your S3 storage", ErrModeCombination, StorageBackendEnv, StorageS3, S3EndpointEnv, StorageBackendEnv, StorageFilesystem, S3EndpointEnv)
+		return fmt.Errorf("%w: this ReOverChat has no SeaweedFS, so %s=%s needs %s. Set %s=%s, or set %s to your S3 storage", ErrModeCombination, StorageBackendEnv, StorageS3, S3EndpointEnv, StorageBackendEnv, StorageFilesystem, S3EndpointEnv)
 	}
 	return nil
 }

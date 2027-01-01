@@ -99,7 +99,7 @@ const StageTokenRequestItem = z.object({
 	fluxer_voice_capable: z
 		.boolean()
 		.optional()
-		.describe("Whether the listener's session can join rooms on Fluxer's new voice system"),
+		.describe("Whether the listener's session can join rooms on ReOverChat's new voice system"),
 	voice_client_os: FluxerVoiceClientOsSchema.optional().describe(
 		'Operating system the session reported in IDENTIFY, normalised by the gateway',
 	),
@@ -123,7 +123,7 @@ const StageTokenResult = z.union([
 	}),
 	z.object({
 		connection_id: z.string().describe('Connection ID of the listener'),
-		fluxer_voice: z.literal(true).describe("Marks a listener grant on Fluxer's new voice system"),
+		fluxer_voice: z.literal(true).describe("Marks a listener grant on ReOverChat's new voice system"),
 		token: z.string().describe('Voice server token with subscribe-only grants and the audience stage role'),
 		endpoint: z.string().describe('Voice server endpoint URL'),
 		token_nonce: z.string().describe('Token nonce for event confirmation'),
@@ -320,7 +320,7 @@ export const RpcRequest = z.discriminatedUnion('type', [
 			.boolean()
 			.optional()
 			.describe(
-				'Whether this connection agreed to peer-to-peer for this join, sent on Fluxer voice server token requests of direct message, group direct message and peer-to-peer pinned guild channel calls',
+				'Whether this connection agreed to peer-to-peer for this join, sent on ReOverChat voice server token requests of direct message, group direct message and peer-to-peer pinned guild channel calls',
 			),
 		p2p_participant_count: z
 			.number()
@@ -337,7 +337,7 @@ export const RpcRequest = z.discriminatedUnion('type', [
 		fluxer_voice_capable: z
 			.boolean()
 			.optional()
-			.describe("Whether the session can join rooms on Fluxer's new voice system"),
+			.describe("Whether the session can join rooms on ReOverChat's new voice system"),
 		voice_room_engine: z
 			.enum(['empty', 'fluxer_voice', 'other'])
 			.optional()
@@ -487,7 +487,7 @@ export const RpcRequest = z.discriminatedUnion('type', [
 			.enum(['moved'])
 			.optional()
 			.describe(
-				"Why the gateway removes the listeners: moved when a moderator move took them to another channel, sent only for Fluxer's new voice system",
+				"Why the gateway removes the listeners: moved when a moderator move took them to another channel, sent only for ReOverChat's new voice system",
 			),
 	}),
 	z.object({
@@ -515,18 +515,18 @@ export const RpcRequest = z.discriminatedUnion('type', [
 		connection_id: createStringType().describe('Connection ID of the user'),
 		token_nonce: createStringType(1, 64)
 			.optional()
-			.describe("Token nonce of the connection's voice session, sent only for Fluxer's new voice system"),
+			.describe("Token nonce of the connection's voice session, sent only for ReOverChat's new voice system"),
 		reason: z
 			.enum(['session_expired', 'moved'])
 			.optional()
 			.describe(
-				"Why the gateway removes the participant: session_expired when the gateway session that owned the connection closed and no new session rebound it within the grace window, moved when a moderator move reached its target channel, sent only for Fluxer's new voice system",
+				"Why the gateway removes the participant: session_expired when the gateway session that owned the connection closed and no new session rebound it within the grace window, moved when a moderator move reached its target channel, sent only for ReOverChat's new voice system",
 			),
 	}),
 	z.object({
 		type: z
 			.literal('voice_replace_result')
-			.describe("Request type for the outcome of a gateway voice server replace on Fluxer's new voice system"),
+			.describe("Request type for the outcome of a gateway voice server replace on ReOverChat's new voice system"),
 		guild_id: SnowflakeType.optional().describe('ID of the guild, absent for a DM call'),
 		channel_id: SnowflakeType.describe('ID of the voice channel'),
 		user_id: SnowflakeType.describe('ID of the user whose connection was replaced'),
@@ -887,8 +887,8 @@ export const RpcResponse = z.discriminatedUnion('type', [
 		data: z
 			.union([
 				z.object({
-					fluxerVoice: z.literal(true).describe("Marks a grant on Fluxer's new voice system"),
-					p2p: z.undefined().optional().describe("Absent on a grant on Fluxer's new voice system"),
+					fluxerVoice: z.literal(true).describe("Marks a grant on ReOverChat's new voice system"),
+					p2p: z.undefined().optional().describe("Absent on a grant on ReOverChat's new voice system"),
 					token: z.string().describe('Voice server authentication token'),
 					endpoint: z.string().describe('Voice server endpoint URL'),
 					connectionId: z.string().describe('Unique connection identifier'),
@@ -901,8 +901,8 @@ export const RpcResponse = z.discriminatedUnion('type', [
 						.describe('Marks a joiner in the native desktop cohort for its operating system'),
 				}),
 				z.object({
-					fluxerVoice: z.literal(false).describe("Marks a declined grant on Fluxer's new voice system"),
-					p2p: z.undefined().optional().describe("Absent on a declined grant on Fluxer's new voice system"),
+					fluxerVoice: z.literal(false).describe("Marks a declined grant on ReOverChat's new voice system"),
+					p2p: z.undefined().optional().describe("Absent on a declined grant on ReOverChat's new voice system"),
 					declineReason: z
 						.enum([
 							'engine_unsupported',
@@ -914,7 +914,7 @@ export const RpcResponse = z.discriminatedUnion('type', [
 							'p2p_unavailable',
 						])
 						.describe(
-							'Why the connection cannot join the room. p2p_native_required means the channel is pinned to peer-to-peer on the Fluxer voice server and the joiner is not on the desktop app. p2p_consent_required means the channel runs a peer-to-peer room on the Fluxer voice server and the joiner has not agreed to peer-to-peer. p2p_unavailable means the channel runs a peer-to-peer room on the Fluxer voice server while direct calls are switched off',
+							'Why the connection cannot join the room. p2p_native_required means the channel is pinned to peer-to-peer on the ReOverChat voice server and the joiner is not on the desktop app. p2p_consent_required means the channel runs a peer-to-peer room on the ReOverChat voice server and the joiner has not agreed to peer-to-peer. p2p_unavailable means the channel runs a peer-to-peer room on the ReOverChat voice server while direct calls are switched off',
 						),
 				}),
 				z.object({

@@ -21,7 +21,7 @@ func runAttachmentSignatures(ctx context.Context, e *Env) Result {
 	if e.value(settings.SignatureSecretsVar) != "" {
 		return pass("Attachment links are signed.")
 	}
-	msg := "Signed attachments are on and Fluxer has no key to sign them with. The media proxy won't start until it has one."
+	msg := "Signed attachments are on and ReOverChat has no key to sign them with. The media proxy won't start until it has one."
 	if _, chosen := st.Settings[settings.SignatureSecretsVar]; chosen {
 		return fail(msg, "Run rexctl config unset "+settings.SignatureSecretsVar+" and rexctl makes a key.")
 	}

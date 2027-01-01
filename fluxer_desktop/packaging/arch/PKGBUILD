@@ -3,12 +3,12 @@ _channel="${FLUXER_CHANNEL:-stable}"
 if [[ $_channel == canary ]]; then
 	pkgname=fluxer-canary
 	_desktopid=app.fluxer.FluxerDesktopCanary
-	_appname='Fluxer Canary'
-	_comment='Canary build of Fluxer'
+	_appname='ReOverChat Canary'
+	_comment='Canary build of ReOverChat'
 else
 	pkgname=fluxer
 	_desktopid=app.fluxer.FluxerDesktop
-	_appname='Fluxer'
+	_appname='ReOverChat'
 	_comment='Instant messaging and VoIP'
 fi
 pkgver="${FLUXER_VERSION:?FLUXER_VERSION must be set}"

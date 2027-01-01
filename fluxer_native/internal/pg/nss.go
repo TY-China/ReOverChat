@@ -34,7 +34,7 @@ func lookupEnv() ([]string, func(), error) {
 	passwd := filepath.Join(dir, "passwd")
 	group := filepath.Join(dir, "group")
 	files := map[string]string{
-		passwd: fmt.Sprintf("fluxer:x:%d:%d:Fluxer:/:/usr/sbin/nologin\n", uid, gid),
+		passwd: fmt.Sprintf("fluxer:x:%d:%d:ReOverChat:/:/usr/sbin/nologin\n", uid, gid),
 		group:  fmt.Sprintf("fluxer:x:%d:\n", gid),
 	}
 	for path, line := range files {

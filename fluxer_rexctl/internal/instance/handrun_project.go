@@ -51,9 +51,9 @@ func (h *HandRunFolder) RunningProject(ctx context.Context, e *engine.Engine) (s
 	}
 	msg := fmt.Sprintf("rexctl looked for the compose project %s, which it read from %s, and Docker has no containers or volumes for it.", h.Project, h.ProjectFrom)
 	if len(names) == 1 {
-		return "", ui.Refused(msg+fmt.Sprintf(" The Fluxer containers on this machine run as the compose project %s%s.", names[0], startedIn(fluxer[0])), fmt.Sprintf("Set COMPOSE_PROJECT_NAME=%s in .env, then run this again.", names[0]))
+		return "", ui.Refused(msg+fmt.Sprintf(" The ReOverChat containers on this machine run as the compose project %s%s.", names[0], startedIn(fluxer[0])), fmt.Sprintf("Set COMPOSE_PROJECT_NAME=%s in .env, then run this again.", names[0]))
 	}
-	return "", ui.Refused(msg+fmt.Sprintf(" Docker has Fluxer containers in the compose projects %s.", ui.JoinAnd(names)), "Set COMPOSE_PROJECT_NAME in .env to the project that runs the containers of this folder, such as "+names[0]+", then run this again.")
+	return "", ui.Refused(msg+fmt.Sprintf(" Docker has ReOverChat containers in the compose projects %s.", ui.JoinAnd(names)), "Set COMPOSE_PROJECT_NAME in .env to the project that runs the containers of this folder, such as "+names[0]+", then run this again.")
 }
 
 func (h *HandRunFolder) sharedProject(ctx context.Context, e *engine.Engine, projects []engine.ProjectInfo) error {
@@ -84,7 +84,7 @@ func (h *HandRunFolder) pickProject(all, fluxer, here []engine.ProjectInfo) stri
 		return fmt.Sprintf("The containers of this folder run as the compose project %s, and %s says %s. rexctl uses %s, the project that runs. To use another one, set COMPOSE_PROJECT_NAME in .env.", h.Project, h.ProjectFrom, was, h.Project)
 	case len(here) == 0 && len(fluxer) == 1 && projectName.MatchString(fluxer[0].Name) && !h.managedElsewhere(fluxer[0]) && !slices.ContainsFunc(all, func(p engine.ProjectInfo) bool { return p.Name == was }):
 		h.Project = fluxer[0].Name
-		return fmt.Sprintf("Docker has no containers for the compose project %s from %s. The only Fluxer containers on this machine run as the compose project %s%s, so rexctl uses that project. To use another one, set COMPOSE_PROJECT_NAME in .env.", was, h.ProjectFrom, h.Project, startedIn(fluxer[0]))
+		return fmt.Sprintf("Docker has no containers for the compose project %s from %s. The only ReOverChat containers on this machine run as the compose project %s%s, so rexctl uses that project. To use another one, set COMPOSE_PROJECT_NAME in .env.", was, h.ProjectFrom, h.Project, startedIn(fluxer[0]))
 	}
 	return ""
 }

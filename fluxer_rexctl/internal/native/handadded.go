@@ -80,7 +80,7 @@ func (s *Stack) KeepAdded(set *stack.Set, file string, data []byte, warn func(ms
 		warn(fmt.Sprintf("rexctl keeps %s from %s as a setting of its own.", name, file),
 			fmt.Sprintf("rexctl config get %s shows it, and rexctl config unset %s removes it.", name, name))
 		if near := settings.Nearest(set, name); near != "" {
-			warn(fmt.Sprintf("%s in %s looks like a typo of %s, and Fluxer may not read it.", name, file, near),
+			warn(fmt.Sprintf("%s in %s looks like a typo of %s, and ReOverChat may not read it.", name, file, near),
 				fmt.Sprintf("If you meant %s, run rexctl config unset %s and rexctl config set %s with the value.", near, name, near))
 		}
 	}

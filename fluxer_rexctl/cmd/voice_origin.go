@@ -88,7 +88,7 @@ func originFix(state originState, domain, version string) string {
 		if release.Valid(version) {
 			target = version
 		}
-		return fmt.Sprintf("Upgrade Fluxer on %s to %s, then reload open pages.", domain, target)
+		return fmt.Sprintf("Upgrade ReOverChat on %s to %s, then reload open pages.", domain, target)
 	}
 	return "Check again in a minute with rexctl voice status. Pages opened before then need a reload."
 }

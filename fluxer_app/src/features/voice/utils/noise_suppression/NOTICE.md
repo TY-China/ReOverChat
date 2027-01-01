@@ -17,5 +17,5 @@ The worklet processors are modified at build time by
 makes them pass audio through until their WebAssembly module is ready, start
 their message port, and report readiness and initialisation failures.
 
-The Xiph license text ships inside `speex.wasm`'s worklet bundle. No Fluxer
+The Xiph license text ships inside `speex.wasm`'s worklet bundle. No ReOverChat
 license notice grants rights to third-party trademarks or brand names.

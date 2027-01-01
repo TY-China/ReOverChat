@@ -36,7 +36,7 @@ type ConfigProblem struct {
 func (p *ConfigProblem) Why() string {
 	switch {
 	case len(p.Settings) == 0:
-		return "fluxerd doesn't accept Fluxer's settings"
+		return "fluxerd doesn't accept ReOverChat's settings"
 	case p.Missing && len(p.Settings) == 1:
 		return p.Settings[0] + " has no value"
 	case p.Missing:

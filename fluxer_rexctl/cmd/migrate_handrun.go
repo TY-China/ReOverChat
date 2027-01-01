@@ -44,7 +44,7 @@ func handRunRelease(folder *instance.HandRunFolder) (string, string, error) {
 	}
 	if tag := folder.Tag(); tag != "" {
 		if !release.Valid(tag) {
-			return "", "", ui.Refused(fmt.Sprintf("rexctl can't tell which files belong to %s, because it isn't a Fluxer release.", tag), handRunTagFix)
+			return "", "", ui.Refused(fmt.Sprintf("rexctl can't tell which files belong to %s, because it isn't a ReOverChat release.", tag), handRunTagFix)
 		}
 		return tag, handRunFromTag, nil
 	}
@@ -63,20 +63,20 @@ func handRunSet(ctx context.Context, app *App, folder *instance.HandRunFolder, r
 	}
 	done := func() { os.RemoveAll(tmp) }
 	dir := filepath.Join(tmp, rel, "stack")
-	err = app.UI.Step(ctx, "Downloading the files of Fluxer "+rel, func(ctx context.Context, s *ui.Step) error {
+	err = app.UI.Step(ctx, "Downloading the files of ReOverChat "+rel, func(ctx context.Context, s *ui.Step) error {
 		if err := release.FetchComposeBundle(ctx, rel, dir); err != nil {
 			return err
 		}
-		s.Done("Downloaded the files of Fluxer %s.", rel)
+		s.Done("Downloaded the files of ReOverChat %s.", rel)
 		return nil
 	})
 	switch {
 	case errors.Is(err, release.ErrNoBundle):
 		done()
-		return "", nil, ui.Refused(fmt.Sprintf("rexctl can't read this folder, because Fluxer %s didn't ship compose files.", rel), "Upgrade the folder by hand to "+lastBundleRelease+" first, then run this again.")
+		return "", nil, ui.Refused(fmt.Sprintf("rexctl can't read this folder, because ReOverChat %s didn't ship compose files.", rel), "Upgrade the folder by hand to "+lastBundleRelease+" first, then run this again.")
 	case err != nil:
 		done()
-		return "", nil, ui.Wrap(err, fmt.Sprintf("rexctl couldn't download the files of Fluxer %s from %s.", rel, "https://github.com/fluxerapp/fluxer/releases/tag/fluxer-release@"+rel), "Check that this machine can connect to github.com, then run this again.")
+		return "", nil, ui.Wrap(err, fmt.Sprintf("rexctl couldn't download the files of ReOverChat %s from %s.", rel, "https://github.com/fluxerapp/fluxer/releases/tag/fluxer-release@"+rel), "Check that this machine can connect to github.com, then run this again.")
 	}
 	return dir, done, nil
 }
@@ -140,7 +140,7 @@ func runHandRun(ctx context.Context, app *App, dir string, f *migrateFlags) erro
 		}
 	}
 	if names := migrate.Unmovable(staged.State.Settings, customOnlyVars(staged)); len(names) > 0 {
-		return ui.Refused(fmt.Sprintf("Fluxer in the new layout doesn't use %s from .env.", ui.JoinAnd(names)), fmt.Sprintf("Take %s out of .env, run docker compose up -d in %s, then run this again.", oneOrMany(len(names), "it", "them"), dir))
+		return ui.Refused(fmt.Sprintf("ReOverChat in the new layout doesn't use %s from .env.", ui.JoinAnd(names)), fmt.Sprintf("Take %s out of .env, run docker compose up -d in %s, then run this again.", oneOrMany(len(names), "it", "them"), dir))
 	}
 	target := newMoveTarget(app, staged, f)
 	if err := movePreflight(ctx, staged, target); err != nil {
@@ -198,18 +198,18 @@ func handRunEdited(ctx context.Context, e *engine.Engine, folder *instance.HandR
 	}
 	compose, _ := os.ReadFile(filepath.Join(setDir, "docker-compose.yml"))
 	if digest != "" && bytes.Contains(compose, []byte("@"+digest)) {
-		edited.Msg += fmt.Sprintf(" The containers run the images of Fluxer %s.", rel)
+		edited.Msg += fmt.Sprintf(" The containers run the images of ReOverChat %s.", rel)
 		return
 	}
 	if v, err := release.ShippedWith(ctx, "fluxer-api", digest, build); err == nil && v != "" {
-		edited.Msg += fmt.Sprintf(" The containers run Fluxer %s.", v)
+		edited.Msg += fmt.Sprintf(" The containers run ReOverChat %s.", v)
 		edited.Fix = fmt.Sprintf("Set FLUXER_IMAGE_TAG=%s in .env, then run this again.", v)
 		return
 	}
 	if build != "" {
-		edited.Msg += fmt.Sprintf(" The containers run fluxer-api %s, which isn't the one in Fluxer %s.", build, rel)
+		edited.Msg += fmt.Sprintf(" The containers run fluxer-api %s, which isn't the one in ReOverChat %s.", build, rel)
 	} else {
-		edited.Msg += fmt.Sprintf(" The containers run other images than Fluxer %s.", rel)
+		edited.Msg += fmt.Sprintf(" The containers run other images than ReOverChat %s.", rel)
 	}
 	edited.Fix = "Set FLUXER_IMAGE_TAG in .env to the release you run, then run this again. The releases are at https://github.com/fluxerapp/fluxer/releases."
 }
@@ -266,7 +266,7 @@ func keepHandRunFiles(ctx context.Context, app *App, inst *instance.Instance) er
 	}
 	if err != nil {
 		msg := fmt.Sprintf("rexctl stopped before the move, because your files in %s don't match what runs yet.", inst.Dir)
-		fix := "Fluxer keeps running."
+		fix := "ReOverChat keeps running."
 		if fileExists(inst.Path(instance.EnvBeforeRexctl)) {
 			fix += fmt.Sprintf(" Your earlier .env is %s.", inst.Path(instance.EnvBeforeRexctl))
 		}
@@ -283,7 +283,7 @@ func keepHandRunFiles(ctx context.Context, app *App, inst *instance.Instance) er
 		app.UI.OK("Updated .env in %s to match what runs. The earlier one is %s.", inst.Dir, instance.EnvBeforeRexctl)
 	}
 	if len(placed) > 0 {
-		app.UI.Info("rexctl added %s from Fluxer %s to %s, because .env now lists %s.", ui.JoinAnd(placed), inst.State.Release, inst.Dir, oneOrMany(len(placed), "it", "them"))
+		app.UI.Info("rexctl added %s from ReOverChat %s to %s, because .env now lists %s.", ui.JoinAnd(placed), inst.State.Release, inst.Dir, oneOrMany(len(placed), "it", "them"))
 	}
 	return nil
 }
@@ -307,7 +307,7 @@ func handRunReport(app *App, plan *instance.HandRunPlan, rel, from string, modes
 	body = append(body, folder.RenamedLines()...)
 	body = append(body, fmt.Sprintf("rexctl keeps %d settings from .env.", plan.Kept))
 	if len(plan.Dropped) > 0 {
-		body = append(body, fmt.Sprintf("rexctl leaves out %s, because Fluxer doesn't read %s.", ui.JoinAnd(plan.Dropped), oneOrMany(len(plan.Dropped), "it", "them")))
+		body = append(body, fmt.Sprintf("rexctl leaves out %s, because ReOverChat doesn't read %s.", ui.JoinAnd(plan.Dropped), oneOrMany(len(plan.Dropped), "it", "them")))
 	}
 	if len(plan.Unknown) > 0 {
 		body = append(body, fmt.Sprintf("%s %s new to rexctl, and rexctl keeps %s as %s.", ui.JoinAnd(plan.Unknown), oneOrMany(len(plan.Unknown), "is", "are"), oneOrMany(len(plan.Unknown), "it", "them"), oneOrMany(len(plan.Unknown), "it is", "they are")))
@@ -320,7 +320,7 @@ func handRunReport(app *App, plan *instance.HandRunPlan, rel, from string, modes
 		files = "Your own files stay as they are, apart from .env, which the plan below updates."
 	}
 	body = append(body, fmt.Sprintf("rexctl adds %s and puts backups in %s. %s", filepath.Join(folder.Dir, instance.StateDirName), plan.Staged.BackupDir(), files))
-	app.UI.Card(ui.Card{Title: "Fluxer in " + folder.Dir + " was set up by hand", Body: body})
+	app.UI.Card(ui.Card{Title: "ReOverChat in " + folder.Dir + " was set up by hand", Body: body})
 }
 
 func handRunUndoRefusal(inst *instance.Instance) error {
@@ -332,7 +332,7 @@ func handRunUndoRefusal(inst *instance.Instance) error {
 		return err
 	}
 	if before, err := os.ReadFile(inst.Path(instance.EnvBeforeRexctl)); err == nil && !bytes.Equal(before, now) {
-		return ui.Refused(fmt.Sprintf("rexctl updated .env in %s for this change, and going back would leave .env out of step with what runs.", inst.Dir), "Fluxer keeps running as it is. Move it with rexctl migrate, or remove the record with rexctl migrate --forget.")
+		return ui.Refused(fmt.Sprintf("rexctl updated .env in %s for this change, and going back would leave .env out of step with what runs.", inst.Dir), "ReOverChat keeps running as it is. Move it with rexctl migrate, or remove the record with rexctl migrate --forget.")
 	}
 	return nil
 }

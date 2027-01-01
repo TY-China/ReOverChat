@@ -143,7 +143,7 @@ fn create_snowflake_from_relative_timestamp(
 
 fn to_relative_timestamp(timestamp_ms: u64) -> anyhow::Result<u64> {
     if timestamp_ms < FLUXER_EPOCH_MS {
-        anyhow::bail!("timestamp must be on or after the Fluxer epoch");
+        anyhow::bail!("timestamp must be on or after the ReOverChat epoch");
     }
     Ok(timestamp_ms - FLUXER_EPOCH_MS)
 }

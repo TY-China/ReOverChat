@@ -186,7 +186,7 @@ export const InstanceSetupSchema = z
 			.nullable()
 			.optional()
 			.describe(
-				'Present only while a self-hosted instance is unconfigured. How Fluxer was installed, or null when it is unknown',
+				'Present only while a self-hosted instance is unconfigured. How ReOverChat was installed, or null when it is unknown',
 			),
 		setup_command: z
 			.string()

@@ -26,7 +26,7 @@ func runPushRelay(ctx context.Context, e *Env) Result {
 
 func pushRelayResult(relay adminapi.PushRelayConfigResponse, admin string) Result {
 	if relay.RelayConsentAccepted {
-		return pass("The official mobile apps get notifications through Fluxer's push relay.")
+		return pass("The official mobile apps get notifications through ReOverChat's push relay.")
 	}
 	return warn("The official mobile apps get no notifications from this instance, because nobody has accepted the push relay privacy notice.",
 		fmt.Sprintf("If you want them, read https://fluxer.com/push-relay and accept it under Push Relay at %s/instance-config. Otherwise you can leave this as it is.", admin))

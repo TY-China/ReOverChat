@@ -665,7 +665,7 @@ const SsoConfigResponse = z.object({
 	username_from_provider: z
 		.boolean()
 		.describe(
-			"On username instances, each SSO sign-in sets the username from the provider and people can't change it in Fluxer",
+			"On username instances, each SSO sign-in sets the username from the provider and people can't change it in ReOverChat",
 		),
 	redirect_uri: z.string().nullable(),
 	groups_claim: SsoGroupsClaimSchema.nullable(),
@@ -831,7 +831,7 @@ const AppPublicConfigUpdateRequest = z.object({
 				.regex(HEX_THEME_COLOR_PATTERN)
 				.nullish()
 				.describe(
-					"Hex colour for buttons and highlights in the apps and for the toolbar of phone browsers, or empty for Fluxer's indigo",
+					"Hex colour for buttons and highlights in the apps and for the toolbar of phone browsers, or empty for ReOverChat's indigo",
 				),
 			status_page_url: z
 				.string()
@@ -1002,7 +1002,7 @@ const ConnectionProviderKindSchema = createNamedStringLiteralUnion(
 		['oidc', 'OIDC', 'OpenID Connect provider found through its issuer'],
 		['oauth2', 'OAUTH2', 'OAuth 2.0 provider with a JSON user endpoint'],
 	] as const,
-	'How Fluxer signs in to a connection provider',
+	'How ReOverChat signs in to a connection provider',
 );
 
 const ConnectionProviderPathType = z
@@ -1314,21 +1314,21 @@ export const InstanceConfigUpdateRequest = z.object({
 			token_url: z
 				.string()
 				.nullish()
-				.describe('Provider endpoint that Fluxer gets tokens from, or empty to look it up from the issuer'),
+				.describe('Provider endpoint that ReOverChat gets tokens from, or empty to look it up from the issuer'),
 			userinfo_url: z
 				.string()
 				.nullish()
-				.describe('Provider endpoint that Fluxer gets account details from, or empty to look it up from the issuer'),
+				.describe('Provider endpoint that ReOverChat gets account details from, or empty to look it up from the issuer'),
 			jwks_url: z
 				.string()
 				.nullish()
 				.describe('Provider endpoint with the keys that sign its tokens, or empty to look it up from the issuer'),
-			client_id: z.string().nullish().describe('Client ID that your provider gave Fluxer'),
-			client_secret: z.string().nullish().describe('Client secret that your provider gave Fluxer'),
+			client_id: z.string().nullish().describe('Client ID that your provider gave ReOverChat'),
+			client_secret: z.string().nullish().describe('Client secret that your provider gave ReOverChat'),
 			scope: z
 				.string()
 				.nullish()
-				.describe('Space-separated scopes that Fluxer asks the provider for, or empty for openid email profile'),
+				.describe('Space-separated scopes that ReOverChat asks the provider for, or empty for openid email profile'),
 			allowed_domains: SsoAllowedDomainsSchema.optional().describe(
 				'Email domains whose accounts can sign in with single sign-on, or empty for any domain',
 			),
@@ -1340,7 +1340,7 @@ export const InstanceConfigUpdateRequest = z.object({
 				.boolean()
 				.optional()
 				.describe(
-					"On username instances, each SSO sign-in sets the username from the provider and people can't change it in Fluxer",
+					"On username instances, each SSO sign-in sets the username from the provider and people can't change it in ReOverChat",
 				),
 			groups_claim: SsoGroupsClaimSchema.nullish(),
 			group_role_mappings: SsoGroupRoleMappingsSchema.optional(),
@@ -1469,7 +1469,7 @@ export const InstanceConfigUpdateRequest = z.object({
 						)
 						.max(8)
 						.optional()
-						.describe('Private keys, each with a key ID, that Fluxer signs its Bluesky sign-in requests with'),
+						.describe('Private keys, each with a key ID, that ReOverChat signs its Bluesky sign-in requests with'),
 				})
 				.register(schemaMetadata, {preserveNullFields: true})
 				.nullish(),

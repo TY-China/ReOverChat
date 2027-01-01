@@ -25,7 +25,7 @@ const (
 	publicSchemeVar  = "FLUXER_PUBLIC_SCHEME"
 	edgeTLSVar       = "FLUXER_EDGE_TLS"
 	globalOptionsVar = "FLUXER_EDGE_GLOBAL_OPTIONS"
-	plainHTTPNote    = "Fluxer uses http links for %s because Tor and I2P browsers open it over plain HTTP. To use https, run rexctl config set FLUXER_PUBLIC_SCHEME=https."
+	plainHTTPNote    = "ReOverChat uses http links for %s because Tor and I2P browsers open it over plain HTTP. To use https, run rexctl config set FLUXER_PUBLIC_SCHEME=https."
 )
 
 const (
@@ -190,7 +190,7 @@ func (in *installer) networkChecks(ctx context.Context, c *ui.Checklist) error {
 	n.busy, n.owner = busyWebPorts()
 	n.edge = edgeHolder(in.dir)
 	if in.f.Proxy == settings.ProxyInstance && n.edge == nil {
-		return ui.Refused("No other Fluxer on this machine serves HTTPS for this one to go through.", "Pass --proxy local, --proxy remote or --proxy tunnel.")
+		return ui.Refused("No other ReOverChat on this machine serves HTTPS for this one to go through.", "Pass --proxy local, --proxy remote or --proxy tunnel.")
 	}
 	n.lowPorts = in.rootlessPodman() && host.LowPortsBlocked(true)
 	overlay := checks.OverlayDomain(in.f.Domain)
@@ -208,7 +208,7 @@ func (in *installer) networkChecks(ctx context.Context, c *ui.Checklist) error {
 	case overlay:
 		def, reason = true, "Tor and I2P addresses always go through a proxy."
 	case len(n.busy) > 0 && n.edge != nil:
-		def, reason = true, "The Fluxer in "+n.edge.Dir+" uses ports 80 and 443, so Yes is likely. It can serve this one too."
+		def, reason = true, "The ReOverChat in "+n.edge.Dir+" uses ports 80 and 443, so Yes is likely. It can serve this one too."
 	case len(n.busy) > 0:
 		def, reason = true, busyLine(n.busy, n.owner)+", so Yes is likely."
 	case n.lowPorts && in.f.SetupPodman:
@@ -218,11 +218,11 @@ func (in *installer) networkChecks(ctx context.Context, c *ui.Checklist) error {
 	case n.dns.Points == checks.PointsCloudflare:
 		def, reason = true, in.f.Domain+" points at Cloudflare, so Yes is likely if you use Cloudflare Tunnel."
 	case checks.TailnetDomain(in.f.Domain) && !in.native:
-		def, reason = true, "Fluxer in a container can't get a certificate from Tailscale, so Yes is likely, with tailscale serve in front."
+		def, reason = true, "ReOverChat in a container can't get a certificate from Tailscale, so Yes is likely, with tailscale serve in front."
 	case checks.TailnetDomain(in.f.Domain):
-		reason = "Ports 80 and 443 are free. Fluxer gets the certificate for " + in.f.Domain + " from Tailscale. " + checks.TailnetCertFix + "."
+		reason = "Ports 80 and 443 are free. ReOverChat gets the certificate for " + in.f.Domain + " from Tailscale. " + checks.TailnetCertFix + "."
 	case checks.PrivateDomain(in.f.Domain):
-		reason = "Ports 80 and 443 are free. " + in.f.Domain + " is a " + privateKind(in.f.Domain) + ", so Fluxer signs its own certificate." + in.publicNote()
+		reason = "Ports 80 and 443 are free. " + in.f.Domain + " is a " + privateKind(in.f.Domain) + ", so ReOverChat signs its own certificate." + in.publicNote()
 	}
 	n.reason = reason
 	if !n.checked {
@@ -340,7 +340,7 @@ func (in *installer) networkFields() []ui.Field {
 	fields := []ui.Field{
 		{
 			Flag:            "behind-proxy",
-			Title:           "Is Fluxer behind your own reverse proxy or tunnel?",
+			Title:           "Is ReOverChat behind your own reverse proxy or tunnel?",
 			Kind:            ui.KindConfirm,
 			Bool:            &n.behind,
 			DescriptionFunc: func() string { return n.reason },
@@ -348,7 +348,7 @@ func (in *installer) networkFields() []ui.Field {
 		},
 		{
 			Flag:    "proxy",
-			Title:   "What is in front of Fluxer?",
+			Title:   "What is in front of ReOverChat?",
 			Value:   &n.kind,
 			Options: in.proxyOptions(),
 			Hide:    func() bool { return !behind() || overlay() || in.c.Flags().Changed("proxy") },
@@ -401,7 +401,7 @@ func (in *installer) networkFields() []ui.Field {
 		ui.Field{Title: "TURN password", Value: &n.turnPass, Secret: true, Optional: true, Hide: func() bool { return !turn() || n.turnUser == "" }},
 		ui.Field{
 			Title:       "Is Cloudflare's proxy (the orange cloud) on for this domain?",
-			Description: "Fluxer then trusts the visitor address Cloudflare passes on.",
+			Description: "ReOverChat then trusts the visitor address Cloudflare passes on.",
 			Kind:        ui.KindConfirm,
 			Bool:        &n.orange,
 			Hide:        func() bool { return n.behind || n.dns.Points != checks.PointsCloudflare },
@@ -430,7 +430,7 @@ func (in *installer) bootQuestion() bool {
 func (in *installer) proxyOptions() []ui.Option {
 	var opts []ui.Option
 	if e := in.net.edge; e != nil {
-		opts = append(opts, ui.Option{Label: "The Fluxer in " + e.Dir, Value: settings.ProxyInstance, Hint: "it serves HTTPS for this one too"})
+		opts = append(opts, ui.Option{Label: "The ReOverChat in " + e.Dir, Value: settings.ProxyInstance, Hint: "it serves HTTPS for this one too"})
 	}
 	return append(opts,
 		ui.Option{Label: "A web server on this machine", Value: settings.ProxyLocal, Hint: "nginx, Caddy, Apache or Traefik"},
@@ -447,26 +447,26 @@ func (in *installer) networkSummary() string {
 	case !f.BehindProxy && n.orange && n.dns.Points == checks.PointsCloudflare:
 		return "Behind Cloudflare's proxy, rexctl sets up HTTPS for you"
 	case !f.BehindProxy && checks.PrivateDomain(f.Domain):
-		return "Fluxer signs its own certificate for this " + privateKind(f.Domain)
+		return "ReOverChat signs its own certificate for this " + privateKind(f.Domain)
 	case !f.BehindProxy:
 		return "rexctl sets up HTTPS for you with a free certificate"
 	}
 	switch f.Proxy {
 	case settings.ProxyInstance:
 		if n.edge != nil {
-			return "Through the Fluxer in " + n.edge.Dir + ", Fluxer listens on " + f.Bind
+			return "Through the ReOverChat in " + n.edge.Dir + ", ReOverChat listens on " + f.Bind
 		}
 	case settings.ProxyOverlay:
-		return "Behind your Tor, I2P or Lokinet proxy, Fluxer listens on " + f.Bind
+		return "Behind your Tor, I2P or Lokinet proxy, ReOverChat listens on " + f.Bind
 	case settings.ProxyRemote:
-		return fmt.Sprintf("Behind a proxy at %s, Fluxer listens on %s", proxyFromWords(n.from), f.Bind)
+		return fmt.Sprintf("Behind a proxy at %s, ReOverChat listens on %s", proxyFromWords(n.from), f.Bind)
 	case settings.ProxyTunnel:
-		return "Behind a tunnel, Fluxer listens on " + f.Bind
+		return "Behind a tunnel, ReOverChat listens on " + f.Bind
 	}
 	if _, known := proxyconf.ServerFor(n.owner); !known {
-		return "Behind a web server on this machine, Fluxer listens on " + f.Bind
+		return "Behind a web server on this machine, ReOverChat listens on " + f.Bind
 	}
-	return fmt.Sprintf("Behind %s on this machine, Fluxer listens on %s", n.server.Name(), f.Bind)
+	return fmt.Sprintf("Behind %s on this machine, ReOverChat listens on %s", n.server.Name(), f.Bind)
 }
 
 func (in *installer) settleNetwork() {
@@ -611,7 +611,7 @@ func proxyFromField(v *string, hide func() bool) ui.Field {
 		Flag:        "proxy-from",
 		FlagLabel:   "--proxy-from",
 		Title:       "What address does your proxy connect from?",
-		Description: "Fluxer trusts the visitor address your proxy passes on only from here, and the firewall lets only this address in. Enter private for any address on your private network.",
+		Description: "ReOverChat trusts the visitor address your proxy passes on only from here, and the firewall lets only this address in. Enter private for any address on your private network.",
 		Placeholder: "203.0.113.10",
 		Value:       v,
 		Validate:    validateProxyFrom,

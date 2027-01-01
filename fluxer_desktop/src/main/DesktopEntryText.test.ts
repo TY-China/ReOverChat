@@ -12,7 +12,7 @@ import {describe, expect, it} from 'vitest';
 const STABLE_CLASSES = ['app.fluxer.FluxerDesktop', 'fluxer'];
 
 function entry(...lines: Array<string>): string {
-	return ['[Desktop Entry]', 'Type=Application', 'Name=Fluxer', ...lines, ''].join('\n');
+	return ['[Desktop Entry]', 'Type=Application', 'Name=ReOverChat', ...lines, ''].join('\n');
 }
 
 describe('readDesktopEntryValue', () => {
@@ -23,13 +23,13 @@ describe('readDesktopEntryValue', () => {
 	it('ignores localized keys and keys in other groups', () => {
 		const contents = [
 			'[Desktop Entry]',
-			'Name[de]=Fluxer DE',
-			'Name=Fluxer',
+			'Name[de]=ReOverChat DE',
+			'Name=ReOverChat',
 			'',
 			'[Desktop Action new-dm]',
 			'Exec=/opt/other %U',
 		].join('\n');
-		expect(readDesktopEntryValue(contents, 'Name')).toBe('Fluxer');
+		expect(readDesktopEntryValue(contents, 'Name')).toBe('ReOverChat');
 		expect(readDesktopEntryValue(contents, 'Exec')).toBeNull();
 	});
 });
@@ -51,9 +51,9 @@ describe('setDesktopEntryValue', () => {
 	});
 
 	it('inserts a missing key at the end of the main group only', () => {
-		const contents = ['[Desktop Entry]', 'Name=Fluxer', '', '[Desktop Action a]', 'Name=A', ''].join('\n');
+		const contents = ['[Desktop Entry]', 'Name=ReOverChat', '', '[Desktop Action a]', 'Name=A', ''].join('\n');
 		expect(setDesktopEntryValue(contents, 'StartupWMClass', 'x')).toBe(
-			['[Desktop Entry]', 'Name=Fluxer', 'StartupWMClass=x', '', '[Desktop Action a]', 'Name=A', ''].join('\n'),
+			['[Desktop Entry]', 'Name=ReOverChat', 'StartupWMClass=x', '', '[Desktop Action a]', 'Name=A', ''].join('\n'),
 		);
 	});
 });
@@ -93,7 +93,7 @@ describe('isWindowDesktopEntry', () => {
 	const official = {wmClasses: STABLE_CLASSES, launchPath: '/opt/Fluxer/fluxer'};
 
 	it('claims legacy entries that name the old window class or our binary', () => {
-		expect(isWindowDesktopEntry(entry('StartupWMClass=Fluxer', 'Exec=/somewhere/else %U'), official)).toBe(true);
+		expect(isWindowDesktopEntry(entry('StartupWMClass=ReOverChat', 'Exec=/somewhere/else %U'), official)).toBe(true);
 		expect(isWindowDesktopEntry(entry('Exec=/opt/Fluxer/fluxer %U'), official)).toBe(true);
 	});
 
@@ -124,7 +124,7 @@ describe('isAppImageIntegratorEntry', () => {
 			`Exec=${appImage} %U`,
 			`TryExec=${appImage}`,
 			'X-AppImage-Version=2026.1116.172250',
-			'X-AppImage-Name=Fluxer',
+			'X-AppImage-Name=ReOverChat',
 		);
 		expect(isAppImageIntegratorEntry(gearLever, appImage)).toBe(true);
 	});
@@ -139,8 +139,8 @@ describe('isAppImageIntegratorEntry', () => {
 	});
 
 	it('leaves integrator entries for other AppImages alone', () => {
-		const canary = entry('Exec=/home/u/AppImages/fluxer_canary.appimage %U', 'X-AppImage-Name=Fluxer Canary');
+		const canary = entry('Exec=/home/u/AppImages/fluxer_canary.appimage %U', 'X-AppImage-Name=ReOverChat Canary');
 		expect(isAppImageIntegratorEntry(canary, appImage)).toBe(false);
-		expect(isAppImageIntegratorEntry(entry('Exec=fluxer %U', 'X-AppImage-Name=Fluxer'), 'fluxer')).toBe(false);
+		expect(isAppImageIntegratorEntry(entry('Exec=fluxer %U', 'X-AppImage-Name=ReOverChat'), 'fluxer')).toBe(false);
 	});
 });

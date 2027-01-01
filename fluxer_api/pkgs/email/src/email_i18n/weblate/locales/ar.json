@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {الفاتورة {documentNumber} مرفقة بهذه الرسالة كملف PDF.} other {الإيصال {documentNumber} مرفق بهذه الرسالة كملف PDF.}}",
 		"footer_reason": "لقد تلقيت هذا البريد الإلكتروني لأنك دفعت مقابل {premiumName} على {product_name}.",
-		"form_body": "إلى: Fluxer Platform AB، {sellerAddress}، <mail>{sellerEmail}</mail>\nأُبلغكم بانسحابي من عقدي الخاص بـ {premiumName}، الذي اشتريته في {paidAt, date, long}.\nرقم الفاتورة: {invoiceNumber}\nالاسم:\nالعنوان:\nالتاريخ:\nالتوقيع (على النسخة الورقية فقط):",
+		"form_body": "إلى: ReOverChat Platform AB، {sellerAddress}، <mail>{sellerEmail}</mail>\nأُبلغكم بانسحابي من عقدي الخاص بـ {premiumName}، الذي اشتريته في {paidAt, date, long}.\nرقم الفاتورة: {invoiceNumber}\nالاسم:\nالعنوان:\nالتاريخ:\nالتوقيع (على النسخة الورقية فقط):",
 		"form_title": "نموذج الانسحاب",
 		"gift_note": "تجد رابط هديتك في الإعدادات ضمن \"الهدايا\". انسخه من هناك وأرسله إلى الشخص الذي تريد أن تهديه {premiumName}. يمكن لأي شخص لديه الرابط استخدام الهدية.",
 		"heading": "{gift, select, yes {إيصال هدية {premiumName}} other {إيصال {premiumName}}}",

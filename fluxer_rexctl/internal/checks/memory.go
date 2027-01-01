@@ -31,11 +31,11 @@ func memoryResult(total uint64) Result {
 	have := ui.Memory(int64(total))
 	switch {
 	case total < minMemory:
-		return fail(fmt.Sprintf("This machine has %s of memory and Fluxer needs at least 1.5 GB.", have),
-			"Move Fluxer to a machine with more memory.")
+		return fail(fmt.Sprintf("This machine has %s of memory and ReOverChat needs at least 1.5 GB.", have),
+			"Move ReOverChat to a machine with more memory.")
 	case total < goodMemory:
-		return warn(fmt.Sprintf("This machine has %s of memory. Fluxer sizes itself to fit and works for a few people, and a busy instance needs 4 GB.", have),
-			"If Fluxer gets slow, add memory, or run rexctl config set FLUXER_SEARCH_ENGINE=none to turn off search.")
+		return warn(fmt.Sprintf("This machine has %s of memory. ReOverChat sizes itself to fit and works for a few people, and a busy instance needs 4 GB.", have),
+			"If ReOverChat gets slow, add memory, or run rexctl config set FLUXER_SEARCH_ENGINE=none to turn off search.")
 	}
 	return pass(fmt.Sprintf("This machine has %s of memory.", have))
 }

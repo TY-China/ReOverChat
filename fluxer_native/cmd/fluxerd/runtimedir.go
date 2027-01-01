@@ -94,15 +94,15 @@ func unitFromCgroup(cgroup string) string {
 func (r runtimeLookup) unreachable(socket string, err error, instead string) error {
 	switch {
 	case r.explicit:
-		return fmt.Errorf("Fluxer's operator socket %s isn't reachable (%w). The folder comes from %s. Check that Fluxer is running, or unset %s to use the folder of the running fluxerd", socket, err, spec.RuntimeDirEnv, spec.RuntimeDirEnv)
+		return fmt.Errorf("ReOverChat's operator socket %s isn't reachable (%w). The folder comes from %s. Check that ReOverChat is running, or unset %s to use the folder of the running fluxerd", socket, err, spec.RuntimeDirEnv, spec.RuntimeDirEnv)
 	case r.err != nil:
-		return fmt.Errorf("fluxerd couldn't find the socket of the running Fluxer (%w). Run fluxerd as the user Fluxer runs as or root", r.err)
+		return fmt.Errorf("fluxerd couldn't find the socket of the running ReOverChat (%w). Run fluxerd as the user ReOverChat runs as or root", r.err)
 	case r.recorded:
-		return fmt.Errorf("Fluxer's operator socket %s isn't reachable (%w). It's the socket of the fluxerd with the data folder %s. Run fluxerd health and try again once it prints ready", socket, err, r.data)
+		return fmt.Errorf("ReOverChat's operator socket %s isn't reachable (%w). It's the socket of the fluxerd with the data folder %s. Run fluxerd health and try again once it prints ready", socket, err, r.data)
 	}
 	tail := ""
 	if instead != "" {
 		tail = ". rexctl manages this instance, so run " + instead + " instead"
 	}
-	return fmt.Errorf("Fluxer's operator socket %s isn't reachable (%w). No fluxerd is running with the data folder %s. Start Fluxer, or set %s to the data folder of the instance you mean%s", socket, err, r.data, spec.DataDirEnv, tail)
+	return fmt.Errorf("ReOverChat's operator socket %s isn't reachable (%w). No fluxerd is running with the data folder %s. Start ReOverChat, or set %s to the data folder of the instance you mean%s", socket, err, r.data, spec.DataDirEnv, tail)
 }

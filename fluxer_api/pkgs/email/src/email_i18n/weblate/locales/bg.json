@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Фактура {documentNumber} е приложена към този имейл като PDF.} other {Разписка {documentNumber} е приложена към този имейл като PDF.}}",
 		"footer_reason": "Получаваш този имейл, защото плати за {premiumName} във {product_name}.",
-		"form_body": "До Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nС настоящото се отказвам от договора за {premiumName}, сключен на {paidAt, date, long}.\nНомер на фактура: {invoiceNumber}\nИме:\nАдрес:\nДата:\nПодпис (само на хартия):",
+		"form_body": "До ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nС настоящото се отказвам от договора за {premiumName}, сключен на {paidAt, date, long}.\nНомер на фактура: {invoiceNumber}\nИме:\nАдрес:\nДата:\nПодпис (само на хартия):",
 		"form_title": "Формуляр за отказ от договора",
 		"gift_note": "Линкът за подаръка е в настройките ти, в раздел „Подаръци“. Копирай го оттам и го изпрати на човека, на когото искаш да подариш {premiumName}. Всеки, който има линка, може да го осребри.",
 		"heading": "{gift, select, yes {Разписка за подаръка ти {premiumName}} other {Разписка за {premiumName}}}",

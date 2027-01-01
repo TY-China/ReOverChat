@@ -14,12 +14,12 @@
 
 	header Cache-Control no-store
 	header Retry-After 30
-	respond "Fluxer is down for maintenance and will be back shortly" 503
+	respond "ReOverChat is down for maintenance and will be back shortly" 503
 {{- else}}
 
 	header Cache-Control no-store
 	header Retry-After 5
-	respond "Fluxer is starting" 503
+	respond "ReOverChat is starting" 503
 {{- end}}
 {{- end -}}
 {
@@ -42,7 +42,7 @@
 	https_port {{.HTTPSPort}}
 	pki {
 		ca local {
-			name "Fluxer"
+			name "ReOverChat"
 		}
 	}
 	servers {

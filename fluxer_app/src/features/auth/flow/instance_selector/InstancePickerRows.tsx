@@ -27,8 +27,8 @@ import {PlusIcon, ShieldSlashIcon, TrashIcon} from '@phosphor-icons/react';
 import {type MouseEvent, type ReactNode, useCallback} from 'react';
 
 const USE_OFFICIAL_INSTANCE_DESCRIPTOR = msg({
-	message: 'Use the official Fluxer instance',
-	comment: 'Accessible label for the official Fluxer instance option.',
+	message: 'Use the official ReOverChat instance',
+	comment: 'Accessible label for the official ReOverChat instance option.',
 });
 const USE_INSTANCE_DESCRIPTOR = msg({
 	message: 'Use {name} on {domain}',
@@ -47,7 +47,7 @@ const REMOVE_FROM_RECENT_INSTANCES_DESCRIPTOR = msg({
 const FORGET_TRUSTED_CERTIFICATE_DESCRIPTOR = msg({
 	message: 'Forget trusted certificate',
 	comment:
-		'Context menu item that stops trusting the certificate the person trusted for a self-hosted instance. Fluxer asks again the next time it connects.',
+		'Context menu item that stops trusting the certificate the person trusted for a self-hosted instance. ReOverChat asks again the next time it connects.',
 });
 
 export function instanceKeyOrigin(instanceKey: string): string | null {

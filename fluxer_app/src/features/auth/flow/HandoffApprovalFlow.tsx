@@ -346,11 +346,11 @@ export function HandoffApprovalFlow({handoff, onRetry}: HandoffApprovalFlowProps
 				}
 				subtitle={
 					handoff.returnUrl != null ? (
-						<Trans comment="Shown after approving, when the browser has already handed the sign-in back to the desktop app. PRODUCT_NAME is the app name, such as Fluxer.">
+						<Trans comment="Shown after approving, when the browser has already handed the sign-in back to the desktop app. PRODUCT_NAME is the app name, such as ReOverChat.">
 							Go back to the {PRODUCT_NAME} app. You can close this tab.
 						</Trans>
 					) : (
-						<Trans comment="Shown after approving a sign-in for an app on another device, which signs in by itself shortly. PRODUCT_NAME is the app name, such as Fluxer.">
+						<Trans comment="Shown after approving a sign-in for an app on another device, which signs in by itself shortly. PRODUCT_NAME is the app name, such as ReOverChat.">
 							Go back to the {PRODUCT_NAME} app. It finishes signing in on its own.
 						</Trans>
 					)
@@ -363,7 +363,7 @@ export function HandoffApprovalFlow({handoff, onRetry}: HandoffApprovalFlowProps
 					<AuthActions
 						primary={
 							<Button onClick={handoff.reopenApp} data-flx="auth.flow.handoff-approval-flow.button.open-app">
-								<Trans comment="Button on the browser page after approving that opens the desktop app again if it did not come to the front. PRODUCT_NAME is the app name, such as Fluxer.">
+								<Trans comment="Button on the browser page after approving that opens the desktop app again if it did not come to the front. PRODUCT_NAME is the app name, such as ReOverChat.">
 									Open {PRODUCT_NAME}
 								</Trans>
 							</Button>
@@ -383,7 +383,7 @@ export function HandoffApprovalFlow({handoff, onRetry}: HandoffApprovalFlowProps
 					</Trans>
 				}
 				subtitle={
-					<Trans comment="Shown after the user cancelled the sign-in request in the browser. PRODUCT_NAME is the app name, such as Fluxer.">
+					<Trans comment="Shown after the user cancelled the sign-in request in the browser. PRODUCT_NAME is the app name, such as ReOverChat.">
 						Nothing was signed in. Start over to try again.
 					</Trans>
 				}

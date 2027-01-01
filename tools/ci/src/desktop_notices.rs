@@ -1724,10 +1724,10 @@ async fn render(inputs: &Inputs, shipped: &[&LockRow], mirror_base: &str) -> Res
     }
 
     let mut out = String::new();
-    writeln!(out, "# Third-party notices for the Fluxer voice addon\n")?;
+    writeln!(out, "# Third-party notices for the ReOverChat voice addon\n")?;
     writeln!(
         out,
-        "This file lists the third-party software inside the native voice addon of the Fluxer desktop app (`@fluxer/fluxer-voice`, built from `fluxer_voice/desktop`) and reproduces each license. `cargo run -p fluxer-ci -- desktop-native-notices` writes it from `{THIRD_PARTY_DIR}/{TARBALLS_LOCK}`, the pinned source archives, the vendored sources and the Rust crates the addon links. Don't edit it by hand.\n"
+        "This file lists the third-party software inside the native voice addon of the ReOverChat desktop app (`@fluxer/fluxer-voice`, built from `fluxer_voice/desktop`) and reproduces each license. `cargo run -p fluxer-ci -- desktop-native-notices` writes it from `{THIRD_PARTY_DIR}/{TARBALLS_LOCK}`, the pinned source archives, the vendored sources and the Rust crates the addon links. Don't edit it by hand.\n"
     )?;
     writeln!(out, "## License of the addon\n")?;
     writeln!(

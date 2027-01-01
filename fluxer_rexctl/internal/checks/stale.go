@@ -55,7 +55,7 @@ func runStale(ctx context.Context, e *Env) Result {
 		return skip("")
 	}
 	if len(stale) == 0 {
-		return pass("Every Fluxer service runs the version on this machine.")
+		return pass("Every ReOverChat service runs the version on this machine.")
 	}
 	r := fixable(warn(Services(stale, "still runs an older version.", "still run an older version."),
 		"Run rexctl doctor --fix to restart them on the current version."))
@@ -75,7 +75,7 @@ func fixStale(ctx context.Context, e *Env) error {
 		return e.loadErr
 	}
 	return e.run(ctx, host.Step{
-		Do: "Recreates " + ui.JoinAnd(stale) + " from the Fluxer version on this machine, so it stops running the older one.",
+		Do: "Recreates " + ui.JoinAnd(stale) + " from the ReOverChat version on this machine, so it stops running the older one.",
 		Run: func(ctx context.Context) error {
 			return e.Project.Up(ctx, engine.UpOptions{Services: stale, NoDeps: true, Recreate: engine.RecreateAlways})
 		},

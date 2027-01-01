@@ -193,7 +193,7 @@ export const FavoriteItemResponse = z.object({
 	source: FavoriteSourceResponse,
 	send_as: z.literal('link').describe('Always link. Clients put the link in the message'),
 	status: FavoriteItemStatus,
-	stored: z.boolean().describe('Whether the file is kept by Fluxer, for saved media copies and restored files'),
+	stored: z.boolean().describe('Whether the file is kept by ReOverChat, for saved media copies and restored files'),
 	kept_until: z.iso
 		.datetime()
 		.nullable()

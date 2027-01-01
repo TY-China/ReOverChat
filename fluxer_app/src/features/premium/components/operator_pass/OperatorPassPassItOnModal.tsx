@@ -67,12 +67,12 @@ const CONFIRM_LAST_TITLE_DESCRIPTOR = msg({
 const CONFIRM_LAST_BODY_DESCRIPTOR = msg({
 	message: 'Your badge, wall listing and #operators go when the pass moves to {name}.',
 	comment:
-		"Body of the confirmation before offering your last Operator Pass. The badge is the Operator badge, the wall listing is your entry on the Operators' wall, and #operators is the channel name in Fluxer Labs, kept as is. Together they stand for everything else that comes with the pass. {name} is the display name of the person you offer it to.",
+		"Body of the confirmation before offering your last Operator Pass. The badge is the Operator badge, the wall listing is your entry on the Operators' wall, and #operators is the channel name in ReOverChat, kept as is. Together they stand for everything else that comes with the pass. {name} is the display name of the person you offer it to.",
 });
 const CONFIRM_LAST_BODY_VISIONARY_DESCRIPTOR = msg({
 	message: 'Your badge and wall listing go when the pass moves to {name}. You keep #operators through your Visionary.',
 	comment:
-		"Body of the confirmation before offering your last Operator Pass, shown instead of the usual one when you have Visionary. The badge is the Operator badge and the wall listing is your entry on the Operators' wall. #operators is the channel name in Fluxer Labs and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms. {name} is the display name of the person you offer it to.",
+		"Body of the confirmation before offering your last Operator Pass, shown instead of the usual one when you have Visionary. The badge is the Operator badge and the wall listing is your entry on the Operators' wall. #operators is the channel name in ReOverChat and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms. {name} is the display name of the person you offer it to.",
 });
 const CONFIRM_LAST_PRIMARY_DESCRIPTOR = msg({
 	message: 'Pass on my last pass',
@@ -104,7 +104,7 @@ const OFFER_UNAVAILABLE_DESCRIPTOR = msg({
 		'Error when an Operator Pass cannot be offered to the chosen account right now. Operator Pass is a product name and stays untranslated.',
 });
 const NOT_FRIEND_DESCRIPTOR = msg({
-	message: 'You can only pass this on to one of your friends on Fluxer.',
+	message: 'You can only pass this on to one of your friends on ReOverChat.',
 	comment: 'Error when you try to pass an Operator Pass on to someone you are not friends with.',
 });
 const NO_FRIENDS_DESCRIPTOR = msg({

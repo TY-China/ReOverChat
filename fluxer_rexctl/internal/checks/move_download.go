@@ -18,7 +18,7 @@ func runMoveDownload(_ context.Context, e *Env) Result {
 	if len(e.Downloads) == 0 {
 		return skip("")
 	}
-	r := fixable(warn("A move that stopped left its download of Fluxer in "+ui.JoinAnd(e.Downloads)+".", "Run rexctl doctor --fix to remove it."))
+	r := fixable(warn("A move that stopped left its download of ReOverChat in "+ui.JoinAnd(e.Downloads)+".", "Run rexctl doctor --fix to remove it."))
 	r.Details = e.Downloads
 	return r
 }

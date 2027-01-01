@@ -139,7 +139,7 @@ mod tests {
         let request = list_request(None);
         assert_eq!(
             Some(
-                "api-list:11:22:50:None:None:None:None:None:true:https://media.test:None:None:false:false:[]:Fluxer"
+                "api-list:11:22:50:None:None:None:None:None:true:https://media.test:None:None:false:false:[]:ReOverChat"
                     .to_owned()
             ),
             MessagesRouter::coalesce_key(&request)

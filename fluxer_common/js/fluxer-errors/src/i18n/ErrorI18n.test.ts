@@ -18,7 +18,7 @@ describe('ErrorI18n global IP block messages', () => {
 		appealEmail: 'support@fluxer.com',
 		expiresAt: 'Jan 12, 2027, 9:00 AM UTC',
 		reason: 'none',
-		product_name: 'Fluxer',
+		product_name: 'ReOverChat',
 	};
 	const SELF_HOSTED = {...HOSTED, appealEmail: null, product_name: 'chat.example.org'};
 
@@ -28,11 +28,11 @@ describe('ErrorI18n global IP block messages', () => {
 				const neutral = getErrorMessageUnsafe(code, locale, SELF_HOSTED);
 				expect(neutral, `${locale} ${code}`).not.toMatch(/@|\bnull\b|\{/);
 				expect(neutral, `${locale} ${code}`).toContain('chat.example.org');
-				expect(neutral, `${locale} ${code}`).not.toContain('Fluxer');
+				expect(neutral, `${locale} ${code}`).not.toContain('ReOverChat');
 				const hosted = getErrorMessageUnsafe(code, locale, HOSTED);
 				expect(hosted, `${locale} ${code}`).toContain('support@fluxer.com');
 				expect(hosted, `${locale} ${code}`).toContain('203.0.113.20');
-				expect(hosted, `${locale} ${code}`).toContain('Fluxer');
+				expect(hosted, `${locale} ${code}`).toContain('ReOverChat');
 			}
 		}
 	});

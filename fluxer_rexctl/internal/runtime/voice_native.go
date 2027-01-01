@@ -64,7 +64,7 @@ func (v nativeVoice) Prepare(srv *instance.VoiceServer, pending []instance.Voice
 	if !slices.Contains(native.Nested(v.r.n.Root()), srv.Project) {
 		return nil
 	}
-	return ui.Refused(fmt.Sprintf("Another Fluxer on this machine is called %s, and this voice server's files would go in its folder.", srv.Project), "Pick another server ID.")
+	return ui.Refused(fmt.Sprintf("Another ReOverChat on this machine is called %s, and this voice server's files would go in its folder.", srv.Project), "Pick another server ID.")
 }
 
 func (nativeVoice) InUse(ctx context.Context) ([]string, []host.Port) { return nil, nil }
@@ -198,7 +198,7 @@ func (v nativeVoice) reload(ctx context.Context) error {
 		return nil
 	}
 	if err := reloadNativeUnit(context.WithoutCancel(ctx), v.r.n.Unit()); err != nil {
-		return ui.Wrap(err, "Couldn't reload Fluxer with the voice servers.", "Run rexctl restart, then rexctl voice status.")
+		return ui.Wrap(err, "Couldn't reload ReOverChat with the voice servers.", "Run rexctl restart, then rexctl voice status.")
 	}
 	return nil
 }
@@ -277,7 +277,7 @@ func (v nativeVoice) startChild(ctx context.Context, s *ui.Step, srv *instance.V
 		return err
 	}
 	if !v.appeared(ctx, srv.Project, time.Time{}, voiceChildAppear) {
-		return ui.Failed(fmt.Sprintf("Fluxer didn't pick up the voice server %s.", srv.ID), "Run rexctl restart when no calls are running, then rexctl voice status "+srv.ID+". A restart ends every call on this machine.")
+		return ui.Failed(fmt.Sprintf("ReOverChat didn't pick up the voice server %s.", srv.ID), "Run rexctl restart when no calls are running, then rexctl voice status "+srv.ID+". A restart ends every call on this machine.")
 	}
 	return v.healthy(ctx, s, srv)
 }
@@ -303,7 +303,7 @@ func (v nativeVoice) Start(ctx context.Context, s *ui.Step, srv *instance.VoiceS
 		return err
 	}
 	if !v.appeared(ctx, srv.Project, before.StartedAt, voiceChildAppear) {
-		return ui.Failed(fmt.Sprintf("Fluxer didn't pick up the change to %s.", srv.ID), "Run rexctl restart when no calls are running, then rexctl voice status "+srv.ID+". A restart ends every call on this machine.")
+		return ui.Failed(fmt.Sprintf("ReOverChat didn't pick up the change to %s.", srv.ID), "Run rexctl restart when no calls are running, then rexctl voice status "+srv.ID+". A restart ends every call on this machine.")
 	}
 	return v.healthy(ctx, s, srv)
 }
@@ -399,7 +399,7 @@ func (v nativeVoice) Restart(ctx context.Context, s *ui.Step, srv *instance.Voic
 	case !errors.As(err, &re):
 		return voiceStartFailed(srv, err)
 	case re.Settings:
-		return ui.Wrap(errors.New(re.Reason), fmt.Sprintf("Fluxer couldn't load the settings of %s.", srv.ID), fmt.Sprintf("Fix %s, then run the same command again. %s keeps running with the settings it started with.", v.envFile(srv), srv.ID))
+		return ui.Wrap(errors.New(re.Reason), fmt.Sprintf("ReOverChat couldn't load the settings of %s.", srv.ID), fmt.Sprintf("Fix %s, then run the same command again. %s keeps running with the settings it started with.", v.envFile(srv), srv.ID))
 	}
 	if v.changedSince(srv, e.StartedAt) {
 		s.Warn(voiceSettingsKept(srv, re))
@@ -414,10 +414,10 @@ func (v nativeVoice) changedSince(srv *instance.VoiceServer, started time.Time) 
 
 func voiceSettingsKept(srv *instance.VoiceServer, re *native.ReloadError) (string, string) {
 	if re.Missing {
-		return fmt.Sprintf("Voice server %s restarted with the settings it started with, because this Fluxer release can't reload one voice server.", srv.ID),
+		return fmt.Sprintf("Voice server %s restarted with the settings it started with, because this ReOverChat release can't reload one voice server.", srv.ID),
 			"Run rexctl upgrade, then rexctl voice restart " + srv.ID + "."
 	}
-	return fmt.Sprintf("Voice server %s restarted with the settings it started with, because Fluxer couldn't load its new settings (%s).", srv.ID, re.Reason),
+	return fmt.Sprintf("Voice server %s restarted with the settings it started with, because ReOverChat couldn't load its new settings (%s).", srv.ID, re.Reason),
 		"Run rexctl restart when no calls are running. A restart ends every call on this machine."
 }
 

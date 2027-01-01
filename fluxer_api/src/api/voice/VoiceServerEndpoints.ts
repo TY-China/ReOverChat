@@ -433,7 +433,7 @@ export async function checkFluxerVoicePing(
 	}
 	const parsed = FluxerVoicePingBody.safeParse(json);
 	if (!parsed.success) {
-		throw new VoiceEndpointError('unreachable', 'The voice server sent a ping response Fluxer cannot read');
+		throw new VoiceEndpointError('unreachable', 'The voice server sent a ping response ReOverChat cannot read');
 	}
 	return parsed.data;
 }

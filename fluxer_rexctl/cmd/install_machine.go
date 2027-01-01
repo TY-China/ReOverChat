@@ -204,7 +204,7 @@ func (in *installer) findEngine(ctx context.Context) (ui.State, string, error) {
 		return ui.StateFail, "isn't working", nil
 	}
 	if runtime.GOOS != "linux" && in.f.Engine == string(engine.Podman) {
-		in.failed = ui.Refused("rexctl runs Fluxer on Podman only on Linux.", "Start Docker Desktop, then run rexctl install without --engine podman.")
+		in.failed = ui.Refused("rexctl runs ReOverChat on Podman only on Linux.", "Start Docker Desktop, then run rexctl install without --engine podman.")
 		return ui.StateFail, "only on Linux", nil
 	}
 	_, podmanErr := exec.LookPath("podman")
@@ -299,7 +299,7 @@ func (in *installer) planDocker() (ui.State, string, error) {
 		in.failed = ui.Refused("Docker isn't installed.", fix)
 		return ui.StateFail, "isn't installed", nil
 	}
-	if err := in.allowed("install-docker", in.f.InstallDocker, ui.Refused("Fluxer needs Docker.", "Install Docker, then run rexctl install again.")); err != nil {
+	if err := in.allowed("install-docker", in.f.InstallDocker, ui.Refused("ReOverChat needs Docker.", "Install Docker, then run rexctl install again.")); err != nil {
 		in.failed = err
 		return ui.StateFail, "isn't installed", nil
 	}
@@ -309,7 +309,7 @@ func (in *installer) planDocker() (ui.State, string, error) {
 
 func (in *installer) offerDocker(e *engine.Engine) (ui.State, string, error) {
 	need := strings.TrimSuffix(engine.MinPodman, ".0")
-	msg := fmt.Sprintf("Podman %s is too old for Fluxer, which needs %s or newer.", e.Version, need)
+	msg := fmt.Sprintf("Podman %s is too old for ReOverChat, which needs %s or newer.", e.Version, need)
 	refusal := ui.Refused(msg, fmt.Sprintf("Upgrade Podman to %s or newer, or install Docker, then run rexctl install again.", need))
 	if in.f.Engine == string(engine.Podman) || !host.CanInstallDocker(in.host) {
 		in.failed = refusal
@@ -321,7 +321,7 @@ func (in *installer) offerDocker(e *engine.Engine) (ui.State, string, error) {
 	}
 	e.Close()
 	in.found, in.findErr = nil, nil
-	in.change(ui.PlanRun, "Run the Docker installer, so Fluxer runs on Docker", &ui.Task{ID: "docker", Title: "Installing Docker", Run: in.installDocker})
+	in.change(ui.PlanRun, "Run the Docker installer, so ReOverChat runs on Docker", &ui.Task{ID: "docker", Title: "Installing Docker", Run: in.installDocker})
 	return ui.StateWarn, msg + " rexctl installs Docker instead.", nil
 }
 
@@ -351,7 +351,7 @@ func (in *installer) dockerFailure(err error) error {
 func (in *installer) planPodmanSocket(ctx context.Context) (ui.State, string, error) {
 	rootless := os.Geteuid() != 0
 	if runtime.GOOS == "linux" && rootless && !host.HasSubIDs(ctx) {
-		in.failed = ui.Refused("Your account has no subordinate user IDs, and Podman needs them to unpack Fluxer.", "Add your account to /etc/subuid and /etc/subgid, run podman system migrate, then run rexctl install again.")
+		in.failed = ui.Refused("Your account has no subordinate user IDs, and Podman needs them to unpack ReOverChat.", "Add your account to /etc/subuid and /etc/subgid, run podman system migrate, then run rexctl install again.")
 		return ui.StateFail, "no subordinate user IDs", nil
 	}
 	if missing := host.MissingRootlessTools(); runtime.GOOS == "linux" && rootless && len(missing) > 0 {
@@ -363,7 +363,7 @@ func (in *installer) planPodmanSocket(ctx context.Context) (ui.State, string, er
 		in.failed = ui.Refused("Podman's API socket isn't running.", "Start podman.socket, then run rexctl install again.")
 		return ui.StateFail, "API socket isn't running", nil
 	}
-	if err := in.allowed("setup-podman", in.f.SetupPodman, ui.Refused("Fluxer needs Podman's API socket.", "Start podman.socket, then run rexctl install again.")); err != nil {
+	if err := in.allowed("setup-podman", in.f.SetupPodman, ui.Refused("ReOverChat needs Podman's API socket.", "Start podman.socket, then run rexctl install again.")); err != nil {
 		in.failed = err
 		return ui.StateFail, "API socket isn't running", nil
 	}
@@ -384,7 +384,7 @@ func (in *installer) planPodmanSocket(ctx context.Context) (ui.State, string, er
 		}
 		if e.TooOld {
 			e.Close()
-			return ui.Refused(fmt.Sprintf("Podman %s is too old for Fluxer.", e.Version), "Upgrade Podman, or install Docker, then run rexctl install again.")
+			return ui.Refused(fmt.Sprintf("Podman %s is too old for ReOverChat.", e.Version), "Upgrade Podman, or install Docker, then run rexctl install again.")
 		}
 		in.engine = e
 		if t := in.podmanSetup(ctx); t != nil {
@@ -410,11 +410,11 @@ func (in *installer) podmanSetup(ctx context.Context) *ui.Task {
 	if len(steps) == 0 || !in.f.SetupPodman || in.allowed("setup-podman", true, nil) != nil {
 		return nil
 	}
-	return &ui.Task{ID: "podman", Title: "Setting up Podman for Fluxer", Run: func(ctx context.Context, st *ui.Step) error {
+	return &ui.Task{ID: "podman", Title: "Setting up Podman for ReOverChat", Run: func(ctx context.Context, st *ui.Step) error {
 		if err := host.RunSteps(ctx, steps); err != nil {
-			return ui.Wrap(err, "Couldn't set up Podman for Fluxer.", "Run rexctl install --verbose to see why.")
+			return ui.Wrap(err, "Couldn't set up Podman for ReOverChat.", "Run rexctl install --verbose to see why.")
 		}
-		st.Info("Set up Podman for Fluxer.")
+		st.Info("Set up Podman for ReOverChat.")
 		return nil
 	}}
 }

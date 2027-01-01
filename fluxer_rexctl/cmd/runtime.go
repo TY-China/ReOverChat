@@ -24,7 +24,7 @@ func nativeSupported() bool {
 
 func (a *App) nativeRoot(dir string) error {
 	if !nativeSupported() {
-		return ui.Refused("Fluxer runs as a systemd service only on Linux with systemd.", "Run rexctl install --runtime docker to use one container.")
+		return ui.Refused("ReOverChat runs as a systemd service only on Linux with systemd.", "Run rexctl install --runtime docker to use one container.")
 	}
 	if euid() == 0 {
 		return nil
@@ -32,7 +32,7 @@ func (a *App) nativeRoot(dir string) error {
 	if !a.UI.Interactive() {
 		return ui.Refused("A systemd install is managed as root.", "Run "+sudoAgain(dir)+".")
 	}
-	if _, err := a.asRootFor(dir, "Fluxer runs here as a systemd service, which only root can set up. To install it in a container under this account, pass --runtime docker or --runtime podman."); err != nil {
+	if _, err := a.asRootFor(dir, "ReOverChat runs here as a systemd service, which only root can set up. To install it in a container under this account, pass --runtime docker or --runtime podman."); err != nil {
 		return err
 	}
 	return errDeclined
@@ -47,7 +47,7 @@ func nativeFolder(dir, flag string) error {
 		return ui.Refused(fmt.Sprintf("A systemd install can't go in %s, because accounts other than root can change %s.", dir, p), fix)
 	}
 	if p := instance.RootPath(dir, true); p != "" {
-		return ui.Refused(fmt.Sprintf("A systemd install can't go in %s, because Fluxer's service account can't open %s.", dir, p), "Pass "+flag+" with another folder, or let every account open "+p+" with sudo chmod o+x "+shellWord(p)+".")
+		return ui.Refused(fmt.Sprintf("A systemd install can't go in %s, because ReOverChat's service account can't open %s.", dir, p), "Pass "+flag+" with another folder, or let every account open "+p+" with sudo chmod o+x "+shellWord(p)+".")
 	}
 	return nil
 }

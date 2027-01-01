@@ -38,7 +38,7 @@ func (in *installer) containerMachine(ctx context.Context, c *ui.Checklist) {
 			return ui.StateFail, ui.Sentence(err.Error()), nil
 		}
 		in.rel = rel
-		return ui.StateOK, "Fluxer " + rel.Version + " runs from " + rt.ImageRef(nil, rel.Version), nil
+		return ui.StateOK, "ReOverChat " + rel.Version + " runs from " + rt.ImageRef(nil, rel.Version), nil
 	})
 	if in.engine == nil {
 		in.ran["engine"], in.ran["podman-subids"], in.ran["windows-linux-containers"], in.ran["container-network"] = true, true, true, true
@@ -76,28 +76,28 @@ func (in *installer) containerFree(ctx context.Context) (ui.State, string, error
 		}
 		switch {
 		case !nameUsed && in.f.DataFolder != "":
-			return ui.StateOK, "Fluxer runs as " + name + " with its data in " + in.f.DataFolder, nil
+			return ui.StateOK, "ReOverChat runs as " + name + " with its data in " + in.f.DataFolder, nil
 		case !nameUsed && !volumeTaken:
-			return ui.StateOK, "Fluxer runs as " + name + " with its data in the volume " + volume, nil
+			return ui.StateOK, "ReOverChat runs as " + name + " with its data in the volume " + volume, nil
 		case !in.c.Flags().Changed("project") && n < 100 && nameTaken(in.f.Project, in.dir, false):
 			in.f.Project = defaultProject + strconv.Itoa(n)
 		case nameUsed:
-			in.failed = ui.Refused(fmt.Sprintf("A container called %s already runs on this machine.", name), "Pass --project with another name, such as "+in.f.Project+"2, to run a second Fluxer next to it.")
+			in.failed = ui.Refused(fmt.Sprintf("A container called %s already runs on this machine.", name), "Pass --project with another name, such as "+in.f.Project+"2, to run a second ReOverChat next to it.")
 			return ui.StateFail, name + " is taken", nil
 		default:
-			in.failed = ui.Refused(fmt.Sprintf("The volume %s already holds data on this machine, and rexctl won't start a new Fluxer on it.", volume), "Pass --project with another name, or restore that data with rexctl restore once Fluxer runs.")
+			in.failed = ui.Refused(fmt.Sprintf("The volume %s already holds data on this machine, and rexctl won't start a new ReOverChat on it.", volume), "Pass --project with another name, or restore that data with rexctl restore once ReOverChat runs.")
 			return ui.StateFail, volume + " is taken", nil
 		}
 	}
 }
 
 func (in *installer) containerTasks() []ui.Task {
-	last := ui.Task{ID: "start", Title: "Starting Fluxer", Run: in.containerStart}
+	last := ui.Task{ID: "start", Title: "Starting ReOverChat", Run: in.containerStart}
 	if in.f.NoStart {
-		last = ui.Task{ID: "settings", Title: "Writing Fluxer's settings", Run: in.containerPrepare}
+		last = ui.Task{ID: "settings", Title: "Writing ReOverChat's settings", Run: in.containerPrepare}
 	}
 	return []ui.Task{
-		{ID: "download", Title: "Downloading Fluxer", Run: in.containerDownload},
+		{ID: "download", Title: "Downloading ReOverChat", Run: in.containerDownload},
 		last,
 	}
 }
@@ -114,7 +114,7 @@ func (in *installer) containerDownload(ctx context.Context, s *ui.Step) error {
 	if err := rt.PullImage(ctx, r, s, in.rel.Version); err != nil {
 		return err
 	}
-	s.Done("Downloaded Fluxer %s.", in.rel.Version)
+	s.Done("Downloaded ReOverChat %s.", in.rel.Version)
 	return nil
 }
 
@@ -133,7 +133,7 @@ func (in *installer) containerStart(ctx context.Context, s *ui.Step) error {
 	if err := saveInstance(inst); err != nil {
 		return err
 	}
-	s.Done("Started Fluxer.")
+	s.Done("Started ReOverChat.")
 	return nil
 }
 
@@ -150,7 +150,7 @@ func (in *installer) containerPrepare(ctx context.Context, s *ui.Step) error {
 	if err := saveInstance(inst); err != nil {
 		return err
 	}
-	s.Done("Wrote Fluxer's settings.")
+	s.Done("Wrote ReOverChat's settings.")
 	return nil
 }
 
@@ -174,7 +174,7 @@ func (in *installer) writeContainer(inst *instance.Instance) error {
 	st.Engine = instance.EngineRef{Kind: string(in.engine.Kind), Host: in.engine.Host, ID: in.engine.ID}
 	st.Release = set.Release
 	if err := release.WriteRelease(inst, set); err != nil {
-		return saveFailed(inst, err, fmt.Sprintf("Couldn't write Fluxer's files to %s.", inst.Dir), in.resumeHint())
+		return saveFailed(inst, err, fmt.Sprintf("Couldn't write ReOverChat's files to %s.", inst.Dir), in.resumeHint())
 	}
 	if err := inst.Save(); err != nil {
 		return ui.Wrap(err, fmt.Sprintf("Couldn't save your settings in %s.", inst.Dir), thenAgain("Check that you can write to it", in.resumeHint()))
@@ -183,7 +183,7 @@ func (in *installer) writeContainer(inst *instance.Instance) error {
 }
 
 func (in *installer) unmanagedRefusal(volume string) (ui.State, string, error) {
-	in.failed = ui.Refused(fmt.Sprintf("The volume %s holds a Fluxer that rexctl doesn't run.", volume), "To have rexctl run it, run rexctl adopt in its folder. To start a second Fluxer next to it, pass --project with another name.")
+	in.failed = ui.Refused(fmt.Sprintf("The volume %s holds a ReOverChat that rexctl doesn't run.", volume), "To have rexctl run it, run rexctl adopt in its folder. To start a second ReOverChat next to it, pass --project with another name.")
 	return ui.StateFail, volume + " is taken", nil
 }
 

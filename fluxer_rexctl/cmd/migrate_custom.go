@@ -261,7 +261,7 @@ func (r *customReview) services(v *yaml.Node) {
 			case k.Value == "extra_hosts":
 				r.extraHosts(where, field)
 			case k.Value == "environment":
-				r.add(k.Line, where, "the new layout runs every part of Fluxer with one set of settings. Set these "+r.setVia()+", then remove them here.")
+				r.add(k.Line, where, "the new layout runs every part of ReOverChat with one set of settings. Set these "+r.setVia()+", then remove them here.")
 			case k.Value == "image" || k.Value == "build":
 				r.add(k.Line, where, imageFix(name))
 			default:
@@ -310,7 +310,7 @@ func imageFix(svc string) string {
 	if thirdParty(svc) {
 		return "the new layout has its own " + svc + " in the one image. Remove this line."
 	}
-	return "the new layout runs every part of Fluxer from one image. Remove this line and move with the stock image. Afterwards, build your change into the image and set " + settings.ImageRepository + ", as in docs.fluxer.com/operator/build-from-source/#run-your-own-build."
+	return "the new layout runs every part of ReOverChat from one image. Remove this line and move with the stock image. Afterwards, build your change into the image and set " + settings.ImageRepository + ", as in docs.fluxer.com/operator/build-from-source/#run-your-own-build."
 }
 
 func thirdParty(svc string) bool {
@@ -320,7 +320,7 @@ func thirdParty(svc string) bool {
 
 func (r *customReview) serviceVolumes(svc, where string, v *yaml.Node) {
 	if v.Tag == "!reset" {
-		r.add(v.Line, where, "!reset drops the folders Fluxer keeps its data in. Remove it.")
+		r.add(v.Line, where, "!reset drops the folders ReOverChat keeps its data in. Remove it.")
 		return
 	}
 	if v.Kind != yaml.SequenceNode {
@@ -344,7 +344,7 @@ func (r *customReview) serviceVolumes(svc, where string, v *yaml.Node) {
 		}
 	}
 	if r.storage && v.Tag == "!override" && !objects && slices.Contains(storageUsers, svc) {
-		r.add(v.Line, where, "the move off SeaweedFS adds a volume for the uploaded files here, and !override would drop it. Remove !override, so the mounts listed here add to Fluxer's own.")
+		r.add(v.Line, where, "the move off SeaweedFS adds a volume for the uploaded files here, and !override would drop it. Remove !override, so the mounts listed here add to ReOverChat's own.")
 	}
 }
 
@@ -407,9 +407,9 @@ func (r *customReview) mountProblem(svc, src, dst string, ro bool) string {
 		return ""
 	case (svc == "api" || svc == "worker") && bind && ro:
 		if r.handRun {
-			return "nothing in Fluxer reads from " + dst + ". If the folder holds the GeoIP database, set " + envName(settings.GeoIPDatabase) + "=" + dst + "/<file>.mmdb in .env first. Otherwise remove the line."
+			return "nothing in ReOverChat reads from " + dst + ". If the folder holds the GeoIP database, set " + envName(settings.GeoIPDatabase) + "=" + dst + "/<file>.mmdb in .env first. Otherwise remove the line."
 		}
-		return "nothing in Fluxer reads from " + dst + ". If the folder holds the GeoIP database, run rexctl config set " + settings.GeoIPDatabase + "=" + dst + "/<file>.mmdb first. Otherwise remove the line."
+		return "nothing in ReOverChat reads from " + dst + ". If the folder holds the GeoIP database, run rexctl config set " + settings.GeoIPDatabase + "=" + dst + "/<file>.mmdb first. Otherwise remove the line."
 	case data:
 		return "the move reads the data of " + svc + " only from a folder on this machine or from the " + place.short + " volume. Mount a folder here, or remove the line."
 	}

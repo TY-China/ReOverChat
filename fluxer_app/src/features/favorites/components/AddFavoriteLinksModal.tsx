@@ -62,7 +62,7 @@ const REASON_INVALID_DESCRIPTOR = msg({
 	comment: 'Reason under a link that could not be added to Favorites because the address is not valid.',
 });
 const REASON_UNSUPPORTED_DESCRIPTOR = msg({
-	message: "Fluxer couldn't open this link.",
+	message: "ReOverChat couldn't open this link.",
 	comment: 'Reason under a link that could not be added to Favorites because the media behind it could not be loaded.',
 });
 const REASON_BLOCKED_DESCRIPTOR = msg({

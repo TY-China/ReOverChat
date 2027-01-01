@@ -311,7 +311,7 @@
 		"withdrawal_body_brazil": "You can withdraw from this purchase until 23:59 Acre time (UTC-5) on {withdrawalEndsAt, date, long} and get back everything you paid. To withdraw, reply to this email or write to <mail>{sellerEmail}</mail> and tell us that you withdraw. You can use the form below, but you don't have to.{gift, select, yes {} other { An automatic renewal of the same plan doesn't start a new withdrawal period.}}",
 		"withdrawal_note": "The refund button in the app works for 3 days after a payment. It's an extra on top of your right of withdrawal and doesn't replace it.",
 		"form_title": "Withdrawal form",
-		"form_body": "To Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nI withdraw from my contract for {premiumName}, bought on {paidAt, date, long}.\nInvoice number: {invoiceNumber}\nName:\nAddress:\nDate:\nSignature (only on paper):",
+		"form_body": "To ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nI withdraw from my contract for {premiumName}, bought on {paidAt, date, long}.\nInvoice number: {invoiceNumber}\nName:\nAddress:\nDate:\nSignature (only on paper):",
 		"seller": "{sellerDetails} Write to us at {sellerAddress} or email <mail>{sellerEmail}</mail>.",
 		"seller_short": "Seller: {sellerLine}, {sellerAddress}, <mail>{sellerEmail}</mail>",
 		"manage_link": "Manage your subscription",

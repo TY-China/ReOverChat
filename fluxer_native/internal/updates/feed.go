@@ -19,7 +19,7 @@ import (
 
 const (
 	DefaultURL  = "https://fluxer.dev/releases.json"
-	UserAgent   = "Fluxer"
+	UserAgent   = "ReOverChat"
 	Schema      = 1
 	MaxBody     = 256 << 10
 	Timeout     = 20 * time.Second
@@ -27,8 +27,8 @@ const (
 )
 
 var (
-	ErrFormat      = errors.New("the release list has a format this Fluxer doesn't read")
-	ErrNewerFormat = errors.New("the release list has a newer format, which only a newer Fluxer reads")
+	ErrFormat      = errors.New("the release list has a format this ReOverChat doesn't read")
+	ErrNewerFormat = errors.New("the release list has a newer format, which only a newer ReOverChat reads")
 	errEmpty       = errors.New("the release list has no releases")
 )
 

@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Din faktura {documentNumber} finns bifogad som PDF i det här mejlet.} other {Ditt kvitto {documentNumber} finns bifogat som PDF i det här mejlet.}}",
 		"footer_reason": "Du fick det här mejlet eftersom du betalade för {premiumName} på {product_name}.",
-		"form_body": "Till Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nJag meddelar härmed att jag frånträder mitt avtal om {premiumName}, köpt den {paidAt, date, long}.\nFakturanummer: {invoiceNumber}\nNamn:\nAdress:\nDatum:\nUnderskrift (endast på papper):",
+		"form_body": "Till ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nJag meddelar härmed att jag frånträder mitt avtal om {premiumName}, köpt den {paidAt, date, long}.\nFakturanummer: {invoiceNumber}\nNamn:\nAdress:\nDatum:\nUnderskrift (endast på papper):",
 		"form_title": "Ångerblankett",
 		"gift_note": "Din presentlänk finns i dina inställningar under ”Presenter”. Kopiera den där och skicka den till den du vill ge {premiumName}. Alla som har länken kan lösa in den.",
 		"heading": "{gift, select, yes {Kvitto för din {premiumName}-present} other {Kvitto för {premiumName}}}",

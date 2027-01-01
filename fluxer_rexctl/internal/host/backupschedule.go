@@ -89,7 +89,7 @@ func (b ScheduledBackup) files(every string) ([][]byte, error) {
 			runAs = ""
 		}
 		var svc strings.Builder
-		fmt.Fprintf(&svc, "[Unit]\nDescription=Back up Fluxer in %s\nAfter=%s.service\n\n[Service]\nType=oneshot\n", dir, b.Project)
+		fmt.Fprintf(&svc, "[Unit]\nDescription=Back up ReOverChat in %s\nAfter=%s.service\n\n[Service]\nType=oneshot\n", dir, b.Project)
 		if runAs != "" {
 			fmt.Fprintf(&svc, "User=%s\n", runAs)
 		}
@@ -98,7 +98,7 @@ func (b ScheduledBackup) files(every string) ([][]byte, error) {
 		if every == ScheduleWeekly {
 			cal, what = scheduledBackupDay+" "+cal, "every week"
 		}
-		timer := fmt.Sprintf("[Unit]\nDescription=Back up Fluxer in %s %s\n\n[Timer]\nOnCalendar=%s\nRandomizedDelaySec=30min\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n", dir, what, cal)
+		timer := fmt.Sprintf("[Unit]\nDescription=Back up ReOverChat in %s %s\n\n[Timer]\nOnCalendar=%s\nRandomizedDelaySec=30min\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n", dir, what, cal)
 		return [][]byte{[]byte(svc.String()), []byte(timer)}, nil
 	}
 	return nil, ErrNoScheduler

@@ -117,7 +117,7 @@ func runRollback(ctx context.Context, app *App, f *rollbackFlags) error {
 		choices := rollbackChoices(eng, inst, list, !native)
 		restoreDB := f.RestoreDB || dataMoved(eng, inst, choices, native)
 		if restoreDB && !f.RestoreDB {
-			app.UI.Info("Fluxer %s has changed your data, so going back restores the backup from before the upgrade.", inst.State.Release)
+			app.UI.Info("ReOverChat %s has changed your data, so going back restores the backup from before the upgrade.", inst.State.Release)
 		}
 		c, err := pickRollback(app, eng, inst, choices, restoreDB)
 		if err != nil {
@@ -149,7 +149,7 @@ func runRollback(ctx context.Context, app *App, f *rollbackFlags) error {
 		}
 		if c.backup == nil {
 			if schemaChanged {
-				app.UI.Warn(fmt.Sprintf("Fluxer %s may have changed the database in a way %s can't read.", cur, c.to), "If it doesn't start, rexctl comes back to "+cur+", and rexctl rollback --restore-database goes back with the backup.")
+				app.UI.Warn(fmt.Sprintf("ReOverChat %s may have changed the database in a way %s can't read.", cur, c.to), "If it doesn't start, rexctl comes back to "+cur+", and rexctl rollback --restore-database goes back with the backup.")
 				if with, ok := withBackup(choices, c.to); ok && app.UI.Interactive() {
 					restore, err := app.UI.Confirm("Restore the backup from before the upgrade too?", false)
 					if err != nil {
@@ -163,9 +163,9 @@ func runRollback(ctx context.Context, app *App, f *rollbackFlags) error {
 		}
 		if c.backup == nil {
 			if !app.UI.Interactive() && !app.UI.Yes() {
-				return &ui.ExitError{Code: ui.ExitUsage, Msg: fmt.Sprintf("This takes your instance back to Fluxer %s. Your database stays as it is.", c.to), Fix: "Pass --yes to go ahead."}
+				return &ui.ExitError{Code: ui.ExitUsage, Msg: fmt.Sprintf("This takes your instance back to ReOverChat %s. Your database stays as it is.", c.to), Fix: "Pass --yes to go ahead."}
 			}
-			ok, err := app.UI.Confirm(fmt.Sprintf("Go back to Fluxer %s?", c.to), true)
+			ok, err := app.UI.Confirm(fmt.Sprintf("Go back to ReOverChat %s?", c.to), true)
 			if err != nil {
 				return err
 			}
@@ -204,7 +204,7 @@ func runRollback(ctx context.Context, app *App, f *rollbackFlags) error {
 			return withSafety(err, safety)
 		}
 		if res.Outcome == upgrade.Upgraded && len(res.Put) > 0 {
-			app.UI.Info("rexctl put back the settings Fluxer %s had, which are %s.", c.to, ui.JoinAnd(res.Put))
+			app.UI.Info("rexctl put back the settings ReOverChat %s had, which are %s.", c.to, ui.JoinAnd(res.Put))
 		}
 		return reportRollback(app, res, when)
 	})
@@ -222,7 +222,7 @@ func dataMoved(eng *upgrade.Engine, inst *instance.Instance, choices []rollbackC
 func checkRollbackRelease(ctx context.Context, inst *instance.Instance, eng *upgrade.Engine, e *engine.Engine, native bool, to string) error {
 	if !native {
 		if _, err := release.SnapshotState(inst, to); err != nil {
-			return ui.Wrap(err, fmt.Sprintf("Couldn't read the settings of Fluxer %s.", to), inst.State.RestoreDatabaseFix())
+			return ui.Wrap(err, fmt.Sprintf("Couldn't read the settings of ReOverChat %s.", to), inst.State.RestoreDatabaseFix())
 		}
 	}
 	if err := eng.CheckBack(ctx, to); err != nil {
@@ -234,7 +234,7 @@ func checkRollbackRelease(ctx context.Context, inst *instance.Instance, eng *upg
 	refs, _ := release.Images(inst, to)
 	if sp, ok := checks.PullSpace(ctx, e, inst.Dir, refs, release.ImageSizes(inst, to)); ok && sp.Short() {
 		return ui.Refused(
-			fmt.Sprintf("Going back to Fluxer %s downloads its images again, which needs about %s of free disk space in %s, and %s is free.", to, ui.Bytes(int64(sp.Need)), sp.Path, ui.Bytes(int64(sp.Free))),
+			fmt.Sprintf("Going back to ReOverChat %s downloads its images again, which needs about %s of free disk space in %s, and %s is free.", to, ui.Bytes(int64(sp.Need)), sp.Path, ui.Bytes(int64(sp.Free))),
 			spaceFix(e, sp, "rexctl rollback"),
 		)
 	}
@@ -253,16 +253,16 @@ func withBackup(choices []rollbackChoice, to string) (rollbackChoice, bool) {
 func printRollbackPlan(app *App, cur string, c rollbackChoice, schemaChanged bool) {
 	switch {
 	case c.backup == nil:
-		app.UI.Info("Fluxer goes back to %s and restarts.", c.to)
+		app.UI.Info("ReOverChat goes back to %s and restarts.", c.to)
 		app.UI.Info("Your database stays as it is.")
 		if schemaChanged {
-			app.UI.Info("Fluxer %s may have changed the database in a way %s can't read.", cur, c.to)
+			app.UI.Info("ReOverChat %s may have changed the database in a way %s can't read.", cur, c.to)
 		}
 	case c.backup.Lacks(backup.PartUploads):
-		app.UI.Info("Your instance goes back to the backup from %s, on Fluxer %s.", backupTime(c.backup.CreatedAt), c.to)
+		app.UI.Info("Your instance goes back to the backup from %s, on ReOverChat %s.", backupTime(c.backup.CreatedAt), c.to)
 		app.UI.Info("Messages and changes since then are lost. Uploads stay as they are, so files deleted since then stay deleted.")
 	default:
-		app.UI.Info("Your instance goes back to the backup from %s, on Fluxer %s.", backupTime(c.backup.CreatedAt), c.to)
+		app.UI.Info("Your instance goes back to the backup from %s, on ReOverChat %s.", backupTime(c.backup.CreatedAt), c.to)
 		app.UI.Info("Messages, uploads and changes since then are lost.")
 	}
 	app.UI.Info("Dry run. Nothing changed.")
@@ -285,8 +285,8 @@ func restoreComposeBackup(ctx context.Context, app *App, inst *instance.Instance
 			}
 			return err
 		}
-		if err := e.Named(restored.Project(), restored.Dir).WaitReady(ctx, readyTimeout, rt.ShowReadiness(s, "Starting Fluxer "+c.to)); err != nil {
-			return ui.Wrap(err, fmt.Sprintf("Restored the backup, but Fluxer %s didn't start.", c.to), "Run rexctl doctor to see what's wrong.")
+		if err := e.Named(restored.Project(), restored.Dir).WaitReady(ctx, readyTimeout, rt.ShowReadiness(s, "Starting ReOverChat "+c.to)); err != nil {
+			return ui.Wrap(err, fmt.Sprintf("Restored the backup, but ReOverChat %s didn't start.", c.to), "Run rexctl doctor to see what's wrong.")
 		}
 		s.Done("Went back to %s with the backup from %s. Your instance is running.", c.to, when)
 		return nil

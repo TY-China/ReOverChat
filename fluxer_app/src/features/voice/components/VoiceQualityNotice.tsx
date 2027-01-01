@@ -33,11 +33,11 @@ const COMMUNITY_DESCRIPTOR = msg({
 		'Notice shown during a call when the voice service lowers video or audio quality because of the settings of the community the call is in.',
 });
 const STAFF_DESCRIPTOR = msg({
-	message: 'Quality for this call is limited by Fluxer staff.',
-	comment: 'Notice shown during a call when Fluxer staff have limited the video or audio quality of the call.',
+	message: 'Quality for this call is limited by ReOverChat staff.',
+	comment: 'Notice shown during a call when ReOverChat staff have limited the video or audio quality of the call.',
 });
 const NODE_BUSY_DESCRIPTOR = msg({
-	message: "Fluxer's voice service is busy, so quality is lowered for now.",
+	message: "ReOverChat's voice service is busy, so quality is lowered for now.",
 	comment: 'Notice shown during a call when the voice server is under heavy load and lowers video quality for a while.',
 });
 const OVER_LIMIT_DESCRIPTOR = msg({

@@ -417,7 +417,7 @@ fn nodes_tab(config: &AdminConfig, acls: &[String], params: &VoiceOpsPageParams<
             (fleet_notes(nodes))
             @if can_update { (moves_switch(config, params, nodes)) }
             @if nodes.nodes.is_empty() {
-                p class="text-sm text-neutral-500" { "No Fluxer voice servers are registered." }
+                p class="text-sm text-neutral-500" { "No ReOverChat voice servers are registered." }
             }
             div class="table-scroll overflow-x-auto" {
                 table class="min-w-full divide-y divide-neutral-200" {

@@ -241,7 +241,7 @@
 	},
 	{
 		"url": "http://FLUXER.example/Media",
-		"base_domain": "Fluxer.Example",
+		"base_domain": "ReOverChat.Example",
 		"public_port": 19080,
 		"normalized": "http://FLUXER.example:19080/Media"
 	},

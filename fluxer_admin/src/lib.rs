@@ -30,8 +30,8 @@ pub async fn run(config: Config, shutdown: CancellationToken) -> anyhow::Result<
 
     let listener = TcpListener::bind(&addr)
         .await
-        .with_context(|| format!("failed to bind Fluxer admin service on {addr}"))?;
-    tracing::info!(%addr, "starting Fluxer admin service");
+        .with_context(|| format!("failed to bind ReOverChat admin service on {addr}"))?;
+    tracing::info!(%addr, "starting ReOverChat admin service");
 
     axum::serve(listener, router)
         .with_graceful_shutdown(shutdown.cancelled_owned())

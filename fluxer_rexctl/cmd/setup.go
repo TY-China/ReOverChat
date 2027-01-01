@@ -221,7 +221,7 @@ func setupReady(ctx context.Context, client *adminapi.Client, inst *instance.Ins
 		return ui.Refused("Setup is already finished.", fmt.Sprintf("Sign in at %s.", inst.Origin()))
 	}
 	if exists, err := setup.AccountsExist(ctx, client); err == nil && exists {
-		return ui.Refused("Fluxer already has accounts, but setup isn't finished.", browserSetupFix(inst.Origin()))
+		return ui.Refused("ReOverChat already has accounts, but setup isn't finished.", browserSetupFix(inst.Origin()))
 	}
 	return nil
 }
@@ -271,12 +271,12 @@ func newSetupToken(ctx context.Context, app *App, inst *instance.Instance, r rt.
 		if err := inst.Save(); err != nil {
 			return ui.Wrap(err, fmt.Sprintf("Couldn't save your settings in %s.", inst.Dir), "Check that you can write to it, then try again.")
 		}
-		return app.UI.Step(ctx, "Restarting Fluxer with a new setup token", func(ctx context.Context, s *ui.Step) error {
+		return app.UI.Step(ctx, "Restarting ReOverChat with a new setup token", func(ctx context.Context, s *ui.Step) error {
 			if err := r.Restart(ctx, s, nil); err != nil {
-				return ui.Wrap(err, "Couldn't restart Fluxer with a new setup token.", "Run rexctl logs api to see why.")
+				return ui.Wrap(err, "Couldn't restart ReOverChat with a new setup token.", "Run rexctl logs api to see why.")
 			}
 			token = t
-			s.Done("Restarted Fluxer with a new setup token.")
+			s.Done("Restarted ReOverChat with a new setup token.")
 			return nil
 		})
 	})

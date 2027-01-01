@@ -28,9 +28,9 @@ func (c rollbackChoice) value() string {
 
 func (c rollbackChoice) label() string {
 	if c.backup == nil {
-		return "Fluxer " + c.to
+		return "ReOverChat " + c.to
 	}
-	return fmt.Sprintf("Fluxer %s with the backup from %s", c.to, backupTime(c.backup.CreatedAt))
+	return fmt.Sprintf("ReOverChat %s with the backup from %s", c.to, backupTime(c.backup.CreatedAt))
 }
 
 func (c rollbackChoice) hint(now time.Time) string {
@@ -96,15 +96,15 @@ func rollbackRefusal(eng *upgrade.Engine, inst *instance.Instance, choices []rol
 	case restoreDB:
 		return ui.Refused("There's no backup on this machine to go back to.", "Run rexctl restore with a backup file you kept somewhere else.")
 	case prev != "" && eng.DataNewer(prev):
-		return ui.Refused(fmt.Sprintf("Fluxer %s has changed your data, so Fluxer %s can't start on it.", inst.State.Release, prev), restoreDatabaseFix(inst, choices, interactive))
+		return ui.Refused(fmt.Sprintf("ReOverChat %s has changed your data, so ReOverChat %s can't start on it.", inst.State.Release, prev), restoreDatabaseFix(inst, choices, interactive))
 	case prev == "" && release.HasSnapshot(inst, ""):
 		return ui.Refused("rexctl can't go back to the release from before it took over this instance.", "Run rexctl backup list, then rexctl restore with the backup from before the upgrade.")
 	case prev == "":
 		return ui.Refused("There's no earlier release to go back to.", "")
 	case len(choices) > 0:
-		return ui.Refused(fmt.Sprintf("The files for Fluxer %s aren't on this machine anymore.", prev), "Run "+restoreDatabaseCommand(inst, interactive)+" to go back with a backup.")
+		return ui.Refused(fmt.Sprintf("The files for ReOverChat %s aren't on this machine anymore.", prev), "Run "+restoreDatabaseCommand(inst, interactive)+" to go back with a backup.")
 	}
-	return ui.Refused(fmt.Sprintf("The files for Fluxer %s aren't on this machine anymore, and there's no backup to go back to.", prev), "Run rexctl restore with a backup file you kept somewhere else.")
+	return ui.Refused(fmt.Sprintf("The files for ReOverChat %s aren't on this machine anymore, and there's no backup to go back to.", prev), "Run rexctl restore with a backup file you kept somewhere else.")
 }
 
 func restoreDatabaseCommand(inst *instance.Instance, interactive bool) string {
@@ -164,7 +164,7 @@ func restoreWhat(c rollbackChoice, now time.Time) string {
 	if c.backup.Lacks(backup.PartUploads) {
 		lost = "Messages and changes since then will be lost. Uploads stay as they are, so files deleted since then stay deleted."
 	}
-	return fmt.Sprintf("This restores the backup from %s, %s ago, on Fluxer %s. %s", backupTime(c.backup.CreatedAt), lostSince(now.Sub(c.backup.CreatedAt)), c.to, lost)
+	return fmt.Sprintf("This restores the backup from %s, %s ago, on ReOverChat %s. %s", backupTime(c.backup.CreatedAt), lostSince(now.Sub(c.backup.CreatedAt)), c.to, lost)
 }
 
 func restoreInPlace(ctx context.Context, app *App, eng *upgrade.Engine, c rollbackChoice) error {
@@ -176,7 +176,7 @@ func restoreInPlace(ctx context.Context, app *App, eng *upgrade.Engine, c rollba
 		return err
 	}
 	if res.Stopped {
-		app.UI.OK("Restored the backup from %s. Fluxer stays stopped until you run rexctl start.", backupTime(c.backup.CreatedAt))
+		app.UI.OK("Restored the backup from %s. ReOverChat stays stopped until you run rexctl start.", backupTime(c.backup.CreatedAt))
 		return nil
 	}
 	app.UI.OK("Restored the backup from %s. Your instance is running.", backupTime(c.backup.CreatedAt))
@@ -189,13 +189,13 @@ func reportRollback(app *App, res upgrade.Result, when string) error {
 	case upgrade.Upgraded:
 		switch {
 		case res.Stopped:
-			app.UI.OK("Went back to Fluxer %s. It stays stopped until you run rexctl start.", toShort)
+			app.UI.OK("Went back to ReOverChat %s. It stays stopped until you run rexctl start.", toShort)
 		case res.Backup != "" && when != "":
-			app.UI.OK("Went back to Fluxer %s with the backup from %s. Your instance is running.", toShort, when)
+			app.UI.OK("Went back to ReOverChat %s with the backup from %s. Your instance is running.", toShort, when)
 		case res.Backup != "":
-			app.UI.OK("Went back to Fluxer %s with the backup. Your instance is running.", toShort)
+			app.UI.OK("Went back to ReOverChat %s with the backup. Your instance is running.", toShort)
 		default:
-			app.UI.OK("Went back to Fluxer %s. Your instance is running.", toShort)
+			app.UI.OK("Went back to ReOverChat %s. Your instance is running.", toShort)
 		}
 	case upgrade.WentBack:
 		app.UI.Fail(wentBackLine(res.Cause, toShort, fromShort), "")

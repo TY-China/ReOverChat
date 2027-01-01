@@ -19,7 +19,7 @@ const (
 	pathReload = "/v1/reload"
 )
 
-var errRestartNeeded = errors.New("native: the change needs a full restart of Fluxer")
+var errRestartNeeded = errors.New("native: the change needs a full restart of ReOverChat")
 
 type ReloadError struct {
 	Settings bool

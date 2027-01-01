@@ -31,16 +31,16 @@ func runEngine(ctx context.Context, e *Env) Result {
 			}
 			return fail("This account isn't allowed to use Docker.", "Add your account to the docker group with sudo usermod -aG docker $USER. Sign out and back in, then run rexctl doctor.")
 		case engine.ClassWindowsContainers:
-			return fail("Docker Desktop runs Windows containers, and Fluxer needs Linux containers.", "Switch Docker Desktop to Linux containers, then run rexctl doctor.")
+			return fail("Docker Desktop runs Windows containers, and ReOverChat needs Linux containers.", "Switch Docker Desktop to Linux containers, then run rexctl doctor.")
 		case engine.ClassPodmanTooOld:
-			return fail("This Podman is too old for Fluxer.", fmt.Sprintf("Update Podman to %s or newer, then run rexctl doctor.", engine.MinPodman))
+			return fail("This Podman is too old for ReOverChat.", fmt.Sprintf("Update Podman to %s or newer, then run rexctl doctor.", engine.MinPodman))
 		case engine.ClassEngineChanged:
 			var ee *engine.Error
 			if errors.As(e.engineErr, &ee) && ee.Replaced {
-				return fail("The engine Fluxer uses was replaced, and the new one doesn't have this instance's data.",
-					"Start the engine Fluxer was installed on. If it was reset or reinstalled, restore a backup with rexctl restore <file>.")
+				return fail("The engine ReOverChat uses was replaced, and the new one doesn't have this instance's data.",
+					"Start the engine ReOverChat was installed on. If it was reset or reinstalled, restore a backup with rexctl restore <file>.")
 			}
-			return fail("The container engine on this machine isn't the one your instance runs on.", "Start the engine you installed Fluxer with, then run rexctl doctor.")
+			return fail("The container engine on this machine isn't the one your instance runs on.", "Start the engine you installed ReOverChat with, then run rexctl doctor.")
 		}
 		if e.podmanSocketOff() {
 			return podmanSocketResult(ctx, e)
@@ -56,10 +56,10 @@ func runEngine(ctx context.Context, e *Env) Result {
 	minimum := e.Engine.MinVersion()
 	if e.Engine.TooOld || !engine.AtLeast(e.Engine.Version, minimum) {
 		if e.Engine.Kind == engine.Podman && e.installed() {
-			return fail(fmt.Sprintf("Podman %s is too old for Fluxer.", e.Engine.Version),
+			return fail(fmt.Sprintf("Podman %s is too old for ReOverChat.", e.Engine.Version),
 				fmt.Sprintf("Update Podman to %s or newer, or move to Docker with rexctl backup and then rexctl restore <file> --engine docker.", minimum))
 		}
-		return fail(fmt.Sprintf("%s %s is too old for Fluxer.", name, e.Engine.Version),
+		return fail(fmt.Sprintf("%s %s is too old for ReOverChat.", name, e.Engine.Version),
 			fmt.Sprintf("Update %s to %s or newer, then run rexctl doctor.", name, minimum))
 	}
 	return pass(fmt.Sprintf("%s %s is running.", name, e.Engine.Version))

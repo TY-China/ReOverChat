@@ -39,7 +39,7 @@ func ContainerOwner(name string) bool {
 
 func runPorts(ctx context.Context, e *Env) Result {
 	if e.ownNetwork() {
-		return pass(fmt.Sprintf("Fluxer's container is on the network %s and publishes no ports on this machine.", e.networkSettings()[settings.NetworkAttach]))
+		return pass(fmt.Sprintf("ReOverChat's container is on the network %s and publishes no ports on this machine.", e.networkSettings()[settings.NetworkAttach]))
 	}
 	if e.Native && e.installed() {
 		return runFluxerPorts(ctx, e)
@@ -151,7 +151,7 @@ func (e *Env) portOwners(ctx context.Context) Result {
 		}
 		switch {
 		case e.Instance != nil && proj == e.Instance.Project():
-			parts = append(parts, fmt.Sprintf("Fluxer uses ports %s", ui.JoinAnd(strs)))
+			parts = append(parts, fmt.Sprintf("ReOverChat uses ports %s", ui.JoinAnd(strs)))
 		default:
 			parts = append(parts, fmt.Sprintf("the project %s uses ports %s", proj, ui.JoinAnd(strs)))
 		}

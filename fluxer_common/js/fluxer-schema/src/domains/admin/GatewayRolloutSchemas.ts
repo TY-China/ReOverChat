@@ -93,7 +93,7 @@ export const GatewayRolloutWire = GatewayRolloutConfigSchema.extend({
 		.boolean()
 		.default(false)
 		.describe(
-			'Whether joins of guild voice channels pinned to peer-to-peer go to the Fluxer voice server as a direct mesh, from the fluxer_voice direct_mesh switch',
+			'Whether joins of guild voice channels pinned to peer-to-peer go to the ReOverChat voice server as a direct mesh, from the fluxer_voice direct_mesh switch',
 		),
 	fluxer_voice_mesh_guild_ids: z
 		.array(z.string())

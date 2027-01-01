@@ -6,9 +6,9 @@ use std::path::Path;
 
 use crate::routing::SelfIdentity;
 
-const PRODUCT_DISPLAY_NAMES: &[&str] = &["Fluxer", "Fluxer Canary"];
+const PRODUCT_DISPLAY_NAMES: &[&str] = &["ReOverChat", "ReOverChat Canary"];
 const PRODUCT_DISPLAY_PREFIXES: &[&str] = &[
-    "Fluxer ", "fluxer ", "Fluxer-", "fluxer-", "Fluxer_", "fluxer_", "Fluxer.", "fluxer.",
+    "ReOverChat ", "fluxer ", "Fluxer-", "fluxer-", "Fluxer_", "fluxer_", "ReOverChat.", "fluxer.",
 ];
 
 pub fn populate_self_identity(out: &mut SelfIdentity) {

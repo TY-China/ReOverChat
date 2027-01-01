@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {ใบแจ้งหนี้ {documentNumber} แนบมากับอีเมลนี้เป็นไฟล์ PDF} other {ใบเสร็จ {documentNumber} แนบมากับอีเมลนี้เป็นไฟล์ PDF}}",
 		"footer_reason": "คุณได้รับอีเมลนี้เนื่องจากคุณชำระเงินสำหรับ {premiumName} บน {product_name}",
-		"form_body": "ถึง Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nข้าพเจ้าขอถอนตัวจากสัญญาซื้อ {premiumName} ที่ซื้อเมื่อ {paidAt, date, long}\nหมายเลขใบแจ้งหนี้: {invoiceNumber}\nชื่อ:\nที่อยู่:\nวันที่:\nลายมือชื่อ (เฉพาะกรณีส่งเป็นกระดาษ):",
+		"form_body": "ถึง ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nข้าพเจ้าขอถอนตัวจากสัญญาซื้อ {premiumName} ที่ซื้อเมื่อ {paidAt, date, long}\nหมายเลขใบแจ้งหนี้: {invoiceNumber}\nชื่อ:\nที่อยู่:\nวันที่:\nลายมือชื่อ (เฉพาะกรณีส่งเป็นกระดาษ):",
 		"form_title": "แบบฟอร์มถอนตัวจากการซื้อ",
 		"gift_note": "ลิงก์ของขวัญอยู่ในการตั้งค่าของคุณ ในส่วน \"ของขวัญ\" คัดลอกลิงก์จากตรงนั้นแล้วส่งให้คนที่คุณอยากมอบ {premiumName} ให้ ใครก็ตามที่มีลิงก์จะแลกรับได้",
 		"heading": "{gift, select, yes {ใบเสร็จสำหรับของขวัญ {premiumName} ของคุณ} other {ใบเสร็จสำหรับ {premiumName}}}",

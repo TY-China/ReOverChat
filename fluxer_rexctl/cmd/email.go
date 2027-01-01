@@ -98,7 +98,7 @@ var tlsOptions = []ui.Option{
 
 func emailState(cfg *adminapi.EmailConfig) []ui.KV {
 	if cfg.Delivery != "smtp" || cfg.SMTP.Host == "" {
-		return []ui.KV{{Key: "Email", Value: "off", State: ui.StateWarn, Hint: "Fluxer can't send sign-up or password emails"}}
+		return []ui.KV{{Key: "Email", Value: "off", State: ui.StateWarn, Hint: "ReOverChat can't send sign-up or password emails"}}
 	}
 	s := cfg.SMTP
 	tls := s.TLS
@@ -128,7 +128,7 @@ func newEmailCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "email",
 		Short: "Set up how your instance sends email",
-		Long:  "Shows how your instance sends email and offers to change it. Fluxer sends email to confirm addresses, reset passwords and tell people about new sign-ins on their account.",
+		Long:  "Shows how your instance sends email and offers to change it. ReOverChat sends email to confirm addresses, reset passwords and tell people about new sign-ins on their account.",
 		Example: `rexctl email
 rexctl email set --host smtp.example.com --username chat --password-file pass.txt --from "Example Chat <noreply@chat.example.com>"
 rexctl email test you@example.com`,
@@ -139,7 +139,7 @@ rexctl email test you@example.com`,
 	set := &cobra.Command{
 		Use:   "set",
 		Short: "Set the SMTP server",
-		Long:  "Set the SMTP server Fluxer sends email through. Anything you leave out keeps its saved value, except that a new server or port without --tls uses the usual encryption for that port. rexctl tests them before saving, so a typo doesn't stop the email Fluxer already sends.",
+		Long:  "Set the SMTP server ReOverChat sends email through. Anything you leave out keeps its saved value, except that a new server or port without --tls uses the usual encryption for that port. rexctl tests them before saving, so a typo doesn't stop the email ReOverChat already sends.",
 		Example: `rexctl email set --host smtp.example.com --port 587 --username chat --password-file pass.txt --from noreply@chat.example.com
 rexctl email set --host new.example.com
 rexctl email set --ca-file my-ca.pem`,
@@ -219,7 +219,7 @@ rexctl email test you@example.com`,
 		case "test":
 			var to string
 			if err := app.UI.Ask(nil, ui.Field{Title: "Which address should get the test email?", Value: &to, Optional: true,
-				Description: "Leave it empty to only check that Fluxer can sign in to your email server.", Validate: func(s string) error {
+				Description: "Leave it empty to only check that ReOverChat can sign in to your email server.", Validate: func(s string) error {
 					if s == "" {
 						return nil
 					}
@@ -274,10 +274,10 @@ func sendTestEmail(ctx context.Context, app *App, api *adminapi.Client, to strin
 		return err
 	}
 	if !res.OK {
-		return ui.Failed(fmt.Sprintf("Fluxer couldn't send email. %s", smtpReason(res.Error)), tlsFix(res.Error, "Check the settings with rexctl email, then run rexctl email set."))
+		return ui.Failed(fmt.Sprintf("ReOverChat couldn't send email. %s", smtpReason(res.Error)), tlsFix(res.Error, "Check the settings with rexctl email, then run rexctl email set."))
 	}
 	if to == "" {
-		app.UI.OK("Fluxer signed in to your email server.")
+		app.UI.OK("ReOverChat signed in to your email server.")
 		return nil
 	}
 	app.UI.OK("Sent a test email to %s.", to)
@@ -302,7 +302,7 @@ func setEmail(ctx context.Context, c *cobra.Command, app *App, f *emailFlags) er
 		return adminapi.Explain(err)
 	}
 	if saved.UsernameOnly {
-		return ui.Refused("People on your instance sign in with a username, so Fluxer doesn't send email.", "Email works on an instance where people sign in with an email address.")
+		return ui.Refused("People on your instance sign in with a username, so ReOverChat doesn't send email.", "Email works on an instance where people sign in with an email address.")
 	}
 	old := saved.SMTP
 	next := old
@@ -373,7 +373,7 @@ func setEmail(ctx context.Context, c *cobra.Command, app *App, f *emailFlags) er
 		}
 	}
 	if next.TLS == "none" && next.Password != "" {
-		app.UI.Warn("Without encryption, Fluxer sends the SMTP password in clear text.", "Use starttls or implicit if your email server takes them.")
+		app.UI.Warn("Without encryption, ReOverChat sends the SMTP password in clear text.", "Use starttls or implicit if your email server takes them.")
 	}
 	caNote := ""
 	if f.CAFile != "" {
@@ -384,7 +384,7 @@ func setEmail(ctx context.Context, c *cobra.Command, app *App, f *emailFlags) er
 			}
 			return err
 		}
-		caNote = "Fluxer keeps trusting the CA certificate from " + f.CAFile + "."
+		caNote = "ReOverChat keeps trusting the CA certificate from " + f.CAFile + "."
 	}
 	return app.Locked(ctx, inst, func() error {
 		return adminapi.Explain(saveEmail(ctx, app, api, next, caNote))
@@ -406,14 +406,14 @@ func saveEmail(ctx context.Context, app *App, api *adminapi.Client, next adminap
 			return err
 		}
 		if !res.OK {
-			msg := fmt.Sprintf("Fluxer couldn't sign in to %s. %s", next.Host, smtpReason(res.Error))
+			msg := fmt.Sprintf("ReOverChat couldn't sign in to %s. %s", next.Host, smtpReason(res.Error))
 			if !app.UI.Interactive() {
 				msg += " Your old email settings are still in use."
 			}
 			refused = ui.Failed(msg, tlsFix(res.Error, "Check the settings, then run rexctl email set again."))
 			return refused
 		}
-		s.Done("Fluxer signed in to %s.", next.Host)
+		s.Done("ReOverChat signed in to %s.", next.Host)
 		return nil
 	})
 	if err != nil && (refused == nil || !app.UI.Interactive()) {
@@ -423,7 +423,7 @@ func saveEmail(ctx context.Context, app *App, api *adminapi.Client, next adminap
 		return err
 	}
 	if refused != nil {
-		ok, err := app.UI.ConfirmWith(ui.Question{Text: "Save these settings anyway?", Detail: "Fluxer can't send email until they work.", Default: false})
+		ok, err := app.UI.ConfirmWith(ui.Question{Text: "Save these settings anyway?", Detail: "ReOverChat can't send email until they work.", Default: false})
 		if err != nil {
 			return err
 		}

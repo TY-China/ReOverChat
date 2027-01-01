@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Jūsų sąskaita faktūra {documentNumber} pridėta prie šio el. laiško PDF formatu.} other {Jūsų kvitas {documentNumber} pridėtas prie šio el. laiško PDF formatu.}}",
 		"footer_reason": "Gavote šį el. laišką, nes {product_name} sumokėjote už {premiumName}.",
-		"form_body": "Kam: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nPranešu, kad atsisakau {premiumName} sutarties, sudarytos {paidAt, date, long}\nSąskaitos faktūros numeris: {invoiceNumber}\nVardas, pavardė:\nAdresas:\nData:\nParašas (tik popierinėje formoje):",
+		"form_body": "Kam: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nPranešu, kad atsisakau {premiumName} sutarties, sudarytos {paidAt, date, long}\nSąskaitos faktūros numeris: {invoiceNumber}\nVardas, pavardė:\nAdresas:\nData:\nParašas (tik popierinėje formoje):",
 		"form_title": "Sutarties atsisakymo forma",
 		"gift_note": "Dovanos nuorodą rasite nustatymų skiltyje „Dovanos“. Nukopijuokite ją ir nusiųskite žmogui, kuriam norite padovanoti {premiumName}. Ją panaudoti gali bet kas, turintis nuorodą.",
 		"heading": "{gift, select, yes {Jūsų {premiumName} dovanos kvitas} other {{premiumName} kvitas}}",

@@ -25,35 +25,35 @@ const LABS_GREETING_SETTING_HINT_DESCRIPTOR = msg({
 	message:
 		'We welcome you by name in #operators once, soon after your pass is delivered or you turn this on. While your Operator Pass badge is hidden or your profile is limited, we skip the welcome and take your name out of one we already sent.',
 	comment:
-		'Description under the switch "Welcome me in #operators" in the Operator Pass settings. #operators is a channel in the Fluxer Labs community, keep it as is. Turning the switch on after the pass is delivered still queues the one welcome. Operator Pass is a product name and stays untranslated. A limited profile means the profile privacy setting is anything other than "Friends and all communities". A welcome already sent is edited so it no longer mentions the person.',
+		'Description under the switch "Welcome me in #operators" in the Operator Pass settings. #operators is a channel in the ReOverChat community, keep it as is. Turning the switch on after the pass is delivered still queues the one welcome. Operator Pass is a product name and stays untranslated. A limited profile means the profile privacy setting is anything other than "Friends and all communities". A welcome already sent is edited so it no longer mentions the person.',
 });
 const LABS_SECTION_DESCRIPTION_DESCRIPTOR = msg({
 	message: 'Your pass opens #operators in {labsName}, where you can talk about self-hosting, bots and the API.',
 	comment:
-		'Description of the Fluxer Labs section in the Operator Pass settings. The pass is the Operator Pass. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as Fluxer Labs.',
+		'Description of the ReOverChat section in the Operator Pass settings. The pass is the Operator Pass. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as ReOverChat.',
 });
 
 const LABS_NOT_MEMBER_DESCRIPTION_DESCRIPTOR = msg({
 	message:
 		"You're not in {labsName}. Joining opens #operators, where you can talk about self-hosting, bots and the API.",
 	comment:
-		'Description of the Fluxer Labs section in the Operator Pass settings when the account is not a member of the community. A button "Join {labsName}" follows it. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as Fluxer Labs.',
+		'Description of the ReOverChat section in the Operator Pass settings when the account is not a member of the community. A button "Join {labsName}" follows it. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as ReOverChat.',
 });
 const JOIN_LABS_DESCRIPTOR = msg({
 	message: 'Join {labsName}',
 	comment:
-		'Button in the Fluxer Labs section of the Operator Pass settings when the account is not a member of the community. It adds the account to the community and opens #operators. {labsName} is the name of the community, such as Fluxer Labs.',
+		'Button in the ReOverChat section of the Operator Pass settings when the account is not a member of the community. It adds the account to the community and opens #operators. {labsName} is the name of the community, such as ReOverChat.',
 });
 
 const SHOW_OPERATORS_LABEL_DESCRIPTOR = msg({
 	message: 'Show #operators',
 	comment:
-		'Switch label in the Fluxer Labs section of the Operator Pass settings. On by default. #operators is a channel in the Fluxer Labs community, keep it as is.',
+		'Switch label in the ReOverChat section of the Operator Pass settings. On by default. #operators is a channel in the ReOverChat community, keep it as is.',
 });
 const SHOW_OPERATORS_HINT_DESCRIPTOR = msg({
 	message: 'Turning this off takes away your access to #operators in {labsName} until you turn it on again.',
 	comment:
-		'Description under the switch "Show #operators" in the Operator Pass settings. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as Fluxer Labs. Turning it off does not remove the account from the community, the pass or the badge.',
+		'Description under the switch "Show #operators" in the Operator Pass settings. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as ReOverChat. Turning it off does not remove the account from the community, the pass or the badge.',
 });
 
 export const OperatorPassLabsGreetingSetting = observer(function OperatorPassLabsGreetingSetting() {

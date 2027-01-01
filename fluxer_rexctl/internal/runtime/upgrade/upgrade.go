@@ -215,7 +215,7 @@ func (e *Engine) writeLog(ctx context.Context, name string, cause error) string 
 	return e.Inst.Path(instance.StateDirName, name)
 }
 
-func name(v string) string { return "Fluxer " + v }
+func name(v string) string { return "ReOverChat " + v }
 
 func (e *Engine) Run(ctx context.Context, rel *release.Release, o Options) (Result, error) {
 	u := e.Inst.State.Upgrade
@@ -311,7 +311,7 @@ func (e *Engine) mint() error {
 	case errors.As(err, &missing):
 		return &ui.ExitError{
 			Code: ui.ExitRefused,
-			Msg:  fmt.Sprintf("%s needs %s, and this instance has no value for it. A new value would lock Fluxer out of data it already keeps.", name(u.To), ui.JoinAnd(missing.Keys)),
+			Msg:  fmt.Sprintf("%s needs %s, and this instance has no value for it. A new value would lock ReOverChat out of data it already keeps.", name(u.To), ui.JoinAnd(missing.Keys)),
 			Fix:  fmt.Sprintf("Nothing changed. Stay on %s and run rexctl doctor to see what's wrong.", name(u.From)),
 			Err:  err,
 		}
@@ -412,7 +412,7 @@ func (e *Engine) verify(ctx context.Context, res Result) (Result, error) {
 		switch {
 		case err != nil && u.From == u.To:
 			e.clear()
-			return res, ui.Wrap(err, "Restored the backup, but Fluxer didn't start.", "Run rexctl logs to see why.")
+			return res, ui.Wrap(err, "Restored the backup, but ReOverChat didn't start.", "Run rexctl logs to see why.")
 		case err != nil && ctx.Err() != nil:
 			return e.goBack(ctx, res, errors.Join(ErrInterrupted, err))
 		case err != nil:

@@ -928,7 +928,7 @@ export async function captureNativeAudioTrackForWindowPid(targetPid: number): Pr
 		});
 	} catch (error) {
 		const detail = getNativeAudioErrorDetail(error);
-		const refusedSelf = /Refusing to capture native audio from (?:own|Fluxer) process/.test(detail);
+		const refusedSelf = /Refusing to capture native audio from (?:own|ReOverChat) process/.test(detail);
 		setLastArmFailure({
 			platform: electronApi.platform,
 			sourceMode: 'specific',

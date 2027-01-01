@@ -31,7 +31,7 @@ import (
 func newProxyCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "proxy",
-		Short: "Use your own proxy or tunnel in front of Fluxer",
+		Short: "Use your own proxy or tunnel in front of ReOverChat",
 		Example: "rexctl proxy on --bind 127.0.0.1:8081\n" +
 			"rexctl proxy config nginx\n" +
 			"rexctl proxy off",
@@ -69,7 +69,7 @@ func newProxyCmd(app *App) *cobra.Command {
 		},
 	}
 	on.Flags().StringVar(&bind, "bind", "", "address your proxy or tunnel connects to, kept when left out ("+settings.DefaultBind+" the first time)")
-	on.Flags().StringVar(&kind, "proxy", "", "what is in front of Fluxer (local, remote or tunnel)")
+	on.Flags().StringVar(&kind, "proxy", "", "what is in front of ReOverChat (local, remote or tunnel)")
 	on.Flags().StringVar(&from, "proxy-from", "", "addresses or ranges your proxy connects from, or private for any private address, when other machines can connect to --bind")
 	on.Flags().StringVar(&kind, "kind", "", "")
 	on.Flags().StringVar(&from, "from", "", "")
@@ -128,7 +128,7 @@ func runProxyConfig(app *App, name string) error {
 	if isProxied(inst) {
 		_, _ = proxyconf.Write(inst.Dir, p)
 	} else {
-		app.UI.Warn("Fluxer serves HTTPS itself right now, so a proxy in front of it can't connect yet.", "Run rexctl proxy on first.")
+		app.UI.Warn("ReOverChat serves HTTPS itself right now, so a proxy in front of it can't connect yet.", "Run rexctl proxy on first.")
 	}
 	fmt.Fprint(app.UI.Stdout(), text)
 	return nil
@@ -199,7 +199,7 @@ func proxyOn(c *cobra.Command, app *App, changes map[string]*string, from string
 		scheme := "http"
 		changes[publicSchemeVar] = &scheme
 	}
-	change, err := applyProxy(ctx, app, inst, changes, "Switching Fluxer to plain HTTP")
+	change, err := applyProxy(ctx, app, inst, changes, "Switching ReOverChat to plain HTTP")
 	if err != nil {
 		return err
 	}
@@ -257,7 +257,7 @@ func proxyOff(ctx context.Context, app *App) error {
 			}
 		}
 	}
-	change, err := applyProxy(ctx, app, inst, changes, "Switching Fluxer to HTTPS")
+	change, err := applyProxy(ctx, app, inst, changes, "Switching ReOverChat to HTTPS")
 	if err != nil {
 		return err
 	}
@@ -402,7 +402,7 @@ func applyProxy(ctx context.Context, app *App, inst *instance.Instance, changes 
 		err = app.UI.Step(ctx, title, func(ctx context.Context, s *ui.Step) error {
 			change, err = r.Settings().Apply(ctx, s, p)
 			if err == nil && change.Applied {
-				s.Done("Fluxer runs with the new settings.")
+				s.Done("ReOverChat runs with the new settings.")
 			}
 			return err
 		})
@@ -498,25 +498,25 @@ func reportProxy(app *App, inst *instance.Instance, on bool, change *deploy.Chan
 	u := app.UI
 	switch {
 	case on && change.Unchanged:
-		u.OK("Fluxer already serves plain HTTP on %s.", *changes[settings.EdgeBind])
+		u.OK("ReOverChat already serves plain HTTP on %s.", *changes[settings.EdgeBind])
 	case change.Unchanged:
-		u.OK("Fluxer already serves HTTPS itself.")
+		u.OK("ReOverChat already serves HTTPS itself.")
 	case on:
-		u.OK("Fluxer serves plain HTTP on %s.", *changes[settings.EdgeBind])
+		u.OK("ReOverChat serves plain HTTP on %s.", *changes[settings.EdgeBind])
 		proxyInstructions(u, inst.Dir, inst.Domain(), mediaHost(inst), *changes[settings.EdgeBind], inst.State.Settings[settings.EdgeProxyKind], "")
 		if plainHTTP {
 			u.Info(plainHTTPNote, inst.Domain())
 		}
 	default:
-		u.OK("Fluxer serves HTTPS for %s itself.", inst.Domain())
+		u.OK("ReOverChat serves HTTPS for %s itself.", inst.Domain())
 		if checks.PrivateDomain(inst.Domain()) {
-			u.Info("Fluxer signs its own certificate for this %s.", privateKind(inst.Domain()))
+			u.Info("ReOverChat signs its own certificate for this %s.", privateKind(inst.Domain()))
 		} else {
 			u.Info("Keep ports 80 and 443 open to this machine for the certificate.")
 		}
 	}
 	if !change.Unchanged && !change.Applied {
-		u.Info("Fluxer uses the new setup the next time it starts.")
+		u.Info("ReOverChat uses the new setup the next time it starts.")
 	}
 }
 
@@ -536,7 +536,7 @@ func proxyOffPreflight() error {
 	if len(busy) == 0 {
 		return nil
 	}
-	return ui.Refused(fmt.Sprintf("Port %s is in use on this machine, and Fluxer needs ports 80 and 443 to serve HTTPS itself.", ui.JoinAnd(busy)), "Stop what uses them, then run rexctl proxy off again.")
+	return ui.Refused(fmt.Sprintf("Port %s is in use on this machine, and ReOverChat needs ports 80 and 443 to serve HTTPS itself.", ui.JoinAnd(busy)), "Stop what uses them, then run rexctl proxy off again.")
 }
 
 func allowLowPorts(ctx context.Context, app *App, inst *instance.Instance) error {
@@ -554,7 +554,7 @@ func allowLowPorts(ctx context.Context, app *App, inst *instance.Instance) error
 		return err
 	}
 	if !ok {
-		return ui.Refused(fmt.Sprintf("Fluxer can't serve HTTPS until %s can use ports 80 and 443.", name), "Run rexctl proxy off again and let rexctl allow them.")
+		return ui.Refused(fmt.Sprintf("ReOverChat can't serve HTTPS until %s can use ports 80 and 443.", name), "Run rexctl proxy off again and let rexctl allow them.")
 	}
 	if err := host.RunSteps(ctx, host.LowPortsSysctl.Steps()); err != nil {
 		return ui.Wrap(err, fmt.Sprintf("Couldn't let %s use ports 80 and 443.", name), "Run rexctl proxy off --verbose to see why.")
@@ -581,7 +581,7 @@ func proxyInstructions(u *ui.UI, dir, domain, media, bind, kind string, server p
 	if kind == settings.ProxyTunnel {
 		body = append(body, "Tailscale Funnel and ngrok work too. Point them at the same address.")
 	}
-	card := ui.Card{Title: "Point your " + proxyNoun(kind) + " at Fluxer", Rows: []ui.KV{{Key: "Listens on", Value: bind}}, Body: body}
+	card := ui.Card{Title: "Point your " + proxyNoun(kind) + " at ReOverChat", Rows: []ui.KV{{Key: "Listens on", Value: bind}}, Body: body}
 	if path != "" {
 		card.Rows = append(card.Rows, ui.KV{Key: "Config", Value: path})
 		if kind == settings.ProxyLocal || kind == "" {
@@ -660,7 +660,7 @@ func proxyNoun(kind string) string {
 	case settings.ProxyOverlay:
 		return "Tor, I2P or Lokinet proxy"
 	case settings.ProxyInstance:
-		return "other Fluxer"
+		return "other ReOverChat"
 	}
 	return "proxy"
 }
@@ -708,9 +708,9 @@ func (in *installer) waitProxy(ctx context.Context) error {
 				case wsState != ui.StateOK:
 					s.Warn("Your "+noun+" doesn't pass WebSocket connections on /gateway through.", "Forward the Upgrade and Connection headers. rexctl proxy config "+string(in.net.server)+" shows how.")
 				case ipState == ui.StateFail:
-					s.Warn("Fluxer sees your "+noun+"'s address instead of each visitor's.", in.clientIPFix())
+					s.Warn("ReOverChat sees your "+noun+"'s address instead of each visitor's.", in.clientIPFix())
 				default:
-					s.Done("Your %s passes HTTPS and WebSockets through to Fluxer.", noun)
+					s.Done("Your %s passes HTTPS and WebSockets through to ReOverChat.", noun)
 				}
 				return nil
 			}

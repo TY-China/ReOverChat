@@ -19,13 +19,13 @@ const PROMPT_DELAY_MS = 3000;
 const PROMPT_TITLE_DESCRIPTOR = msg({
 	message: 'Add {productName} to your app menu?',
 	comment:
-		'Title of the one-time prompt on Linux, shown on first launch of the AppImage or tar.gz build, asking whether to create an app menu entry. {productName} is Fluxer.',
+		'Title of the one-time prompt on Linux, shown on first launch of the AppImage or tar.gz build, asking whether to create an app menu entry. {productName} is ReOverChat.',
 });
 const PROMPT_BODY_DESCRIPTOR = msg({
 	message:
 		'This also lets fluxer:// links open {productName} and lets the launcher icon show unread badges. You can change this later in settings.',
 	comment:
-		'Body of the one-time Linux app menu prompt. fluxer:// is the link scheme and must stay as written. {productName} is Fluxer.',
+		'Body of the one-time Linux app menu prompt. fluxer:// is the link scheme and must stay as written. {productName} is ReOverChat.',
 });
 const PROMPT_ADD_DESCRIPTOR = msg({
 	message: 'Add to app menu',

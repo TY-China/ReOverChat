@@ -140,11 +140,11 @@ func (a *App) warnShared(l instance.Located) {
 	if l.Shared == "" {
 		return
 	}
-	a.UI.Warn(fmt.Sprintf("rexctl uses the instance in %s because you picked it, but other accounts can change %s.", l.Dir, l.Shared), "If other people have accounts on this machine, keep Fluxer in a folder only root can change, such as /opt/fluxer.")
+	a.UI.Warn(fmt.Sprintf("rexctl uses the instance in %s because you picked it, but other accounts can change %s.", l.Dir, l.Shared), "If other people have accounts on this machine, keep ReOverChat in a folder only root can change, such as /opt/fluxer.")
 }
 
 func (a *App) warnStale(l instance.Located) {
-	a.UI.Warn(fmt.Sprintf("rexctl remembers Fluxer in %s as the default, but there's no instance there now. Using %s.", l.Stale, l.Dir), "Run rexctl use <folder> to pick another default.")
+	a.UI.Warn(fmt.Sprintf("rexctl remembers ReOverChat in %s as the default, but there's no instance there now. Using %s.", l.Stale, l.Dir), "Run rexctl use <folder> to pick another default.")
 }
 
 func (a *App) locate() (instance.Located, error) {
@@ -156,17 +156,17 @@ func (a *App) locate() (instance.Located, error) {
 	switch {
 	case errors.As(err, &several):
 		if several.Stale != "" {
-			a.UI.Warn(fmt.Sprintf("rexctl remembers Fluxer in %s as the default, but there's no instance there now.", several.Stale), "")
+			a.UI.Warn(fmt.Sprintf("rexctl remembers ReOverChat in %s as the default, but there's no instance there now.", several.Stale), "")
 		}
 		if !a.UI.Interactive() {
-			return l, &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("This machine has Fluxer instances in %s.", ui.JoinAnd(several.Dirs)), Fix: "Pass --dir with the one you mean, or run rexctl use <folder> to make one the default.", Err: err}
+			return l, &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("This machine has ReOverChat instances in %s.", ui.JoinAnd(several.Dirs)), Fix: "Pass --dir with the one you mean, or run rexctl use <folder> to make one the default.", Err: err}
 		}
 		opts := make([]ui.Option, len(several.Dirs))
 		for i, d := range several.Dirs {
 			opts[i] = ui.Option{Label: d, Value: d}
 		}
 		var dir string
-		if err := a.UI.Ask(nil, ui.Field{Title: "Which Fluxer instance?", Value: &dir, Options: opts}); err != nil {
+		if err := a.UI.Ask(nil, ui.Field{Title: "Which ReOverChat instance?", Value: &dir, Options: opts}); err != nil {
 			return l, err
 		}
 		a.UI.Info("Run rexctl use %s to make it the default.", dir)
@@ -197,9 +197,9 @@ func untrustedRefusal(err error) error {
 		}
 		return &ui.ExitError{Code: ui.ExitRefused, Msg: msg, Fix: fmt.Sprintf("Make sure only its owner can write to it, for example with chmod go-w %s, then run the command again.", shellWord(untrusted.Path)), Err: err}
 	case untrusted.Dir != "" && untrusted.Shared:
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("rexctl found Fluxer in %s, but other accounts can change %s, so root doesn't use it on its own.", untrusted.Dir, untrusted.Path), Fix: "If you mean that instance, pass --dir " + shellWord(untrusted.Dir) + ".", Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("rexctl found ReOverChat in %s, but other accounts can change %s, so root doesn't use it on its own.", untrusted.Dir, untrusted.Path), Fix: "If you mean that instance, pass --dir " + shellWord(untrusted.Dir) + ".", Err: err}
 	case untrusted.Dir != "":
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("rexctl found Fluxer in %s, but another account owns %s, so root doesn't use it on its own.", untrusted.Dir, untrusted.Path), Fix: "If you trust that account, pass --dir " + shellWord(untrusted.Dir) + ".", Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("rexctl found ReOverChat in %s, but another account owns %s, so root doesn't use it on its own.", untrusted.Dir, untrusted.Path), Fix: "If you trust that account, pass --dir " + shellWord(untrusted.Dir) + ".", Err: err}
 	}
 	return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("Accounts other than root can change %s, so root doesn't use it.", untrusted.Path), Fix: "Make root its owner and the only account that can write to it, or pass --dir.", Err: err}
 }
@@ -260,7 +260,7 @@ func (a *App) InstanceRepairing(keys []string) (*instance.Instance, error) {
 			return nil, legacyRefusal()
 		}
 		if inst.State.HandRun != nil && !handRunCommandAllowed(a.command) {
-			return nil, ui.Refused(fmt.Sprintf("You set up Fluxer in %s by hand, and rexctl keeps its record there only for rexctl migrate.", dir), "Run rexctl migrate in that folder, or remove the record with rexctl migrate --forget.")
+			return nil, ui.Refused(fmt.Sprintf("You set up ReOverChat in %s by hand, and rexctl keeps its record there only for rexctl migrate.", dir), "Run rexctl migrate in that folder, or remove the record with rexctl migrate --forget.")
 		}
 		a.warnUnknown(inst)
 		if len(keys) == 0 {
@@ -270,12 +270,12 @@ func (a *App) InstanceRepairing(keys []string) (*instance.Instance, error) {
 		return inst, nil
 	case errors.Is(err, instance.ErrNotFound):
 		if other := ownersInstance(); other != "" && a.located != nil && a.located.From == instance.FromFallback {
-			return nil, ui.Refused(fmt.Sprintf("There's no Fluxer instance in %s, and there's one in %s.", dir, other), "Pass --dir "+shellWord(other)+" if you mean that one.")
+			return nil, ui.Refused(fmt.Sprintf("There's no ReOverChat instance in %s, and there's one in %s.", dir, other), "Pass --dir "+shellWord(other)+" if you mean that one.")
 		}
 		if tool := handMadeFluxer(context.Background(), dir); tool != "" {
-			return nil, ui.Refused(fmt.Sprintf("There's no Fluxer instance from rexctl in %s. The Fluxer on this machine runs on %s without rexctl.", dir, tool), adoptFix(dir))
+			return nil, ui.Refused(fmt.Sprintf("There's no ReOverChat instance from rexctl in %s. The ReOverChat on this machine runs on %s without rexctl.", dir, tool), adoptFix(dir))
 		}
-		return nil, ui.Refused(fmt.Sprintf("There's no Fluxer instance in %s.", dir), "Run rexctl install, or pass --dir.")
+		return nil, ui.Refused(fmt.Sprintf("There's no ReOverChat instance in %s.", dir), "Run rexctl install, or pass --dir.")
 	case errors.Is(err, instance.ErrLegacy):
 		return nil, folderRefusal(dir, err)
 	case errors.Is(err, instance.ErrNewerState):
@@ -292,7 +292,7 @@ func (a *App) InstanceRepairing(keys []string) (*instance.Instance, error) {
 		}
 		return nil, errDeclined
 	}
-	return nil, ui.Wrap(err, fmt.Sprintf("rexctl can't read the instance in %s.", dir), "Run rexctl as the account that installed Fluxer.")
+	return nil, ui.Wrap(err, fmt.Sprintf("rexctl can't read the instance in %s.", dir), "Run rexctl as the account that installed ReOverChat.")
 }
 
 func settingRefusal(dir string, se *instance.SettingError) error {
@@ -509,23 +509,23 @@ func (a *App) adminFor(inst *instance.Instance, t adminapi.Transport) *adminapi.
 			apiVersion = inst.State.Release
 		}
 		if inst.State != nil && inst.State.FailedRelease == a.Version {
-			a.UI.Warn(fmt.Sprintf("rexctl is %s and Fluxer is still %s. The upgrade to %s didn't start.", a.Version, apiVersion, a.Version), "")
+			a.UI.Warn(fmt.Sprintf("rexctl is %s and ReOverChat is still %s. The upgrade to %s didn't start.", a.Version, apiVersion, a.Version), "")
 			return
 		}
 		if inst.State != nil && inst.State.RolledBackFrom == a.Version {
-			a.UI.Info("Fluxer went back from %s to %s. Once the problem is fixed, rexctl upgrade goes forward again.", a.Version, apiVersion)
+			a.UI.Info("ReOverChat went back from %s to %s. Once the problem is fixed, rexctl upgrade goes forward again.", a.Version, apiVersion)
 			return
 		}
 		fix := "Run rexctl upgrade."
 		var ej *instance.EjectedError
 		if errors.As(inst.Managed(), &ej) {
 			if ej.Detached {
-				a.UI.Warn(fmt.Sprintf("You run Fluxer yourself from compose.yaml in %s. Upgrade it with the command on the admin panel's Updates page.", inst.Dir), "")
+				a.UI.Warn(fmt.Sprintf("You run ReOverChat yourself from compose.yaml in %s. Upgrade it with the command on the admin panel's Updates page.", inst.Dir), "")
 				return
 			}
 			fix = ej.Fix()
 		}
-		a.UI.Warn(fmt.Sprintf("rexctl is %s and Fluxer is %s.", a.Version, apiVersion), fix)
+		a.UI.Warn(fmt.Sprintf("rexctl is %s and ReOverChat is %s.", a.Version, apiVersion), fix)
 	}
 	return c
 }
@@ -557,7 +557,7 @@ func (a *App) lockedNow(ctx context.Context, inst *instance.Instance, fn func() 
 
 func (a *App) waitForBootStart(ctx context.Context, inst *instance.Instance) (*instance.Lock, error) {
 	deadline := time.Now().Add(bootLockWait)
-	return a.waitForLock(ctx, inst, "Waiting for Fluxer to finish starting", "Fluxer finished starting.", func() bool {
+	return a.waitForLock(ctx, inst, "Waiting for ReOverChat to finish starting", "ReOverChat finished starting.", func() bool {
 		return time.Now().Before(deadline) && host.BootUnitStarting(ctx, checks.BootUnitName(inst))
 	})
 }
@@ -626,7 +626,7 @@ func (a *App) holding(ctx context.Context, inst *instance.Instance, l *instance.
 	return fn()
 }
 
-var errUnitBinariesDeclined = errors.New("the services that start Fluxer still need their copy of rexctl updated")
+var errUnitBinariesDeclined = errors.New("the services that start ReOverChat still need their copy of rexctl updated")
 
 func refreshUnitBinaries(ctx context.Context, a *App, inst *instance.Instance) error {
 	bin, err := host.RunningBinary()
@@ -637,7 +637,7 @@ func refreshUnitBinaries(ctx context.Context, a *App, inst *instance.Instance) e
 	if err != nil || len(steps) == 0 {
 		return err
 	}
-	ok, err := confirmHostSteps(a, steps, "Update the copy of rexctl that starts Fluxer?")
+	ok, err := confirmHostSteps(a, steps, "Update the copy of rexctl that starts ReOverChat?")
 	if err != nil {
 		return err
 	}
@@ -654,9 +654,9 @@ func (a *App) migrate(ctx context.Context, inst *instance.Instance) {
 	err := inst.Migrate(func() error { return refreshUnitBinaries(ctx, a, inst) })
 	switch {
 	case errors.Is(err, errUnitBinariesDeclined):
-		a.UI.Warn("rexctl keeps Fluxer's files in "+inst.Dir+" for now, because the services that start Fluxer still need their copy of rexctl updated.", "Run rexctl doctor --fix in a terminal, or run it with --yes, to update it.")
+		a.UI.Warn("rexctl keeps ReOverChat's files in "+inst.Dir+" for now, because the services that start ReOverChat still need their copy of rexctl updated.", "Run rexctl doctor --fix in a terminal, or run it with --yes, to update it.")
 	case err != nil:
-		a.UI.Detail("rexctl keeps Fluxer's files in %s for now: %v", inst.Dir, err)
+		a.UI.Detail("rexctl keeps ReOverChat's files in %s for now: %v", inst.Dir, err)
 	}
 }
 
@@ -768,7 +768,7 @@ func (a *App) drift(inst *instance.Instance, clean, withEnv bool) error {
 	}
 	r, err := instance.Drift(inst)
 	if err != nil {
-		return ui.Wrap(err, "rexctl can't check Fluxer's files.", "Check that you can read "+inst.Dir+", then try again.")
+		return ui.Wrap(err, "rexctl can't check ReOverChat's files.", "Check that you can read "+inst.Dir+", then try again.")
 	}
 	if !clean {
 		for _, name := range r.Changed {
@@ -837,9 +837,9 @@ func (a *App) replacePodmanCompose(ctx context.Context, inst *instance.Instance,
 		return nil
 	}
 	if !a.UI.Interactive() && !a.UI.Yes() {
-		return &ui.ExitError{Code: ui.ExitUsage, Msg: "Fluxer restarts once while rexctl replaces podman-compose's containers. Your data stays.", Fix: "Pass --yes to go ahead."}
+		return &ui.ExitError{Code: ui.ExitUsage, Msg: "ReOverChat restarts once while rexctl replaces podman-compose's containers. Your data stays.", Fix: "Pass --yes to go ahead."}
 	}
-	ok, err := a.UI.Confirm("Fluxer restarts once while rexctl replaces podman-compose's containers. Your data stays. Go ahead?", true)
+	ok, err := a.UI.Confirm("ReOverChat restarts once while rexctl replaces podman-compose's containers. Your data stays. Go ahead?", true)
 	if err != nil {
 		return err
 	}

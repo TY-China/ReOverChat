@@ -6,7 +6,7 @@ import {
 	normalizeCanonicalNetworkEndpoint,
 } from '@fluxer/instance_bootstrap/src/NetworkOrigin';
 
-export const OFFICIAL_INSTANCE_NAME = 'Fluxer';
+export const OFFICIAL_INSTANCE_NAME = 'ReOverChat';
 
 export const OFFICIAL_INSTANCE_DISPLAY_HOST = 'fluxer.com';
 

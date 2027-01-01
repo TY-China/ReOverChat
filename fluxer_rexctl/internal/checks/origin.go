@@ -81,7 +81,7 @@ func runOrigin(ctx context.Context, e *Env) Result {
 		httpsPort = "443"
 	}
 	if e.mode() == modeBundled && bindPort(httpPort) == bindPort(httpsPort) {
-		return fail(fmt.Sprintf("Fluxer is set to use port %s for both HTTP and HTTPS.", httpsPort),
+		return fail(fmt.Sprintf("ReOverChat is set to use port %s for both HTTP and HTTPS.", httpsPort),
 			"Pick another HTTP port with rexctl config set edge.http_port <port>.")
 	}
 	want := e.derivedOrigin()
@@ -94,7 +94,7 @@ func runOrigin(ctx context.Context, e *Env) Result {
 		return fixable(fail(fmt.Sprintf("Your instance's public address %s doesn't match %s.", strings.TrimRight(have, "/"), want),
 			fmt.Sprintf("Run rexctl doctor --fix to use %s everywhere.", want)))
 	case have == "" && want != e.composeOrigin():
-		return fixable(fail(fmt.Sprintf("Some Fluxer services leave out the port in %s.", want),
+		return fixable(fail(fmt.Sprintf("Some ReOverChat services leave out the port in %s.", want),
 			fmt.Sprintf("Run rexctl doctor --fix to use %s everywhere.", want)))
 	}
 	return pass(fmt.Sprintf("Your instance's address is %s everywhere.", want))

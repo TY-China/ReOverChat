@@ -33,7 +33,7 @@ func localVoiceServer(app *App, id string) (*instance.Instance, *instance.VoiceS
 		return nil, nil, err
 	}
 	if id == deploy.BundledVoiceServerID(inst) && inst.State.VoiceServer(id) == nil {
-		return nil, nil, ui.Refused(fmt.Sprintf("%s is the voice server bundled with Fluxer, and rexctl looks after it with the instance.", id), "Run rexctl config to change the bundled server.")
+		return nil, nil, ui.Refused(fmt.Sprintf("%s is the voice server bundled with ReOverChat, and rexctl looks after it with the instance.", id), "Run rexctl config to change the bundled server.")
 	}
 	owner, servers, err := localVoiceServers(inst, []string{id})
 	if err != nil {
@@ -102,8 +102,8 @@ func newVoiceDrainCmd(app *App, draining bool) *cobra.Command {
 
 func voiceDrainNowFix(id string) string {
 	return "To end its calls at once, run rexctl voice remove " + id + " --now on the machine that runs it. That also takes the server off the instance. " +
-		"For a server that rexctl doesn't run, such as one added with --print, run rexctl voice remove " + id + " --forget on the Fluxer machine instead. " +
-		"The voice server bundled with Fluxer can't be removed. To run without it, run rexctl config set voice.bundled false."
+		"For a server that rexctl doesn't run, such as one added with --print, run rexctl voice remove " + id + " --forget on the ReOverChat machine instead. " +
+		"The voice server bundled with ReOverChat can't be removed. To run without it, run rexctl config set voice.bundled false."
 }
 
 func voiceRegionOf(ctx context.Context, api *adminapi.Client, id string) (string, error) {
@@ -148,14 +148,14 @@ func newVoiceResyncCmd(app *App) *cobra.Command {
 		Short: "Give the instance a voice server's own key and secret again",
 		Long: "Calls fail when the instance signs tokens with another secret than the voice server has. " +
 			"On the machine that runs the server, rexctl voice resync sends the server's key, secret, endpoint and addresses to the instance again. " +
-			"For a server on another machine, run it on the Fluxer machine and pass the server's secret with --secret-file.",
+			"For a server on another machine, run it on the ReOverChat machine and pass the server's secret with --secret-file.",
 		Example: "  rexctl voice resync fra-server-2\n" +
 			"  rexctl voice resync ams-server-1 --print-secret\n" +
 			"  rexctl voice resync ams-server-1 --secret-file -",
 		Args: exactArgs("the server ID"),
 	}
 	c.Flags().StringVar(&secretFile, "secret-file", "", "file that holds the server's secret, or - for standard input, for a server on another machine")
-	c.Flags().BoolVar(&printSecret, "print-secret", false, "print the secret of a server on this machine, for --secret-file on the Fluxer machine")
+	c.Flags().BoolVar(&printSecret, "print-secret", false, "print the secret of a server on this machine, for --secret-file on the ReOverChat machine")
 	c.RunE = func(c *cobra.Command, args []string) error {
 		ctx := c.Context()
 		inst, err := app.Instance()
@@ -168,7 +168,7 @@ func newVoiceResyncCmd(app *App) *cobra.Command {
 		}
 		if secretFile != "" {
 			if inst.State.IsVoice() || inst.State.VoiceServer(id) != nil {
-				return ui.Usage("Pass --secret-file only on the Fluxer machine, for a server on another machine.")
+				return ui.Usage("Pass --secret-file only on the ReOverChat machine, for a server on another machine.")
 			}
 			secret, err := readSecretFile(app, secretFile, "secret-file")
 			if err != nil {
@@ -235,7 +235,7 @@ func resyncJoinedServer(ctx context.Context, app *App, inst *instance.Instance, 
 	update := voice.NodeUpdate{Endpoint: &srv.Endpoint, PublicIPv4: &srv.NodeIP, PublicIPv6: &srv.NodeIPv6}
 	if _, err := voiceNodeClient().UpdateNode(ctx, srv.NodeURL, srv.Key, srv.Secret, update); err != nil {
 		if voice.CodeOf(err) == voice.CodeSignatureInvalid {
-			return ui.Refused(fmt.Sprintf("%s has another secret for %s, and rexctl can't change it from here.", voiceInstanceName(srv), srv.ID), fmt.Sprintf("Run rexctl voice resync %s --print-secret here. Then on the Fluxer machine, run rexctl voice resync %s --secret-file - and paste it.", srv.ID, srv.ID))
+			return ui.Refused(fmt.Sprintf("%s has another secret for %s, and rexctl can't change it from here.", voiceInstanceName(srv), srv.ID), fmt.Sprintf("Run rexctl voice resync %s --print-secret here. Then on the ReOverChat machine, run rexctl voice resync %s --secret-file - and paste it.", srv.ID, srv.ID))
 		}
 		return voiceNodeError(err, inst, srv)
 	}

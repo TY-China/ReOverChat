@@ -18,9 +18,9 @@ const {
 const execFileAsync = promisify(execFile);
 const CHANNELS = {
 	stable: {
-		productName: 'Fluxer',
-		linuxOptDirName: 'Fluxer',
-		artifactProductName: 'Fluxer',
+		productName: 'ReOverChat',
+		linuxOptDirName: 'ReOverChat',
+		artifactProductName: 'ReOverChat',
 		appId: 'app.fluxer',
 		iconDirectory: 'icons-stable',
 		packageName: 'fluxer_desktop',
@@ -33,7 +33,7 @@ const CHANNELS = {
 		provisioningProfile: 'build_resources/profiles/Fluxer.provisionprofile',
 	},
 	canary: {
-		productName: 'Fluxer Canary',
+		productName: 'ReOverChat Canary',
 		linuxOptDirName: 'fluxer-canary',
 		artifactProductName: 'Fluxer-Canary',
 		appId: 'app.fluxer.canary',
@@ -41,14 +41,14 @@ const CHANNELS = {
 		packageName: 'fluxer_desktop_canary',
 		linuxPackageName: 'fluxer-canary',
 		linuxDesktopId: 'app.fluxer.FluxerDesktopCanary',
-		linuxComment: 'Canary build of Fluxer',
+		linuxComment: 'Canary build of ReOverChat',
 		protocolScheme: 'fluxer',
 		macEntitlements: 'build_resources/entitlements.mac.canary.plist',
 		notarize: true,
 		provisioningProfile: 'build_resources/profiles/Fluxer_Canary.provisionprofile',
 	},
 	development: {
-		productName: 'Fluxer Development',
+		productName: 'ReOverChat Development',
 		linuxOptDirName: 'fluxer-development',
 		artifactProductName: 'Fluxer-Development',
 		appId: 'app.fluxer.development',
@@ -56,7 +56,7 @@ const CHANNELS = {
 		packageName: 'fluxer_desktop_development',
 		linuxPackageName: 'fluxer-development',
 		linuxDesktopId: 'app.fluxer.FluxerDesktopDevelopment',
-		linuxComment: 'Development build of Fluxer',
+		linuxComment: 'Development build of ReOverChat',
 		protocolScheme: 'fluxer-development',
 		macEntitlements: 'build_resources/entitlements.mac.development.plist',
 		notarize: false,
@@ -1866,13 +1866,13 @@ module.exports = {
 			},
 		],
 		extendInfo: {
-			NSMicrophoneUsageDescription: 'Fluxer needs access to your microphone to enable voice chat features.',
-			NSCameraUsageDescription: 'Fluxer needs access to your camera to enable video chat features.',
-			NSAppleEventsUsageDescription: 'Fluxer needs access to Apple Events for automation features.',
-			NSScreenCaptureUsageDescription: 'Fluxer captures the screen or window you choose to share.',
+			NSMicrophoneUsageDescription: 'ReOverChat needs access to your microphone to enable voice chat features.',
+			NSCameraUsageDescription: 'ReOverChat needs access to your camera to enable video chat features.',
+			NSAppleEventsUsageDescription: 'ReOverChat needs access to Apple Events for automation features.',
+			NSScreenCaptureUsageDescription: 'ReOverChat captures the screen or window you choose to share.',
 			CFBundleIconName: 'AppIcon',
 			NSLocalNetworkUsageDescription:
-				'Fluxer needs local network access to reach a Fluxer instance you host on your own network, and to connect a direct call to someone on the same network. It never scans your network, and it only connects to an instance you chose or to the person in a call you joined.',
+				'ReOverChat needs local network access to reach a ReOverChat instance you host on your own network, and to connect a direct call to someone on the same network. It never scans your network, and it only connects to an instance you chose or to the person in a call you joined.',
 		},
 	},
 	dmg: {

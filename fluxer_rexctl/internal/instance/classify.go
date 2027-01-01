@@ -88,7 +88,7 @@ func classify(dir string) (Kind, []string) {
 		return KindHandRunOld, nil
 	}
 	if main := filepath.Base(files[0]); main != "docker-compose.yml" && !composeFileSet(envMap) && isFile(filepath.Join(dir, "docker-compose.yml")) {
-		failed = append(failed, fmt.Sprintf("%s and docker-compose.yml are both in the folder, and docker compose uses %s. If Fluxer runs from docker-compose.yml, move %s out of the folder.", main, main, main))
+		failed = append(failed, fmt.Sprintf("%s and docker-compose.yml are both in the folder, and docker compose uses %s. If ReOverChat runs from docker-compose.yml, move %s out of the folder.", main, main, main))
 	}
 	return KindUnclear, failed
 }
@@ -117,7 +117,7 @@ func HandRunProblems(dir string) []string {
 			names = append(names, name)
 		}
 		slices.Sort(names)
-		return []string{fmt.Sprintf("%s runs %d %s (%s), and rexctl adopt only takes over a compose file that runs Fluxer alone. Move the other services into their own compose file.", main, len(services), plural(len(services), "service", "services"), strings.Join(names, ", "))}
+		return []string{fmt.Sprintf("%s runs %d %s (%s), and rexctl adopt only takes over a compose file that runs ReOverChat alone. Move the other services into their own compose file.", main, len(services), plural(len(services), "service", "services"), strings.Join(names, ", "))}
 	}
 	var problems []string
 	for name, svc := range services {

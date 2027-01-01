@@ -271,7 +271,7 @@ async fn wait_cloudflare_tunnel_origin() -> Result<()> {
         .ok()
         .and_then(|value| value.parse().ok())
         .unwrap_or(30);
-    if let Err(error) = wait_tcp("Fluxer dev proxy", LOOPBACK_HOST, DEV_PROXY_PORT, timeout).await {
+    if let Err(error) = wait_tcp("ReOverChat dev proxy", LOOPBACK_HOST, DEV_PROXY_PORT, timeout).await {
         bail!(
             "Cloudflare Tunnel origin is not reachable at http://{LOOPBACK_HOST}:{DEV_PROXY_PORT}: {error}\nStart the full stack with `pnpm dev:tunnel`; `pnpm dev:tunnel:run` only starts cloudflared and expects the dev proxy to already be running."
         );

@@ -90,24 +90,24 @@ func runBootUnit(ctx context.Context, e *Env) Result {
 	}
 	switch BootServiceWant(e.state().BootService, e.Engine.Kind == engine.Podman, !s.Missing) {
 	case BootOff:
-		return pass("Fluxer doesn't have a service that starts it with this machine. Run rexctl boot on to add one.")
+		return pass("ReOverChat doesn't have a service that starts it with this machine. Run rexctl boot on to add one.")
 	case BootAsk:
-		return pass("Docker starts Fluxer again after this machine restarts. Run rexctl boot on to also start its services in order and stop them cleanly.")
+		return pass("Docker starts ReOverChat again after this machine restarts. Run rexctl boot on to also start its services in order and stop them cleanly.")
 	}
 	switch {
 	case s.Missing && !e.Engine.Rootless && host.SystemUnitsReadOnly():
 		if e.Engine.Kind == engine.Docker {
-			return pass("Docker starts Fluxer again after this machine restarts. rexctl can't add its own service, because " + host.SystemUnitDir() + " is read-only.")
+			return pass("Docker starts ReOverChat again after this machine restarts. rexctl can't add its own service, because " + host.SystemUnitDir() + " is read-only.")
 		}
-		return warn("Fluxer won't start again after this machine restarts, and rexctl can't add a service, because "+host.SystemUnitDir()+" is read-only.", "Move to one container with rexctl migrate, which Podman starts again through podman-restart.service.")
+		return warn("ReOverChat won't start again after this machine restarts, and rexctl can't add a service, because "+host.SystemUnitDir()+" is read-only.", "Move to one container with rexctl migrate, which Podman starts again through podman-restart.service.")
 	case s.Missing, s.Disabled, s.NoLinger:
-		return fixable(warn("Fluxer won't start again after this machine restarts.", "Run rexctl boot on, or rexctl doctor --fix, to start it with the machine."))
+		return fixable(warn("ReOverChat won't start again after this machine restarts.", "Run rexctl boot on, or rexctl doctor --fix, to start it with the machine."))
 	case s.OtherDir != "":
-		return fixable(warn("The service that starts Fluxer with this machine runs rexctl for "+s.OtherDir+", not for this folder.", "Run rexctl doctor --fix to make it start Fluxer from this folder."))
+		return fixable(warn("The service that starts ReOverChat with this machine runs rexctl for "+s.OtherDir+", not for this folder.", "Run rexctl doctor --fix to make it start ReOverChat from this folder."))
 	case s.Stale, s.CopyStale:
-		return fixable(warn("The service that starts Fluxer with this machine points at an old copy of rexctl.", "Run rexctl doctor --fix to update it."))
+		return fixable(warn("The service that starts ReOverChat with this machine points at an old copy of rexctl.", "Run rexctl doctor --fix to update it."))
 	}
-	return pass("Fluxer starts with this machine.")
+	return pass("ReOverChat starts with this machine.")
 }
 
 func fixBootUnit(ctx context.Context, e *Env) error {

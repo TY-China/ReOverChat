@@ -48,28 +48,28 @@ export interface FluxerVoiceServerUpReading {
 
 const grantsTotal = new DeferredCounter(
 	GRANTS_TOTAL,
-	"Grants on Fluxer's new voice system, by enrolment basis and room kind",
+	"Grants on ReOverChat's new voice system, by enrolment basis and room kind",
 );
 const refusalsTotal = new DeferredCounter(
 	REFUSALS_TOTAL,
-	"Joins the API declined on Fluxer's new voice system, by reason and, for room_full, by the limit that bound",
+	"Joins the API declined on ReOverChat's new voice system, by reason and, for room_full, by the limit that bound",
 );
 const nativeDesktopGrantsTotal = new DeferredCounter(
 	NATIVE_DESKTOP_GRANTS_TOTAL,
-	"Grants on Fluxer's new voice system that put the joiner in the native desktop cohort, by operating system",
+	"Grants on ReOverChat's new voice system that put the joiner in the native desktop cohort, by operating system",
 );
 const oldGatewayRequestsTotal = new DeferredCounter(
 	OLD_GATEWAY_REQUESTS_TOTAL,
-	"Voice token requests without engine facts while Fluxer's new voice system is enabled or its room is running",
+	"Voice token requests without engine facts while ReOverChat's new voice system is enabled or its room is running",
 );
 
 const sessionOutcomesTotal = new DeferredCounter(
 	SESSION_OUTCOMES_TOTAL,
-	"Outcome reports on Fluxer's new voice system, by engine, native unavailability reason, outcome and operating system. A kept connection reports each refused connect and then its session end, so sessions by how they ended are this minus fluxer_api_fluxer_voice_session_outcomes_replaced_total with the same labels",
+	"Outcome reports on ReOverChat's new voice system, by engine, native unavailability reason, outcome and operating system. A kept connection reports each refused connect and then its session end, so sessions by how they ended are this minus fluxer_api_fluxer_voice_session_outcomes_replaced_total with the same labels",
 );
 const sessionOutcomesReplacedTotal = new DeferredCounter(
 	SESSION_OUTCOMES_REPLACED_TOTAL,
-	"Outcome reports on Fluxer's new voice system that a later report for the same kept connection replaced, by the replaced engine, native unavailability reason, outcome and operating system. Subtract it from fluxer_api_fluxer_voice_session_outcomes_total with the same labels to count sessions by how they ended",
+	"Outcome reports on ReOverChat's new voice system that a later report for the same kept connection replaced, by the replaced engine, native unavailability reason, outcome and operating system. Subtract it from fluxer_api_fluxer_voice_session_outcomes_total with the same labels to count sessions by how they ended",
 );
 const nativeHostStopsTotal = new DeferredCounter(
 	NATIVE_HOST_STOPS_TOTAL,
@@ -77,41 +77,41 @@ const nativeHostStopsTotal = new DeferredCounter(
 );
 const p2pFallbacksTotal = new DeferredCounter(
 	P2P_FALLBACKS_TOTAL,
-	"Peer-to-peer joins that were to start on Fluxer's new voice system and went to the older peer-to-peer path because no voice server could take them, by room kind",
+	"Peer-to-peer joins that were to start on ReOverChat's new voice system and went to the older peer-to-peer path because no voice server could take them, by room kind",
 );
 const roomNearCeilingTotal = new DeferredCounter(
 	ROOM_NEAR_CEILING_TOTAL,
-	"Joins to a room on Fluxer's new voice system above the soft threshold of a room ceiling, by the ceiling and whether the joiner spilled to a span satellite",
+	"Joins to a room on ReOverChat's new voice system above the soft threshold of a room ceiling, by the ceiling and whether the joiner spilled to a span satellite",
 );
 
 const callMouthToEarP95 = new DeferredLabeledHistogram(
 	CALL_MOUTH_TO_EAR_P95,
-	"Per-call 95th percentile estimated mouth-to-ear delay on Fluxer's new voice system, by engine and operating system",
+	"Per-call 95th percentile estimated mouth-to-ear delay on ReOverChat's new voice system, by engine and operating system",
 	[0.05, 0.08, 0.1, 0.12, 0.15, 0.2, 0.3, 0.5, 1],
 );
 const callConcealmentRatio = new DeferredLabeledHistogram(
 	CALL_CONCEALMENT_RATIO,
-	"Per-call share of concealed remote audio on Fluxer's new voice system, silence excluded, by engine and operating system",
+	"Per-call share of concealed remote audio on ReOverChat's new voice system, silence excluded, by engine and operating system",
 	[0.0005, 0.001, 0.005, 0.01, 0.02, 0.04, 0.1, 0.25],
 );
 const callInterruptionsPerMinute = new DeferredLabeledHistogram(
 	CALL_INTERRUPTIONS_PER_MINUTE,
-	"Per-call remote audio gaps of 150 ms or more per minute on Fluxer's new voice system, by engine and operating system",
+	"Per-call remote audio gaps of 150 ms or more per minute on ReOverChat's new voice system, by engine and operating system",
 	[0, 0.1, 0.25, 0.5, 1, 2, 5],
 );
 const callFreezesPerMinute = new DeferredLabeledHistogram(
 	CALL_FREEZES_PER_MINUTE,
-	"Per-call remote video freezes per minute on Fluxer's new voice system, by engine and operating system",
+	"Per-call remote video freezes per minute on ReOverChat's new voice system, by engine and operating system",
 	[0, 0.25, 0.5, 1, 2, 5, 10],
 );
 const callHarmonicFps = new DeferredLabeledHistogram(
 	CALL_HARMONIC_FPS,
-	"Per-call harmonic frame rate of remote video on Fluxer's new voice system, by engine and operating system",
+	"Per-call harmonic frame rate of remote video on ReOverChat's new voice system, by engine and operating system",
 	[5, 10, 15, 20, 24, 30, 45, 60, 90, 120],
 );
 const callAvOutOfSyncRatio = new DeferredLabeledHistogram(
 	CALL_AV_OUT_OF_SYNC_RATIO,
-	"Per-call share of audio and video offset readings outside ITU-R BT.1359 on Fluxer's new voice system, by engine and operating system",
+	"Per-call share of audio and video offset readings outside ITU-R BT.1359 on ReOverChat's new voice system, by engine and operating system",
 	[0, 0.01, 0.05, 0.1, 0.25, 0.5, 1],
 );
 

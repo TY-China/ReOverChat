@@ -107,7 +107,7 @@ export const GuildFeatureSchema = withOpenApiType(
 			[
 				GuildFeatures.FLUXER_VOICE,
 				'FLUXER_VOICE',
-				"Every voice channel in this community runs on Fluxer's new voice system (staff only).",
+				"Every voice channel in this community runs on ReOverChat's new voice system (staff only).",
 			],
 			[GuildFeatures.UNAVAILABLE_FOR_EVERYONE, 'UNAVAILABLE_FOR_EVERYONE', 'Guild is unavailable for everyone'],
 			[

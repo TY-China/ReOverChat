@@ -75,12 +75,12 @@ func noSNIWarning(domain string, edge *instance.Instance, local []netip.Addr) (s
 	if strings.Contains(" "+strings.Join(strings.Fields(options), " ")+" ", " default_sni "+ip.String()+" ") {
 		return "", ""
 	}
-	msg := fmt.Sprintf("Browsers that open https://%s send no server name, and %s isn't on a network interface of this machine, so the Fluxer in %s can't tell which certificate to answer with.", domain, ip, edge.Dir)
+	msg := fmt.Sprintf("Browsers that open https://%s send no server name, and %s isn't on a network interface of this machine, so the ReOverChat in %s can't tell which certificate to answer with.", domain, ip, edge.Dir)
 	if edgeIP, ok := settings.DomainIP(edge.Domain()); ok && !checks.PrivateDomain(edge.Domain()) {
-		return msg, fmt.Sprintf("That Fluxer already sends those browsers the certificate for %s. Give this Fluxer a domain name, or move it to its own machine.", edgeIP)
+		return msg, fmt.Sprintf("That ReOverChat already sends those browsers the certificate for %s. Give this ReOverChat a domain name, or move it to its own machine.", edgeIP)
 	}
 	if options != "" {
-		return msg, fmt.Sprintf("%s holds one Caddy option and already holds %s, so it has no room for default_sni %s. Give this Fluxer a domain name, or move it to its own machine.", globalOptionsVar, options, ip)
+		return msg, fmt.Sprintf("%s holds one Caddy option and already holds %s, so it has no room for default_sni %s. Give this ReOverChat a domain name, or move it to its own machine.", globalOptionsVar, options, ip)
 	}
 	return msg, "Run rexctl config set " + globalOptionsVar + " " + shellWord("default_sni "+ip.String()) + " --dir " + shellWord(edge.Dir) + "."
 }
@@ -101,15 +101,15 @@ func (in *installer) routeThroughEdge(ctx context.Context, s *ui.Step) error {
 	edge := in.net.edge
 	fix := "Run rexctl install again, or put your own proxy in front of " + in.f.Bind + "."
 	if _, err := putEdgeSite(edge, in.inst.Project(), in.f.Domain, settings.MediaHost(in.f.Media, in.f.Domain), in.f.Bind); err != nil {
-		return ui.Wrap(err, "Couldn't add "+in.f.Domain+" to the Fluxer in "+edge.Dir+".", fix)
+		return ui.Wrap(err, "Couldn't add "+in.f.Domain+" to the ReOverChat in "+edge.Dir+".", fix)
 	}
 	if err := rt.ReloadEdge(ctx, edge); err != nil {
-		return ui.Wrap(err, "Couldn't reload the Fluxer in "+edge.Dir+".", "Run rexctl restart --dir "+shellWord(edge.Dir)+".")
+		return ui.Wrap(err, "Couldn't reload the ReOverChat in "+edge.Dir+".", "Run rexctl restart --dir "+shellWord(edge.Dir)+".")
 	}
 	if msg, fix := noSNIWarning(in.f.Domain, edge, localAddresses()); msg != "" {
 		s.Warn(msg, fix)
 	}
-	s.Done("The Fluxer in %s now serves https://%s.", edge.Dir, in.f.Domain)
+	s.Done("The ReOverChat in %s now serves https://%s.", edge.Dir, in.f.Domain)
 	return nil
 }
 
@@ -129,7 +129,7 @@ func unrouteFromEdge(ctx context.Context, app *App, inst *instance.Instance) {
 		return
 	}
 	if err := rt.ReloadEdge(ctx, edge); err != nil {
-		app.UI.Detail("reloading the Fluxer in %s: %v", edge.Dir, err)
+		app.UI.Detail("reloading the ReOverChat in %s: %v", edge.Dir, err)
 	}
 }
 
@@ -148,12 +148,12 @@ func edgeGuard(inst *instance.Instance, changes map[string]*string) error {
 	kind, kindSet := changes[settings.EdgeProxyKind]
 	if inst.State.ProxiedBy == "" {
 		if kindSet && kind != nil && *kind == settings.ProxyInstance {
-			return ui.Usage("rexctl sets edge.proxy_kind to instance by itself, when it puts this Fluxer behind another one on this machine. Pass local, remote, tunnel or overlay.")
+			return ui.Usage("rexctl sets edge.proxy_kind to instance by itself, when it puts this ReOverChat behind another one on this machine. Pass local, remote, tunnel or overlay.")
 		}
 		return nil
 	}
 	if mode, ok := changes[settings.EdgeMode]; ok && (mode == nil || *mode == settings.EdgeBundled) {
-		return ui.Refused(fmt.Sprintf("The Fluxer in %s serves this one on ports 80 and 443, so this one can't serve HTTPS itself.", inst.State.ProxiedBy), "Keep it behind the Fluxer in "+inst.State.ProxiedBy+", or move it to its own machine with rexctl backup and rexctl restore.")
+		return ui.Refused(fmt.Sprintf("The ReOverChat in %s serves this one on ports 80 and 443, so this one can't serve HTTPS itself.", inst.State.ProxiedBy), "Keep it behind the ReOverChat in "+inst.State.ProxiedBy+", or move it to its own machine with rexctl backup and rexctl restore.")
 	}
 	return nil
 }
@@ -170,7 +170,7 @@ func syncEdgeSite(ctx context.Context, app *App, inst *instance.Instance) error 
 	}
 	edge, err := instance.Find(dir)
 	if err != nil {
-		app.UI.Warn(fmt.Sprintf("rexctl can't find the Fluxer in %s, which serves this one.", dir), "Run rexctl proxy on with --proxy local and point your own proxy at this one.")
+		app.UI.Warn(fmt.Sprintf("rexctl can't find the ReOverChat in %s, which serves this one.", dir), "Run rexctl proxy on with --proxy local and point your own proxy at this one.")
 		return nil
 	}
 	bind, err := settings.NormaliseBind(cmp.Or(inst.State.Settings[settings.EdgeBind], settings.DefaultBind))
@@ -179,15 +179,15 @@ func syncEdgeSite(ctx context.Context, app *App, inst *instance.Instance) error 
 	}
 	changed, err := putEdgeSite(edge, inst.Project(), inst.Domain(), mediaHost(inst), bind)
 	if err != nil {
-		return ui.Wrap(err, "Couldn't update "+inst.Domain()+" in the Fluxer in "+edge.Dir+".", "Check that you can write to "+edge.Dir+", then run the same command again.")
+		return ui.Wrap(err, "Couldn't update "+inst.Domain()+" in the ReOverChat in "+edge.Dir+".", "Check that you can write to "+edge.Dir+", then run the same command again.")
 	}
 	if !changed {
 		return nil
 	}
 	if err := rt.ReloadEdge(ctx, edge); err != nil {
-		return ui.Wrap(err, "Couldn't reload the Fluxer in "+edge.Dir+".", "Run rexctl restart --dir "+shellWord(edge.Dir)+".")
+		return ui.Wrap(err, "Couldn't reload the ReOverChat in "+edge.Dir+".", "Run rexctl restart --dir "+shellWord(edge.Dir)+".")
 	}
-	app.UI.Info("The Fluxer in %s now serves https://%s through %s.", edge.Dir, inst.Domain(), bind)
+	app.UI.Info("The ReOverChat in %s now serves https://%s through %s.", edge.Dir, inst.Domain(), bind)
 	if msg, fix := noSNIWarning(inst.Domain(), edge, localAddresses()); msg != "" {
 		app.UI.Warn(msg, fix)
 	}
@@ -198,7 +198,7 @@ func restoredEdge(app *App, inst *instance.Instance) error {
 	sites, _ := filepath.Glob(inst.Path(instance.CaddySitesDir, "fluxer-*.caddy"))
 	for _, f := range sites {
 		if err := os.Remove(f); err != nil {
-			return ui.Wrap(err, "Couldn't remove "+f+", which served another Fluxer on the backup's machine.", "Check that you can write to "+inst.Dir+", then try again.")
+			return ui.Wrap(err, "Couldn't remove "+f+", which served another ReOverChat on the backup's machine.", "Check that you can write to "+inst.Dir+", then try again.")
 		}
 	}
 	st := inst.State
@@ -216,7 +216,7 @@ func restoredEdge(app *App, inst *instance.Instance) error {
 			st.Settings[settings.EdgeMode] = settings.EdgeProxy
 			st.Settings[settings.EdgeBind] = bind
 			st.Settings[settings.EdgeProxyKind] = settings.ProxyInstance
-			app.UI.Info("The Fluxer in %s serves this one too, through %s.", edge.Dir, bind)
+			app.UI.Info("The ReOverChat in %s serves this one too, through %s.", edge.Dir, bind)
 			return nil
 		}
 	}
@@ -225,7 +225,7 @@ func restoredEdge(app *App, inst *instance.Instance) error {
 		for _, k := range []string{settings.EdgeMode, settings.EdgeBind, settings.EdgeProxyKind} {
 			delete(st.Settings, k)
 		}
-		app.UI.Info("The backup's Fluxer went through another Fluxer on its machine. This one serves HTTPS itself.")
+		app.UI.Info("The backup's ReOverChat went through another ReOverChat on its machine. This one serves HTTPS itself.")
 	}
 	return nil
 }

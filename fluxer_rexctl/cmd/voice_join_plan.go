@@ -154,10 +154,10 @@ func joinEngineFor(preview *voice.Preview, domain string, f *voiceFlags) (string
 	case preview.EventsURL == "":
 		return cmp.Or(f.Engine, voice.EngineLiveKit), nil
 	case f.Engine == voice.EngineLiveKit:
-		return "", ui.Refused(fmt.Sprintf("This join token on %s is for a Fluxer voice server.", domain), "Leave out --engine, or run rexctl voice token --engine livekit on the Fluxer machine for a LiveKit token.")
+		return "", ui.Refused(fmt.Sprintf("This join token on %s is for a ReOverChat voice server.", domain), "Leave out --engine, or run rexctl voice token --engine livekit on the ReOverChat machine for a LiveKit token.")
 	}
 	if f.Memory != "" {
-		return "", ui.Usage(fmt.Sprintf("A Fluxer voice server sizes itself from %s. Leave out --memory.", fluxerVoiceMemoryText))
+		return "", ui.Usage(fmt.Sprintf("A ReOverChat voice server sizes itself from %s. Leave out --memory.", fluxerVoiceMemoryText))
 	}
 	if f.Email != "" && !voice.PublicEmail(f.Email) {
 		return "", ui.Usage(fmt.Sprintf("Let's Encrypt takes only an email address on a public domain, and %s isn't one. Pass another --email, or leave it out.", f.Email))
@@ -232,7 +232,7 @@ func checkJoinID(preview *voice.Preview, id string) error {
 	}
 	fix := "Pass --id with lowercase letters, digits and dashes."
 	if preview.ServerIDPinned {
-		fix = "Make a new token on the Fluxer machine."
+		fix = "Make a new token on the ReOverChat machine."
 	}
 	return ui.Refused(fmt.Sprintf("rexctl can't use the server ID %q.", id), fix)
 }
@@ -256,7 +256,7 @@ func pickJoinID(preview *voice.Preview, flagID string, inst *instance.Instance, 
 	}
 	switch {
 	case preview.ServerIDPinned:
-		return "", ui.Refused(fmt.Sprintf("The token is for the server ID %s, and this machine already has a voice server or Compose project with that ID.", id), "Make a new token with another server ID on the Fluxer machine.")
+		return "", ui.Refused(fmt.Sprintf("The token is for the server ID %s, and this machine already has a voice server or Compose project with that ID.", id), "Make a new token with another server ID on the ReOverChat machine.")
 	case flagID != "":
 		return "", ui.Refused(fmt.Sprintf("This machine already has a voice server or Compose project with the ID %s.", id), "Pass --id with another ID.")
 	}
@@ -544,7 +544,7 @@ func showJoinSummary(app *App, plan *joinPlan, f *voiceFlags) {
 	livekit := image + ", " + plan.imageWhy
 	memoryRow := []string{"Memory limit", fmt.Sprintf("%s of %s", memory, voice.HumanBytes(plan.hostMem))}
 	if plan.rel != nil {
-		livekit = "the one in Fluxer " + plan.rel.Version
+		livekit = "the one in ReOverChat " + plan.rel.Version
 		memoryRow = []string{"Memory goal", fmt.Sprintf("LiveKit aims to stay under %s of %s", memory, voice.HumanBytes(plan.hostMem))}
 	}
 	events := []string{"Webhook", s.Webhook}

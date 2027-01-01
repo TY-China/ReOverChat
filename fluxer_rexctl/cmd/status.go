@@ -105,7 +105,7 @@ func newStatusCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "status",
 		Short: "Show whether your instance is running",
-		Long:  "Show whether your instance is running, with each part of Fluxer, the address, version, folder, whether it starts with this machine and when it was last backed up. With --watch, the card stays open and updates every few seconds.",
+		Long:  "Show whether your instance is running, with each part of ReOverChat, the address, version, folder, whether it starts with this machine and when it was last backed up. With --watch, the card stays open and updates every few seconds.",
 		Example: "rexctl status\n" +
 			"rexctl status --watch\n" +
 			"rexctl status --json",
@@ -239,29 +239,29 @@ func readStatus(ctx context.Context, inst *instance.Instance, r rt.Runtime) stat
 	case err != nil:
 		m.headline, m.msg, m.fix = ui.ToneFail, ui.Sentence(err.Error()), "Run rexctl doctor to see why."
 	case busy && inst.State.Upgrade != nil:
-		m.headline, m.msg, m.fix = ui.ToneWarn, fmt.Sprintf("Fluxer is being upgraded to %s.", inst.State.Upgrade.To), "Run rexctl status again when the upgrade is done."
+		m.headline, m.msg, m.fix = ui.ToneWarn, fmt.Sprintf("ReOverChat is being upgraded to %s.", inst.State.Upgrade.To), "Run rexctl status again when the upgrade is done."
 	case busy:
 		m.headline, m.msg, m.fix = ui.ToneWarn, "Another rexctl command is changing this instance.", "Run rexctl status again when it's done."
 	case finish != "" && moveUnderWay(from):
-		m.headline, m.msg, m.fix = ui.ToneWarn, fmt.Sprintf("Fluxer is moving here from %s.", from), "Run rexctl status again when the move is done."
+		m.headline, m.msg, m.fix = ui.ToneWarn, fmt.Sprintf("ReOverChat is moving here from %s.", from), "Run rexctl status again when the move is done."
 	case finish != "" && !st.Running:
 		m.headline, m.msg, m.fix = ui.ToneFail, fmt.Sprintf("The move from %s stopped before rexctl recorded it.", from), fmt.Sprintf("Run %s first, then %s.", finish, startHere(inst))
 	case finish != "":
-		m.headline, m.msg, m.fix = ui.ToneWarn, fmt.Sprintf("Fluxer runs here, but the move from %s isn't recorded yet.", from), fmt.Sprintf("Run %s to record it.", finish)
+		m.headline, m.msg, m.fix = ui.ToneWarn, fmt.Sprintf("ReOverChat runs here, but the move from %s isn't recorded yet.", from), fmt.Sprintf("Run %s to record it.", finish)
 	case restoring && ej == nil:
 		m.headline, m.msg, m.fix = ui.ToneFail, restoreMsg, restoreFix
 	case !st.Running && ej == nil && inst.State.InstallUnfinished():
 		m.headline, m.msg, m.fix = ui.ToneFail, "The install didn't finish.", "Run "+installAgain(r)+" again to finish it."
 	case !st.Running && inst.State.Stopped:
-		m.headline, m.msg, m.fix = ui.ToneFail, "Fluxer is stopped.", start
+		m.headline, m.msg, m.fix = ui.ToneFail, "ReOverChat is stopped.", start
 	case !st.Running:
-		m.headline, m.msg, m.fix = ui.ToneFail, "Fluxer isn't running.", strings.TrimSuffix(start, ".")+", or rexctl logs to see why it stopped."
+		m.headline, m.msg, m.fix = ui.ToneFail, "ReOverChat isn't running.", strings.TrimSuffix(start, ".")+", or rexctl logs to see why it stopped."
 	case m.hidden && crashLooping(st):
-		m.headline, m.msg, m.fix = ui.ToneFail, "Fluxer's service keeps stopping.", "Run rexctl logs to see why."
+		m.headline, m.msg, m.fix = ui.ToneFail, "ReOverChat's service keeps stopping.", "Run rexctl logs to see why."
 	case m.hidden && os.Geteuid() != 0 && m.info.Root:
-		m.headline, m.msg, m.fix = ui.ToneWarn, "Fluxer is running, and only root can see its parts.", "Run "+sudoAgain(inst.Dir)+" to see them."
+		m.headline, m.msg, m.fix = ui.ToneWarn, "ReOverChat is running, and only root can see its parts.", "Run "+sudoAgain(inst.Dir)+" to see them."
 	case m.hidden:
-		m.headline, m.msg, m.fix = ui.ToneWarn, "Fluxer is starting.", "Run rexctl status again in a minute."
+		m.headline, m.msg, m.fix = ui.ToneWarn, "ReOverChat is starting.", "Run rexctl status again in a minute."
 	case len(failed) > 0:
 		m.headline, m.msg, m.fix = ui.ToneFail, partsLine(failed, "keeps failing.", "keep failing."), "Run rexctl doctor to find out why."
 	case len(stopped) > 0:
@@ -271,9 +271,9 @@ func readStatus(ctx context.Context, inst *instance.Instance, r rt.Runtime) stat
 		m.headline, m.msg, m.fix = ui.ToneWarn, partsLine(waiting, "isn't ready yet.", "aren't ready yet."), "Run rexctl doctor if this doesn't clear up in a few minutes."
 	case checks.EdgeStarting(ctx, statusEnv(inst, r)):
 		m.out.Healthy, m.starting = false, true
-		m.headline, m.msg, m.fix = ui.ToneWarn, "Fluxer is starting.", "Run rexctl status again in a minute."
+		m.headline, m.msg, m.fix = ui.ToneWarn, "ReOverChat is starting.", "Run rexctl status again in a minute."
 	default:
-		m.headline, m.msg = ui.ToneOK, "Fluxer is running."
+		m.headline, m.msg = ui.ToneOK, "ReOverChat is running."
 	}
 	if err == nil && !busy && !m.out.Healthy && !restoring {
 		if c, ok := checks.Get("postgres-version"); ok {
@@ -300,7 +300,7 @@ func justStarted(st rt.Status, now time.Time) bool {
 }
 
 func waitStarted(ctx context.Context, app *App, m statusModel, wait time.Duration, read func(context.Context) statusModel) statusModel {
-	_ = app.UI.Step(ctx, "Waiting for Fluxer to start", func(ctx context.Context, s *ui.Step) error {
+	_ = app.UI.Step(ctx, "Waiting for ReOverChat to start", func(ctx context.Context, s *ui.Step) error {
 		deadline := time.Now().Add(wait)
 		for m.starting && time.Now().Before(deadline) {
 			select {
@@ -375,16 +375,16 @@ func newerRelease(ctx context.Context, r rt.Runtime, command string) *statusNewe
 func newerRow(n *statusNewer) ui.KV {
 	switch {
 	case n.Version == "":
-		return ui.KV{Key: "New release", Value: "A newer Fluxer is out. Run " + n.command + ".", State: ui.StateActive}
+		return ui.KV{Key: "New release", Value: "A newer ReOverChat is out. Run " + n.command + ".", State: ui.StateActive}
 	}
-	return ui.KV{Key: "New release", Value: "Fluxer " + n.Version + " is out. Run " + n.command + ".", State: ui.StateActive}
+	return ui.KV{Key: "New release", Value: "ReOverChat " + n.Version + " is out. Run " + n.command + ".", State: ui.StateActive}
 }
 
 func partsLine(names []string, one, many string) string {
 	if len(names) == 1 {
-		return "Fluxer's " + names[0] + " part " + one
+		return "ReOverChat's " + names[0] + " part " + one
 	}
-	return "Fluxer's " + ui.JoinAnd(names) + " parts " + many
+	return "ReOverChat's " + ui.JoinAnd(names) + " parts " + many
 }
 
 func toneWord(t ui.Tone) string {
@@ -436,7 +436,7 @@ func showStatus(ctx context.Context, app *App, inst *instance.Instance, r rt.Run
 	if errors.As(inst.Managed(), &ej) {
 		app.UI.Info("%s %s", ej.Error(), ej.Fix())
 		if path, ok := rt.HostCopyLeft(inst); ok {
-			app.UI.Info("Fluxer doesn't read %s. It's an old copy from rexctl, and you can delete it.", path)
+			app.UI.Info("ReOverChat doesn't read %s. It's an old copy from rexctl, and you can delete it.", path)
 		}
 	}
 	if u := inst.State.Upgrade; u != nil && ej == nil && !inst.Busy() {
@@ -606,7 +606,7 @@ func watchStatus(ctx context.Context, app *App, inst *instance.Instance, r rt.Ru
 			}
 			return r.Logs(ctx, os.Stdout, o)
 		}},
-		{Key: "r", Help: "restart part", Confirm: "Restart this part of Fluxer?", Run: func(ctx context.Context, part string) error {
+		{Key: "r", Help: "restart part", Confirm: "Restart this part of ReOverChat?", Run: func(ctx context.Context, part string) error {
 			var parts []string
 			if part != "" {
 				parts = []string{part}
@@ -625,7 +625,7 @@ func warnUnusedRootFiles(ctx context.Context, app *App, inst *instance.Instance)
 		return
 	}
 	for _, name := range inst.UnusedRootFiles(ctx) {
-		app.UI.Warn(fmt.Sprintf("Fluxer no longer uses %s, which you changed after rexctl moved its files. Put your Caddy directives in a .caddy file in %s/ instead.", inst.Path(name), instance.CaddyDropInDir), "")
+		app.UI.Warn(fmt.Sprintf("ReOverChat no longer uses %s, which you changed after rexctl moved its files. Put your Caddy directives in a .caddy file in %s/ instead.", inst.Path(name), instance.CaddyDropInDir), "")
 	}
 }
 

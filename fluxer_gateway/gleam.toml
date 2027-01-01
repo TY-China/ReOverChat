@@ -1,6 +1,6 @@
 name = "fluxer_gateway"
 version = "0.0.0"
-description = "Fluxer realtime gateway"
+description = "ReOverChat realtime gateway"
 licences = ["AGPL-3.0-or-later"]
 target = "erlang"
 gleam = ">= 1.11.0"

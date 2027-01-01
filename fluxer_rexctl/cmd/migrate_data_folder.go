@@ -180,7 +180,7 @@ func dataLines(items []ui.PlanItem, target migrate.MoveTarget) {
 	}
 	dir := t.chosen[settings.DataFolder]
 	if t.compose && len(target.Mounts()) > 0 {
-		items[len(items)-2].Detail = "the new files keep everything in Fluxer's volume, also what the old containers kept in folders on this machine"
+		items[len(items)-2].Detail = "the new files keep everything in ReOverChat's volume, also what the old containers kept in folders on this machine"
 		if dir != "" {
 			items[len(items)-2].Detail = "the new files keep everything in " + dir
 		}

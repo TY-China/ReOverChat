@@ -720,7 +720,7 @@ func (m *watchModel) View() tea.View {
 	var out []string
 	switch {
 	case !m.loaded && m.err == nil:
-		out = append(out, "", " "+lk.th.Muted.Render("Asking Fluxer how it's doing"+lk.g.Ellipsis))
+		out = append(out, "", " "+lk.th.Muted.Render("Asking ReOverChat how it's doing"+lk.g.Ellipsis))
 	case !m.loaded:
 		out = append(out, "", " "+lk.th.Fail.Render(lk.g.Fail)+" "+Inline(Sentence(m.err.Error())))
 	default:

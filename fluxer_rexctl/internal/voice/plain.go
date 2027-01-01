@@ -20,7 +20,7 @@ type Plain struct {
 
 func (p Plain) YAML() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "# LiveKit config for the Fluxer voice server %s.\n", p.ID)
+	fmt.Fprintf(&b, "# LiveKit config for the ReOverChat voice server %s.\n", p.ID)
 	b.WriteString("port: 7880\nlog_level: info\n")
 	fmt.Fprintf(&b, "rtc:\n  tcp_port: %d\n  udp_port: %d\n", p.TCPPort, p.UDPPort)
 	if p.NodeIP != "" {

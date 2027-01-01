@@ -92,9 +92,9 @@ func runHealth(ctx context.Context, e *Env) Result {
 	}
 	if !e.Native && !e.edgePublished() {
 		if !answersInsideEdge(ctx, e) {
-			return fail("Fluxer doesn't respond inside the edge container.", "Run rexctl logs edge to see why.")
+			return fail("ReOverChat doesn't respond inside the edge container.", "Run rexctl logs edge to see why.")
 		}
-		return pass("Fluxer responds inside the edge container.")
+		return pass("ReOverChat responds inside the edge container.")
 	}
 	client := e.localClient()
 	answered := false
@@ -110,26 +110,26 @@ func runHealth(ctx context.Context, e *Env) Result {
 		}
 		resp.Body.Close()
 		if resp.StatusCode == http.StatusOK {
-			return pass("Fluxer responds on this machine.")
+			return pass("ReOverChat responds on this machine.")
 		}
 		if strings.HasPrefix(u, "https://") {
 			answered = true
 			continue
 		}
 		if !answered && resp.StatusCode >= 300 && resp.StatusCode < 400 {
-			return pass("Fluxer responds on this machine.")
+			return pass("ReOverChat responds on this machine.")
 		}
 	}
 	if answered {
-		return fail("Fluxer's web server returns an error.", "Run rexctl logs api to see why.")
+		return fail("ReOverChat's web server returns an error.", "Run rexctl logs api to see why.")
 	}
 	if !e.Native && answersInsideEdge(ctx, e) {
-		return warn("Fluxer responds inside the edge container, but not on this machine's ports 80 and 443.", "That's fine if your own reverse proxy forwards to the edge container. Run rexctl proxy on to tell rexctl about it.")
+		return warn("ReOverChat responds inside the edge container, but not on this machine's ports 80 and 443.", "That's fine if your own reverse proxy forwards to the edge container. Run rexctl proxy on to tell rexctl about it.")
 	}
 	if e.Native {
-		return fail("Fluxer doesn't respond on this machine.", "Run rexctl logs to see why.")
+		return fail("ReOverChat doesn't respond on this machine.", "Run rexctl logs to see why.")
 	}
-	return fail("Fluxer doesn't respond on this machine.", "Run rexctl logs edge to see why.")
+	return fail("ReOverChat doesn't respond on this machine.", "Run rexctl logs edge to see why.")
 }
 
 func (e *Env) containerAddress(ctx context.Context) string {
@@ -186,9 +186,9 @@ func (e *Env) ownNetworkHealth(ctx context.Context) Result {
 	case err != nil:
 		return skip(fmt.Sprintf("This machine can't connect to %s on the network %s. That is normal with macvlan and ipvlan, and rexctl skips this check.", addr, name))
 	case code >= 500:
-		return fail("Fluxer's web server returns an error.", "Run rexctl logs api to see why.")
+		return fail("ReOverChat's web server returns an error.", "Run rexctl logs api to see why.")
 	}
-	return pass(fmt.Sprintf("Fluxer responds at %s on the network %s.", addr, name))
+	return pass(fmt.Sprintf("ReOverChat responds at %s on the network %s.", addr, name))
 }
 
 func (e *Env) viaEdge(ctx context.Context, path string) (int, string, error) {
@@ -218,7 +218,7 @@ func EdgeStarting(ctx context.Context, e *Env) bool {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	code, body, err := e.viaEdge(ctx, "/_health")
-	return err == nil && code == http.StatusServiceUnavailable && strings.HasPrefix(body, "Fluxer is starting")
+	return err == nil && code == http.StatusServiceUnavailable && strings.HasPrefix(body, "ReOverChat is starting")
 }
 
 func (e *Env) edgeUp(ctx context.Context) bool {

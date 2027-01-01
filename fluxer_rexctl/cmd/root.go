@@ -114,8 +114,8 @@ func newRoot(app *App) *cobra.Command {
 	var display displayFlags
 	root := &cobra.Command{
 		Use:           "rexctl",
-		Short:         "Install and run your Fluxer instance",
-		Long:          "Install and run your Fluxer instance.",
+		Short:         "Install and run your ReOverChat instance",
+		Long:          "Install and run your ReOverChat instance.",
 		Args:          noArgs,
 		SilenceUsage:  true,
 		SilenceErrors: true,

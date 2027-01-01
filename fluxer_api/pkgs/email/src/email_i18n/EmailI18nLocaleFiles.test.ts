@@ -24,7 +24,7 @@ const FIXTURE: {[K in EmailTemplateKey]: EmailTemplateVariables[K]} = {
 		concern: 'other',
 		reportedAt: DATE,
 		username: 'example',
-		communityName: 'Fluxer HQ',
+		communityName: 'ReOverChat HQ',
 		channelName: 'general',
 	},
 	dsa_report_verification: {minutes: 10},
@@ -196,7 +196,7 @@ const FIXTURE: {[K in EmailTemplateKey]: EmailTemplateVariables[K]} = {
 		concern: 'other',
 		reportedAt: DATE,
 		username: 'example',
-		communityName: 'Fluxer HQ',
+		communityName: 'ReOverChat HQ',
 		channelName: 'general',
 	},
 	self_deletion_scheduled: {deletionDate: DATE},
@@ -263,7 +263,7 @@ describe('EmailI18n locale files', () => {
 	});
 	it.each(['en-US', ...LOCALES])('%s renders every template with UTC times', (locale) => {
 		for (const key of TEMPLATE_KEYS) {
-			const result = getEmailTemplate(key, locale, withReply(key), 'Fluxer');
+			const result = getEmailTemplate(key, locale, withReply(key), 'ReOverChat');
 			expect(result.ok, key).toBe(true);
 			if (!result.ok) continue;
 			for (const [field, text] of Object.entries(result.value)) {

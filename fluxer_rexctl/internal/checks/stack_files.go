@@ -21,7 +21,7 @@ func runStackFiles(ctx context.Context, e *Env) Result {
 	}
 	m := release.Missing(e.Instance)
 	if m == nil {
-		return pass("Fluxer's files are all in place.")
+		return pass("ReOverChat's files are all in place.")
 	}
 	r := fail(m.Message, m.Fix)
 	if m.Restorable {
@@ -35,7 +35,7 @@ func fixStackFiles(ctx context.Context, e *Env) error {
 	missing := release.MissingFiles(e.Instance)
 	var restored []string
 	err := e.run(ctx, host.Step{
-		Do: fmt.Sprintf("Writes %s again from Fluxer %s.", ui.JoinAnd(missing), e.Instance.State.Release),
+		Do: fmt.Sprintf("Writes %s again from ReOverChat %s.", ui.JoinAnd(missing), e.Instance.State.Release),
 		Run: func(ctx context.Context) error {
 			var err error
 			if restored, err = release.RestoreMissing(e.Instance); err != nil {

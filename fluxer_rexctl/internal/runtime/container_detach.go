@@ -198,12 +198,12 @@ func releaseDiffers(spec engine.SingleSpec, project string, podman bool) []strin
 const upgradeCommandVar = "FLUXER_UPGRADE_COMMAND"
 
 func ownUpgradeCommand(inst *instance.Instance, kind engine.Kind) string {
-	return "Build Fluxer {version} as " + ImageRepo(inst) + ":{version}, change the image line in compose.yaml and run " + instance.ComposeTool(string(kind)) + " up -d"
+	return "Build ReOverChat {version} as " + ImageRepo(inst) + ":{version}, change the image line in compose.yaml and run " + instance.ComposeTool(string(kind)) + " up -d"
 }
 
 func detachedEnv(env map[string]string, set *stack.Set) ([]byte, error) {
 	var b strings.Builder
-	b.WriteString("# Fluxer settings, written by rexctl detach. Every setting is at https://docs.fluxer.com/operator/settings/\n")
+	b.WriteString("# ReOverChat settings, written by rexctl detach. Every setting is at https://docs.fluxer.com/operator/settings/\n")
 	for _, k := range slices.Sorted(maps.Keys(env)) {
 		v := env[k]
 		if slices.Contains(detachDropped, k) {

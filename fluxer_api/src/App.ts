@@ -32,7 +32,7 @@ async function main(): Promise<void> {
 		Logger.error({reason}, 'Unhandled rejection (suppressed)');
 	});
 	const server = createServer(app, buildAPIServerOptions(Config));
-	Logger.info({port: Config.port}, `Starting Fluxer API on port ${Config.port}`);
+	Logger.info({port: Config.port}, `Starting ReOverChat API on port ${Config.port}`);
 	const operatorServer = await listenOperatorSocket(
 		app,
 		{enabled: Config.adminAccess.operatorSocketEnabled, socketPath: OPERATOR_SOCKET_PATH},
@@ -81,6 +81,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-	Logger.fatal({error: err}, 'Failed to start Fluxer API');
+	Logger.fatal({error: err}, 'Failed to start ReOverChat API');
 	process.exit(1);
 });

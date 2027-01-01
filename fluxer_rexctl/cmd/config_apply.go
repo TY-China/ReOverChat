@@ -106,7 +106,7 @@ func reportVoiceDown(app *App, change *deploy.Change, err error) {
 		app.UI.Warn(fmt.Sprintf("Voice servers %s didn't start again.", ids), "Run rexctl voice status to see why.")
 		return
 	}
-	app.UI.Info("Stopped voice servers %s. They start again with Fluxer.", ids)
+	app.UI.Info("Stopped voice servers %s. They start again with ReOverChat.", ids)
 }
 
 func afterSettingsApplied(ctx context.Context, app *App, inst *instance.Instance, changes map[string]*string, change *deploy.Change) {
@@ -164,7 +164,7 @@ func restartText(parts []string) string {
 	case len(parts) == 0:
 		return "Right away"
 	case everything(parts):
-		return "Restarts Fluxer"
+		return "Restarts ReOverChat"
 	}
 	return "Restarts " + ui.JoinAnd(parts)
 }
@@ -195,12 +195,12 @@ func downtime(kind rt.Kind, parts []string) string {
 
 func restartLine(kind rt.Kind, parts []string) string {
 	if everything(parts) {
-		return fmt.Sprintf("Fluxer restarts and is down for %s.", downtime(kind, parts))
+		return fmt.Sprintf("ReOverChat restarts and is down for %s.", downtime(kind, parts))
 	}
 	if len(parts) == 1 {
-		return fmt.Sprintf("Fluxer's %s restarts and is down for %s.", parts[0], downtime(kind, parts))
+		return fmt.Sprintf("ReOverChat's %s restarts and is down for %s.", parts[0], downtime(kind, parts))
 	}
-	return fmt.Sprintf("Fluxer's %s restart and are down for %s.", ui.JoinAnd(parts), downtime(kind, parts))
+	return fmt.Sprintf("ReOverChat's %s restart and are down for %s.", ui.JoinAnd(parts), downtime(kind, parts))
 }
 
 func confirmPreview(app *App, kind rt.Kind, live bool, p deploy.Preview, extra ...string) (bool, error) {

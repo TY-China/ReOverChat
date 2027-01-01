@@ -44,7 +44,7 @@ func ReadDumpVersion(r io.Reader) (DumpVersion, error) {
 	}
 	version := int(vmaj)<<16 | int(vmin)<<8 | int(vrev)
 	if version < 1<<16|10<<8 {
-		return DumpVersion{}, fmt.Errorf("backup: the database dump uses archive format %d.%d, which is older than any PostgreSQL Fluxer supports", vmaj, vmin)
+		return DumpVersion{}, fmt.Errorf("backup: the database dump uses archive format %d.%d, which is older than any PostgreSQL ReOverChat supports", vmaj, vmin)
 	}
 	h.intSize = int(h.byte())
 	h.byte()

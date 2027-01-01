@@ -51,10 +51,10 @@ func runPostgresPassword(ctx context.Context, e *Env) Result {
 	}
 	out, err := e.exec(ctx, "postgres", password+"\n", "sh", "-c", psqlPasswordTest)
 	if err == nil {
-		return pass("Fluxer can sign in to its database.")
+		return pass("ReOverChat can sign in to its database.")
 	}
 	if strings.Contains(out, "password authentication failed") || strings.Contains(out, "28P01") {
-		return fixable(fail("Fluxer can't sign in to its database with the password in your settings.",
+		return fixable(fail("ReOverChat can't sign in to its database with the password in your settings.",
 			"Run rexctl doctor --fix to set the database password to the one in your settings."))
 	}
 	r := skip("Couldn't test the database password.")
@@ -76,7 +76,7 @@ func runPostgresSCRAM(ctx context.Context, e *Env) Result {
 		return pass("The database password works with this release.")
 	}
 	if iterations > maxSCRAMIterations {
-		return fixable(fail("The database password is stored in a way Fluxer can't read.",
+		return fixable(fail("The database password is stored in a way ReOverChat can't read.",
 			"Run rexctl doctor --fix to store it again."))
 	}
 	return pass("The database password works with this release.")
@@ -119,7 +119,7 @@ func fixPostgresRole(ctx context.Context, e *Env) error {
 		return errors.New("checks: the database password has a line break")
 	}
 	return e.run(ctx, host.Step{
-		Do: "Sets the password of Fluxer's database account to POSTGRES_PASSWORD from your settings and stores it with SCRAM-SHA-256.",
+		Do: "Sets the password of ReOverChat's database account to POSTGRES_PASSWORD from your settings and stores it with SCRAM-SHA-256.",
 		Run: func(ctx context.Context) error {
 			_, err := e.exec(ctx, "postgres", alterRoleScript(password), "sh", "-c", psqlLocal, "psql", "-f", "-")
 			return err

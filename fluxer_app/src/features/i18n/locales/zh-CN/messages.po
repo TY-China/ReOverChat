@@ -16,8 +16,8 @@ msgstr ""
 
 #. Problem shown in the quick CSS editor on var() of a CSS variable that does not exist. {name} is the variable name without its leading dashes.
 #: src/features/theme_settings/editor/CssLint.ts
-msgid "--{name} isn't a Fluxer variable and isn't set anywhere in your CSS."
-msgstr "--{name} 不是 Fluxer 变量，也没有在你的 CSS 中设置。"
+msgid "--{name} isn't a ReOverChat variable and isn't set anywhere in your CSS."
+msgstr "--{name} 不是 ReOverChat 变量，也没有在你的 CSS 中设置。"
 
 #. Description text in the messages tab.
 #: src/features/user/components/modals/tabs/appearance_tab/MessagesTab.tsx
@@ -1076,7 +1076,7 @@ msgstr "已选择 {appCount, plural, other {# 个应用}}，将撤销其访问�
 msgid "{appCount, plural, one {This will revoke access for # selected application. It will no longer be able to access your account.} other {This will revoke access for # selected applications. They will no longer be able to access your account.}}"
 msgstr "{appCount, plural, other {这将撤销 # 个所选应用的访问权限。它们将无法再访问你的账号。}}"
 
-#. Tooltip on the desktop tray or menu bar icon while there are unread messages. {appName} is the desktop app name (typically Fluxer). {description} is the unread summary, such as "Unread messages: 3". Change the separator only if your language needs it.
+#. Tooltip on the desktop tray or menu bar icon while there are unread messages. {appName} is the desktop app name (typically ReOverChat). {description} is the unread summary, such as "Unread messages: 3". Change the separator only if your language needs it.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} - {description}"
 msgstr "{appName} - {description}"
@@ -1086,22 +1086,22 @@ msgstr "{appName} - {description}"
 msgid "{appName} {version} is available."
 msgstr "{appName} {version} 可用。"
 
-#. Title of the desktop window that holds the popped out Quick CSS editor. {appName} is the desktop app name (typically Fluxer). Use the same term for Quick CSS as in Settings > Themes.
+#. Title of the desktop window that holds the popped out Quick CSS editor. {appName} is the desktop app name (typically ReOverChat). Use the same term for Quick CSS as in Settings > Themes.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} | Quick CSS"
 msgstr "{appName} | 快速 CSS"
 
-#. Body of the native dialog shown when the desktop app has repeatedly failed to load. {appName} is the desktop app name (typically Fluxer). The app keeps retrying on its own while the dialog is open.
+#. Body of the native dialog shown when the desktop app has repeatedly failed to load. {appName} is the desktop app name (typically ReOverChat). The app keeps retrying on its own while the dialog is open.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} can't connect to its servers. It will keep trying in the background."
 msgstr "{appName} 无法连接到服务器。它将在后台继续尝试。"
 
-#. Title of the native error dialog shown when the desktop app cannot open the local data store it used before. {appName} is the desktop app name (typically Fluxer).
+#. Title of the native error dialog shown when the desktop app cannot open the local data store it used before. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} cannot open its local data"
 msgstr "{appName} 无法打开其本地数据"
 
-#. Main message of the native error dialog shown when the desktop app cannot open its local data store. {appName} is the desktop app name (typically Fluxer).
+#. Main message of the native error dialog shown when the desktop app cannot open its local data store. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} cannot open the local data it saved on this computer."
 msgstr "{appName} 无法打开保存在此计算机上的本地数据。"
@@ -1126,12 +1126,12 @@ msgstr "{appName} 无法检查更新。"
 msgid "{appName} couldn't finish updating."
 msgstr "{appName} 无法完成更新。"
 
-#. Explanation in the desktop update window when the update server cannot be reached and the app cannot open without an update. {appName} is the desktop app name (typically Fluxer).
+#. Explanation in the desktop update window when the update server cannot be reached and the app cannot open without an update. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} couldn't reach its update server to download app files. Check your internet connection, proxy or firewall. {appName} keeps retrying."
 msgstr "{appName} 无法连接到更新服务器来下载应用文件。请检查网络连接、代理或防火墙。{appName} 会继续重试。"
 
-#. Title of the native error dialog shown when the desktop app cannot boot. {appName} is the desktop app name (typically Fluxer).
+#. Title of the native error dialog shown when the desktop app cannot boot. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} failed to start"
 msgstr "{appName} 启动失败"
@@ -1146,7 +1146,7 @@ msgstr "{appName} 已经是最新版本。"
 msgid "{appName} joins the community you pick next."
 msgstr "{appName} 将加入你接下来选择的社区。"
 
-#. Title of the small desktop window that checks for and installs updates before the app opens. {appName} is the desktop app name (typically Fluxer).
+#. Title of the small desktop window that checks for and installs updates before the app opens. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{appName} Updater"
 msgstr "{appName} 更新程序"
@@ -1286,7 +1286,7 @@ msgstr "{clientName} 将使用此账号。"
 msgid "{communityName} · {accountName}"
 msgstr "{communityName} · {accountName}"
 
-#. Guild nagbar body shown for staff-only communities. {communityName} is the community name and {productName} is Fluxer.
+#. Guild nagbar body shown for staff-only communities. {communityName} is the community name and {productName} is ReOverChat.
 #: src/features/app/components/layout/GuildLayout.tsx
 msgid "{communityName} is currently only accessible to {productName} staff members"
 msgstr "{communityName} 目前仅供 {productName} 员工访问"
@@ -2063,28 +2063,28 @@ msgstr "{domain} 无法接收邮件。请检查地址。"
 
 #. Instance selector error shown when the address responded to the discovery request with something other than JSON, such as a web page. Domain is interpolated. Keep /.well-known/fluxer and JSON as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "{domain} didn't return JSON for /.well-known/fluxer. Check that the address points to a Fluxer instance."
-msgstr "{domain} 没有为 /.well-known/fluxer 返回 JSON。请检查该地址是否指向 Fluxer 实例。"
+msgid "{domain} didn't return JSON for /.well-known/fluxer. Check that the address points to a ReOverChat instance."
+msgstr "{domain} 没有为 /.well-known/fluxer 返回 JSON。请检查该地址是否指向 ReOverChat 实例。"
 
 #. Instance selector error shown when the address responded to the discovery request with an HTTP error such as 404. Domain is interpolated. Keep /.well-known/fluxer as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "{domain} doesn't serve /.well-known/fluxer. Check that the address points to a Fluxer instance."
-msgstr "{domain} 未提供 /.well-known/fluxer。请检查该地址是否指向 Fluxer 实例。"
+msgid "{domain} doesn't serve /.well-known/fluxer. Check that the address points to a ReOverChat instance."
+msgstr "{domain} 未提供 /.well-known/fluxer。请检查该地址是否指向 ReOverChat 实例。"
 
 #. Instance selector error shown when the discovery document at the address declares an API on a different address that does not point back to it. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} points to an API at another address that doesn't point back. Check the instance's public origin setting."
 msgstr "{domain} 指向另一个地址上的 API，但该地址没有指回。请检查实例的公开地址设置。"
 
-#. Instance selector error shown when the address responded to the discovery request with a redirect, which Fluxer never follows. Domain is interpolated. Keep /.well-known/fluxer as written.
+#. Instance selector error shown when the address responded to the discovery request with a redirect, which ReOverChat never follows. Domain is interpolated. Keep /.well-known/fluxer as written.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "{domain} redirected the request. Fluxer needs /.well-known/fluxer to respond directly."
-msgstr "{domain} 重定向了该请求。Fluxer 需要 /.well-known/fluxer 直接响应。"
+msgid "{domain} redirected the request. ReOverChat needs /.well-known/fluxer to respond directly."
+msgstr "{domain} 重定向了该请求。ReOverChat 需要 /.well-known/fluxer 直接响应。"
 
 #. Instance selector error shown when the instance speaks a protocol generation this client does not know. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "{domain} runs a newer version of Fluxer than this app. Update Fluxer, then try again."
-msgstr "{domain} 运行的 Fluxer 版本比此应用新。请更新 Fluxer，然后重试。"
+msgid "{domain} runs a newer version of ReOverChat than this app. Update ReOverChat, then try again."
+msgstr "{domain} 运行的 ReOverChat 版本比此应用新。请更新 ReOverChat，然后重试。"
 
 #. Instance selector message shown when the instance presents a certificate that no authority on this device vouches for, usually one the instance signed itself. The fingerprint and a button to trust the certificate follow. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
@@ -2592,7 +2592,7 @@ msgstr "{name} 和其他 {count, plural, other {# 人}}"
 msgid "{name} and {count, plural, one {# other} other {# others}} are waiting"
 msgstr "{name} 和其他 {count, plural, other {# 人}}正在等待"
 
-#. Toast when a file chosen for Favorites is not media that Fluxer can show.
+#. Toast when a file chosen for Favorites is not media that ReOverChat can show.
 #: src/features/favorites/commands/FavoritesUploadCommands.tsx
 msgid "{name} can't be added to Favorites. Choose an image, GIF, video or audio file."
 msgstr "无法将 {name} 添加到收藏夹。请选择图片、GIF、视频或音频文件。"
@@ -2849,7 +2849,7 @@ msgstr "{productName} {version} 已发布。请通过软件中心更新。"
 msgid "{productName} {version} is available. Update it with your package manager, or download the new version."
 msgstr "{productName} {version} 已发布。请使用你的包管理器进行更新，或下载新版本。"
 
-#. Accessible label for the Fluxer application icon.
+#. Accessible label for the ReOverChat application icon.
 #: src/features/ui/components/icons/FluxerIconMark.tsx
 msgid "{productName} application icon"
 msgstr "{productName} 应用图标"
@@ -2919,27 +2919,27 @@ msgstr "{productName} 无法为该应用的音频启动安全的隔离路由。"
 msgid "{productName} could not connect to the update service. Check your connection and try again."
 msgstr "{productName} 无法连接到更新服务。请检查你的网络连接，然后重试。"
 
-#. Status shown in the desktop app when it stopped checking the browser sign-in because the instance could not be reached. productName is the app name, such as Fluxer. instanceName is the server name. "Try again" is the label of the button below and must match its translation.
+#. Status shown in the desktop app when it stopped checking the browser sign-in because the instance could not be reached. productName is the app name, such as ReOverChat. instanceName is the server name. "Try again" is the label of the button below and must match its translation.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "{productName} couldn't connect to {instanceName} to check whether your browser approved this sign-in. Check your connection, then select \"Try again\"."
 msgstr "{productName} 无法连接到 {instanceName}，因此无法检查你的浏览器是否已批准此次登录。请检查网络连接，然后选择“重试”。"
 
-#. Title of the startup failure screen. productName is the app name, such as Fluxer.
+#. Title of the startup failure screen. productName is the app name, such as ReOverChat.
 #: src/features/app/components/BootstrapErrorScreen.tsx
 msgid "{productName} couldn't start"
 msgstr "{productName} 无法启动"
 
-#. Title of the crash screen. productName is the app name, such as Fluxer.
+#. Title of the crash screen. productName is the app name, such as ReOverChat.
 #: src/features/app/components/ErrorFallback.tsx
 msgid "{productName} crashed"
 msgstr "{productName} 已崩溃"
 
-#. Invite page notice shown when automated raid protection pauses invites. productName is the Fluxer product name.
+#. Invite page notice shown when automated raid protection pauses invites. productName is the ReOverChat product name.
 #: src/features/invite/utils/InviteMessageDescriptors.ts
 msgid "{productName} detected a potential raid in this community, so invites are paused."
 msgstr "{productName} 在此社区中检测到潜在的突袭，因此已暂停邀请。"
 
-#. Invite modal notice shown when automated raid protection pauses invites. productName is the Fluxer product name.
+#. Invite modal notice shown when automated raid protection pauses invites. productName is the ReOverChat product name.
 #: src/features/invite/utils/InviteMessageDescriptors.ts
 msgid "{productName} detected a potential raid in this community. Invites are paused, so new users cannot join right now."
 msgstr "{productName} 在此社区中检测到潜在的突袭。邀请已暂停，因此新用户暂时无法加入。"
@@ -2989,22 +2989,22 @@ msgstr "{productName} 现已迁移至 {host}。请从新地址安装。"
 msgid "{productName} member since"
 msgstr "{productName} 加入时间"
 
-#. Body of the camera-permission-denied modal on web. {productName} is Fluxer.
+#. Body of the camera-permission-denied modal on web. {productName} is ReOverChat.
 #: src/features/permissions/system/components/MediaPermissionBlockedModal.tsx
 msgid "{productName} needs access to your camera to enable video chat. Grant camera permission in your browser settings and try again."
 msgstr "要启用视频聊天，{productName} 需要访问你的摄像头。请在浏览器设置中授予摄像头权限，然后重试。"
 
-#. Body of the camera-permission-denied modal on Windows and Linux. {productName} is Fluxer.
+#. Body of the camera-permission-denied modal on Windows and Linux. {productName} is ReOverChat.
 #: src/features/permissions/system/components/MediaPermissionBlockedModal.tsx
 msgid "{productName} needs access to your camera. Allow camera access in your operating system privacy settings and restart the app."
 msgstr "{productName} 需要访问你的摄像头。请在操作系统的隐私设置中允许摄像头访问，然后重启应用。"
 
-#. Body of the microphone-permission-denied modal on web. {productName} is Fluxer.
+#. Body of the microphone-permission-denied modal on web. {productName} is ReOverChat.
 #: src/features/permissions/system/components/MediaPermissionBlockedModal.tsx
 msgid "{productName} needs access to your microphone to enable voice chat. Grant microphone permission in your browser settings and try again."
 msgstr "{productName} 需要访问你的麦克风才能启用语音聊天。请在浏览器设置中授予麦克风权限，然后重试。"
 
-#. Body of the microphone-permission-denied modal on Windows and Linux. {productName} is Fluxer.
+#. Body of the microphone-permission-denied modal on Windows and Linux. {productName} is ReOverChat.
 #: src/features/permissions/system/components/MediaPermissionBlockedModal.tsx
 msgid "{productName} needs access to your microphone. Allow microphone access in your operating system privacy settings and restart the app."
 msgstr "{productName} 需要访问你的麦克风。请在操作系统的隐私设置中允许麦克风访问，然后重启应用。"
@@ -3019,7 +3019,7 @@ msgstr "{productName} 需要摄像头权限才能列出你的设备。"
 msgid "{productName} needs microphone access to list your devices."
 msgstr "{productName} 需要麦克风权限才能列出你的设备。"
 
-#. Body of the screen-permission-denied modal on non-mac desktop platforms. {productName} is Fluxer.
+#. Body of the screen-permission-denied modal on non-mac desktop platforms. {productName} is ReOverChat.
 #: src/features/permissions/system/components/MediaPermissionBlockedModal.tsx
 msgid "{productName} needs screen recording access. Allow screen recording in your operating system privacy settings and restart the app."
 msgstr "{productName} 需要屏幕录制权限。请在操作系统的隐私设置中允许屏幕录制，然后重启应用。"
@@ -3044,12 +3044,12 @@ msgstr "{productName} 已向 Hyprland 注册其快捷键。在 Hyprland 配置�
 msgid "{productName} reloads to finish updating."
 msgstr "{productName} 将重新加载以完成更新。"
 
-#. Nagbar shown after the app restarts while the user was connected to a community voice channel. {productName} is Fluxer, {channelName} is the voice channel name, and {communityName} is the community name.
+#. Nagbar shown after the app restarts while the user was connected to a community voice channel. {productName} is ReOverChat, {channelName} is the voice channel name, and {communityName} is the community name.
 #: src/features/app/components/layout/app_layout/nagbars/VoiceSessionRestoreNagbar.tsx
 msgid "{productName} restarted while you were connected to the {channelName} channel in the {communityName} community."
 msgstr "你连接到“{communityName}”社区的“{channelName}”频道时，{productName} 重启了。"
 
-#. Nagbar shown after the app restarts while the user can reconnect to an active DM or group DM call. {productName} is Fluxer and {directCallName} is the DM or group DM display name.
+#. Nagbar shown after the app restarts while the user can reconnect to an active DM or group DM call. {productName} is ReOverChat and {directCallName} is the DM or group DM display name.
 #: src/features/app/components/layout/app_layout/nagbars/VoiceSessionRestoreNagbar.tsx
 msgid "{productName} restarted while you were connected to the call in {directCallName}."
 msgstr "{productName} 重启了，你当时正在 {directCallName} 的通话中。"
@@ -3069,7 +3069,7 @@ msgstr "{productName} 拼写检查设置…"
 msgid "{productName} spotted a possible raid here. Invites are paused. Try again later."
 msgstr "{productName} 检测到此处可能存在突袭。邀请已暂停，请稍后重试。"
 
-#. Status shown when browser sign-in status polling gives up after repeated failures. productName is the app name, such as Fluxer.
+#. Status shown when browser sign-in status polling gives up after repeated failures. productName is the app name, such as ReOverChat.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "{productName} stopped checking whether the browser approved this sign-in. It didn't lose your code."
 msgstr "{productName} 已停止检查浏览器是否批准了此次登录。你的代码仍然有效。"
@@ -3585,10 +3585,10 @@ msgstr "/tts"
 msgid "#operators"
 msgstr "#operators"
 
-#. Heading of a slide in the Operator Pass checkout dialog about the #operators channel. #operators is the channel's literal name and Fluxer Labs is the name of the official community, keep both unchanged. No trailing punctuation.
+#. Heading of a slide in the Operator Pass checkout dialog about the #operators channel. #operators is the channel's literal name and ReOverChat is the name of the official community, keep both unchanged. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
-msgid "#operators in Fluxer Labs"
-msgstr "Fluxer Labs 中的 #operators"
+msgid "#operators in ReOverChat"
+msgstr "ReOverChat 中的 #operators"
 
 #. Badge on the forward modal preview thumbnail. count is the number of other attachments that the thumbnail does not show.
 #. Short count of badges that are not shown next to a name or on a profile, such as +3. Pressing it opens the full list. Keep it as short as possible.
@@ -3617,7 +3617,7 @@ msgstr "<0/> 将频道名称更改为 {nameComponent}。"
 msgid "<0/> changed the channel name."
 msgstr "<0/> 更改了频道名称。"
 
-#. System message shown in a channel after someone makes it follow an announcement channel. The source is the follower webhook name, usually the source community and channel, for example 'Fluxer News #announcements'.
+#. System message shown in a channel after someone makes it follow an announcement channel. The source is the follower webhook name, usually the source community and channel, for example 'ReOverChat News #announcements'.
 #: src/features/channel/components/ChannelFollowAddMessage.tsx
 msgid "<0/> followed {sourceComponent} into this channel. Messages published there will appear here."
 msgstr "<0/> 将 {sourceComponent} 关注到了此频道。在那里发布的消息将显示在这里。"
@@ -3965,7 +3965,7 @@ msgstr "仅限邀请或不可用的社区。"
 msgid "A community you pick"
 msgstr "你选择的社区"
 
-#. Description of a custom emoji in the emoji info card when the viewer can use it outside the community. productName is the Fluxer product name.
+#. Description of a custom emoji in the emoji info card when the viewer can use it outside the community. productName is the ReOverChat product name.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
 msgid "A custom emoji from this community. You can use it anywhere on {productName}."
 msgstr "此社区的自定义表情。你可以在 {productName} 的任何地方使用。"
@@ -3975,7 +3975,7 @@ msgstr "此社区的自定义表情。你可以在 {productName} 的任何地方
 msgid "A custom emoji from this community. You can use it in this community."
 msgstr "此社区的自定义表情。你可以在此社区中使用。"
 
-#. Description of a custom sticker in the sticker info card when the viewer can use it outside the community. productName is the Fluxer product name.
+#. Description of a custom sticker in the sticker info card when the viewer can use it outside the community. productName is the ReOverChat product name.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
 msgid "A custom sticker from this community. You can use it anywhere on {productName}."
 msgstr "此社区的自定义贴纸。你可以在 {productName} 的任何地方使用。"
@@ -3990,7 +3990,7 @@ msgstr "此社区的自定义贴纸。你可以在此社区中使用。"
 msgid "a date or date range"
 msgstr "日期或日期范围"
 
-#. Description of a built-in unicode emoji in the emoji info card. productName is the Fluxer product name.
+#. Description of a built-in unicode emoji in the emoji info card. productName is the ReOverChat product name.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
 msgid "A default emoji. You can use it anywhere on {productName}."
 msgstr "默认表情。你可以在 {productName} 的任何地方使用。"
@@ -4085,7 +4085,7 @@ msgstr "版主很快就会开始。"
 msgid "A new desktop version is available. Download the installer, then run it to update {productName}."
 msgstr "有新版本的桌面应用。请下载安装程序并运行，以更新 {productName}。"
 
-#. Status line in the desktop update window when this version of the desktop app is too old to continue. A Download update button is shown below. {appName} is the desktop app name (typically Fluxer).
+#. Status line in the desktop update window when this version of the desktop app is too old to continue. A Download update button is shown below. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "A new version of {appName} is required"
 msgstr "需要新版本的 {appName}"
@@ -4185,7 +4185,7 @@ msgstr "A11y"
 msgid "About"
 msgstr "关于"
 
-#. Desktop app menu item. Opens the About panel. {appName} is the desktop app name (typically Fluxer).
+#. Desktop app menu item. Opens the About panel. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "About {appName}"
 msgstr "关于 {appName}"
@@ -4557,7 +4557,7 @@ msgstr "在这一行末尾加上 \";\"。"
 msgid "Add \":\" between the property and its value."
 msgstr "在属性和值之间加上“:”。"
 
-#. Title of the one-time prompt on Linux, shown on first launch of the AppImage or tar.gz build, asking whether to create an app menu entry. {productName} is Fluxer.
+#. Title of the one-time prompt on Linux, shown on first launch of the AppImage or tar.gz build, asking whether to create an app menu entry. {productName} is ReOverChat.
 #: src/features/platform/components/LinuxAppMenuEntryPromptGate.tsx
 msgid "Add {productName} to your app menu?"
 msgstr "要将 {productName} 添加到应用菜单吗？"
@@ -5075,7 +5075,7 @@ msgstr "添加成员"
 msgid "Add members or roles"
 msgstr "添加成员或身份组"
 
-#. Switch in the Operators' wall settings, off by default. When on, the name on the Operators' wall goes into The Operators list for the year, which Fluxer publishes once a year. Operators are the people who have an Operator Pass, keep the word Operators in English.
+#. Switch in the Operators' wall settings, off by default. When on, the name on the Operators' wall goes into The Operators list for the year, which ReOverChat publishes once a year. Operators are the people who have an Operator Pass, keep the word Operators in English.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Add my name to the yearly Operators list"
 msgstr "将我的名字加入年度 Operators 名单"
@@ -5730,7 +5730,7 @@ msgstr "请在“设置”→“隐私和安全性”→“麦克风”→“允
 msgid "Allow {productName} under Screen Recording in System Settings. If it is already allowed, relaunch {productName2} so macOS applies it."
 msgstr "在“系统设置”的“屏幕录制”下允许 {productName}。如果已允许，请重新启动 {productName2} 以便 macOS 应用设置。"
 
-#. Switch in the sensitive content settings. Turns on 18+ communities and channels and the "Show" sensitive media option in the Fluxer app for iPhone and iPad.
+#. Switch in the sensitive content settings. Turns on 18+ communities and channels and the "Show" sensitive media option in the ReOverChat app for iPhone and iPad.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Allow 18+ content on iPhone and iPad"
 msgstr "允许在 iPhone 和 iPad 上显示 18+ 内容"
@@ -6059,12 +6059,12 @@ msgstr "已设置"
 msgid "Also change the communities below to match"
 msgstr "同时更改下方社区以匹配"
 
-#. Desktop setting description under the Linux show in app menu toggle. fluxer:// is the link scheme and must stay as written. {productName} is Fluxer.
+#. Desktop setting description under the Linux show in app menu toggle. fluxer:// is the link scheme and must stay as written. {productName} is ReOverChat.
 #: src/features/user/components/modals/tabs/DesktopSettingsTab.tsx
 msgid "Also lets fluxer:// links open {productName} and lets the launcher icon show unread badges."
 msgstr "fluxer:// 链接会在 {productName} 中打开，应用图标也能显示未读角标。"
 
-#. Toggle-switch label in the moderator delete-message confirmation dialog. When enabled, confirming opens the report flow for the message, and the message is deleted when that flow ends. {productName} is the product name (e.g., Fluxer).
+#. Toggle-switch label in the moderator delete-message confirmation dialog. When enabled, confirming opens the report flow for the message, and the message is deleted when that flow ends. {productName} is the product name (e.g., ReOverChat).
 #: src/features/messaging/commands/MessageCommands.tsx
 msgid "Also report this message to the {productName} Safety Team"
 msgstr "同时将此消息举报给 {productName} 安全团队"
@@ -7452,8 +7452,8 @@ msgstr "自动补全建议：{label}，第 {selectedOptionPosition} 项，共 {r
 
 #. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar. Default option of the screen share bitrate select in the video tab.
-#. Voice region option label in the voice settings menu meaning let Fluxer pick the best region automatically.
-#. Voice region option label in the voice settings menu meaning let Fluxer pick the best region automatically.
+#. Voice region option label in the voice settings menu meaning let ReOverChat pick the best region automatically.
+#. Voice region option label in the voice settings menu meaning let ReOverChat pick the best region automatically.
 #: src/features/channel/components/modals/channel_tabs/channel_overview_tab/RtcRegionSelect.tsx
 #: src/features/user/utils/UserMessageDescriptors.ts
 #: src/features/voice/components/livekit_control_bar/LiveKitVoiceMoreOptionsMenu.tsx
@@ -8448,12 +8448,12 @@ msgstr "浏览器：停止加载"
 msgid "Browser time format"
 msgstr "浏览器时间格式"
 
-#. Empty-state explanation in the screen-share picker apps tab on web. {productName} is Fluxer.
+#. Empty-state explanation in the screen-share picker apps tab on web. {productName} is ReOverChat.
 #: src/features/voice/components/modals/screen_share_picker_modal/useNativePickerCopy.ts
 msgid "Browsers do not let {productName} list app windows ahead of time. Press \"Open browser picker\", then choose the tab or window there."
 msgstr "浏览器不允许 {productName} 提前列出应用窗口。请点击“打开浏览器选择器”，然后选择相应的标签页或窗口。"
 
-#. Empty-state explanation in the screen-share picker displays tab on web. {productName} is Fluxer.
+#. Empty-state explanation in the screen-share picker displays tab on web. {productName} is ReOverChat.
 #: src/features/voice/components/modals/screen_share_picker_modal/useNativePickerCopy.ts
 msgid "Browsers do not let {productName} list displays ahead of time. Press \"Open browser picker\", then choose the screen there."
 msgstr "浏览器不允许 {productName} 提前列出显示器。请点击“打开浏览器选择器”，然后选择屏幕。"
@@ -8548,8 +8548,8 @@ msgstr "按钮"
 
 #. Help text under the theme color picker in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingFields.tsx
-msgid "Buttons and highlights across the app use this color, and phone browsers use it for their toolbar. Reset it to keep Fluxer's indigo."
-msgstr "应用中的按钮和高亮都会使用此颜色，手机浏览器也会将其用作工具栏颜色。重置后将保留 Fluxer 的靛蓝色。"
+msgid "Buttons and highlights across the app use this color, and phone browsers use it for their toolbar. Reset it to keep ReOverChat's indigo."
+msgstr "应用中的按钮和高亮都会使用此颜色，手机浏览器也会将其用作工具栏颜色。重置后将保留 ReOverChat 的靛蓝色。"
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Buttons can trigger context menus on click by passing the onClick event directly to openContextMenu."
@@ -8632,7 +8632,7 @@ msgstr "你在购买时已同意我们的<0>服务条款</0>。"
 msgid "By purchasing, you agreed to our <0>terms of service</0>. Our <1>privacy policy</1> explains how we handle your data."
 msgstr "你在购买时已同意我们的<0>服务条款</0>。我们的<1>隐私政策</1>说明了我们如何处理你的数据。"
 
-#. Legal notice in the updated policies modal when the Terms of service changed. productName is the Fluxer product name.
+#. Legal notice in the updated policies modal when the Terms of service changed. productName is the ReOverChat product name.
 #: src/features/auth/components/modals/TermsAcceptanceModal.tsx
 msgid "By using {productName}, you agree to the updated terms."
 msgstr "使用 {productName} 即表示你同意更新后的条款。"
@@ -8656,8 +8656,8 @@ msgstr "通话"
 
 #. Shown during a voice call when sound from the call stopped reaching the speakers or headphones and the app reopened the audio output device to fix it. The call itself keeps going.
 #: src/features/voice/engine/VoicePlayoutNotice.ts
-msgid "Call audio stopped playing, so Fluxer restarted your output device."
-msgstr "通话音频停止播放，Fluxer 已重启你的输出设备。"
+msgid "Call audio stopped playing, so ReOverChat restarted your output device."
+msgstr "通话音频停止播放，ReOverChat 已重启你的输出设备。"
 
 #. Status label in the mobile direct-call lobby bottom sheet. Indicates an ongoing call you can join.
 #. Status label in the mobile direct-call lobby bottom sheet. Indicates an ongoing call you can join.
@@ -8815,7 +8815,7 @@ msgstr "摄像头测试"
 msgid "Camera video in {resolution} needs {premiumProductName}."
 msgstr "{resolution} 摄像头画面需要 {premiumProductName}。"
 
-#. Empty-state explanation in the screen-share picker devices tab on Linux/Wayland. {productName} is Fluxer.
+#. Empty-state explanation in the screen-share picker devices tab on Linux/Wayland. {productName} is ReOverChat.
 #: src/features/voice/components/modals/screen_share_picker_modal/useDeviceEmptyStateCopy.ts
 msgid "Cameras and virtual capture devices are selected here in {productName}, not in the Wayland system picker. If nothing appears here, check permissions or connect a device."
 msgstr "摄像头和虚拟捕获设备在 {productName} 中选择，而不是在 Wayland 系统选择器中。如果此处未显示任何内容，请检查权限或连接设备。"
@@ -8903,7 +8903,7 @@ msgstr "你的设备无法播放此视频。正在切换到可用的格式。"
 msgid "Can't reach {name} directly."
 msgstr ""
 
-#. Status line in the desktop update window when the update server cannot be reached. {appName} is the desktop app name (typically Fluxer).
+#. Status line in the desktop update window when the update server cannot be reached. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Can't reach the {appName} update server"
 msgstr "无法连接到 {appName} 更新服务器"
@@ -9285,8 +9285,8 @@ msgstr "更改表情"
 
 #. Completion in the quick CSS editor that inserts a :root rule, where theme variables are set.
 #: src/features/theme_settings/editor/CssCompletions.ts
-msgid "Change Fluxer variables"
-msgstr "更改 Fluxer 变量"
+msgid "Change ReOverChat variables"
+msgstr "更改 ReOverChat 变量"
 
 #. Generic action label that opens the friend-nickname edit flow.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -12287,8 +12287,8 @@ msgstr "继续前往 {appName}。"
 msgid "Continue to {paymentProviderName}"
 msgstr "前往 {paymentProviderName}"
 
-#. Button after a new password was saved. It opens the app signed in. productName is the app name, such as Fluxer.
-#. Primary button on a finished or closed screen, such as a verified email or a used gift link. It opens the app or sign-in. productName is the app name, such as Fluxer.
+#. Button after a new password was saved. It opens the app signed in. productName is the app name, such as ReOverChat.
+#. Primary button on a finished or closed screen, such as a verified email or a used gift link. It opens the app or sign-in. productName is the app name, such as ReOverChat.
 #: src/features/auth/AuthMessageDescriptors.ts
 #: src/features/auth/components/pages/ResetPasswordPage.tsx
 msgid "Continue to {productName}"
@@ -13058,15 +13058,15 @@ msgstr "无法连接到 {domain}。请重试。"
 msgid "Couldn't connect to {names}"
 msgstr "无法连接到 {names}"
 
-#. Instance selector error shown when no Fluxer instance answered at the address. Domain is interpolated.
+#. Instance selector error shown when no ReOverChat instance answered at the address. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online."
-msgstr "无法连接到 {domain} 上的 Fluxer 实例。请检查地址，并确认该实例在线。"
+msgid "Couldn't connect to a ReOverChat instance at {domain}. Check the address and that the instance is online."
+msgstr "无法连接到 {domain} 上的 ReOverChat 实例。请检查地址，并确认该实例在线。"
 
-#. Instance selector error shown when no Fluxer instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.
+#. Instance selector error shown when no ReOverChat instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again."
-msgstr "无法连接到 {domain} 上的 Fluxer 实例。请检查地址，并确认该实例在线。如果该实例使用自签名证书，请从 {certificateUrl} 下载证书，确认其 SHA-256 指纹与实例管理员提供的一致，在此设备上安装证书，然后重试。"
+msgid "Couldn't connect to a ReOverChat instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again."
+msgstr "无法连接到 {domain} 上的 ReOverChat 实例。请检查地址，并确认该实例在线。如果该实例使用自签名证书，请从 {certificateUrl} 下载证书，确认其 SHA-256 指纹与实例管理员提供的一致，在此设备上安装证书，然后重试。"
 
 #. Toast shown when joining a voice channel fails because the connection timed out or the transport dropped.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -13901,7 +13901,7 @@ msgstr "创建"
 msgid "Create & share"
 msgstr "创建并分享"
 
-#. Heading of the step shown after someone types an email that no account uses yet. Nothing is created yet. productName is the app name, such as Fluxer.
+#. Heading of the step shown after someone types an email that no account uses yet. Nothing is created yet. productName is the app name, such as ReOverChat.
 #: src/features/auth/flow/identifier_first/AuthIdentifierConfirmNewStep.tsx
 msgid "Create a {productName} account?"
 msgstr "要创建 {productName} 账号吗？"
@@ -14189,10 +14189,10 @@ msgstr "创建时间："
 msgid "Created: {0}"
 msgstr "创建于：{0}"
 
-#. Role shown under the name Hampus Kraft, the founder of Fluxer, below his quote on the Plutonium page. Keep Fluxer unchanged. Only shown on fluxer.com.
+#. Role shown under the name Hampus Kraft, the founder of ReOverChat, below his quote on the Plutonium page. Keep ReOverChat unchanged. Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
-msgid "Creator of Fluxer"
-msgstr "Fluxer 创始人"
+msgid "Creator of ReOverChat"
+msgstr "ReOverChat 创始人"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -15690,12 +15690,12 @@ msgstr "桌面应用主题"
 msgid "Desktop audio isn't available right now on Linux."
 msgstr "桌面音频目前在 Linux 上不可用。"
 
-#. Inline notice on macOS when desktop/system audio capture is not supported because Fluxer cannot exclude call audio.
+#. Inline notice on macOS when desktop/system audio capture is not supported because ReOverChat cannot exclude call audio.
 #: src/features/voice/components/modals/screen_share_picker_modal/PerWindowAudioNotice.tsx
 msgid "Desktop audio isn't available right now on macOS."
 msgstr "桌面音频目前在 macOS 上不可用。"
 
-#. Inline notice on Windows when desktop/system audio capture is not supported because Fluxer cannot exclude call audio.
+#. Inline notice on Windows when desktop/system audio capture is not supported because ReOverChat cannot exclude call audio.
 #: src/features/voice/components/modals/screen_share_picker_modal/PerWindowAudioNotice.tsx
 msgid "Desktop audio isn't available right now on Windows."
 msgstr "桌面音频目前在 Windows 上不可用。"
@@ -16701,7 +16701,7 @@ msgid "Don't suggest {deviceName} again"
 msgstr "不再推荐 {deviceName}"
 
 #. Link on the Plutonium page that opens the donation page on the website.
-#. Settings menu entry that opens the donation page on the website, where people can give money to support Fluxer.
+#. Settings menu entry that opens the donation page on the website, where people can give money to support ReOverChat.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Donate"
@@ -17097,10 +17097,10 @@ msgstr "每条已发布消息允许快速编辑 3 次，之后每 20 分钟可�
 msgid "Each username belongs to one person. If a name is taken, people pick another one."
 msgstr "每个用户名只属于一个人。如果名称已被占用，需要换一个。"
 
-#. Description under the switch that adds the Operators' wall name to the yearly Operators list. A Fluxer release is a published version of the app. Operators are the people who have an Operator Pass, keep the word Operators in English.
+#. Description under the switch that adds the Operators' wall name to the yearly Operators list. A ReOverChat release is a published version of the app. Operators are the people who have an Operator Pass, keep the word Operators in English.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
-msgid "Each yearly list of Operators that we publish goes into the notes of a Fluxer release and a file in its source code. Your wall name is only on it if you turn this on. If you ask us to remove it later, we take it out of future lists, the release notes and that file, but earlier versions of the source code and copies others made can't be recalled."
-msgstr "我们发布的每份年度 Operators 名单都会写入 Fluxer 某个版本的发布说明及其源代码中的一个文件。只有开启此选项，你在墙上的名字才会出现在名单中。如果你之后要求我们删除，我们会将其从今后的名单、发布说明和该文件中移除，但源代码的早期版本和他人制作的副本无法收回。"
+msgid "Each yearly list of Operators that we publish goes into the notes of a ReOverChat release and a file in its source code. Your wall name is only on it if you turn this on. If you ask us to remove it later, we take it out of future lists, the release notes and that file, but earlier versions of the source code and copies others made can't be recalled."
+msgstr "我们发布的每份年度 Operators 名单都会写入 ReOverChat 某个版本的发布说明及其源代码中的一个文件。只有开启此选项，你在墙上的名字才会出现在名单中。如果你之后要求我们删除，我们会将其从今后的名单、发布说明和该文件中移除，但源代码的早期版本和他人制作的副本无法收回。"
 
 #. Heading of a slide in the Operator Pass checkout dialog about being invited to try new features before they are released. Plain, no hype. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
@@ -19728,165 +19728,165 @@ msgstr "浮动"
 
 #. Description of the shared usernames option in the setup wizard. Keep the example alex#4821 as it is.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
-msgid "Fluxer adds a random number to each username, like alex#4821, so many people can use the same name."
-msgstr "Fluxer 会在每个用户名后加上一个随机编号，例如 alex#4821，这样很多人可以使用同一个名字。"
+msgid "ReOverChat adds a random number to each username, like alex#4821, so many people can use the same name."
+msgstr "ReOverChat 会在每个用户名后加上一个随机编号，例如 alex#4821，这样很多人可以使用同一个名字。"
 
 #. Problem shown in the quick CSS editor on a web address that the app is not allowed to load. Assets are files uploaded under "Assets".
 #: src/features/theme_settings/editor/CssLint.ts
-msgid "Fluxer blocked loading {url}. Upload it as an asset."
-msgstr "Fluxer 阻止加载 {url}。请作为素材上传。"
+msgid "ReOverChat blocked loading {url}. Upload it as an asset."
+msgstr "ReOverChat 阻止加载 {url}。请作为素材上传。"
 
 #. Problem shown in the quick CSS editor on an image address on a site the person has not trusted. Assets are files uploaded under "Assets". Trusting a site lets quick CSS and themes load images from it.
 #: src/features/theme_settings/editor/CssLint.ts
-msgid "Fluxer blocked loading {url}. Upload the file as an asset, or trust the site it's on."
-msgstr "Fluxer 阻止加载 {url}。请将文件作为素材上传，或信任文件所在的网站。"
+msgid "ReOverChat blocked loading {url}. Upload the file as an asset, or trust the site it's on."
+msgstr "ReOverChat 阻止加载 {url}。请将文件作为素材上传，或信任文件所在的网站。"
 
 #. Problem shown in the quick CSS editor on a reference to an uploaded theme asset that does not exist.
 #: src/features/theme_settings/editor/CssLint.ts
-msgid "Fluxer can't find the asset \"{name}\"."
-msgstr "Fluxer 找不到素材“{name}”。"
+msgid "ReOverChat can't find the asset \"{name}\"."
+msgstr "ReOverChat 找不到素材“{name}”。"
 
-#. Problem shown in the quick CSS editor on a reference to a file on the computer that Fluxer cannot read.
+#. Problem shown in the quick CSS editor on a reference to a file on the computer that ReOverChat cannot read.
 #: src/features/theme_settings/editor/CssLint.ts
-msgid "Fluxer can't find the file \"{path}\"."
-msgstr "Fluxer 找不到文件“{path}”。"
+msgid "ReOverChat can't find the file \"{path}\"."
+msgstr "ReOverChat 找不到文件“{path}”。"
 
 #. Error when the folder for copies of favorites is gone, for example an unplugged drive.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
-msgid "Fluxer can't find the folder. Reconnect the drive or choose another folder."
-msgstr "Fluxer 找不到该文件夹。请重新连接驱动器或选择其他文件夹。"
+msgid "ReOverChat can't find the folder. Reconnect the drive or choose another folder."
+msgstr "ReOverChat 找不到该文件夹。请重新连接驱动器或选择其他文件夹。"
 
 #. Shown for a watched theme folder in Settings > Themes when the folder was moved, deleted or disconnected.
 #: src/features/theme_settings/components/YourThemesSection.tsx
-msgid "Fluxer can't find this folder. It will load the themes again when the folder is back."
-msgstr "Fluxer 找不到此文件夹。文件夹恢复后会重新加载主题。"
+msgid "ReOverChat can't find this folder. It will load the themes again when the folder is back."
+msgstr "ReOverChat 找不到此文件夹。文件夹恢复后会重新加载主题。"
 
 #. Shown for a watched theme folder in Settings > Themes when the desktop app no longer has permission to read it.
 #: src/features/theme_settings/components/YourThemesSection.tsx
-msgid "Fluxer can't open this folder. Import it again to keep watching it."
-msgstr "Fluxer 无法打开此文件夹。请重新导入以继续监视。"
+msgid "ReOverChat can't open this folder. Import it again to keep watching it."
+msgstr "ReOverChat 无法打开此文件夹。请重新导入以继续监视。"
 
 #. Error toast in "Your themes" when the chosen theme folder cannot be opened.
 #: src/features/theme_settings/components/YourThemesSection.tsx
-msgid "Fluxer can't read this folder."
-msgstr "Fluxer 无法读取此文件夹。"
+msgid "ReOverChat can't read this folder."
+msgstr "ReOverChat 无法读取此文件夹。"
 
 #. Description of the switch that keeps copies of favorites on this computer.
 #: src/features/favorites/components/FavoritesSettings.tsx
-msgid "Fluxer copies every favorite into a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from its copy in that folder."
-msgstr "Fluxer 会把每个收藏复制到你选择的文件夹中，并在你添加或移除收藏时更新该文件夹。如果某个收藏的原始文件已不可用，你可以从该文件夹中的副本恢复。"
+msgid "ReOverChat copies every favorite into a folder you choose and updates the folder when you add or remove favorites. If the original file of a favorite is no longer available, you can restore it from its copy in that folder."
+msgstr "ReOverChat 会把每个收藏复制到你选择的文件夹中，并在你添加或移除收藏时更新该文件夹。如果某个收藏的原始文件已不可用，你可以从该文件夹中的副本恢复。"
 
 #. Problem shown at the top of the quick CSS editor when the whole sheet was left out.
 #: src/features/theme_settings/editor/CssLint.ts
-msgid "Fluxer couldn't apply this CSS. Check it for a broken comment, string or bracket."
-msgstr "Fluxer 无法应用此 CSS。请检查是否有损坏的注释、字符串或括号。"
+msgid "ReOverChat couldn't apply this CSS. Check it for a broken comment, string or bracket."
+msgstr "ReOverChat 无法应用此 CSS。请检查是否有损坏的注释、字符串或括号。"
 
 #. Alert when the SMTP check fails and the mail server sent no reply. host is the mail server address.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
-msgid "Fluxer couldn't connect to {host}."
-msgstr "Fluxer 无法连接到 {host}。"
+msgid "ReOverChat couldn't connect to {host}."
+msgstr "ReOverChat 无法连接到 {host}。"
 
 #. Alert when the SMTP check fails. host is the mail server address and error is its reply.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
-msgid "Fluxer couldn't connect to {host}. The server said: \"{error}\""
-msgstr "Fluxer 无法连接到 {host}。服务器返回：“{error}”"
+msgid "ReOverChat couldn't connect to {host}. The server said: \"{error}\""
+msgstr "ReOverChat 无法连接到 {host}。服务器返回：“{error}”"
 
 #. Error shown in the desktop app when a passkey prompt starts but no security key is connected to the computer.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
-msgid "Fluxer couldn't find a security key on this computer. Connect your security key and try again, or open Fluxer in your web browser and use your passkey there."
-msgstr "Fluxer 在这台电脑上找不到安全密钥。请连接你的安全密钥后重试，或在网页浏览器中打开 Fluxer 并在那里使用你的通行密钥。"
+msgid "ReOverChat couldn't find a security key on this computer. Connect your security key and try again, or open ReOverChat in your web browser and use your passkey there."
+msgstr "ReOverChat 在这台电脑上找不到安全密钥。请连接你的安全密钥后重试，或在网页浏览器中打开 ReOverChat 并在那里使用你的通行密钥。"
 
 #. Reason in a screen share audio toast: the shared app window has no process whose audio can be captured, or that app closed.
 #: src/features/voice/utils/ScreenShareAudioNotice.ts
 msgctxt "screen-share"
-msgid "Fluxer couldn't find the audio of the shared app."
-msgstr "Fluxer 找不到所共享应用的音频。"
+msgid "ReOverChat couldn't find the audio of the shared app."
+msgstr "ReOverChat 找不到所共享应用的音频。"
 
 #. Reason in a screen share audio toast: system audio capture could not exclude the voice call itself, so audio was left out to avoid an echo.
 #: src/features/voice/utils/ScreenShareAudioNotice.ts
 msgctxt "screen-share"
-msgid "Fluxer couldn't keep your call out of the shared audio."
-msgstr "Fluxer 无法将你的通话声音排除在共享音频之外。"
+msgid "ReOverChat couldn't keep your call out of the shared audio."
+msgstr "ReOverChat 无法将你的通话声音排除在共享音频之外。"
 
 #. Reason under a link that could not be added to Favorites because the media behind it could not be loaded.
 #: src/features/favorites/components/AddFavoriteLinksModal.tsx
-msgid "Fluxer couldn't open this link."
-msgstr "Fluxer 无法打开此链接。"
+msgid "ReOverChat couldn't open this link."
+msgstr "ReOverChat 无法打开此链接。"
 
 #. Short reason next to the Try again button in the voice panel above the user area, under the red status. Two short lines at most, the panel is narrow.
 #: src/features/voice/components/voice_connection_status/VoiceConnectionStatusMessages.ts
-msgid "Fluxer couldn't reach the voice server."
-msgstr "Fluxer 无法连接到语音服务器。"
+msgid "ReOverChat couldn't reach the voice server."
+msgstr "ReOverChat 无法连接到语音服务器。"
 
 #. Instance selector error shown when the instance certificate failed verification and no details about it are available. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
-msgid "Fluxer couldn't verify the certificate for {domain}. Check the address and try again."
-msgstr "Fluxer 无法验证 {domain} 的证书。请检查地址，然后重试。"
+msgid "ReOverChat couldn't verify the certificate for {domain}. Check the address and try again."
+msgstr "ReOverChat 无法验证 {domain} 的证书。请检查地址，然后重试。"
 
 #. Short reason next to the Try again button in the voice panel above the user area, under the red status. Two short lines at most, the panel is narrow.
 #: src/features/voice/components/voice_connection_status/VoiceConnectionStatusMessages.ts
-msgid "Fluxer didn't reply to the join in time."
-msgstr "Fluxer 未能及时响应加入请求。"
+msgid "ReOverChat didn't reply to the join in time."
+msgstr "ReOverChat 未能及时响应加入请求。"
 
 #. Reason in a screen share audio toast: the operating system denied audio capture.
 #: src/features/voice/utils/ScreenShareAudioNotice.ts
 msgctxt "screen-share"
-msgid "Fluxer doesn't have permission to capture audio."
-msgstr "Fluxer 没有捕获音频的权限。"
+msgid "ReOverChat doesn't have permission to capture audio."
+msgstr "ReOverChat 没有捕获音频的权限。"
 
-#. Quote from the founder of Fluxer on the Plutonium page, shown above his photo and name. Keep Fluxer Platform AB unchanged. Only shown on fluxer.com.
+#. Quote from the founder of ReOverChat on the Plutonium page, shown above his photo and name. Keep ReOverChat Platform AB unchanged. Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
-msgid "Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won't take any. Fluxer is paid for by the people who use it and choose to support it."
-msgstr "Fluxer 由 Fluxer Platform AB 开发，这是一家位于瑞典的小型独立公司。我们没有风险投资，也不会接受。Fluxer 的费用来自使用它并选择支持它的人。"
+msgid "ReOverChat is made by ReOverChat Platform AB, a small independent company in Sweden. We have no venture capital, and we won't take any. ReOverChat is paid for by the people who use it and choose to support it."
+msgstr "ReOverChat 由 ReOverChat Platform AB 开发，这是一家位于瑞典的小型独立公司。我们没有风险投资，也不会接受。ReOverChat 的费用来自使用它并选择支持它的人。"
 
 #. Error when the folder for copies of favorites cannot be written to.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
-msgid "Fluxer isn't allowed to write to this folder. Choose another folder or change its permissions."
-msgstr "Fluxer 无权写入此文件夹。请选择其他文件夹或更改其权限。"
+msgid "ReOverChat isn't allowed to write to this folder. Choose another folder or change its permissions."
+msgstr "ReOverChat 无权写入此文件夹。请选择其他文件夹或更改其权限。"
 
-#. Name of the section in the Operator Pass settings tab about the Fluxer Labs community. Fluxer Labs is the name of a community, keep it as is.
+#. Name of the section in the Operator Pass settings tab about the ReOverChat community. ReOverChat is the name of a community, keep it as is.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
-msgid "Fluxer Labs"
-msgstr "Fluxer Labs"
+msgid "ReOverChat"
+msgstr "ReOverChat"
 
 #. Body of the restart dialog shown before turning multiple accounts on or off on desktop.
 #. Desktop. Body of the dialog shown before turning multiple accounts off.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Fluxer needs to restart to apply this change."
-msgstr "Fluxer 需要重新启动才能应用此更改。"
+msgid "ReOverChat needs to restart to apply this change."
+msgstr "ReOverChat 需要重新启动才能应用此更改。"
 
 #. Body of the restart dialog shown before turning multiple accounts on or off on desktop while a call is active.
 #. Desktop. Body of the dialog shown before turning multiple accounts off while a call is active.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Fluxer needs to restart to apply this change. Your call will end."
-msgstr "Fluxer 需要重新启动才能应用此更改。你的通话将会结束。"
+msgid "ReOverChat needs to restart to apply this change. Your call will end."
+msgstr "ReOverChat 需要重新启动才能应用此更改。你的通话将会结束。"
 
 #. Value of the Limited by row in the voice connection details popout.
 #: src/features/voice/components/voice_connection_status/VoiceQualityTab.tsx
-msgid "Fluxer staff"
-msgstr "Fluxer 工作人员"
+msgid "ReOverChat staff"
+msgstr "ReOverChat 工作人员"
 
 #. Instance selector message shown after the person trusted a replacement certificate that parts of the app already refused. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
-msgid "Fluxer trusts the new certificate now. Restart Fluxer to finish connecting to {domain}."
-msgstr "Fluxer 现已信任新证书。请重启 Fluxer 以完成与 {domain} 的连接。"
+msgid "ReOverChat trusts the new certificate now. Restart ReOverChat to finish connecting to {domain}."
+msgstr "ReOverChat 现已信任新证书。请重启 ReOverChat 以完成与 {domain} 的连接。"
 
 #. Nagbar body in the desktop app when the app files were replaced by a newer version while the app kept running, for example by a Linux package update. The app does not work fully until it restarts. Keep the tone calm, nothing is broken.
 #: src/features/app/components/layout/app_layout/nagbars/DesktopUpdatedNagbar.tsx
-msgid "Fluxer was updated while it was open. Restart Fluxer to finish updating."
+msgid "ReOverChat was updated while it was open. Restart ReOverChat to finish updating."
 msgstr ""
 
 #. Shown in the modal that applies a shared theme when the theme points at files the app will not load.
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
-msgid "Fluxer won't load {count, plural, one {# file} other {# files}} that this theme links to on other sites."
-msgstr "Fluxer 不会加载此主题链接到其他网站上的 {count, plural, other {# 个文件}}。"
+msgid "ReOverChat won't load {count, plural, one {# file} other {# files}} that this theme links to on other sites."
+msgstr "ReOverChat 不会加载此主题链接到其他网站上的 {count, plural, other {# 个文件}}。"
 
 #. Notice shown during a call when the voice server is under heavy load and lowers video quality for a while.
 #: src/features/voice/components/VoiceQualityNotice.tsx
-msgid "Fluxer's voice service is busy, so quality is lowered for now."
-msgstr "Fluxer 语音服务繁忙，暂时降低了画质。"
+msgid "ReOverChat's voice service is busy, so quality is lowered for now."
+msgstr "ReOverChat 语音服务繁忙，暂时降低了画质。"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
@@ -20249,7 +20249,7 @@ msgstr "忘记已授权的 IP"
 msgid "Forget subscriptions"
 msgstr "清除推送订阅"
 
-#. Context menu item that stops trusting the certificate the person trusted for a self-hosted instance. Fluxer asks again the next time it connects.
+#. Context menu item that stops trusting the certificate the person trusted for a self-hosted instance. ReOverChat asks again the next time it connects.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Forget trusted certificate"
 msgstr "移除受信任的证书"
@@ -21154,7 +21154,7 @@ msgstr "你来啦，{username}！"
 msgid "Glad you're here, {username}!"
 msgstr "很高兴你来了，{username}！"
 
-#. Toggle in the keybinds tab. When on, the shortcut works even when Fluxer is not focused. Keep it concise.
+#. Toggle in the keybinds tab. When on, the shortcut works even when ReOverChat is not focused. Keep it concise.
 #: src/features/user/components/modals/tabs/keybinds_tab/CustomKeybindRow.tsx
 #: src/features/user/components/modals/tabs/keybinds_tab/DefaultShortcutRow.tsx
 msgid "Global keybind"
@@ -21193,12 +21193,12 @@ msgstr "请返回并输入有效的邮箱地址。"
 msgid "Go back to {productName} to continue."
 msgstr "返回 {productName} 以继续。"
 
-#. Shown after approving a sign-in for an app on another device, which signs in by itself shortly. PRODUCT_NAME is the app name, such as Fluxer.
+#. Shown after approving a sign-in for an app on another device, which signs in by itself shortly. PRODUCT_NAME is the app name, such as ReOverChat.
 #: src/features/auth/flow/HandoffApprovalFlow.tsx
 msgid "Go back to the {PRODUCT_NAME} app. It finishes signing in on its own."
 msgstr "返回 {PRODUCT_NAME} 应用。它将自行完成登录。"
 
-#. Shown after approving, when the browser has already handed the sign-in back to the desktop app. PRODUCT_NAME is the app name, such as Fluxer.
+#. Shown after approving, when the browser has already handed the sign-in back to the desktop app. PRODUCT_NAME is the app name, such as ReOverChat.
 #: src/features/auth/flow/HandoffApprovalFlow.tsx
 msgid "Go back to the {PRODUCT_NAME} app. You can close this tab."
 msgstr "返回 {PRODUCT_NAME} 应用。你可以关闭此标签页。"
@@ -22412,7 +22412,7 @@ msgstr "如果有人正处于紧急危险中，请先联系当地紧急服务机
 msgid "If someone told you to paste something here, it is a scam that can hand them your {productName} account."
 msgstr "如果有人让你在这里粘贴内容，那是一个骗局，他们可能会因此获取你的 {productName} 账号。"
 
-#. Hint in the desktop app while it waits for the browser, for people with more than one app installed. productName is the app name, such as Fluxer. "Signing in on another device?" is the label of the button below and must match its translation.
+#. Hint in the desktop app while it waits for the browser, for people with more than one app installed. productName is the app name, such as ReOverChat. "Signing in on another device?" is the label of the button below and must match its translation.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "If the link opens a different {productName} app, select \"Signing in on another device?\" and type the code in your browser instead."
 msgstr "如果链接打开的是另一个 {productName} 应用，请选择“在另一台设备上登录？”，然后改为在浏览器中输入代码。"
@@ -22448,8 +22448,8 @@ msgstr "如果你的账单地址在巴西或以巴西雷亚尔付款，你可在
 
 #. Help on the setup token screen, followed by a terminal command. rexctl is a name that must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
-msgid "If you installed Fluxer with rexctl, it printed the token when it finished. Run this on your server to show it again."
-msgstr "如果你使用 rexctl 安装了 Fluxer，它会在完成时打印出令牌。在你的服务器上运行此命令可再次显示它。"
+msgid "If you installed ReOverChat with rexctl, it printed the token when it finished. Run this on your server to show it again."
+msgstr "如果你使用 rexctl 安装了 ReOverChat，它会在完成时打印出令牌。在你的服务器上运行此命令可再次显示它。"
 
 #. What the app shows when no symbol is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -22458,8 +22458,8 @@ msgstr "留空时，列表会使用你的应用图标或 Logo，如果两者都�
 
 #. What the app shows when no wordmark is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
-msgid "If you leave it empty, the product name shows as plain text, or as the Fluxer wordmark while the product name is Fluxer."
-msgstr "留空时，产品名称会以纯文本显示。产品名称为 Fluxer 时，则显示 Fluxer 文字标志。"
+msgid "If you leave it empty, the product name shows as plain text, or as the ReOverChat wordmark while the product name is ReOverChat."
+msgstr "留空时，产品名称会以纯文本显示。产品名称为 ReOverChat 时，则显示 ReOverChat 文字标志。"
 
 #. What the app shows when no sign-in background is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -22468,8 +22468,8 @@ msgstr "留空时，登录页面会使用深色星空背景。"
 
 #. What the app shows when no logo is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
-msgid "If you leave it empty, the sign-in page uses your app icon or symbol. Without those, it shows the Fluxer logo while the product name is Fluxer, and no image for any other name."
-msgstr "留空时，登录页面会使用你的应用图标或符号。如果两者都没有，产品名称为 Fluxer 时显示 Fluxer Logo，其他名称则不显示图片。"
+msgid "If you leave it empty, the sign-in page uses your app icon or symbol. Without those, it shows the ReOverChat logo while the product name is ReOverChat, and no image for any other name."
+msgstr "留空时，登录页面会使用你的应用图标或符号。如果两者都没有，产品名称为 ReOverChat 时显示 ReOverChat Logo，其他名称则不显示图片。"
 
 #. What the app shows when no dark mode favicon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -22478,23 +22478,23 @@ msgstr "留空时，标签页在浅色和深色主题下显示同一个网站图
 
 #. What the app shows when no favicon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
-msgid "If you leave it empty, the tab uses your app icon, or the Fluxer icon if that is empty too."
-msgstr "留空时，标签页会使用你的应用图标，如果应用图标也为空，则使用 Fluxer 图标。"
+msgid "If you leave it empty, the tab uses your app icon, or the ReOverChat icon if that is empty too."
+msgstr "留空时，标签页会使用你的应用图标，如果应用图标也为空，则使用 ReOverChat 图标。"
 
 #. What the app shows when no app icon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
-msgid "If you leave it empty, those places show the Fluxer icon."
-msgstr "留空时，这些位置会显示 Fluxer 图标。"
+msgid "If you leave it empty, those places show the ReOverChat icon."
+msgstr "留空时，这些位置会显示 ReOverChat 图标。"
 
 #. Line on the network blocked screen when the network is on a list of networks the instance does not accept. The link is the support email address.
 #: src/features/auth/flow/AccountRestrictionScreen.tsx
 msgid "If you need help, email <0>{email}</0>."
 msgstr "如需帮助，请发送邮件至 <0>{email}</0>。"
 
-#. Help on the setup token screen for someone who installed Fluxer without rexctl. FLUXER_SETUP_TOKEN and rexctl must not be translated.
+#. Help on the setup token screen for someone who installed ReOverChat without rexctl. FLUXER_SETUP_TOKEN and rexctl must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
-msgid "If you run Fluxer without rexctl, set FLUXER_SETUP_TOKEN to a value of at least 32 characters that you choose, restart Fluxer, and enter that value here."
-msgstr "如果你在没有 rexctl 的情况下运行 Fluxer，请将 FLUXER_SETUP_TOKEN 设置为你选择的至少 32 个字符的值，然后重启 Fluxer，在此处输入该值。"
+msgid "If you run ReOverChat without rexctl, set FLUXER_SETUP_TOKEN to a value of at least 32 characters that you choose, restart ReOverChat, and enter that value here."
+msgstr "如果你在没有 rexctl 的情况下运行 ReOverChat，请将 FLUXER_SETUP_TOKEN 设置为你选择的至少 32 个字符的值，然后重启 ReOverChat，在此处输入该值。"
 
 #: src/features/user/components/modals/FluxerTagChangeModal.tsx
 msgid "If you save this username, your tag will reroll randomly when your {PREMIUM_PRODUCT_NAME} expires on <0>{premiumExpiresAtLabel}</0>, unless it renews."
@@ -22689,20 +22689,20 @@ msgstr "图片上传"
 msgid "Images"
 msgstr "图片"
 
-#. Label in the sensitive content settings, shown when the Fluxer app for iPhone, iPad or Android sent the age on the Apple or Google account and it says the person is an adult.
+#. Label in the sensitive content settings, shown when the ReOverChat app for iPhone, iPad or Android sent the age on the Apple or Google account and it says the person is an adult.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
 msgid "Images and videos in 18+ channels show without the blur"
 msgstr "18+ 频道中的图片和视频不再模糊显示"
 
-#. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
+#. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The ReOverChat app is the app for iPhone, iPad or Android.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
-msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the Fluxer app for iPhone, iPad or Android. This works when that age is 18 or older."
-msgstr "18+ 频道中的图片和视频默认模糊显示，点击或轻点任意一项即可查看。如需跳过模糊，请在 iPhone、iPad 或 Android 版 Fluxer 应用的设置中共享一次你的 Apple 或 Google 账户上的年龄。该年龄为 18 岁或以上时即可生效。"
+msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the ReOverChat app for iPhone, iPad or Android. This works when that age is 18 or older."
+msgstr "18+ 频道中的图片和视频默认模糊显示，点击或轻点任意一项即可查看。如需跳过模糊，请在 iPhone、iPad 或 Android 版 ReOverChat 应用的设置中共享一次你的 Apple 或 Google 账户上的年龄。该年龄为 18 岁或以上时即可生效。"
 
-#. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
+#. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The ReOverChat app is the app for iPhone, iPad or Android.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
-msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the Fluxer app for iPhone, iPad or Android. This works when that age is 18 or older. <0>Learn more</0>"
-msgstr "18+ 频道中的图片和视频默认模糊显示，点击或轻点任意一项即可查看。如需跳过模糊，请在 iPhone、iPad 或 Android 版 Fluxer 应用的设置中共享一次你的 Apple 或 Google 账户上的年龄。该年龄为 18 岁或以上时即可生效。 <0>了解详情</0>"
+msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the ReOverChat app for iPhone, iPad or Android. This works when that age is 18 or older. <0>Learn more</0>"
+msgstr "18+ 频道中的图片和视频默认模糊显示，点击或轻点任意一项即可查看。如需跳过模糊，请在 iPhone、iPad 或 Android 版 ReOverChat 应用的设置中共享一次你的 Apple 或 Google 账户上的年龄。该年龄为 18 岁或以上时即可生效。 <0>了解详情</0>"
 
 #: src/features/messaging/components/alerts/AttachmentPermissionDeniedModal.tsx
 msgid "Images pasted from your clipboard are sent as attachments, and you don't have permission to attach files in this channel."
@@ -23247,7 +23247,7 @@ msgstr "正在安装第 {current} 个更新，共 {total} 个…"
 msgid "Instance"
 msgstr "实例"
 
-#. Option for what the desktop account bar shows for each account: the icon of the instance the account is on. "Instance" means a Fluxer server, such as fluxer.app or a self-hosted one.
+#. Option for what the desktop account bar shows for each account: the icon of the instance the account is on. "Instance" means a ReOverChat server, such as fluxer.app or a self-hosted one.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
 msgid "Instance icons"
 msgstr "实例图标"
@@ -23435,7 +23435,7 @@ msgstr "邀请已创建"
 msgid "Invite deleted"
 msgstr "邀请已删除"
 
-#. Fallback header on the invite modal when no community context is available. Refers to inviting friends to Fluxer.
+#. Fallback header on the invite modal when no community context is available. Refers to inviting friends to ReOverChat.
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "Invite friends"
 msgstr "邀请好友"
@@ -23617,7 +23617,7 @@ msgstr "邀请已暂停"
 msgid "Invites are paused after a suspected raid"
 msgstr "检测到疑似突袭，邀请已暂停"
 
-#. Invite settings notice shown when automated raid protection pauses invites. productName is the Fluxer product name.
+#. Invite settings notice shown when automated raid protection pauses invites. productName is the ReOverChat product name.
 #: src/features/invite/utils/InviteMessageDescriptors.ts
 msgid "Invites are paused because {productName} detected a potential raid. New users can't join right now."
 msgstr "由于 {productName} 检测到潜在的突袭，邀请已暂停。新用户暂时无法加入。"
@@ -23655,7 +23655,7 @@ msgstr "邀请已暂停"
 msgid "Invites to {communityName} are currently disabled"
 msgstr "{communityName} 的邀请目前已禁用"
 
-#. Guild nagbar body shown when invite links are paused because raid detection is active. {communityName} is the community name and {productName} is Fluxer.
+#. Guild nagbar body shown when invite links are paused because raid detection is active. {communityName} is the community name and {productName} is ReOverChat.
 #: src/features/app/components/layout/GuildLayout.tsx
 msgid "Invites to {communityName} are currently disabled because {productName} detected a potential raid. New people cannot join right now."
 msgstr "由于 {productName} 检测到潜在的突袭，{communityName} 的邀请目前已禁用。新成员暂时无法加入。"
@@ -23807,7 +23807,7 @@ msgstr "加入 {channel}"
 msgid "Join {communityName}"
 msgstr "加入 {communityName}"
 
-#. Button in the Fluxer Labs section of the Operator Pass settings when the account is not a member of the community. It adds the account to the community and opens #operators. {labsName} is the name of the community, such as Fluxer Labs.
+#. Button in the ReOverChat section of the Operator Pass settings when the account is not a member of the community. It adds the account to the community and opens #operators. {labsName} is the name of the community, such as ReOverChat.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "Join {labsName}"
 msgstr "加入 {labsName}"
@@ -23956,7 +23956,7 @@ msgstr "加入但不开始直播。"
 msgid "Joined"
 msgstr "已加入"
 
-#. Community members table column header for the date the account joined Fluxer.
+#. Community members table column header for the date the account joined ReOverChat.
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
 msgid "Joined {productName}"
 msgstr "加入 {productName} 的日期"
@@ -24187,10 +24187,10 @@ msgstr "保留购买"
 msgid "Keep running"
 msgstr "继续运行"
 
-#. Settings entry description for the multiple accounts setting on desktop. "other instances" means self-hosted Fluxer instances.
+#. Settings entry description for the multiple accounts setting on desktop. "other instances" means self-hosted ReOverChat instances.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
-msgid "Keep several accounts signed in at once, on Fluxer and on other instances, with an account bar, an account switcher and one inbox for all of them. Fluxer restarts to turn this on or off."
-msgstr "在 Fluxer 和其他实例上同时保持多个账号登录，并提供账号栏、账号切换器以及所有账号共用的收件箱。开启或关闭此功能时 Fluxer 会重新启动。"
+msgid "Keep several accounts signed in at once, on ReOverChat and on other instances, with an account bar, an account switcher and one inbox for all of them. ReOverChat restarts to turn this on or off."
+msgstr "在 ReOverChat 和其他实例上同时保持多个账号登录，并提供账号栏、账号切换器以及所有账号共用的收件箱。开启或关闭此功能时 ReOverChat 会重新启动。"
 
 #: src/features/user/components/modals/tabs/SubscriptionsTab.tsx
 msgid "Keep subscription"
@@ -24236,7 +24236,7 @@ msgstr "保留 Windows 和麦克风软件添加的效果，例如均衡器、降
 msgid "Keeps your verification codes the same between calls. This device's public key is stored with {productName}."
 msgstr "让你的验证码在每次通话中保持不变。此设备的公钥会保存在 {productName} 上。"
 
-#. Shown in the favorite editor for a file Fluxer keeps. date is the day the file expires if it is not sent, such as 12 Mar 2027.
+#. Shown in the favorite editor for a file ReOverChat keeps. date is the day the file expires if it is not sent, such as 12 Mar 2027.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Kept until {date}, sending it keeps it longer"
 msgstr "保留至 {date}，发送后会保留更久"
@@ -24772,8 +24772,8 @@ msgstr "让按住说话和快捷键在其他应用中也能使用。"
 
 #. Helper text under the "Allow 18+ content on iPhone and iPad" switch. "Show" is the sensitive media option name and must match its translation.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
-msgid "Lets you open communities and channels marked 18+ in the Fluxer app for iPhone and iPad, and choose \"Show\" for sensitive media there. You can only change this on the web or on desktop."
-msgstr "开启后，你可以在 iPhone 和 iPad 版 Fluxer 应用中打开标记为 18+ 的社区和频道，并为敏感媒体选择“显示”。此设置只能在网页版或桌面版上更改。"
+msgid "Lets you open communities and channels marked 18+ in the ReOverChat app for iPhone and iPad, and choose \"Show\" for sensitive media there. You can only change this on the web or on desktop."
+msgstr "开启后，你可以在 iPhone 和 iPad 版 ReOverChat 应用中打开标记为 18+ 的社区和频道，并为敏感媒体选择“显示”。此设置只能在网页版或桌面版上更改。"
 
 #: src/features/user/components/modals/tabs/account_security_tab/RecoveryKitSettings.tsx
 msgid "Lets you reset your password if you forget it."
@@ -26944,7 +26944,7 @@ msgstr "缺失的文件"
 msgid "Misspelled words"
 msgstr "拼写错误"
 
-#. Developer / debug surface — keep terse and technical. Label in the developer Nagbar controls panel for the banner that points to the Fluxer app on the App Store and Google Play.
+#. Developer / debug surface — keep terse and technical. Label in the developer Nagbar controls panel for the banner that points to the ReOverChat app on the App Store and Google Play.
 #: src/features/devtools/components/NagbarControls.ts
 msgid "Mobile app nagbar"
 msgstr "移动应用提示栏"
@@ -27251,8 +27251,8 @@ msgstr "将所有设备移至…"
 
 #. Button in the quick CSS editor window that moves the editor back into a panel inside the app.
 #: src/features/theme_settings/components/QuickCssWorkspace.tsx
-msgid "Move back into Fluxer"
-msgstr "移回 Fluxer"
+msgid "Move back into ReOverChat"
+msgstr "移回 ReOverChat"
 
 #. Label in the keybinds tab.
 #: src/features/user/components/modals/tabs/keybinds_tab/AssignableActionOptions.ts
@@ -27454,28 +27454,28 @@ msgstr "多个账号"
 
 #. Note under the multiple accounts setting when it did not start because the local app storage could not be opened.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Multiple accounts could not start because Fluxer could not open its storage on this device."
-msgstr "多个账号未能启动，因为 Fluxer 无法打开此设备上的存储。"
+msgid "Multiple accounts could not start because ReOverChat could not open its storage on this device."
+msgstr "多个账号未能启动，因为 ReOverChat 无法打开此设备上的存储。"
 
 #. Note under the multiple accounts setting when it did not start because data from an older app version is still being restored.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Multiple accounts could not start because settings from an older version of Fluxer are still waiting to be restored."
-msgstr "多个账号未能启动，因为旧版 Fluxer 的设置仍在等待恢复。"
+msgid "Multiple accounts could not start because settings from an older version of ReOverChat are still waiting to be restored."
+msgstr "多个账号未能启动，因为旧版 ReOverChat 的设置仍在等待恢复。"
 
 #. Note under the multiple accounts setting when it did not start because the installed app version does not support it.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Multiple accounts could not start because this version of Fluxer does not support them yet. Update Fluxer and try again."
-msgstr "多个账号未能启动，因为此版本的 Fluxer 尚不支持。请更新 Fluxer 后重试。"
+msgid "Multiple accounts could not start because this version of ReOverChat does not support them yet. Update ReOverChat and try again."
+msgstr "多个账号未能启动，因为此版本的 ReOverChat 尚不支持。请更新 ReOverChat 后重试。"
 
 #. Note under the multiple accounts setting when it did not start because the accounts are not yet in the local app storage.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Multiple accounts could not start because your accounts have not finished moving into Fluxer's storage on this device."
-msgstr "多个账号未能启动，因为你的账号尚未完成迁移到此设备上的 Fluxer 存储。"
+msgid "Multiple accounts could not start because your accounts have not finished moving into ReOverChat's storage on this device."
+msgstr "多个账号未能启动，因为你的账号尚未完成迁移到此设备上的 ReOverChat 存储。"
 
 #. Note under the multiple accounts setting when the setting is on but the app started with a single account.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Multiple accounts could not start this time. Fluxer will try again the next time it opens."
-msgstr "多个账号这次未能启动。Fluxer 会在下次打开时再试一次。"
+msgid "Multiple accounts could not start this time. ReOverChat will try again the next time it opens."
+msgstr "多个账号这次未能启动。ReOverChat 会在下次打开时再试一次。"
 
 #. Community category in Explore tabs, search filters and community settings.
 #: src/features/discovery/utils/DiscoveryCategoryLabels.ts
@@ -28848,7 +28848,7 @@ msgstr "没有恢复工具包？请向此 {PRODUCT_NAME} 的运营者索取重�
 msgid "No remaining recipients to create a group DM with."
 msgstr "没有可用于创建群聊的其他收件人。"
 
-#. Voice connection panel status, shown in red, when Fluxer did not answer the request to join the call in time. Keep it short, the panel is narrow.
+#. Voice connection panel status, shown in red, when ReOverChat did not answer the request to join the call in time. Keep it short, the panel is narrow.
 #: src/features/voice/components/voice_connection_status/VoiceConnectionStatusMessages.ts
 msgctxt "voice-connection-status"
 msgid "No reply"
@@ -29517,7 +29517,7 @@ msgstr "未进行任何更改。更改这些权限会使你失去它们。"
 msgid "Nothing was changed. You don't have these permissions in this channel."
 msgstr "未进行任何更改。你在此频道中没有这些权限。"
 
-#. Shown after the user cancelled the sign-in request in the browser. PRODUCT_NAME is the app name, such as Fluxer.
+#. Shown after the user cancelled the sign-in request in the browser. PRODUCT_NAME is the app name, such as ReOverChat.
 #: src/features/auth/flow/HandoffApprovalFlow.tsx
 msgid "Nothing was signed in. Start over to try again."
 msgstr "没有进行任何登录。请重新开始再试一次。"
@@ -29693,7 +29693,7 @@ msgstr "已收回转交请求。通行证仍归你所有。"
 msgid "Offered to {name}"
 msgstr "已向 {name} 发起转交请求"
 
-#. Accessible label for identifying the official Fluxer instance.
+#. Accessible label for identifying the official ReOverChat instance.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Official instance"
 msgstr "官方实例"
@@ -30115,8 +30115,8 @@ msgstr "只会发送这些声道。其他声道（例如声卡的内录回环）
 
 #. Warning in Settings > Themes and in the modal that applies a shared theme. Trusting a site lets quick CSS and themes load images from it, and CSS can make the browser load different images depending on what the app shows.
 #: src/features/theme_settings/utils/ThemeSettingsMessageDescriptors.ts
-msgid "Only trust sites you know. A site you trust can see your IP address, when you have Fluxer open and some of what's on your screen."
-msgstr "只信任你了解的网站。你信任的网站可以看到你的 IP 地址、你何时打开 Fluxer，以及你屏幕上的部分内容。"
+msgid "Only trust sites you know. A site you trust can see your IP address, when you have ReOverChat open and some of what's on your screen."
+msgstr "只信任你了解的网站。你信任的网站可以看到你的 IP 地址、你何时打开 ReOverChat，以及你屏幕上的部分内容。"
 
 #. Body of the error modal shown when a non-Visionary user tries to rejoin a gated Plutonium community.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCommunityActions.tsx
@@ -30217,7 +30217,7 @@ msgstr "打开 {name}"
 msgid "Open {premiumProductFullName}"
 msgstr "打开 {premiumProductFullName}"
 
-#. Button on the browser page after approving that opens the desktop app again if it did not come to the front. PRODUCT_NAME is the app name, such as Fluxer.
+#. Button on the browser page after approving that opens the desktop app again if it did not come to the front. PRODUCT_NAME is the app name, such as ReOverChat.
 #: src/features/auth/flow/HandoffApprovalFlow.tsx
 msgid "Open {PRODUCT_NAME}"
 msgstr "打开 {PRODUCT_NAME}"
@@ -30244,7 +30244,7 @@ msgstr "打开 {title}"
 msgid "Open @{displayName}"
 msgstr "打开 @{displayName}"
 
-#. Button after an Operator Pass purchase, in the Operator Pass dialog and in the Operator Pass settings. It takes the person to #operators, a channel in the Fluxer Labs community, and adds them to Fluxer Labs first when the pass allows it. Keep #operators as is, it is the channel name.
+#. Button after an Operator Pass purchase, in the Operator Pass dialog and in the Operator Pass settings. It takes the person to #operators, a channel in the ReOverChat community, and adds them to ReOverChat first when the pass allows it. Keep #operators as is, it is the channel name.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Open #operators"
 msgstr "打开 #operators"
@@ -30383,7 +30383,7 @@ msgstr "打开 {guildName} 的社区菜单"
 msgid "Open date picker"
 msgstr "打开日期选择器"
 
-#. Button label that opens the Fluxer desktop downloads page in a browser.
+#. Button label that opens the ReOverChat desktop downloads page in a browser.
 #: src/features/updater/commands/UpdaterModalCommands.tsx
 msgid "Open desktop downloads"
 msgstr "打开桌面版下载页面"
@@ -30880,10 +30880,10 @@ msgstr "{date} 的 Operator Pass 购买。"
 msgid "Operator Pass terms"
 msgstr "Operator Pass 条款"
 
-#. Alternative text of the screenshot on a slide in the Operator Pass checkout dialog, read out by screen readers. The screenshot shows a short chat in the #operators channel. Operators are the people who have an Operator Pass, keep the word Operators in English. Fluxer Labs is the name of the official community, keep it unchanged. #operators is the channel's literal name, keep it unchanged. Talking means chatting with each other, never asking for or giving support. No trailing punctuation.
+#. Alternative text of the screenshot on a slide in the Operator Pass checkout dialog, read out by screen readers. The screenshot shows a short chat in the #operators channel. Operators are the people who have an Operator Pass, keep the word Operators in English. ReOverChat is the name of the official community, keep it unchanged. #operators is the channel's literal name, keep it unchanged. Talking means chatting with each other, never asking for or giving support. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
-msgid "Operators and the Fluxer Team talking about self-hosting in the #operators channel of Fluxer Labs"
-msgstr "Operators 和 Fluxer 团队在 Fluxer Labs 的 #operators 频道里聊自托管"
+msgid "Operators and the ReOverChat Team talking about self-hosting in the #operators channel of ReOverChat"
+msgstr "Operators 和 ReOverChat 团队在 ReOverChat 的 #operators 频道里聊自托管"
 
 #. Heading of the Operators' wall section in the Operator Pass settings tab. Operators' wall is the name of a section of the homepage.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
@@ -31712,7 +31712,7 @@ msgstr "大家选择用户名和密码，不需要邮箱地址。如果有人忘
 msgid "People choose whether to @mention you when they reply."
 msgstr "由回复者决定是否 @提及 你。"
 
-#. Sentence after a note about how Fluxer Labs shows a person with a hidden Operator Pass or Visionary badge, and in the "Show #operators" setting. #operators is a channel name, keep it as is. Everyone who can open the channel sees who else is in it.
+#. Sentence after a note about how ReOverChat shows a person with a hidden Operator Pass or Visionary badge, and in the "Show #operators" setting. #operators is a channel name, keep it as is. Everyone who can open the channel sees who else is in it.
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "People in #operators can see that you're in it."
 msgstr "#operators 里的人可以看到你在其中。"
@@ -31764,8 +31764,8 @@ msgstr "大家使用邮箱地址注册。要通过邮件重置忘记的密码，
 
 #. Description of leaving the push relay off in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
-msgid "People using the Fluxer mobile apps won't get notifications from your instance. You can turn this on later in the admin panel."
-msgstr "使用 Fluxer 移动应用的人将不会收到你的实例的通知。你之后可以在管理面板中开启。"
+msgid "People using the ReOverChat mobile apps won't get notifications from your instance. You can turn this on later in the admin panel."
+msgstr "使用 ReOverChat 移动应用的人将不会收到你的实例的通知。你之后可以在管理面板中开启。"
 
 #. Description under the "Anyone in my communities" privacy setup option.
 #: src/features/user/components/modals/PrivacySetupModal.tsx
@@ -32330,12 +32330,12 @@ msgstr "播放示例"
 msgid "Play selection"
 msgstr "播放所选内容"
 
-#. Permission description in the channel-scoped permissions editor for the Use External Sounds permission. "Other communities" means soundboard sounds uploaded in a different Fluxer community.
+#. Permission description in the channel-scoped permissions editor for the Use External Sounds permission. "Other communities" means soundboard sounds uploaded in a different ReOverChat community.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Play soundboard sounds from other communities in this voice channel."
 msgstr "在此语音频道中播放来自其他社区的音效板音效。"
 
-#. Permission description in the role/permission editor for the Use External Sounds permission. "Other communities" means soundboard sounds uploaded in a different Fluxer community.
+#. Permission description in the role/permission editor for the Use External Sounds permission. "Other communities" means soundboard sounds uploaded in a different ReOverChat community.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Play soundboard sounds from other communities in voice channels."
 msgstr "在语音频道中播放来自其他社区的音效板音效。"
@@ -33194,7 +33194,7 @@ msgstr "代词"
 msgid "Pronouns: "
 msgstr "代词： "
 
-#. Nagbar body shown to Visionary premium users who have not enabled two-factor authentication. {productName} is Fluxer.
+#. Nagbar body shown to Visionary premium users who have not enabled two-factor authentication. {productName} is ReOverChat.
 #: src/features/app/components/layout/app_layout/nagbars/VisionaryMfaNagbar.tsx
 msgid "Protect your Visionary account by enabling two-factor authentication. Thanks for supporting {productName}!"
 msgstr "启用双重认证来保护你的 Visionary 账号。感谢你支持 {productName}！"
@@ -33543,10 +33543,10 @@ msgstr "将所有语音和视频设置恢复为默认值"
 msgid "Quality"
 msgstr "质量"
 
-#. Notice shown during a call when Fluxer staff have limited the video or audio quality of the call.
+#. Notice shown during a call when ReOverChat staff have limited the video or audio quality of the call.
 #: src/features/voice/components/VoiceQualityNotice.tsx
-msgid "Quality for this call is limited by Fluxer staff."
-msgstr "此通话的质量已被 Fluxer 工作人员限制。"
+msgid "Quality for this call is limited by ReOverChat staff."
+msgstr "此通话的质量已被 ReOverChat 工作人员限制。"
 
 #. Notice shown during a call after an earlier quality limit was lifted.
 #: src/features/voice/components/VoiceQualityNotice.tsx
@@ -33672,7 +33672,7 @@ msgstr "退出"
 msgid "Quit {appName}"
 msgstr "退出 {appName}"
 
-#. Detail line in the native dialog shown when the desktop app cannot open its local data store. {appName} is the desktop app name (typically Fluxer).
+#. Detail line in the native dialog shown when the desktop app cannot open its local data store. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Quit {appName}, make sure no other copy is running, and open it again."
 msgstr "退出 {appName}，确认它没有在其他窗口或进程中运行，然后重新打开。"
@@ -34271,7 +34271,7 @@ msgstr "松开延迟"
 msgid "Reload"
 msgstr "重新加载"
 
-#. Tray menu item shown only while a downloaded update of the app files is waiting. Clicking it reloads the window to apply it. {appName} is the desktop app name (typically Fluxer).
+#. Tray menu item shown only while a downloaded update of the app files is waiting. Clicking it reloads the window to apply it. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Reload {appName} to update"
 msgstr "重新加载 {appName} 以更新"
@@ -34338,7 +34338,7 @@ msgstr "记住窗口大小和位置"
 #. Action label for removing the selected item from a list or relationship.
 #. Action label for removing the selected item from a list or relationship.
 #. Button in the Members tab of the role editor that appears after pressing the remove button on a member. Takes the role away from the member.
-#. Button in the sensitive content settings, and in its dialog, that removes the age the Fluxer app sent from the Apple or Google account.
+#. Button in the sensitive content settings, and in its dialog, that removes the age the ReOverChat app sent from the Apple or Google account.
 #. Button label for removing the current webhook avatar image.
 #. Button or menu action label in the channel and chat message reactions sheet. Keep it concise. Keep the tone plain and specific.
 #. Button that clears the default reaction or deletes a tag in forum settings.
@@ -34650,7 +34650,7 @@ msgstr "移除贴纸"
 msgid "Remove tag {tag}"
 msgstr "移除标签 {tag}"
 
-#. Title of the dialog shown before removing the age that the Fluxer app for iPhone, iPad or Android sent from the Apple or Google account.
+#. Title of the dialog shown before removing the age that the ReOverChat app for iPhone, iPad or Android sent from the Apple or Google account.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
 msgid "Remove the age we got from Apple or Google?"
 msgstr "要移除从 Apple 或 Google 获取的年龄吗？"
@@ -35726,7 +35726,7 @@ msgstr "重启"
 msgid "Restart {appName}"
 msgstr "重启 {appName}"
 
-#. Tray menu item shown only while a downloaded update of the desktop app itself is waiting. Clicking it restarts the app to apply it. {appName} is the desktop app name (typically Fluxer).
+#. Tray menu item shown only while a downloaded update of the desktop app itself is waiting. Clicking it restarts the app to apply it. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Restart {appName} to update"
 msgstr "重启 {appName} 以更新"
@@ -35747,8 +35747,8 @@ msgstr "重启 {productName}？"
 #. Title of the dialog shown before turning desktop tabs on or off.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedExperimentalControls.tsx
-msgid "Restart Fluxer?"
-msgstr "重启 Fluxer？"
+msgid "Restart ReOverChat?"
+msgstr "重启 ReOverChat？"
 
 #. Button in the instance selector that restarts the desktop app after trusting a replacement certificate.
 #. Confirm button that restarts the desktop app.
@@ -36323,8 +36323,8 @@ msgstr "登录时运行"
 
 #. Help on the setup token screen of an instance in a container whose tool the app does not know, followed by a terminal command.
 #: src/features/app/components/setup/SetupTokenStep.tsx
-msgid "Run this in the Fluxer container to show the token."
-msgstr "在 Fluxer 容器中运行以下命令即可显示令牌。"
+msgid "Run this in the ReOverChat container to show the token."
+msgstr "在 ReOverChat 容器中运行以下命令即可显示令牌。"
 
 #. Help on the setup token screen of an instance run with systemd, Docker or Podman, followed by a terminal command.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -37752,7 +37752,7 @@ msgstr "再发送一份"
 msgid "Send another report"
 msgstr "再发送一份举报"
 
-#. Action label for sending a message that looks like it contains a Fluxer token.
+#. Action label for sending a message that looks like it contains a ReOverChat token.
 #: src/features/channel/components/MentionEveryonePopout.tsx
 msgid "Send anyway"
 msgstr "仍然发送"
@@ -37867,8 +37867,8 @@ msgstr "发送消息、图片、GIF 和表情"
 
 #. Setup wizard title for the push relay consent.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
-msgid "Send notifications to the Fluxer mobile apps?"
-msgstr "向 Fluxer 移动应用发送通知？"
+msgid "Send notifications to the ReOverChat mobile apps?"
+msgstr "向 ReOverChat 移动应用发送通知？"
 
 #. Button that confirms offering an Operator Pass to someone. They can then accept or decline it.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
@@ -37911,7 +37911,7 @@ msgstr "使用 /tts 发送文本转语音消息。开启了文本转语音的成
 msgid "Send this pin back in time?"
 msgstr "要把这条置顶消息送回过去吗？"
 
-#. Warning title before sending a message that looks like it contains a Fluxer token.
+#. Warning title before sending a message that looks like it contains a ReOverChat token.
 #: src/features/channel/components/MentionEveryonePopout.tsx
 msgid "Send this token?"
 msgstr "要发送此令牌吗？"
@@ -38241,8 +38241,8 @@ msgstr "将所有显示的权限设为默认"
 
 #. Value of the Quality level row in the voice connection details popout.
 #: src/features/voice/components/voice_connection_status/VoiceQualityTab.tsx
-msgid "Set by Fluxer staff"
-msgstr "由 Fluxer 工作人员设置"
+msgid "Set by ReOverChat staff"
+msgstr "由 ReOverChat 工作人员设置"
 
 #. Video settings note shown when a streaming preset decides the screen share resolution and frame rate. preset is the Gaming or Screen share preset label, and Custom is the third preset label.
 #: src/features/user/components/modals/tabs/UserVideoTab.tsx
@@ -38353,8 +38353,8 @@ msgstr "添加在可以显示消息操作栏的消息上。"
 
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
-msgid "Set on messages that Fluxer sends, such as when someone joins."
-msgstr "添加在 Fluxer 发送的消息上，例如有人加入时。"
+msgid "Set on messages that ReOverChat sends, such as when someone joins."
+msgstr "添加在 ReOverChat 发送的消息上，例如有人加入时。"
 
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
@@ -38646,7 +38646,7 @@ msgstr "SHA-256 指纹"
 msgid "Share"
 msgstr "分享"
 
-#. Switch label in the web stream setup modal. When on, Fluxer uploads a still image of the stream so people can see it before watching.
+#. Switch label in the web stream setup modal. When on, ReOverChat uploads a still image of the stream so people can see it before watching.
 #: src/features/voice/components/modals/screen_share_picker_modal/WebStreamSetupModal.tsx
 msgid "Share a preview image"
 msgstr "共享预览图片"
@@ -38859,7 +38859,7 @@ msgstr "显示"
 msgid "Show {appName}"
 msgstr "显示 {appName}"
 
-#. Screen reader label for the switch next to one badge in the "Badges" profile settings. {badgeLabel} is the badge name, such as "Fluxer Staff" or "Operator Pass since November 14, 2026".
+#. Screen reader label for the switch next to one badge in the "Badges" profile settings. {badgeLabel} is the badge name, such as "ReOverChat Staff" or "Operator Pass since November 14, 2026".
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "Show {badgeLabel} on your profile"
 msgstr "在你的个人资料中显示 {badgeLabel}"
@@ -38879,7 +38879,7 @@ msgstr "显示 {premiumProductName} 按钮"
 msgid "Show {title}"
 msgstr "显示 {title}"
 
-#. Switch label in the Fluxer Labs section of the Operator Pass settings. On by default. #operators is a channel in the Fluxer Labs community, keep it as is.
+#. Switch label in the ReOverChat section of the Operator Pass settings. On by default. #operators is a channel in the ReOverChat community, keep it as is.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "Show #operators"
 msgstr "显示 #operators"
@@ -39462,7 +39462,7 @@ msgstr "在我的个人资料上显示 Operator 徽章"
 msgid "Show the outline"
 msgstr "显示大纲"
 
-#. Settings entry description for choosing what the desktop account bar shows. "instance" means a Fluxer server, such as fluxer.app or a self-hosted one.
+#. Settings entry description for choosing what the desktop account bar shows. "instance" means a ReOverChat server, such as fluxer.app or a self-hosted one.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
 msgid "Show the profile picture of each account in the account bar, or the icon of the instance it is on. Accounts on the same instance keep a small profile picture."
 msgstr "在账号栏中显示每个账号的头像，或其所在实例的图标。同一实例上的账号会保留一个小头像。"
@@ -39650,12 +39650,12 @@ msgstr "登录或创建账号以赠送 1 个月的 {premiumProductName}"
 msgid "Sign in or create an account to give 1 year of {premiumProductName}"
 msgstr "登录或创建账号以赠送 1 年的 {premiumProductName}"
 
-#. Shown in the desktop app while it waits for the browser. instanceName is the server name, such as Fluxer.
+#. Shown in the desktop app while it waits for the browser. instanceName is the server name, such as ReOverChat.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Sign in to {instanceName} in your browser and confirm. This app finishes signing in on its own."
 msgstr "在浏览器中登录 {instanceName} 并确认。此应用将自行完成登录。"
 
-#. Shown in the desktop app above the code when the browser cannot return the sign-in automatically. instanceName is the server name, such as Fluxer.
+#. Shown in the desktop app above the code when the browser cannot return the sign-in automatically. instanceName is the server name, such as ReOverChat.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Sign in to {instanceName} in your browser, and check that it shows this code:"
 msgstr "在浏览器中登录 {instanceName}，并检查是否显示此代码："
@@ -42190,7 +42190,7 @@ msgstr "系统"
 msgid "System & welcome"
 msgstr "系统与欢迎"
 
-#. Read-only system DM barrier message. productName is the Fluxer product name.
+#. Read-only system DM barrier message. productName is the ReOverChat product name.
 #: src/features/channel/components/barriers/BarrierComponents.tsx
 msgid "System announcements from {productName} staff. You can't reply here."
 msgstr "来自 {productName} 员工的系统公告。你无法在此回复。"
@@ -42319,8 +42319,8 @@ msgstr "标签页"
 
 #. Settings entry description for the desktop setting that shows the tabs of every account in one bar.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
-msgid "Tabs from all your signed-in accounts share one bar, and clicking a tab switches to its account. Fluxer restarts to apply this."
-msgstr "所有已登录账号的标签页共用一个标签栏，点击标签页即可切换到对应账号。Fluxer 会重新启动以应用此设置。"
+msgid "Tabs from all your signed-in accounts share one bar, and clicking a tab switches to its account. ReOverChat restarts to apply this."
+msgstr "所有已登录账号的标签页共用一个标签栏，点击标签页即可切换到对应账号。ReOverChat 会重新启动以应用此设置。"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -42647,7 +42647,7 @@ msgstr "该答案的票数已达到投票上限。"
 msgid "That answer isn't part of this poll."
 msgstr "该答案不属于这个投票。"
 
-#. Error in the browser when a code typed from the app is not found. instanceHost is the server the browser checked, such as api.fluxer.app. productName is the app name, such as Fluxer.
+#. Error in the browser when a code typed from the app is not found. instanceHost is the server the browser checked, such as api.fluxer.app. productName is the app name, such as ReOverChat.
 #: src/features/auth/flow/auth_login_core/useDesktopHandoffFlow.ts
 msgid "That code is not valid on {instanceHost}. Check the code in the {productName} app and try again."
 msgstr "该代码在 {instanceHost} 上无效。请在 {productName} 应用中检查代码，然后重试。"
@@ -42692,8 +42692,8 @@ msgstr "这看起来不是实例地址。请尝试输入域名（例如 {example
 
 #. Toast when the chosen import file is not a favorites archive.
 #: src/features/favorites/commands/FavoritesTransferCommands.tsx
-msgid "That file can't be read. Choose a Fluxer favorites archive (.zip) or a list of links (.txt)."
-msgstr "无法读取该文件。请选择 Fluxer 收藏压缩包 (.zip) 或链接列表 (.txt)。"
+msgid "That file can't be read. Choose a ReOverChat favorites archive (.zip) or a list of links (.txt)."
+msgstr "无法读取该文件。请选择 ReOverChat 收藏压缩包 (.zip) 或链接列表 (.txt)。"
 
 #. Body of the accept-friend-request error modal when the request no longer exists.
 #: src/features/relationship/components/alerts/RelationshipErrorModalUtils.tsx
@@ -42782,8 +42782,8 @@ msgstr "API 与此页面不同源，因此设置请求不会带上你的会话�
 
 #. Text under the heading The Operator badge on a slide in the Operator Pass checkout dialog. The quoted example is the text on the badge, translate it the way the app shows it in your language. Operator badge is a name, keep Operator in English. Never add a word that says how long the badge lasts.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
-msgid "The badge on your Fluxer profile shows when you got your pass, like \"Operator Pass since November 2026\". You can hide it, or just its date, in your settings at any time."
-msgstr "你的 Fluxer 个人资料上的徽章会显示你获得通行证的时间，例如“自 2026 年 11 月起拥有 Operator Pass”。你可以随时在设置中隐藏徽章，或只隐藏它的日期。"
+msgid "The badge on your ReOverChat profile shows when you got your pass, like \"Operator Pass since November 2026\". You can hide it, or just its date, in your settings at any time."
+msgstr "你的 ReOverChat 个人资料上的徽章会显示你获得通行证的时间，例如“自 2026 年 11 月起拥有 Operator Pass”。你可以随时在设置中隐藏徽章，或只隐藏它的日期。"
 
 #. Activity log detail line under a lifted ban, for a temporary ban that had already ended on its own before it was lifted. A ban is the community ban, not the feature that blocks a user. {date} is when the ban ended, shown as a formatted date and time.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
@@ -42825,23 +42825,23 @@ msgstr "无法信任 {domain} 的证书。请让实例管理员检查该证书�
 
 #. Instance selector message shown when an instance whose certificate the person trusted now presents a different certificate. The new fingerprint and a button to trust it follow. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
-msgid "The certificate for {domain} changed since you trusted it, so Fluxer stopped connecting. If the instance's admin replaced it, check the new SHA-256 fingerprint with them before you trust it. If they didn't, someone may be intercepting the connection."
-msgstr "{domain} 的证书在你信任后发生了变化，因此 Fluxer 已停止连接。如果是实例管理员更换了证书，请在信任前与对方核对新的 SHA-256 指纹。如果不是，可能有人正在拦截连接。"
+msgid "The certificate for {domain} changed since you trusted it, so ReOverChat stopped connecting. If the instance's admin replaced it, check the new SHA-256 fingerprint with them before you trust it. If they didn't, someone may be intercepting the connection."
+msgstr "{domain} 的证书在你信任后发生了变化，因此 ReOverChat 已停止连接。如果是实例管理员更换了证书，请在信任前与对方核对新的 SHA-256 指纹。如果不是，可能有人正在拦截连接。"
 
 #. Instance selector message shown when the instance certificate is outside its validity period. There is no way to trust it. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
-msgid "The certificate for {domain} has expired or isn't valid yet, so Fluxer can't trust it. Check the date and time on this device, or ask the instance's admin to renew the certificate."
-msgstr "{domain} 的证书已过期或尚未生效，因此 Fluxer 无法信任它。请检查此设备的日期和时间，或请实例管理员续订证书。"
+msgid "The certificate for {domain} has expired or isn't valid yet, so ReOverChat can't trust it. Check the date and time on this device, or ask the instance's admin to renew the certificate."
+msgstr "{domain} 的证书已过期或尚未生效，因此 ReOverChat 无法信任它。请检查此设备的日期和时间，或请实例管理员续订证书。"
 
 #. Instance selector message shown when the instance certificate does not list the address the person entered. There is no way to trust it. Domain is interpolated twice.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
-msgid "The certificate for {domain} was issued for a different address, so Fluxer can't trust it. Ask the instance's admin for a certificate that covers {domain}."
-msgstr "{domain} 的证书是为其他地址颁发的，因此 Fluxer 无法信任它。请向实例管理员索取涵盖 {domain} 的证书。"
+msgid "The certificate for {domain} was issued for a different address, so ReOverChat can't trust it. Ask the instance's admin for a certificate that covers {domain}."
+msgstr "{domain} 的证书是为其他地址颁发的，因此 ReOverChat 无法信任它。请向实例管理员索取涵盖 {domain} 的证书。"
 
 #. Advice under the reason in the red callout of the voice connection details popout after a call failed. Tells the person what to do next. One or two short sentences.
 #: src/features/voice/components/voice_connection_status/VoiceConnectionStatusMessages.ts
-msgid "The channel may be full, or it may need a newer version of Fluxer."
-msgstr "频道可能已满，或需要更新版本的 Fluxer。"
+msgid "The channel may be full, or it may need a newer version of ReOverChat."
+msgstr "频道可能已满，或需要更新版本的 ReOverChat。"
 
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "The channel you're looking for may have been deleted or you may not have access to it."
@@ -42864,8 +42864,8 @@ msgstr "你要找的社区可能已被删除，或者你没有访问权限。"
 
 #. Explains the voice connection details popout headline while the call reconnects after a drop.
 #: src/features/voice/components/voice_connection_status/VoiceHealthSummary.tsx
-msgid "The connection dropped for a moment. Fluxer is getting you back in."
-msgstr "连接短暂中断。Fluxer 正在让你重新加入。"
+msgid "The connection dropped for a moment. ReOverChat is getting you back in."
+msgstr "连接短暂中断。ReOverChat 正在让你重新加入。"
 
 #. Short reason next to the Try again button in the voice panel above the user area, under the red status. Two short lines at most, the panel is narrow.
 #: src/features/voice/components/voice_connection_status/VoiceConnectionStatusMessages.ts
@@ -42917,13 +42917,13 @@ msgstr "你要上传的文件大小超过了 {maxSizeFormatted} 的上限。"
 
 #. Helper text under "Images and videos in 18+ channels show without the blur" in the sensitive content settings.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "The Fluxer app sent us the age on your Apple or Google account, and it says you're an adult, so you don't have to click each image or video to show it. This doesn't change your date of birth."
-msgstr "Fluxer 应用向我们发送了你的 Apple 或 Google 账号中的年龄，显示你已成年，因此你无需逐个点击图片或视频来查看。这不会更改你的出生日期。"
+msgid "The ReOverChat app sent us the age on your Apple or Google account, and it says you're an adult, so you don't have to click each image or video to show it. This doesn't change your date of birth."
+msgstr "ReOverChat 应用向我们发送了你的 Apple 或 Google 账号中的年龄，显示你已成年，因此你无需逐个点击图片或视频来查看。这不会更改你的出生日期。"
 
 #. Setup wizard body explaining the push relay.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
-msgid "The Fluxer apps for iOS and Android get notifications through a push relay that Fluxer runs, which passes them to Apple and Google. To use it, you accept the push relay privacy notice."
-msgstr "Fluxer 的 iOS 和 Android 应用通过 Fluxer 运营的推送中继接收通知，中继再把通知转给 Apple 和 Google。要使用它，你需要接受推送中继隐私声明。"
+msgid "The ReOverChat apps for iOS and Android get notifications through a push relay that ReOverChat runs, which passes them to Apple and Google. To use it, you accept the push relay privacy notice."
+msgstr "ReOverChat 的 iOS 和 Android 应用通过 ReOverChat 运营的推送中继接收通知，中继再把通知转给 Apple 和 Google。要使用它，你需要接受推送中继隐私声明。"
 
 #: src/features/channel/components/modals/UnaddableRecipientsConfirmModal.tsx
 msgid "The following people can't be added to this group DM:"
@@ -43005,8 +43005,8 @@ msgstr "社区中大多数成员使用的语言。用于筛选“探索”中的
 
 #. Where the logo branding image appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
-msgid "The large image next to the sign-in form, which is always dark. On a phone it only shows next to the name, when there is no wordmark and the product name is not Fluxer. Use a square or wide PNG or SVG in light colors with a transparent background, at least 256 pixels tall and up to {size}."
-msgstr "显示在始终为深色的登录表单旁边的大图。在手机上，只有在没有文字标志且产品名称不是 Fluxer 时，它才会显示在名称旁边。请使用背景透明、颜色较浅的方形或横向 PNG 或 SVG，高度至少 256 像素，最大 {size}。"
+msgid "The large image next to the sign-in form, which is always dark. On a phone it only shows next to the name, when there is no wordmark and the product name is not ReOverChat. Use a square or wide PNG or SVG in light colors with a transparent background, at least 256 pixels tall and up to {size}."
+msgstr "显示在始终为深色的登录表单旁边的大图。在手机上，只有在没有文字标志且产品名称不是 ReOverChat 时，它才会显示在名称旁边。请使用背景透明、颜色较浅的方形或横向 PNG 或 SVG，高度至少 256 像素，最大 {size}。"
 
 #. Note shown when the role limit of a self-assignable role section is not lower than its number of roles. {count} is the limit and {roleCount} the number of roles.
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRoleLimitField.tsx
@@ -43111,7 +43111,7 @@ msgstr "你要找的页面不存在或已被移动。"
 msgid "The pass is yours now."
 msgstr "通行证现在是你的了。"
 
-#. Text under the heading #operators in Fluxer Labs on a slide in the Operator Pass checkout dialog. The pass is the Operator Pass. #operators is the channel's literal name, keep it unchanged. Opens #operators to talk about means the pass gives access to the channel, where people talk about self-hosting, bots and the API. Hampus is a person's first name, keep it as is. Who created {productName} describes him as the person who started and made the software. Use past tense. Joins in when he can means Hampus takes part in the conversation when he has time, never that he answers questions or gives support. Warm and plain, never salesy. No dashes as punctuation and no semicolons.
+#. Text under the heading #operators in ReOverChat on a slide in the Operator Pass checkout dialog. The pass is the Operator Pass. #operators is the channel's literal name, keep it unchanged. Opens #operators to talk about means the pass gives access to the channel, where people talk about self-hosting, bots and the API. Hampus is a person's first name, keep it as is. Who created {productName} describes him as the person who started and made the software. Use past tense. Joins in when he can means Hampus takes part in the conversation when he has time, never that he answers questions or gives support. Warm and plain, never salesy. No dashes as punctuation and no semicolons.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "The pass opens #operators to talk about self-hosting, bots and the API. Hampus, who created {productName}, joins in when he can."
 msgstr "持有通行证即可进入 #operators，讨论自托管、机器人和 API。{productName} 的创建者 Hampus 有空时也会参与讨论。"
@@ -43187,10 +43187,10 @@ msgctxt "screen-share"
 msgid "The screen share source stopped sending video, so your screen share was stopped."
 msgstr "屏幕共享源已停止发送视频，因此你的屏幕共享已停止。"
 
-#. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
+#. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. ReOverChat Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
-msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {sellerPhone} or email {SUPPORT_EMAIL}."
-msgstr "卖家为 Fluxer Platform AB（注册号 559537-3993），是一家注册地位于 Haninge 的瑞典公司。你可以写信至 {OPERATOR_PASS_SELLER_ADDRESS}、致电 {sellerPhone} 或发送邮件至 {SUPPORT_EMAIL} 联系我们。"
+msgid "The seller is ReOverChat Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {sellerPhone} or email {SUPPORT_EMAIL}."
+msgstr "卖家为 ReOverChat Platform AB（注册号 559537-3993），是一家注册地位于 Haninge 的瑞典公司。你可以写信至 {OPERATOR_PASS_SELLER_ADDRESS}、致电 {sellerPhone} 或发送邮件至 {SUPPORT_EMAIL} 联系我们。"
 
 #. Advice under the reason in the red callout of the voice connection details popout after a call failed. Tells the person what to do next. One or two short sentences.
 #: src/features/voice/components/voice_connection_status/VoiceConnectionStatusMessages.ts
@@ -43209,8 +43209,8 @@ msgstr "电脑浏览器中的登录页面。桌面应用显示的也是同一页
 
 #. Caption under the phone preview in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingPreview.tsx
-msgid "The sign-in page on a phone, in a mobile browser or the Fluxer mobile app."
-msgstr "在手机的移动浏览器或 Fluxer 移动应用中显示的登录页面。"
+msgid "The sign-in page on a phone, in a mobile browser or the ReOverChat mobile app."
+msgstr "在手机的移动浏览器或 ReOverChat 移动应用中显示的登录页面。"
 
 #. Error shown in the desktop app when a browser sign-in request expires before it is approved in the browser.
 #: src/features/auth/flow/browser_handoff/BrowserHandoffDescriptors.ts
@@ -43564,8 +43564,8 @@ msgstr "这里没有可选择的内容"
 
 #. Shown above the list of CSS attributes in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/components/QuickCssReference.tsx
-msgid "These attributes don't change between Fluxer updates."
-msgstr "这些属性在 Fluxer 更新时不会变。"
+msgid "These attributes don't change between ReOverChat updates."
+msgstr "这些属性在 ReOverChat 更新时不会变。"
 
 #. Description under the Default permissions heading in the role editor.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleMessages.ts
@@ -43620,8 +43620,8 @@ msgstr "第三方"
 
 #. Error in the import-template form when the desktop app loaded the template from the third-party platform named by {theOtherPlatform} but its contents were not in the expected shape.
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
-msgid "This {theOtherPlatform} template couldn't be read. It may use a format Fluxer doesn't support yet."
-msgstr "此 {theOtherPlatform} 模板无法读取。它可能使用了 Fluxer 尚不支持的格式。"
+msgid "This {theOtherPlatform} template couldn't be read. It may use a format ReOverChat doesn't support yet."
+msgstr "此 {theOtherPlatform} 模板无法读取。它可能使用了 ReOverChat 尚不支持的格式。"
 
 #. Section title in Settings > Themes on the desktop app, for choosing whether the current account uses the theme shared by every account.
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
@@ -43648,7 +43648,7 @@ msgstr "此账号尚无密码。请设置密码以便在其他设备上登录。
 msgid "This account is not an admin of this instance. Sign in with an admin account to finish setup."
 msgstr "此账号不是此实例的管理员。请使用管理员账号登录以完成设置。"
 
-#. Error in the browser when the chosen account belongs to a different server than the app that asked to sign in. accountHost and requestHost are server addresses. productName is the app name, such as Fluxer.
+#. Error in the browser when the chosen account belongs to a different server than the app that asked to sign in. accountHost and requestHost are server addresses. productName is the app name, such as ReOverChat.
 #: src/features/auth/flow/auth_login_core/useDesktopHandoffFlow.ts
 msgid "This account is on {accountHost}, but the {productName} app is signing in to {requestHost}. Choose an account on {requestHost}."
 msgstr "此账号位于 {accountHost}，但 {productName} 应用正在登录到 {requestHost}。请选择一个位于 {requestHost} 的账号。"
@@ -43697,7 +43697,7 @@ msgstr "此账号自己的提及筛选条件隐藏了这里的部分提及。"
 msgid "This action cannot be undone. All associated data, including the bot user, will be permanently deleted."
 msgstr "此操作无法撤销。所有相关数据，包括机器人用户，都将被永久删除。"
 
-#. Body of the one-time Linux app menu prompt. fluxer:// is the link scheme and must stay as written. {productName} is Fluxer.
+#. Body of the one-time Linux app menu prompt. fluxer:// is the link scheme and must stay as written. {productName} is ReOverChat.
 #: src/features/platform/components/LinuxAppMenuEntryPromptGate.tsx
 msgid "This also lets fluxer:// links open {productName} and lets the launcher icon show unread badges. You can change this later in settings."
 msgstr "添加后，fluxer:// 链接会在 {productName} 中打开，应用图标也能显示未读角标。你可以稍后在设置中更改。"
@@ -43707,7 +43707,7 @@ msgstr "添加后，fluxer:// 链接会在 {productName} 中打开，应用图�
 msgid "This animation is too long or too large to crop. Try a shorter or smaller file."
 msgstr "此动画过长或过大，无法裁剪。请尝试使用更短或更小的文件。"
 
-#. OAuth authorize page error shown when the authorization link asks for a permission scope the app does not offer. productName is the app name, such as Fluxer.
+#. OAuth authorize page error shown when the authorization link asks for a permission scope the app does not offer. productName is the app name, such as ReOverChat.
 #: src/features/auth/components/pages/oauth_authorize_page/state/useAuthorizeFlow.ts
 msgid "This app asked for something {productName} doesn't support. Try again from the app that sent you here."
 msgstr "此应用请求了 {productName} 不支持的内容。请从将你带到这里的应用重试。"
@@ -43724,8 +43724,8 @@ msgstr "此应用"
 
 #. Toast when the favorites archive has a newer format version.
 #: src/features/favorites/commands/FavoritesTransferCommands.tsx
-msgid "This archive was made by a newer version of Fluxer. Update the app and try again."
-msgstr "这个压缩包由更新版本的 Fluxer 创建。请更新应用后重试。"
+msgid "This archive was made by a newer version of ReOverChat. Update the app and try again."
+msgstr "这个压缩包由更新版本的 ReOverChat 创建。请更新应用后重试。"
 
 #. Error message in the channel and chat attachment.
 #: src/features/channel/components/embeds/attachments/Attachment.tsx
@@ -43765,8 +43765,8 @@ msgstr "此浏览器无法加入此通话。请使用最新版的 Chrome、Edge�
 
 #. Notice shown when the browser refuses to store app data and the app keeps it in memory for this tab.
 #: src/features/platform/hooks/useAppStorageDegradedNotice.ts
-msgid "This browser can't save Fluxer's data. You'll need to sign in again after you close it."
-msgstr "此浏览器无法保存 Fluxer 的数据。关闭浏览器后，你需要重新登录。"
+msgid "This browser can't save ReOverChat's data. You'll need to sign in again after you close it."
+msgstr "此浏览器无法保存 ReOverChat 的数据。关闭浏览器后，你需要重新登录。"
 
 #. Console warning line explaining that the browser console is meant for developers.
 #: src/features/devtools/utils/SelfXssNotice.ts
@@ -43798,7 +43798,7 @@ msgstr "此浏览器或身份验证器无法创建此实例所需的通行密钥
 msgid "This call is end-to-end encrypted."
 msgstr "此通话已端到端加密。"
 
-#. Shown when a self-hosted instance is opened over plain HTTP and a call needs HTTPS. HTTPS is a technical term, keep it as is. An instance is a self-hosted Fluxer site.
+#. Shown when a self-hosted instance is opened over plain HTTP and a call needs HTTPS. HTTPS is a technical term, keep it as is. An instance is a self-hosted ReOverChat site.
 #: src/features/voice/components/alerts/FluxerVoiceRefusalModal.tsx
 msgid "This call needs a secure (HTTPS) connection to this instance."
 msgstr "此通话需要与此实例建立安全（HTTPS）连接。"
@@ -43922,8 +43922,8 @@ msgstr "此频道将与社区一样为 18+。你可以在频道设置中更改�
 
 #. Problem shown in the quick CSS editor on a generated class name. [data-flx] is CSS code and stays in English.
 #: src/features/theme_settings/editor/CssLint.ts
-msgid "This class name changes with every Fluxer update. Use a [data-flx] selector."
-msgstr "此类名每次 Fluxer 更新都会变化。请用 [data-flx] 选择器。"
+msgid "This class name changes with every ReOverChat update. Use a [data-flx] selector."
+msgstr "此类名每次 ReOverChat 更新都会变化。请用 [data-flx] 选择器。"
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/ToolsMenu.tsx
@@ -44258,7 +44258,7 @@ msgstr "群聊已满。请先移除一些成员，再添加其他人。"
 msgid "This group is not marked for mature content. The group owner can turn on Mature content in the group settings if everyone in the group is 18 or older."
 msgstr "此群聊未标记为成人内容。如果群聊成员均年满 18 周岁，群主可以在群聊设置中开启“成人内容”。"
 
-#. Text under the heading of the sign-up date of birth step. productName is the app name, such as Fluxer.
+#. Text under the heading of the sign-up date of birth step. productName is the app name, such as ReOverChat.
 #: src/features/auth/flow/BirthdayFields.tsx
 msgid "This helps keep {productName} age-appropriate."
 msgstr "这有助于让 {productName} 提供适龄的体验。"
@@ -44301,7 +44301,7 @@ msgstr "此图片未保存。按“继续”重试。"
 msgid "This install is managed by your system. Update {productName} from your software center or package manager."
 msgstr "此安装由你的系统管理。请从软件中心或包管理器更新 {productName}。"
 
-#. Status line in the desktop update window when the installed desktop app is missing files it needs to start. {appName} is the desktop app name (typically Fluxer).
+#. Status line in the desktop update window when the installed desktop app is missing files it needs to start. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "This installation is incomplete. Reinstall {appName}"
 msgstr "此安装不完整。请重新安装 {appName}"
@@ -44348,10 +44348,10 @@ msgstr "此实例要求你使用单点登录。"
 
 #. Setup wizard explanation of why the sign-in method is fixed: the instance is older than username sign-in.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
-msgid "This instance was upgraded from a version of Fluxer that used email sign-in, so it stays on email."
-msgstr "此实例是从使用邮箱登录的 Fluxer 版本升级而来，因此仍使用邮箱登录。"
+msgid "This instance was upgraded from a version of ReOverChat that used email sign-in, so it stays on email."
+msgstr "此实例是从使用邮箱登录的 ReOverChat 版本升级而来，因此仍使用邮箱登录。"
 
-#. Second line of the blocked UDP message, shown only on self-hosted instances. An instance is a self-hosted Fluxer site. UDP is a technical term and rexctl doctor is a command name, keep both as they are.
+#. Second line of the blocked UDP message, shown only on self-hosted instances. An instance is a self-hosted ReOverChat site. UDP is a technical term and rexctl doctor is a command name, keep both as they are.
 #: src/features/voice/components/alerts/FluxerVoiceRefusalModal.tsx
 msgid "This instance's voice port may also be closed. If you run this instance, open the UDP port of its voice server and run rexctl doctor."
 msgstr "此实例的语音端口可能也已关闭。如果你是此实例的运营者，请开放其语音服务器的 UDP 端口并运行 rexctl doctor。"
@@ -44610,20 +44610,20 @@ msgstr "此消息已发布"
 msgid "This message is at its editing limit"
 msgstr "此消息的编辑次数已达上限"
 
-#. Warning text before sending a message that looks like it contains an access token that Fluxer gave to a third-party app.
+#. Warning text before sending a message that looks like it contains an access token that ReOverChat gave to a third-party app.
 #: src/features/channel/components/MentionEveryonePopout.tsx
-msgid "This message looks like it contains a Fluxer app access token. Anyone who sees it could use your account through that app. Send it anyway?"
-msgstr "此消息似乎包含 Fluxer 应用访问令牌。任何看到它的人都可以通过该应用使用你的账号。仍然发送吗？"
+msgid "This message looks like it contains a ReOverChat app access token. Anyone who sees it could use your account through that app. Send it anyway?"
+msgstr "此消息似乎包含 ReOverChat 应用访问令牌。任何看到它的人都可以通过该应用使用你的账号。仍然发送吗？"
 
-#. Warning text before sending a message that looks like it contains a Fluxer bot token.
+#. Warning text before sending a message that looks like it contains a ReOverChat bot token.
 #: src/features/channel/components/MentionEveryonePopout.tsx
-msgid "This message looks like it contains a Fluxer bot token. Anyone who sees it could control your bot. Send it anyway?"
-msgstr "此消息似乎包含 Fluxer 机器人令牌。任何看到它的人都可以控制你的机器人。仍然发送吗？"
+msgid "This message looks like it contains a ReOverChat bot token. Anyone who sees it could control your bot. Send it anyway?"
+msgstr "此消息似乎包含 ReOverChat 机器人令牌。任何看到它的人都可以控制你的机器人。仍然发送吗？"
 
-#. Warning text before sending a message that looks like it contains a Fluxer login token.
+#. Warning text before sending a message that looks like it contains a ReOverChat login token.
 #: src/features/channel/components/MentionEveryonePopout.tsx
-msgid "This message looks like it contains a Fluxer login token. Anyone who sees it could sign in as you. Send it anyway?"
-msgstr "此消息似乎包含 Fluxer 登录令牌。任何看到它的人都可以以你的身份登录。仍然发送吗？"
+msgid "This message looks like it contains a ReOverChat login token. Anyone who sees it could sign in as you. Send it anyway?"
+msgstr "此消息似乎包含 ReOverChat 登录令牌。任何看到它的人都可以以你的身份登录。仍然发送吗？"
 
 #. Shown instead of the message text in a desktop notification or inbox preview for another signed-in account, when the channel is marked as mature or has a content warning.
 #: src/features/account_engine/state/AccountEngineMessages.ts
@@ -44893,10 +44893,10 @@ msgstr "此服务器无法就举报向你发送邮件。请在应用内举报，
 msgid "This server has not finished setting up single sign-on. Ask an administrator to turn it on."
 msgstr "此服务器尚未完成单点登录设置。请联系管理员开启。"
 
-#. Body of the first setup wizard screen. An instance is one installation of Fluxer run by the person reading this.
+#. Body of the first setup wizard screen. An instance is one installation of ReOverChat run by the person reading this.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
-msgid "This sets up your instance, the copy of Fluxer you installed, and creates your account on it. It takes about five minutes. You can change most choices later in the admin panel, and a screen tells you when you can't."
-msgstr "这里会设置你的实例，也就是你安装的 Fluxer，并在其中创建你的账号。大约需要五分钟。大多数选项之后都可以在管理面板中更改，无法更改的会在对应页面上说明。"
+msgid "This sets up your instance, the copy of ReOverChat you installed, and creates your account on it. It takes about five minutes. You can change most choices later in the admin panel, and a screen tells you when you can't."
+msgstr "这里会设置你的实例，也就是你安装的 ReOverChat，并在其中创建你的账号。大约需要五分钟。大多数选项之后都可以在管理面板中更改，无法更改的会在对应页面上说明。"
 
 #. Label in the accessibility tab. Preserve {linkPreviewExampleUrl}; it is inserted by code.
 #: src/features/user/components/modals/tabs/AccessibilityTab.tsx
@@ -44908,7 +44908,7 @@ msgstr "链接显示效果如下：{linkPreviewExampleUrl}"
 msgid "This sign-in link expired or was already used."
 msgstr "此登录链接已过期或已被使用。"
 
-#. Error in the browser when the sign-in request from the desktop app no longer exists, because it expired or the app cancelled it. productName is the app name, such as Fluxer.
+#. Error in the browser when the sign-in request from the desktop app no longer exists, because it expired or the app cancelled it. productName is the app name, such as ReOverChat.
 #: src/features/auth/flow/auth_login_core/useDesktopHandoffFlow.ts
 msgid "This sign-in request expired or was cancelled in the {productName} app. Start again from the app."
 msgstr "此登录请求已在 {productName} 应用中过期或被取消。请从应用重新开始。"
@@ -44935,8 +44935,8 @@ msgstr "无法在此处播放此音效。"
 
 #. Error shown when the gateway this session is connected to does not support stage channels yet, for example during an update.
 #: src/features/voice/engine/media_engine_facade/shared.ts
-msgid "This stage can't be joined from this connection yet. Reload Fluxer and try again."
-msgstr "当前连接暂时无法加入此舞台。请重新加载 Fluxer 后重试。"
+msgid "This stage can't be joined from this connection yet. Reload ReOverChat and try again."
+msgstr "当前连接暂时无法加入此舞台。请重新加载 ReOverChat 后重试。"
 
 #. Shown under the stage channel in the channel list for a few minutes after a live stage ended, and briefly in the voice panel spot when the end disconnected you.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -45922,8 +45922,8 @@ msgstr "受信任的网站"
 
 #. Note above the button that trusts an instance certificate, explaining what trusting it does. The certificate can be the instance certificate itself or the root certificate that signs it. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceCertificateNotice.tsx
-msgid "Trusting it lets Fluxer connect to {domain} with this certificate. Fluxer won't trust it for any other address and tells you if it changes."
-msgstr "信任后，Fluxer 将使用这个证书连接到 {domain}。Fluxer 不会为任何其他地址信任此证书，并会在证书变更时通知你。"
+msgid "Trusting it lets ReOverChat connect to {domain} with this certificate. ReOverChat won't trust it for any other address and tells you if it changes."
+msgstr "信任后，ReOverChat 将使用这个证书连接到 {domain}。ReOverChat 不会为任何其他地址信任此证书，并会在证书变更时通知你。"
 
 #. Hint under the empty search state in the thread browser.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -46338,7 +46338,7 @@ msgstr "关闭权限范围可能导致应用无法正常运行。"
 msgid "Turning this off only hides your camera from your own view. Others in the call can still see your camera feed."
 msgstr "关闭后仅对你隐藏自己的摄像头。通话中的其他人仍能看到你的摄像头画面。"
 
-#. Description under the switch "Show #operators" in the Operator Pass settings. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as Fluxer Labs. Turning it off does not remove the account from the community, the pass or the badge.
+#. Description under the switch "Show #operators" in the Operator Pass settings. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as ReOverChat. Turning it off does not remove the account from the community, the pass or the badge.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "Turning this off takes away your access to #operators in {labsName} until you turn it on again."
 msgstr "关闭后，你将无法访问 {labsName} 的 #operators，直到你重新开启。"
@@ -47323,12 +47323,12 @@ msgstr "已是最新"
 msgid "Up to date, last copied {when}"
 msgstr "已是最新，上次复制：{when}"
 
-#. Native desktop dialog body under the headline announcing a new version, shown on a Flatpak install. {appName} is the desktop app name (typically Fluxer).
+#. Native desktop dialog body under the headline announcing a new version, shown on a Flatpak install. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Update {appName} from your software center."
 msgstr "请从软件中心更新 {appName}。"
 
-#. Native desktop dialog body under the headline announcing a new version, shown on a Linux install managed by a package manager such as a deb, rpm or AUR package. {appName} is the desktop app name (typically Fluxer).
+#. Native desktop dialog body under the headline announcing a new version, shown on a Linux install managed by a package manager such as a deb, rpm or AUR package. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Update {appName} with your package manager, or download the new version."
 msgstr "请使用包管理器更新 {appName}，或下载新版本。"
@@ -47429,7 +47429,7 @@ msgstr "更新即将送达！"
 msgid "Updates from this channel will stop arriving here. Messages already delivered stay. You can follow it again from the announcement channel."
 msgstr "此频道的更新将不再发送到这里。已发送的消息会保留。你可以在公告频道重新关注它。"
 
-#. Status line in the desktop update window while a new version of the desktop app downloads. {appName} is the desktop app name (typically Fluxer).
+#. Status line in the desktop update window while a new version of the desktop app downloads. {appName} is the desktop app name (typically ReOverChat).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Updating {appName}…"
 msgstr "正在更新 {appName}…"
@@ -47948,7 +47948,7 @@ msgstr "在此频道中使用不同的文字"
 msgid "Use direct input device access"
 msgstr "直接访问输入设备"
 
-#. Permission description in the channel-scoped permissions editor for the Use External Emoji permission. "Other communities" means custom emoji uploaded in a different Fluxer community.
+#. Permission description in the channel-scoped permissions editor for the Use External Emoji permission. "Other communities" means custom emoji uploaded in a different ReOverChat community.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Use emoji from other communities in this channel."
 msgstr "在此频道中使用其他社区的表情。"
@@ -47958,7 +47958,7 @@ msgstr "在此频道中使用其他社区的表情。"
 msgid "Use emoji from other communities with {premiumProductName}"
 msgstr "使用 {premiumProductName} 发送其他社区的表情"
 
-#. Permission description in the role/permission editor for the Use External Emoji permission. "Other communities" means custom emoji uploaded in a different Fluxer community.
+#. Permission description in the role/permission editor for the Use External Emoji permission. "Other communities" means custom emoji uploaded in a different ReOverChat community.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Use emoji from other communities."
 msgstr "使用其他社区的表情。"
@@ -48049,7 +48049,7 @@ msgstr "使用音效板"
 msgid "Use soundboard sounds from your communities in any voice channel or call"
 msgstr "在任意语音频道或通话中使用你所在社区的音效板音效"
 
-#. Permission description in the channel-scoped permissions editor for the Use External Stickers permission. "Other communities" means stickers uploaded in a different Fluxer community.
+#. Permission description in the channel-scoped permissions editor for the Use External Stickers permission. "Other communities" means stickers uploaded in a different ReOverChat community.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Use stickers from other communities in this channel."
 msgstr "在此频道中使用其他社区的贴纸。"
@@ -48059,7 +48059,7 @@ msgstr "在此频道中使用其他社区的贴纸。"
 msgid "Use stickers from other communities with {premiumProductName}"
 msgstr "使用 {premiumProductName} 发送其他社区的贴纸"
 
-#. Permission description in the role/permission editor for the Use External Stickers permission. "Other communities" means stickers uploaded in a different Fluxer community.
+#. Permission description in the role/permission editor for the Use External Stickers permission. "Other communities" means stickers uploaded in a different ReOverChat community.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Use stickers from other communities."
 msgstr "使用其他社区的贴纸。"
@@ -48074,10 +48074,10 @@ msgstr "使用系统字体"
 msgid "Use the desktop app theme for this account"
 msgstr "在此账号上使用桌面应用主题"
 
-#. Accessible label for the official Fluxer instance option.
+#. Accessible label for the official ReOverChat instance option.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
-msgid "Use the official Fluxer instance"
-msgstr "使用官方 Fluxer 实例"
+msgid "Use the official ReOverChat instance"
+msgstr "使用官方 ReOverChat 实例"
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
@@ -48252,7 +48252,7 @@ msgstr "用户控制项"
 msgid "User debug"
 msgstr "用户调试"
 
-#. Field label on the details step of the DSA report form (user report). Optional Fluxer user snowflake ID. "ID" is conventional.
+#. Field label on the details step of the DSA report form (user report). Optional ReOverChat user snowflake ID. "ID" is conventional.
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "User ID (optional)"
 msgstr "用户 ID（可选）"
@@ -49561,22 +49561,22 @@ msgstr "选择器由 Wayland 的 xdg-desktop-portal 控制，它会把所有窗�
 msgid "We add a number, like {example}."
 msgstr "我们会添加一个数字，例如 {example}。"
 
-#. Hint under the checkbox "Welcome me in #operators" in the dialog where a Visionary turns on the Operator Pass that comes with Visionary. Turn on your pass means the button in that dialog that switches the pass on, nothing is bought. Fluxer Labs is the name of a community on Fluxer, keep it as is. #operators is a channel there, keep it as is. Left or were removed from Fluxer Labs before means the person left the Fluxer Labs community, or was removed from it, at any time in the past.
+#. Hint under the checkbox "Welcome me in #operators" in the dialog where a Visionary turns on the Operator Pass that comes with Visionary. Turn on your pass means the button in that dialog that switches the pass on, nothing is bought. ReOverChat is the name of a community on ReOverChat, keep it as is. #operators is a channel there, keep it as is. Left or were removed from ReOverChat before means the person left the ReOverChat community, or was removed from it, at any time in the past.
 #: src/features/premium/components/operator_pass/OperatorPassLabsGreetingField.tsx
-msgid "We add you to Fluxer Labs when you turn on your pass, unless you left or were removed from Fluxer Labs before. With this on, we welcome you by name in #operators soon after."
-msgstr "开启通行证后，我们会把你加入 Fluxer Labs，除非你以前退出过或被移出过 Fluxer Labs。开启此选项后，我们会随后在 #operators 点名欢迎你。"
+msgid "We add you to ReOverChat when you turn on your pass, unless you left or were removed from ReOverChat before. With this on, we welcome you by name in #operators soon after."
+msgstr "开启通行证后，我们会把你加入 ReOverChat，除非你以前退出过或被移出过 ReOverChat。开启此选项后，我们会随后在 #operators 点名欢迎你。"
 
-#. Hint under the checkbox or switch "Welcome me in #operators". Fluxer Labs is the name of a community on Fluxer, keep it as is. #operators is a channel there, keep it as is. Left or were removed from Fluxer Labs before means the person left the Fluxer Labs community, or was removed from it, at any time in the past.
+#. Hint under the checkbox or switch "Welcome me in #operators". ReOverChat is the name of a community on ReOverChat, keep it as is. #operators is a channel there, keep it as is. Left or were removed from ReOverChat before means the person left the ReOverChat community, or was removed from it, at any time in the past.
 #: src/features/premium/components/operator_pass/OperatorPassLabsGreetingField.tsx
-msgid "We add you to Fluxer Labs when your pass is delivered, unless you left or were removed from Fluxer Labs before. With this on, we welcome you by name in #operators soon after."
-msgstr "通行证送达后，我们会把你加入 Fluxer Labs，除非你以前退出过或被移出过 Fluxer Labs。开启此选项后，我们会随后在 #operators 点名欢迎你。"
+msgid "We add you to ReOverChat when your pass is delivered, unless you left or were removed from ReOverChat before. With this on, we welcome you by name in #operators soon after."
+msgstr "通行证送达后，我们会把你加入 ReOverChat，除非你以前退出过或被移出过 ReOverChat。开启此选项后，我们会随后在 #operators 点名欢迎你。"
 
-#. Error under the certificate name fields when the server turned a name down, for example because it looks like it comes from Fluxer or another brand, or because it has characters such as emoji that the certificate cannot print. Never say which rule matched.
+#. Error under the certificate name fields when the server turned a name down, for example because it looks like it comes from ReOverChat or another brand, or because it has characters such as emoji that the certificate cannot print. Never say which rule matched.
 #: src/features/premium/components/operator_pass/OperatorPassCertificateNamesField.tsx
 msgid "We can't print this name on a certificate. Please choose another one."
 msgstr "我们无法将这个名字印在证书上。请换一个名字。"
 
-#. Error under the Operators' wall name field when the server turned the name down, for example because it looks like it comes from Fluxer or another brand. Never say which rule matched.
+#. Error under the Operators' wall name field when the server turned the name down, for example because it looks like it comes from ReOverChat or another brand. Never say which rule matched.
 #: src/features/premium/components/operator_pass/OperatorPassWallNameField.tsx
 msgid "We can't show this name on the Operators' wall. Please choose another one."
 msgstr "我们无法在 Operators 墙上显示这个名字。请换一个名字。"
@@ -49690,10 +49690,10 @@ msgstr "无法移除从 Apple 或 Google 获取的年龄。请重试。"
 msgid "We couldn't save that theme."
 msgstr "我们无法保存该主题。"
 
-#. Body of the dialog shown before removing the age that the Fluxer app for iPhone, iPad or Android sent from the Apple or Google account. App Attest is an Apple product name and stays in English.
+#. Body of the dialog shown before removing the age that the ReOverChat app for iPhone, iPad or Android sent from the Apple or Google account. App Attest is an Apple product name and stays in English.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
-msgid "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. Images and videos in 18+ channels may start blurred again, and you can still click one to show it. The Fluxer app may send the age again later if your Apple or Google account still shares it with Fluxer."
-msgstr "我们会删除你的 Apple 或 Google 账号共享的信息、我们收到这些信息的时间，以及你的 Apple 设备的 App Attest 密钥。18+ 频道中的图片和视频可能会再次默认模糊显示，你仍可随时点击查看。如果你的 Apple 或 Google 账号仍与 Fluxer 共享这些信息，Fluxer 应用以后可能会再次发送年龄。"
+msgid "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. Images and videos in 18+ channels may start blurred again, and you can still click one to show it. The ReOverChat app may send the age again later if your Apple or Google account still shares it with ReOverChat."
+msgstr "我们会删除你的 Apple 或 Google 账号共享的信息、我们收到这些信息的时间，以及你的 Apple 设备的 App Attest 密钥。18+ 频道中的图片和视频可能会再次默认模糊显示，你仍可随时点击查看。如果你的 Apple 或 Google 账号仍与 ReOverChat 共享这些信息，ReOverChat 应用以后可能会再次发送年龄。"
 
 #: src/features/moderation/components/report/ReportStepVerification.tsx
 msgid "We emailed a code to {email}."
@@ -49783,7 +49783,7 @@ msgstr "我们已将此贴纸的尺寸调整并压缩到 320x320 像素，但它
 msgid "We sent a new code."
 msgstr "我们已发送新验证码。"
 
-#. Description under the switch "Welcome me in #operators" in the Operator Pass settings. #operators is a channel in the Fluxer Labs community, keep it as is. Turning the switch on after the pass is delivered still queues the one welcome. Operator Pass is a product name and stays untranslated. A limited profile means the profile privacy setting is anything other than "Friends and all communities". A welcome already sent is edited so it no longer mentions the person.
+#. Description under the switch "Welcome me in #operators" in the Operator Pass settings. #operators is a channel in the ReOverChat community, keep it as is. Turning the switch on after the pass is delivered still queues the one welcome. Operator Pass is a product name and stays untranslated. A limited profile means the profile privacy setting is anything other than "Friends and all communities". A welcome already sent is edited so it no longer mentions the person.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "We welcome you by name in #operators once, soon after your pass is delivered or you turn this on. While your Operator Pass badge is hidden or your profile is limited, we skip the welcome and take your name out of one we already sent."
 msgstr "通行证送达或你开启此选项后不久，我们会在 #operators 点名欢迎你一次。在你的 Operator Pass 徽章被隐藏或个人资料受限期间，我们不会发送欢迎，并会从已发送的欢迎中移除你的名字。"
@@ -50012,7 +50012,7 @@ msgstr "Webhook"
 msgid "Webhooks updated"
 msgstr "Webhook 已更新"
 
-#. Native Help submenu item that opens the Fluxer marketing website.
+#. Native Help submenu item that opens the ReOverChat marketing website.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Website"
 msgstr "网站"
@@ -50037,7 +50037,7 @@ msgstr "欢迎回来"
 msgid "Welcome in, {username}!"
 msgstr "欢迎加入，{username}！"
 
-#. Checkbox and switch label, on by default. When on, the Fluxer system account welcomes the person by name in #operators, a channel in the Fluxer Labs community, once their Operator Pass is delivered. Keep #operators as is, it is the channel name.
+#. Checkbox and switch label, on by default. When on, the ReOverChat system account welcomes the person by name in #operators, a channel in the ReOverChat community, once their Operator Pass is delivered. Keep #operators as is, it is the channel name.
 #: src/features/premium/components/operator_pass/OperatorPassLabsGreetingField.tsx
 msgid "Welcome me in #operators"
 msgstr "在 #operators 欢迎我"
@@ -50046,7 +50046,7 @@ msgstr "在 #operators 欢迎我"
 msgid "Welcome to {channelDisplayName}"
 msgstr "欢迎来到 {channelDisplayName}"
 
-#. Premium onboarding nagbar body. {premiumProductFullName} is the full premium product name, such as Fluxer Plutonium. {premiumProductName} is the short product name.
+#. Premium onboarding nagbar body. {premiumProductFullName} is the full premium product name, such as ReOverChat Plutonium. {premiumProductName} is the short product name.
 #: src/features/app/components/layout/app_layout/nagbars/PremiumOnboardingNagbar.tsx
 msgid "Welcome to {premiumProductFullName}. See all {premiumProductName} features and manage your subscription."
 msgstr "欢迎使用 {premiumProductFullName}。查看 {premiumProductName} 的全部功能并管理你的订阅。"
@@ -50324,12 +50324,12 @@ msgstr "哪些对话"
 msgid "While push-to-talk is on, your keybind controls your microphone, so the mute button is disabled."
 msgstr "开启按住说话时，快捷键会控制你的麦克风，因此静音按钮已禁用。"
 
-#. Note under the Visionary badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Visionary is the role name and #operators is a channel name, keep both as is. Masked means the switch "Mask Visionary as subscription" is on.
+#. Note under the Visionary badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as ReOverChat. Visionary is the role name and #operators is a channel name, keep both as is. Masked means the switch "Mask Visionary as subscription" is on.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "While this badge is hidden or masked, {labsName} shows you without the Visionary role, and you keep #operators."
 msgstr "在此徽章隐藏或显示为订阅期间，{labsName} 显示你时不带 Visionary 身份组，你仍可访问 #operators。"
 
-#. Note under the Operator Pass badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Operator is the role name and #operators is a channel name, keep both as is.
+#. Note under the Operator Pass badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as ReOverChat. Operator is the role name and #operators is a channel name, keep both as is.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "While this badge is hidden, {labsName} shows you without the Operator role, and you keep #operators."
 msgstr "在此徽章隐藏期间，{labsName} 显示你时不带 Operator 身份组，你仍可访问 #operators。"
@@ -50436,8 +50436,8 @@ msgstr "原因"
 
 #. Link at the end of the Plutonium page section about the company. Opens a help article on the website.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
-msgid "Why Fluxer has Plutonium"
-msgstr "Fluxer 为什么有 Plutonium"
+msgid "Why ReOverChat has Plutonium"
+msgstr "ReOverChat 为什么有 Plutonium"
 
 #. Link after the date of birth text that opens the help article about why the app asks for a date of birth.
 #: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
@@ -50576,7 +50576,7 @@ msgstr "开启“管理员”后，下面的开关不会限制此身份组。"
 msgid "With an email address"
 msgstr "使用邮箱地址"
 
-#. Privacy > Profile privacy: note under the section title, shown to people with an Operator Pass or Visionary. "Friends and all communities" is the label of the first option, translate it the same way. {labsName} is the name of the official community, such as Fluxer Labs. Operator and Visionary are role names and #operators is a channel name, keep them as is.
+#. Privacy > Profile privacy: note under the section title, shown to people with an Operator Pass or Visionary. "Friends and all communities" is the label of the first option, translate it the same way. {labsName} is the name of the official community, such as ReOverChat. Operator and Visionary are role names and #operators is a channel name, keep them as is.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ProfilePrivacyTab.tsx
 msgid "With any choice other than \"Friends and all communities\", {labsName} shows you without the Operator and Visionary roles, and you keep #operators."
 msgstr "选择“好友和所有社区”以外的任何选项时，{labsName} 显示你时不带 Operator 和 Visionary 身份组，你仍可访问 #operators。"
@@ -50803,7 +50803,7 @@ msgstr "你的连接数已达到一个账号的上限。请移除一个后重试
 msgid "You already have this connection."
 msgstr "你已添加此连接。"
 
-#. External link warning title. productName is the Fluxer product name.
+#. External link warning title. productName is the ReOverChat product name.
 #: src/features/messaging/components/modals/ExternalLinkWarningModal.tsx
 msgid "You are about to leave {productName}"
 msgstr "你即将离开 {productName}"
@@ -50938,10 +50938,10 @@ msgstr "你可以在 {date} 前获得全额退款。"
 msgid "You can get a full refund until {date}. This also ends your subscription right away."
 msgstr "你可以在 {date} 前获得全额退款。这也会立即终止你的订阅。"
 
-#. Nagbar body shown on every device, telling people that the Fluxer app for phones and tablets can be installed from the App Store and Google Play. Two buttons with the store names follow it. {appStore} is the store brand name App Store and {googlePlay} is the store brand name Google Play, both must stay as is. Keep Fluxer, iPhone, iPad and Android untranslated. Keep the tone calm and plain.
+#. Nagbar body shown on every device, telling people that the ReOverChat app for phones and tablets can be installed from the App Store and Google Play. Two buttons with the store names follow it. {appStore} is the store brand name App Store and {googlePlay} is the store brand name Google Play, both must stay as is. Keep ReOverChat, iPhone, iPad and Android untranslated. Keep the tone calm and plain.
 #: src/features/app/components/layout/app_layout/nagbars/MobileAppNagbar.tsx
-msgid "You can get the Fluxer app for iPhone, iPad and Android on the {appStore} and {googlePlay}."
-msgstr "你可以在 {appStore} 和 {googlePlay} 获取 iPhone、iPad 和 Android 版 Fluxer 应用。"
+msgid "You can get the ReOverChat app for iPhone, iPad and Android on the {appStore} and {googlePlay}."
+msgstr "你可以在 {appStore} 和 {googlePlay} 获取 iPhone、iPad 和 Android 版 ReOverChat 应用。"
 
 #. Line under "Full refund" in the Payments settings. {amount} is the price paid, with currency, and {date} is the last day of the refund window, such as Nov 2, 2026. Both are filled in by code.
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
@@ -50998,8 +50998,8 @@ msgstr "只能将通行证转赠给好友。请先添加对方为好友，然后
 
 #. Error when you try to pass an Operator Pass on to someone you are not friends with.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
-msgid "You can only pass this on to one of your friends on Fluxer."
-msgstr "只能将此通行证转赠给你的 Fluxer 好友。"
+msgid "You can only pass this on to one of your friends on ReOverChat."
+msgstr "只能将此通行证转赠给你的 ReOverChat 好友。"
 
 #. Footnote on the Plutonium page about custom username tags. Keep Mina#4821 and mina#4821 unchanged.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
@@ -51765,7 +51765,7 @@ msgstr "你会在创建账号后立即输入这些信息。"
 msgid "You'll go to {redirectHostname} after this."
 msgstr "完成后你将前往 {redirectHostname}。"
 
-#. Text under the heading of the screen where people choose a new password. productName is the app name, such as Fluxer.
+#. Text under the heading of the screen where people choose a new password. productName is the app name, such as ReOverChat.
 #. Text under the heading of the sign-up step where a new person picks a password. productName is the app name.
 #. Text under the heading of the sign-up step where a new person picks a password. productName is the app name.
 #: src/features/auth/components/pages/ResetPasswordPage.tsx
@@ -51942,7 +51942,7 @@ msgstr "你正在语音频道中"
 msgid "You're no longer previewing {community}."
 msgstr "你已不再预览 {community}。"
 
-#. Description of the Fluxer Labs section in the Operator Pass settings when the account is not a member of the community. A button "Join {labsName}" follows it. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as Fluxer Labs.
+#. Description of the ReOverChat section in the Operator Pass settings when the account is not a member of the community. A button "Join {labsName}" follows it. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as ReOverChat.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "You're not in {labsName}. Joining opens #operators, where you can talk about self-hosting, bots and the API."
 msgstr "你还不在 {labsName} 中。加入后即可访问 #operators，在这里你可以讨论自托管、机器人和 API。"
@@ -52224,22 +52224,22 @@ msgstr "你的申请正在审核中。你仍可以更新展示信息或撤回申
 msgid "Your application is still pending. You can withdraw it, but you can't apply again while applications are paused."
 msgstr "你的申请仍在审核中。你可以撤回申请，但在申请暂停期间无法重新申请。"
 
-#. Sentence in the Operator Pass withdrawal dialogs, shown instead of the usual one when the withdrawal ends the last Operator Pass on the account and you have Visionary. The badge is the Operator badge on the profile and the wall listing is the spot on the Operators' wall. #operators is the channel name in Fluxer Labs and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms.
+#. Sentence in the Operator Pass withdrawal dialogs, shown instead of the usual one when the withdrawal ends the last Operator Pass on the account and you have Visionary. The badge is the Operator badge on the profile and the wall listing is the spot on the Operators' wall. #operators is the channel name in ReOverChat and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "Your badge and wall listing go too. You keep #operators through your Visionary."
 msgstr "你的徽章和墙上展示也会移除。你通过 Visionary 保留 #operators。"
 
-#. Body of the confirmation before offering your last Operator Pass, shown instead of the usual one when you have Visionary. The badge is the Operator badge and the wall listing is your entry on the Operators' wall. #operators is the channel name in Fluxer Labs and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms. {name} is the display name of the person you offer it to.
+#. Body of the confirmation before offering your last Operator Pass, shown instead of the usual one when you have Visionary. The badge is the Operator badge and the wall listing is your entry on the Operators' wall. #operators is the channel name in ReOverChat and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms. {name} is the display name of the person you offer it to.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "Your badge and wall listing go when the pass moves to {name}. You keep #operators through your Visionary."
 msgstr "通行证转移给 {name} 后，你的徽章和墙上展示会移除。你通过 Visionary 保留 #operators。"
 
-#. Sentence in the Operator Pass withdrawal dialogs, shown only when the withdrawal ends the last Operator Pass on the account. The badge is the Operator badge on the profile, the wall listing is the spot on the Operators' wall, and #operators is the channel name in Fluxer Labs, kept as is. Together they stand for everything else that comes with the pass.
+#. Sentence in the Operator Pass withdrawal dialogs, shown only when the withdrawal ends the last Operator Pass on the account. The badge is the Operator badge on the profile, the wall listing is the spot on the Operators' wall, and #operators is the channel name in ReOverChat, kept as is. Together they stand for everything else that comes with the pass.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "Your badge, wall listing and #operators go too."
 msgstr "你的徽章、墙上展示和 #operators 也会移除。"
 
-#. Body of the confirmation before offering your last Operator Pass. The badge is the Operator badge, the wall listing is your entry on the Operators' wall, and #operators is the channel name in Fluxer Labs, kept as is. Together they stand for everything else that comes with the pass. {name} is the display name of the person you offer it to.
+#. Body of the confirmation before offering your last Operator Pass. The badge is the Operator badge, the wall listing is your entry on the Operators' wall, and #operators is the channel name in ReOverChat, kept as is. Together they stand for everything else that comes with the pass. {name} is the display name of the person you offer it to.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "Your badge, wall listing and #operators go when the pass moves to {name}."
 msgstr "通行证转移给 {name} 后，你的徽章、墙上展示和 #operators 都会移除。"
@@ -52701,7 +52701,7 @@ msgstr "你的其他通行证都已在转交中。这是你的最后一张。"
 msgid "Your pass comes with this certificate. It's a PDF with one page for each pass, and each page has its own number, the name you choose at checkout and the date and time you paid. We email it to you, and in settings each page has its own link that you can open, print or share. Buying for someone else? Put their name on their certificate."
 msgstr "你的通行证附带这份证书。它是一个 PDF 文件，每张通行证对应一页，每页都有各自的编号、你在结账时填写的名字，以及你付款的日期和时间。我们会通过邮件发送给你，在设置中每一页都有自己的链接，你可以打开、打印或分享。为别人购买？请在他们的证书上填写他们的名字。"
 
-#. Description of the Fluxer Labs section in the Operator Pass settings. The pass is the Operator Pass. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as Fluxer Labs.
+#. Description of the ReOverChat section in the Operator Pass settings. The pass is the Operator Pass. #operators is a channel name, keep it as is. {labsName} is the name of the community, such as ReOverChat.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "Your pass opens #operators in {labsName}, where you can talk about self-hosting, bots and the API."
 msgstr "你的通行证可以访问 {labsName} 的 #operators，在这里你可以讨论自托管、机器人和 API。"
@@ -52716,7 +52716,7 @@ msgstr "你的通行证"
 msgid "Your passes, your certificate and your spot on the Operators' wall"
 msgstr "你的通行证、证书和 Operators 墙上的位置"
 
-#. Error shown when a passkey or security key prompt fails for a reason Fluxer has no specific message for. {detail} is a technical error code such as UnknownError or com.apple.AuthenticationServices.AuthorizationError 1004. Keep {detail} unchanged.
+#. Error shown when a passkey or security key prompt fails for a reason ReOverChat has no specific message for. {detail} is a technical error code such as UnknownError or com.apple.AuthenticationServices.AuthorizationError 1004. Keep {detail} unchanged.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "Your passkey or security key couldn't finish the request. Try again, and if it keeps failing, contact support with this error: {detail}"
 msgstr "你的通行密钥或安全密钥无法完成此请求。请重试，如果一直失败，请联系支持团队并提供此错误信息：{detail}"

@@ -292,7 +292,7 @@ export function FavoritesController(app: HonoApp) {
 			security: [...SECURITY],
 			tags: TAGS,
 			description:
-				'Favorites a file from your device. The request body is the file itself, with its type in Content-Type and an optional URL-encoded name in X-Filename. The file must be an image, GIF, video or audio file, and the usual attachment size limit applies. Fluxer keeps the file. Uploading a file that is already a favorite returns that favorite with status 200.',
+				'Favorites a file from your device. The request body is the file itself, with its type in Content-Type and an optional URL-encoded name in X-Filename. The file must be an image, GIF, video or audio file, and the usual attachment size limit applies. ReOverChat keeps the file. Uploading a file that is already a favorite returns that favorite with status 200.',
 		}),
 		async (ctx) => {
 			const favorites = favoritesFor(ctx);

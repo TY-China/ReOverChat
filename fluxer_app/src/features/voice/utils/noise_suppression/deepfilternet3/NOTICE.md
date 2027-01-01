@@ -13,4 +13,4 @@ available in `LICENSE-MIT` and `LICENSE-APACHE`.
 | `DeepFilterNet3_onnx.tar.gz` | DeepFilterNet3 ONNX model | Unmodified. SHA-256 `c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616`. |
 | `../deepFilterProcessor.worklet.js` | AudioWorklet processor and wasm-bindgen 0.2.126 glue from `deepfilternet3-noise-filter` 1.3.0 | Rewritten around the same bindings: mono input, input sanitising, high-pass filter, ready, error and health messages. |
 
-No Fluxer license notice grants rights to third-party trademarks or brand names.
+No ReOverChat license notice grants rights to third-party trademarks or brand names.

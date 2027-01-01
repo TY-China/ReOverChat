@@ -48,15 +48,15 @@ func runHome(ctx context.Context, app *App, c *cobra.Command) error {
 const homeEverything = "help"
 
 var homeLabels = map[string]string{
-	"install": "Install Fluxer",
+	"install": "Install ReOverChat",
 	"restore": "Restore from a backup",
 	"status":  "See how your instance is doing",
-	"upgrade": "Upgrade Fluxer",
+	"upgrade": "Upgrade ReOverChat",
 	"backup":  "Back up now",
 	"users":   "Manage accounts",
 	"invites": "Make invite links",
 	"doctor":  "Check for problems",
-	"start":   "Start Fluxer",
+	"start":   "Start ReOverChat",
 	"setup":   "Finish setting up",
 }
 

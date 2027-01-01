@@ -69,13 +69,13 @@ const AUDIO_CONTEXT_RESUME_WAIT_MS = 200;
 
 function publishSourceOf(source: Track.Source): PublishSource {
 	const entry = PUBLISH_SOURCES.find(([candidate]) => candidate === source);
-	if (entry === undefined) throw new FluxerVoiceTrackError(`Fluxer voice cannot publish a ${source} track`);
+	if (entry === undefined) throw new FluxerVoiceTrackError(`ReOverChat voice cannot publish a ${source} track`);
 	return entry[1];
 }
 
 function trackSourceOf(source: PublishSource): Track.Source {
 	const entry = PUBLISH_SOURCES.find(([, candidate]) => candidate === source);
-	if (entry === undefined) throw new FluxerVoiceTrackError(`Fluxer voice has no ${source} track`);
+	if (entry === undefined) throw new FluxerVoiceTrackError(`ReOverChat voice has no ${source} track`);
 	return entry[0];
 }
 
@@ -612,7 +612,7 @@ class FluxerVoiceLocalParticipant
 		}
 		for (const publication of this.trackPublications.values()) {
 			if (publication.track === local) {
-				throw new FluxerVoiceTrackError('Fluxer voice track is already published');
+				throw new FluxerVoiceTrackError('ReOverChat voice track is already published');
 			}
 		}
 		const voiceRoom = this.room.connectedVoiceRoom();
@@ -783,7 +783,7 @@ class FluxerVoiceLocalParticipant
 			const kind = track.kind === 'audio' ? Track.Kind.Audio : Track.Kind.Video;
 			return new FluxerVoiceLocalTrack(kind, track, track.getConstraints(), true);
 		}
-		throw new FluxerVoiceTrackError('Fluxer voice can only publish its own local tracks');
+		throw new FluxerVoiceTrackError('ReOverChat voice can only publish its own local tracks');
 	}
 
 	private publicationOf(track: LocalTrack | MediaStreamTrack): FluxerVoiceLocalPublication | undefined {
@@ -867,14 +867,14 @@ export class FluxerVoiceCallRoom extends CallEventEmitter<RoomEventCallbacks> im
 
 	connectedVoiceRoom(): FluxerVoiceMediaRoom {
 		if (this.voiceRoom.state !== 'joined') {
-			throw new FluxerVoiceTrackError(`Fluxer voice cannot publish while ${this.voiceRoom.state}`);
+			throw new FluxerVoiceTrackError(`ReOverChat voice cannot publish while ${this.voiceRoom.state}`);
 		}
 		return this.voiceRoom;
 	}
 
 	async connect(_url: string, _token: string, _options?: RoomConnectOptions): Promise<void> {
 		if (this.connectAttempted) {
-			throw new FluxerVoiceTrackError('A Fluxer voice call room connects once');
+			throw new FluxerVoiceTrackError('A ReOverChat voice call room connects once');
 		}
 		this.connectAttempted = true;
 		const abort = new AbortController();
@@ -892,7 +892,7 @@ export class FluxerVoiceCallRoom extends CallEventEmitter<RoomEventCallbacks> im
 		}
 		if (this.abort !== abort || abort.signal.aborted) {
 			this.voiceRoom.close();
-			throw new FluxerVoiceTrackError('Fluxer voice connection attempt aborted');
+			throw new FluxerVoiceTrackError('ReOverChat voice connection attempt aborted');
 		}
 		this.abort = null;
 		this.localParticipant.sid = join.local.sid;
@@ -920,7 +920,7 @@ export class FluxerVoiceCallRoom extends CallEventEmitter<RoomEventCallbacks> im
 	}
 
 	async setE2EEEnabled(_enabled: boolean): Promise<void> {
-		throw new FluxerVoiceTrackError('Fluxer voice protects media with DAVE, not the room E2EE setting');
+		throw new FluxerVoiceTrackError('ReOverChat voice protects media with DAVE, not the room E2EE setting');
 	}
 
 	async switchActiveDevice(kind: MediaDeviceKind, deviceId: string, exact = true): Promise<boolean> {

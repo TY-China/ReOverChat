@@ -109,7 +109,7 @@ function refreshWindowDesktopIds(): void {
 	const next = findWindowDesktopIds();
 	const added = next.filter((id) => !windowDesktopIds.includes(id));
 	if (added.length > 0) {
-		logger.warn('Other desktop entries claim the Fluxer window, sending the launcher badge to them as well', {
+		logger.warn('Other desktop entries claim the ReOverChat window, sending the launcher badge to them as well', {
 			desktopIds: added,
 		});
 	}

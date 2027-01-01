@@ -1,6 +1,6 @@
 # libdave WebAssembly build licenses
 
-The files in this directory are generated. `fluxer_voice/dave/wasm/build.sh` compiles libdave, mlspp and OpenSSL with Emscripten 6.0.3 from the sources in `fluxer_voice/dave/third-party` and `fluxer_voice/dave/wasm/vendor`, and links in the Fluxer outbound encryptor from `fluxer_voice/dave/cpp` through `fluxer_voice/dave/wasm/outbound_encryptor_bindings.cpp`, so web and desktop seal frames with the same nonce rule. The build runs under emsdk 6.0.3, in the `emscripten/emsdk:6.0.3` container or a local install of the same version. `build.sh` prints the SHA-256 of `libdave.wasm` at the end of the build.
+The files in this directory are generated. `fluxer_voice/dave/wasm/build.sh` compiles libdave, mlspp and OpenSSL with Emscripten 6.0.3 from the sources in `fluxer_voice/dave/third-party` and `fluxer_voice/dave/wasm/vendor`, and links in the ReOverChat outbound encryptor from `fluxer_voice/dave/cpp` through `fluxer_voice/dave/wasm/outbound_encryptor_bindings.cpp`, so web and desktop seal frames with the same nonce rule. The build runs under emsdk 6.0.3, in the `emscripten/emsdk:6.0.3` container or a local install of the same version. `build.sh` prints the SHA-256 of `libdave.wasm` at the end of the build.
 
 | File | What it is |
 | --- | --- |
@@ -19,7 +19,7 @@ The files in this directory are generated. `fluxer_voice/dave/wasm/build.sh` com
 | musl libc | as bundled with Emscripten 6.0.3 | MIT | https://musl.libc.org |
 | libc++, libc++abi and compiler-rt | as bundled with Emscripten 6.0.3 | Apache-2.0 WITH LLVM-exception | https://github.com/llvm/llvm-project |
 
-No Fluxer license notice grants rights to third-party trademarks or brand names.
+No ReOverChat license notice grants rights to third-party trademarks or brand names.
 
 ## libdave
 

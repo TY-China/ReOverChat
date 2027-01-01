@@ -58,7 +58,7 @@ func Effective(set *stack.Set, chosen, secrets, adminImport map[string]string) (
 	if name := chosen[MemoryProfile]; name != "" {
 		values, ok := set.Profiles[name]
 		if !ok {
-			return nil, &Error{Key: MemoryProfile, Problem: fmt.Sprintf("Fluxer %s has no memory profile called %s.", set.Release, name),
+			return nil, &Error{Key: MemoryProfile, Problem: fmt.Sprintf("ReOverChat %s has no memory profile called %s.", set.Release, name),
 				Fix: "Run rexctl config unset memory.profile."}
 		}
 		for v, value := range values {

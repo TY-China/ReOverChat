@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Faktura {documentNumber} er lagt ved denne e-posten som PDF.} other {Kvittering {documentNumber} er lagt ved denne e-posten som PDF.}}",
 		"footer_reason": "Du mottok denne e-posten fordi du betalte for {premiumName} på {product_name}.",
-		"form_body": "Til Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nJeg vil benytte angreretten for avtalen min om {premiumName}, kjøpt {paidAt, date, long}.\nFakturanummer: {invoiceNumber}\nNavn:\nAdresse:\nDato:\nUnderskrift (bare på papir):",
+		"form_body": "Til ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nJeg vil benytte angreretten for avtalen min om {premiumName}, kjøpt {paidAt, date, long}.\nFakturanummer: {invoiceNumber}\nNavn:\nAdresse:\nDato:\nUnderskrift (bare på papir):",
 		"form_title": "Angreskjema",
 		"gift_note": "Gavelenken din finner du i innstillingene under «Gaver». Kopier den derfra og send den til personen du vil gi {premiumName} til. Alle som har lenken, kan løse den inn.",
 		"heading": "{gift, select, yes {Kvittering for {premiumName}-gaven din} other {Kvittering for {premiumName}}}",

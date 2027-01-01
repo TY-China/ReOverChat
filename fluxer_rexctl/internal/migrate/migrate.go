@@ -45,7 +45,7 @@ func (o Option) Title() string {
 func (o Option) Summary() string {
 	switch o {
 	case OptDocker:
-		return "Fluxer moves from one container per service to one container or to one systemd service."
+		return "ReOverChat moves from one container per service to one container or to one systemd service."
 	case OptKV:
 		return "Cache, rate limits and queues move into the Postgres database, and the Valkey service goes away."
 	case OptRust:

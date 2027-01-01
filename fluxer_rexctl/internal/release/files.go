@@ -225,7 +225,7 @@ func Missing(inst *instance.Instance) *MissingProblem {
 	if len(files) == 0 {
 		return nil
 	}
-	p := &MissingProblem{Files: files, Message: "Some of Fluxer's files are missing from " + inst.Dir + "."}
+	p := &MissingProblem{Files: files, Message: "Some of ReOverChat's files are missing from " + inst.Dir + "."}
 	if len(files) == 1 {
 		p.Message = files[0] + " is missing from " + inst.Dir + "."
 	}
@@ -476,13 +476,13 @@ func switched(u *instance.Upgrade) bool {
 func UnfinishedFix(u *instance.Upgrade) string {
 	switch {
 	case u.Phase == PhaseGoingBack && u.NoWayBack:
-		return fmt.Sprintf("Fluxer %s already updated the data and there's no backup from before. Run rexctl logs to see why it didn't start, fix the cause, then run rexctl upgrade to start it again.", u.To)
+		return fmt.Sprintf("ReOverChat %s already updated the data and there's no backup from before. Run rexctl logs to see why it didn't start, fix the cause, then run rexctl upgrade to start it again.", u.To)
 	case u.Phase == PhaseGoingBack:
-		return fmt.Sprintf("Run rexctl upgrade to finish going back to Fluxer %s.", u.From)
+		return fmt.Sprintf("Run rexctl upgrade to finish going back to ReOverChat %s.", u.From)
 	case u.Phase == PhaseRestoring:
-		return fmt.Sprintf("Run rexctl rollback to finish restoring the backup on Fluxer %s.", u.To)
+		return fmt.Sprintf("Run rexctl rollback to finish restoring the backup on ReOverChat %s.", u.To)
 	case !switched(u):
-		return fmt.Sprintf("Run rexctl upgrade to finish it, or rexctl rollback to stop it and stay on Fluxer %s.", u.From)
+		return fmt.Sprintf("Run rexctl upgrade to finish it, or rexctl rollback to stop it and stay on ReOverChat %s.", u.From)
 	}
 	return "Run rexctl upgrade to finish it, or rexctl rollback to go back."
 }

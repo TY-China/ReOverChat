@@ -180,7 +180,7 @@ describe('createSnowflakeFromTimestamp', () => {
 	});
 	it('should throw error for timestamp before epoch', () => {
 		const timestamp = Number(FLUXER_EPOCH) - 1;
-		expect(() => createSnowflakeFromTimestamp(timestamp)).toThrow('Timestamp must be on or after the Fluxer epoch');
+		expect(() => createSnowflakeFromTimestamp(timestamp)).toThrow('Timestamp must be on or after the ReOverChat epoch');
 	});
 	it('should accept timestamp exactly at epoch', () => {
 		const timestamp = Number(FLUXER_EPOCH);

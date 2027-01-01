@@ -117,7 +117,7 @@ func rootCertCard(u *ui.UI, cert *rootCert, origin string) {
 	u.Card(ui.Card{
 		Title: "Trust this instance on your devices",
 		Rows:  rows,
-		Body:  []string{fmt.Sprintf("Fluxer signs its own certificate for %s. On each computer and phone that opens it, download the root certificate, check that its SHA-256 fingerprint matches, install it as a trusted root, then restart the browser.", origin)},
+		Body:  []string{fmt.Sprintf("ReOverChat signs its own certificate for %s. On each computer and phone that opens it, download the root certificate, check that its SHA-256 fingerprint matches, install it as a trusted root, then restart the browser.", origin)},
 		QR:    cert.url,
 	})
 }

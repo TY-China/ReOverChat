@@ -355,7 +355,7 @@ export function runNativeModulePreflight(): NativeModulePreflightResult {
 	if (fatal.length > 0) {
 		clearPreflightMarker();
 		const details = fatal.map(formatNativeModulePreflightFailure).join('\n');
-		throw new Error(`Fluxer native module preflight failed on ${process.platform}/${process.arch}.\n${details}`);
+		throw new Error(`ReOverChat native module preflight failed on ${process.platform}/${process.arch}.\n${details}`);
 	}
 	const degradedModules = degraded.map((failure) => failure.name);
 	writePreflightMarker(fingerprint, degradedModules);

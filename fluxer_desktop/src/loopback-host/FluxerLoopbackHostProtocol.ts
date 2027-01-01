@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export const FLUXER_LOOPBACK_HOST_SERVICE_NAME = 'Fluxer Audio Capture';
+export const FLUXER_LOOPBACK_HOST_SERVICE_NAME = 'ReOverChat Audio Capture';
 
 export const FLUXER_LOOPBACK_HOST_OUTPUT_FILE_NAME = 'FluxerLoopbackHost.cjs';
 

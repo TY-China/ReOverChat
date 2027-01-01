@@ -872,7 +872,7 @@ async function startNativeAudioCapture(
 		isValidTargetPid(targetPid) &&
 		isKnownFluxerAudioProcessPid(targetPid)
 	) {
-		throw new Error('Refusing to capture native audio from Fluxer process');
+		throw new Error('Refusing to capture native audio from ReOverChat process');
 	}
 	const availability = await getNativeAudioAvailability(sinkKind);
 	if (!availability.available) {
@@ -891,7 +891,7 @@ async function startNativeAudioCapture(
 		);
 	}
 	if (requestedScope === 'system' && availability.capabilities?.systemExcludesSelf !== true) {
-		throw new Error(`Native ${loadResult.platform} system audio capture does not guarantee Fluxer self-exclusion`);
+		throw new Error(`Native ${loadResult.platform} system audio capture does not guarantee ReOverChat self-exclusion`);
 	}
 	const windowsCapture = resolveWindowsCaptureScope(winCaptureScope, winEndpoints, availability.capabilities);
 	if (sender.isDestroyed()) {

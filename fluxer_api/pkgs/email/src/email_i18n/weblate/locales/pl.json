@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Faktura {documentNumber} jest załączona do tej wiadomości w pliku PDF.} other {Potwierdzenie {documentNumber} jest załączone do tej wiadomości w pliku PDF.}}",
 		"footer_reason": "Otrzymujesz tę wiadomość, ponieważ opłacono {premiumName} w {product_name}.",
-		"form_body": "Adresat: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nNiniejszym odstępuję od umowy dotyczącej {premiumName}, zawartej dnia {paidAt, date, long}.\nNumer faktury: {invoiceNumber}\nImię i nazwisko:\nAdres:\nData:\nPodpis (tylko w wersji papierowej):",
+		"form_body": "Adresat: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>\nNiniejszym odstępuję od umowy dotyczącej {premiumName}, zawartej dnia {paidAt, date, long}.\nNumer faktury: {invoiceNumber}\nImię i nazwisko:\nAdres:\nData:\nPodpis (tylko w wersji papierowej):",
 		"form_title": "Formularz odstąpienia od umowy",
 		"gift_note": "Link do prezentu znajdziesz w ustawieniach, w sekcji „Prezenty”. Skopiuj go stamtąd i wyślij osobie, której chcesz podarować {premiumName}. Każdy, kto ma ten link, może aktywować prezent.",
 		"heading": "{gift, select, yes {Potwierdzenie zakupu prezentu {premiumName}} other {Potwierdzenie płatności za {premiumName}}}",

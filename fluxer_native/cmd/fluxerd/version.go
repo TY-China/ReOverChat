@@ -39,19 +39,19 @@ func settleVersion(ctx context.Context, data, release string, before upgradeBack
 	case stamp.Adopt:
 		if before != nil {
 			if err := before(ctx, ""); err != nil {
-				return fmt.Errorf("the backup before Fluxer %s first ran on this data failed, so Fluxer did not start: %w", release, err)
+				return fmt.Errorf("the backup before ReOverChat %s first ran on this data failed, so ReOverChat did not start: %w", release, err)
 			}
 		}
 		return stamp.Write(data, release)
 	case stamp.Upgrade:
 		if before != nil {
 			if err := before(ctx, stamped); err != nil {
-				return fmt.Errorf("the backup before the upgrade from Fluxer %s to %s failed, so Fluxer did not start: %w", stamped, release, err)
+				return fmt.Errorf("the backup before the upgrade from ReOverChat %s to %s failed, so ReOverChat did not start: %w", stamped, release, err)
 			}
 		}
 		return stamp.Write(data, release)
 	case stamp.Refuse:
-		return fmt.Errorf("this data was upgraded to Fluxer %s, which is newer than this Fluxer %s", stamped, release)
+		return fmt.Errorf("this data was upgraded to ReOverChat %s, which is newer than this ReOverChat %s", stamped, release)
 	}
 	return nil
 }
@@ -115,22 +115,22 @@ func preUpgradeBackup(cfg *config.Config, out *logs.Output, status func(string))
 			return err
 		}
 		if from == "" {
-			out.Logf(logs.PrioInfo, "backed up the database of the earlier Fluxer to %s", path)
+			out.Logf(logs.PrioInfo, "backed up the database of the earlier ReOverChat to %s", path)
 		} else {
-			out.Logf(logs.PrioInfo, "backed up the database of Fluxer %s to %s", from, path)
+			out.Logf(logs.PrioInfo, "backed up the database of ReOverChat %s to %s", from, path)
 		}
 		return backup.Prune(cfg.Layout.BackupsDir(), backup.ReasonPreUpgrade, keepPreUpgrade)
 	}
 }
 
 func newerDataMessage(l spec.Layout, stamped, release string) string {
-	msg := fmt.Sprintf("this data was upgraded to Fluxer %s, and this Fluxer %s can't run on it. Start Fluxer %s or newer", stamped, release, stamped)
+	msg := fmt.Sprintf("this data was upgraded to ReOverChat %s, and this ReOverChat %s can't run on it. Start ReOverChat %s or newer", stamped, release, stamped)
 	for _, a := range backup.List(l.BackupsDir(), backup.ReasonPreUpgrade) {
 		if c, ok := stamp.Compare(a.Manifest.Release, release); ok && c <= 0 {
 			return msg + ", or go back to the backup from before the upgrade with fluxerd restore " + a.Path
 		}
 	}
-	return msg + ", or restore a backup made with Fluxer " + release + " or older"
+	return msg + ", or restore a backup made with ReOverChat " + release + " or older"
 }
 
 func waitWhileDataIsNewer(l spec.Layout, release string, out *logs.Output) (bool, error) {
@@ -174,7 +174,7 @@ func waitWhileDataIsNewer(l spec.Layout, release string, out *logs.Output) (bool
 				return false, err
 			}
 			if stamp.Decide(stamped, release) != stamp.Refuse {
-				out.Logf(logs.PrioInfo, "the data now fits Fluxer %s, starting", release)
+				out.Logf(logs.PrioInfo, "the data now fits ReOverChat %s, starting", release)
 				notify.Status("starting")
 				return false, nil
 			}

@@ -295,7 +295,7 @@ fn build_stream_for_pid(
     unsafe { cfg.setShowsCursor(false) };
     sck::cfg_set_capture_dynamic_range_sdr_if_available(&cfg);
 
-    let stream_name = format!("Fluxer ProcessLoopback Audio (pid {pid})");
+    let stream_name = format!("ReOverChat ProcessLoopback Audio (pid {pid})");
     let nsname = NSString::from_str(&stream_name);
     sck::cfg_set_stream_name_if_available(&cfg, &nsname);
 
@@ -384,7 +384,7 @@ fn build_system_stream() -> std::result::Result<BuiltStream, BuildStreamErr> {
     unsafe { cfg.setShowsCursor(false) };
     sck::cfg_set_capture_dynamic_range_sdr_if_available(&cfg);
 
-    let nsname = NSString::from_str("Fluxer System Audio");
+    let nsname = NSString::from_str("ReOverChat System Audio");
     sck::cfg_set_stream_name_if_available(&cfg, &nsname);
 
     let source = Source::create(SourceOptions::default());
@@ -749,7 +749,7 @@ impl ProcessLoopback {
         if scope == CaptureScope::Process && is_self_or_related_process(pid) {
             return Err(napi::Error::new(
                 Status::GenericFailure,
-                "ProcessLoopback refuses to capture Fluxer's own process tree",
+                "ProcessLoopback refuses to capture ReOverChat's own process tree",
             ));
         }
 

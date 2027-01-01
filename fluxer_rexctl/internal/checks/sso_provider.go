@@ -178,7 +178,7 @@ func ssoProvider(ctx context.Context, e *Env, run execFunc) (Result, string) {
 	r = fixable(r)
 	switch {
 	case e.Container:
-		r.Fix = fmt.Sprintf("%s runs on this machine. Run rexctl doctor --fix to send Fluxer's connections for %s to this machine, and make your reverse proxy accept connections from %s.", p.Host, p.Host, e.containerEngine())
+		r.Fix = fmt.Sprintf("%s runs on this machine. Run rexctl doctor --fix to send ReOverChat's connections for %s to this machine, and make your reverse proxy accept connections from %s.", p.Host, p.Host, e.containerEngine())
 	case e.Native:
 		r.Fix = fmt.Sprintf("%s runs on this machine. Run rexctl doctor --fix to make this machine connect to %s on its own loopback address.", p.Host, p.Host)
 	default:
@@ -238,7 +238,7 @@ func fixSSOProvider(ctx context.Context, e *Env) error {
 	}
 	if e.Native {
 		return e.run(ctx, host.Step{
-			Do:  fmt.Sprintf("Adds %s %s to %s, so Fluxer connects to %s on this machine.", loopback, name, hostsFile, name),
+			Do:  fmt.Sprintf("Adds %s %s to %s, so ReOverChat connects to %s on this machine.", loopback, name, hostsFile, name),
 			Run: func(ctx context.Context) error { return addHostsEntry(hostsFile, name) },
 		})
 	}
@@ -483,7 +483,7 @@ func addContainerHost(ctx context.Context, e *Env, entry string) error {
 		return nil
 	}
 	return e.run(ctx, host.Step{
-		Do: fmt.Sprintf("Adds %s to Fluxer's container, then recreates it.", entry),
+		Do: fmt.Sprintf("Adds %s to ReOverChat's container, then recreates it.", entry),
 		Run: func(ctx context.Context) error {
 			before := st.ExtraHosts
 			st.ExtraHosts = append(slices.Clone(before), entry)

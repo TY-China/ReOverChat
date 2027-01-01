@@ -116,7 +116,7 @@ func newInstallCmd(app *App) *cobra.Command {
 	var f installFlags
 	c := &cobra.Command{
 		Use:   "install",
-		Short: "Install Fluxer on this machine",
+		Short: "Install ReOverChat on this machine",
 		Example: "rexctl install\n" +
 			"sudo rexctl install --runtime systemd --domain chat.example.com --yes\n" +
 			"rexctl install --runtime docker --domain chat.example.com --behind-proxy --yes",
@@ -127,32 +127,32 @@ func newInstallCmd(app *App) *cobra.Command {
 	}
 	fl := c.Flags()
 	fl.StringVar(&f.Domain, "domain", "", "domain or IP address people will use to open your instance, like chat.example.com or 203.0.113.7, and without it --yes uses this machine's public IP address")
-	fl.StringVar(&f.Media, "media-endpoint", "", "separate https address for uploads and media, like https://media.example.com. Without it, Fluxer serves them from --domain followed by /media")
-	fl.StringVar(&f.Runtime, "runtime", "", "where Fluxer runs, systemd for a service on this machine or docker or podman for one container. Without it, rexctl picks systemd on Debian or Ubuntu as root and one container everywhere else")
+	fl.StringVar(&f.Media, "media-endpoint", "", "separate https address for uploads and media, like https://media.example.com. Without it, ReOverChat serves them from --domain followed by /media")
+	fl.StringVar(&f.Runtime, "runtime", "", "where ReOverChat runs, systemd for a service on this machine or docker or podman for one container. Without it, rexctl picks systemd on Debian or Ubuntu as root and one container everywhere else")
 	fl.StringVar(&f.Engine, "engine", "", "")
 	_ = fl.MarkHidden("engine")
 	fl.BoolVar(&f.Native, "experimental-native", false, "")
 	_ = fl.MarkHidden("experimental-native")
 	fl.BoolVar(&f.BehindProxy, "behind-proxy", false, "serve plain HTTP for your own reverse proxy or tunnel")
 	fl.StringVar(&f.Bind, "bind", settings.DefaultBind, "address your proxy or tunnel connects to. Implies --behind-proxy")
-	fl.StringVar(&f.Proxy, "proxy", "", "what is in front of Fluxer (local, remote or tunnel). Implies --behind-proxy")
+	fl.StringVar(&f.Proxy, "proxy", "", "what is in front of ReOverChat (local, remote or tunnel). Implies --behind-proxy")
 	fl.StringVar(&f.ProxyFrom, "proxy-from", "", "addresses or ranges your proxy on another machine connects from, or private for any private address, with --proxy remote")
 	fl.StringVar(&f.VoiceIP, "voice-ip", "", "public IP address for voice and video (found automatically)")
-	fl.StringVar(&f.MemoryProfile, "memory-profile", "", "use small, medium or large on every start, without sizing Fluxer to this machine")
-	fl.StringVar(&f.DataFolder, "data-folder", "", "empty folder on this machine for Fluxer's data in its container, such as one on a second disk, instead of a volume of the container engine")
-	fl.StringVar(&f.Network, "network", "", "existing Docker or Podman network for Fluxer's container, like a macvlan or ipvlan network. Fluxer then publishes no ports on this machine and is at the container's own address")
-	fl.StringVar(&f.NetworkIP, "network-address", "", "fixed IP address for Fluxer's container on --network")
+	fl.StringVar(&f.MemoryProfile, "memory-profile", "", "use small, medium or large on every start, without sizing ReOverChat to this machine")
+	fl.StringVar(&f.DataFolder, "data-folder", "", "empty folder on this machine for ReOverChat's data in its container, such as one on a second disk, instead of a volume of the container engine")
+	fl.StringVar(&f.Network, "network", "", "existing Docker or Podman network for ReOverChat's container, like a macvlan or ipvlan network. ReOverChat then publishes no ports on this machine and is at the container's own address")
+	fl.StringVar(&f.NetworkIP, "network-address", "", "fixed IP address for ReOverChat's container on --network")
 	fl.BoolVar(&f.Force, "force", false, "use a --data-folder on NTFS, FUSE or a network share, which rexctl refuses otherwise")
 	fl.BoolVar(&f.InstallDocker, "install-docker", true, "install Docker if it's missing")
-	fl.BoolVar(&f.OpenFirewall, "open-firewall", true, "open the ports Fluxer needs in ufw or firewalld")
-	fl.BoolVar(&f.SetupPodman, "setup-podman", true, "start Podman's API socket and start Fluxer with the machine")
+	fl.BoolVar(&f.OpenFirewall, "open-firewall", true, "open the ports ReOverChat needs in ufw or firewalld")
+	fl.BoolVar(&f.SetupPodman, "setup-podman", true, "start Podman's API socket and start ReOverChat with the machine")
 	fl.StringVar(&f.SetupWhere, "setup", "", "where to create your admin account (terminal or browser)")
-	fl.BoolVar(&f.NoStart, "no-start", false, "write the files without starting Fluxer")
-	fl.StringVar(&f.BootService, "boot-service", "", "start Fluxer when this machine starts (on or off)")
+	fl.BoolVar(&f.NoStart, "no-start", false, "write the files without starting ReOverChat")
+	fl.StringVar(&f.BootService, "boot-service", "", "start ReOverChat when this machine starts (on or off)")
 	fl.BoolVar(&f.DryRun, "dry-run", false, "show what would happen without changing anything")
-	fl.StringVar(&f.Project, "project", defaultProject, "name for this instance's service, containers and folders. A second Fluxer on one machine gets a free name by itself")
-	fl.IntVar(&f.VoiceTCPPort, "voice-tcp-port", 0, "TCP port for voice and video. A second Fluxer on one machine gets a free port by itself")
-	fl.IntVar(&f.VoiceUDPPort, "voice-udp-port", 0, "UDP port for voice and video. A second Fluxer on one machine gets a free port by itself")
+	fl.StringVar(&f.Project, "project", defaultProject, "name for this instance's service, containers and folders. A second ReOverChat on one machine gets a free name by itself")
+	fl.IntVar(&f.VoiceTCPPort, "voice-tcp-port", 0, "TCP port for voice and video. A second ReOverChat on one machine gets a free port by itself")
+	fl.IntVar(&f.VoiceUDPPort, "voice-udp-port", 0, "UDP port for voice and video. A second ReOverChat on one machine gets a free port by itself")
 	fl.BoolVar(&f.NoVoice, "no-bundled-voice", false, "run without the bundled LiveKit and use only voice servers you add later")
 	fl.BoolVar(&f.ForMigrate, "for-migrate", false, "")
 	_ = fl.MarkHidden("for-migrate")
@@ -176,7 +176,7 @@ func installTarget(app *App) (string, bool, error) {
 		dir = l.Stale
 		explicit = true
 		app.located = &instance.Located{Dir: dir, From: instance.FromRecord, Scope: l.Scope}
-		app.UI.Info("Installing Fluxer in %s, the folder you picked with rexctl use.", dir)
+		app.UI.Info("Installing ReOverChat in %s, the folder you picked with rexctl use.", dir)
 	case l.Stale != "":
 		app.warnStale(l)
 	}
@@ -187,7 +187,7 @@ func installTarget(app *App) (string, bool, error) {
 	if err != nil || !inst.State.IsVoice() {
 		return dir, explicit, nil
 	}
-	refusal := ui.Refused(fmt.Sprintf("%s holds voice servers that joined %s, not a Fluxer instance.", dir, voiceInstances(inst)), "Pass --dir with another folder to install Fluxer there.")
+	refusal := ui.Refused(fmt.Sprintf("%s holds voice servers that joined %s, not a ReOverChat instance.", dir, voiceInstances(inst)), "Pass --dir with another folder to install ReOverChat there.")
 	if explicit {
 		return "", false, refusal
 	}
@@ -202,7 +202,7 @@ func installTarget(app *App) (string, bool, error) {
 		return "", false, refusal
 	}
 	app.located = &instance.Located{Dir: fallback, From: instance.FromFallback}
-	app.UI.Info("Installing Fluxer in %s. %s holds this machine's voice servers.", fallback, dir)
+	app.UI.Info("Installing ReOverChat in %s. %s holds this machine's voice servers.", fallback, dir)
 	return fallback, false, nil
 }
 
@@ -250,7 +250,7 @@ func install(ctx context.Context, app *App, c *cobra.Command, f *installFlags) e
 		case f.Domain == "" || normaliseDomain(f.Domain) == inst.Domain():
 			return in.resume(ctx, inst)
 		case inst.State.Installing:
-			return ui.Refused(fmt.Sprintf("The install of %s in %s didn't finish.", inst.Domain(), dir), "Run rexctl install --dir "+shellWord(dir)+" to finish it first, or pass --dir with an empty folder for another Fluxer.")
+			return ui.Refused(fmt.Sprintf("The install of %s in %s didn't finish.", inst.Domain(), dir), "Run rexctl install --dir "+shellWord(dir)+" to finish it first, or pass --dir with an empty folder for another ReOverChat.")
 		}
 	}
 	if f.Runtime == "" {
@@ -273,7 +273,7 @@ func install(ctx context.Context, app *App, c *cobra.Command, f *installFlags) e
 	case err != nil:
 		return err
 	case explicit:
-		return ui.Refused(fmt.Sprintf("Fluxer is already installed in %s.", dir), "Run rexctl status --dir "+shellWord(dir)+" to check it. For a second Fluxer next to it, pass --dir with an empty folder.")
+		return ui.Refused(fmt.Sprintf("ReOverChat is already installed in %s.", dir), "Run rexctl status --dir "+shellWord(dir)+" to check it. For a second ReOverChat next to it, pass --dir with an empty folder.")
 	default:
 		if err := keptData(dir); err != nil {
 			return err
@@ -301,7 +301,7 @@ func install(ctx context.Context, app *App, c *cobra.Command, f *installFlags) e
 		}
 	}
 	if second || !c.Flags().Changed("project") && f.Project != defaultProject {
-		app.UI.Info("Fluxer already runs on this machine, so this one is called %s and goes in %s.", f.Project, in.dir)
+		app.UI.Info("ReOverChat already runs on this machine, so this one is called %s and goes in %s.", f.Project, in.dir)
 	}
 	if err := in.missingFlags(); err != nil {
 		return err
@@ -390,7 +390,7 @@ func (in *installer) releaseLabel() string {
 
 func (in *installer) subtitle() string {
 	if release := in.releaseLabel(); release != "" && release != "dev" {
-		return in.runtimeLabel() + ", Fluxer " + release
+		return in.runtimeLabel() + ", ReOverChat " + release
 	}
 	return in.runtimeLabel()
 }
@@ -468,7 +468,7 @@ func (in *installer) defaultDomain() {
 		return
 	}
 	in.f.Domain = settings.NormalDomain(ip)
-	in.app.UI.Info("Without --domain, Fluxer uses this machine's public IP address, %s.", in.f.Domain)
+	in.app.UI.Info("Without --domain, ReOverChat uses this machine's public IP address, %s.", in.f.Domain)
 	if in.lanIP != "" {
 		in.app.UI.Info("Behind a home router, --domain %s works for devices on the same network without forwarding ports.", in.lanIP)
 	}
@@ -480,7 +480,7 @@ func (in *installer) terminalSetup() bool {
 }
 
 func notReady() error {
-	return ui.Refused("This machine isn't ready for Fluxer yet.", "Fix the problems above, then run rexctl install again.")
+	return ui.Refused("This machine isn't ready for ReOverChat yet.", "Fix the problems above, then run rexctl install again.")
 }
 
 var proxyKinds = []string{settings.ProxyLocal, settings.ProxyRemote, settings.ProxyTunnel, settings.ProxyInstance}
@@ -504,7 +504,7 @@ func validateInstallFlags(app *App, c *cobra.Command, f *installFlags) error {
 		}
 	case runtimeSystemd:
 		if f.Engine != "" {
-			return ui.Usage("--runtime systemd runs Fluxer without containers, so it doesn't take --engine.")
+			return ui.Usage("--runtime systemd runs ReOverChat without containers, so it doesn't take --engine.")
 		}
 	case runtimeDocker, runtimePodman:
 		if f.Engine != "" && f.Engine != f.Runtime {
@@ -707,7 +707,7 @@ func (in *installer) resume(ctx context.Context, inst *instance.Instance) error 
 		in.f.Engine = in.f.Runtime
 	}
 	if in.f.Runtime == runtimeSystemd && !in.native {
-		return ui.Refused(fmt.Sprintf("Fluxer already runs in %s in %s.", engineName(inst), inst.Dir), "To move it out of "+engineName(inst)+", run "+sudoRun(inst.Dir, dockerMoveArgs("")...)+".")
+		return ui.Refused(fmt.Sprintf("ReOverChat already runs in %s in %s.", engineName(inst), inst.Dir), "To move it out of "+engineName(inst)+", run "+sudoRun(inst.Dir, dockerMoveArgs("")...)+".")
 	}
 	if in.native {
 		in.f.Runtime = runtimeSystemd

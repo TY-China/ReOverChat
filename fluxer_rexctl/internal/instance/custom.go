@@ -8,7 +8,7 @@ import (
 	"os"
 )
 
-const CustomTemplate = `# This is the file to edit when you want to change how Fluxer runs.
+const CustomTemplate = `# This is the file to edit when you want to change how ReOverChat runs.
 # rexctl adds it after its own Compose files and keeps it on upgrades.
 # Run rexctl config edit to change it. rexctl checks the file and applies it.
 # Change settings with rexctl config set, not here.

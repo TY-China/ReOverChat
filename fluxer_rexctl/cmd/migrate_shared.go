@@ -32,7 +32,7 @@ func (t *moveBase) shareNetwork(ctx context.Context) error {
 		return nil
 	}
 	if t.runtime != instance.RuntimeContainer && s.Network != "" {
-		return ui.Refused(fmt.Sprintf("%s in the compose project %s %s to Fluxer on the network %s, and the systemd service can't join it.", ui.JoinAnd(s.Joined), s.Project, oneOrMany(len(s.Joined), "connects", "connect"), s.Network), "Run "+migrateCommand+" --to compose or --to docker instead, which keep Fluxer's container on that network.")
+		return ui.Refused(fmt.Sprintf("%s in the compose project %s %s to ReOverChat on the network %s, and the systemd service can't join it.", ui.JoinAnd(s.Joined), s.Project, oneOrMany(len(s.Joined), "connects", "connect"), s.Network), "Run "+migrateCommand+" --to compose or --to docker instead, which keep ReOverChat's container on that network.")
 	}
 	e, err := t.app.Engine(ctx, t.inst)
 	if err != nil {
@@ -95,8 +95,8 @@ func sharedPlan(inst *instance.Instance, project string) []ui.PlanItem {
 	if s == nil {
 		return nil
 	}
-	items := []ui.PlanItem{{Verb: ui.PlanKeep, Text: fmt.Sprintf("Leave %s running in the compose project %s", ui.JoinAnd(s.Others), s.Project), Detail: "rexctl stops and removes only Fluxer's containers and volumes"}}
-	where := fmt.Sprintf("Run Fluxer as its own compose project %s", project)
+	items := []ui.PlanItem{{Verb: ui.PlanKeep, Text: fmt.Sprintf("Leave %s running in the compose project %s", ui.JoinAnd(s.Others), s.Project), Detail: "rexctl stops and removes only ReOverChat's containers and volumes"}}
+	where := fmt.Sprintf("Run ReOverChat as its own compose project %s", project)
 	detail := ""
 	if s.Network != "" {
 		detail = fmt.Sprintf("on the network %s", s.Network)
@@ -106,7 +106,7 @@ func sharedPlan(inst *instance.Instance, project string) []ui.PlanItem {
 	}
 	items = append(items, ui.PlanItem{Verb: ui.PlanCreate, Text: where, Detail: detail})
 	if s.Included {
-		items = append(items, ui.PlanItem{Verb: ui.PlanChange, Text: fmt.Sprintf("Empty %s once Fluxer runs again", ui.JoinAnd(s.Fluxer)), Detail: fmt.Sprintf("so %s in %s starts no old Fluxer containers. rexctl keeps each file as a .pre-move copy and puts them back if you undo", s.RootCommand(), s.Dir)})
+		items = append(items, ui.PlanItem{Verb: ui.PlanChange, Text: fmt.Sprintf("Empty %s once ReOverChat runs again", ui.JoinAnd(s.Fluxer)), Detail: fmt.Sprintf("so %s in %s starts no old ReOverChat containers. rexctl keeps each file as a .pre-move copy and puts them back if you undo", s.RootCommand(), s.Dir)})
 	}
 	return items
 }
@@ -131,13 +131,13 @@ func finishShared(ctx context.Context, app *App, old, moved *instance.Instance) 
 	}
 	pinOld(ctx, app, old)
 	if !s.Included {
-		app.UI.Warn(fmt.Sprintf("%s in %s still lists Fluxer's compose files, so %s there would start the old containers again.", relPathOr(s.Dir, s.Files), s.Dir, s.RootCommand()), fmt.Sprintf("Take the files in %s out of it. Fluxer now runs from %s.", old.Dir, moved.Dir))
+		app.UI.Warn(fmt.Sprintf("%s in %s still lists ReOverChat's compose files, so %s there would start the old containers again.", relPathOr(s.Dir, s.Files), s.Dir, s.RootCommand()), fmt.Sprintf("Take the files in %s out of it. ReOverChat now runs from %s.", old.Dir, moved.Dir))
 		return
 	}
 	stubbed, err := old.StubFiles(ctx)
 	if err != nil {
 		app.UI.Detail("emptying the compose files in %s: %v", old.Dir, err)
-		app.UI.Warn(fmt.Sprintf("Couldn't empty %s, so %s in %s would start the old containers again.", ui.JoinAnd(s.Fluxer), s.RootCommand(), s.Dir), fmt.Sprintf("Take %s out of the include in your compose files there. Fluxer now runs from %s.", old.Dir, moved.Dir))
+		app.UI.Warn(fmt.Sprintf("Couldn't empty %s, so %s in %s would start the old containers again.", ui.JoinAnd(s.Fluxer), s.RootCommand(), s.Dir), fmt.Sprintf("Take %s out of the include in your compose files there. ReOverChat now runs from %s.", old.Dir, moved.Dir))
 		return
 	}
 	if len(stubbed) > 0 {
@@ -147,9 +147,9 @@ func finishShared(ctx context.Context, app *App, old, moved *instance.Instance) 
 		}
 		app.UI.OK("Emptied %s in %s, which now define %s. The earlier files are next to them as %s copies.", ui.JoinAnd(stubbed), old.Dir, keep, instance.PreMoveSuffix)
 	}
-	line := fmt.Sprintf("%s %s running in the compose project %s, and %s in %s no longer starts Fluxer.", ui.JoinAnd(s.Others), oneOrMany(len(s.Others), "keeps", "keep"), s.Project, s.RootCommand(), s.Dir)
+	line := fmt.Sprintf("%s %s running in the compose project %s, and %s in %s no longer starts ReOverChat.", ui.JoinAnd(s.Others), oneOrMany(len(s.Others), "keeps", "keep"), s.Project, s.RootCommand(), s.Dir)
 	if s.Network != "" && len(s.Aliases) > 0 {
-		line += fmt.Sprintf(" Fluxer's container is on %s as %s, so your proxy needs no change.", s.Network, ui.JoinAnd(s.Aliases))
+		line += fmt.Sprintf(" ReOverChat's container is on %s as %s, so your proxy needs no change.", s.Network, ui.JoinAnd(s.Aliases))
 	}
 	app.UI.Info("%s", line)
 }
@@ -261,7 +261,7 @@ func sharedCleanUpLine(old *instance.Instance) string {
 	}
 	line := fmt.Sprintf("Your compose files in %s still include %s, which define %s now, and the %s copies there hold the old files.", s.Dir, ui.JoinAnd(s.Fluxer), sharedKeeps(s), instance.PreMoveSuffix)
 	if s.Network != "" {
-		return line + fmt.Sprintf(" To take the include out, first give %s the network %s with external: true, so Fluxer's container stays reachable.", ui.JoinAnd(s.Joined), s.Network)
+		return line + fmt.Sprintf(" To take the include out, first give %s the network %s with external: true, so ReOverChat's container stays reachable.", ui.JoinAnd(s.Joined), s.Network)
 	}
 	return line + " You can take that include out."
 }

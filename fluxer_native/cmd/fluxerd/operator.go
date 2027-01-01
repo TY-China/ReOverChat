@@ -66,7 +66,7 @@ func (e *operatorError) Error() string {
 	var fields []string
 	for _, f := range e.Fields {
 		if msg := strings.TrimSpace(f.Message); msg != "" && f.Path != "" {
-			fields = append(fields, "Fluxer didn't accept the "+strings.ReplaceAll(f.Path, "_", " ")+". "+msg)
+			fields = append(fields, "ReOverChat didn't accept the "+strings.ReplaceAll(f.Path, "_", " ")+". "+msg)
 		}
 	}
 	if len(fields) > 0 {

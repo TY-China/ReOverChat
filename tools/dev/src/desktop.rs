@@ -12,7 +12,7 @@ use std::process::{Command, Stdio};
 use std::thread::sleep;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-pub const DEVELOPMENT_APP_NAME: &str = "Fluxer Development";
+pub const DEVELOPMENT_APP_NAME: &str = "ReOverChat Development";
 pub const DEFAULT_INSTALL_DIR: &str = "/Applications";
 const DEVELOPMENT_CHANNEL: &str = "development";
 const DEVELOPMENT_BUNDLE_ID: &str = "app.fluxer.development";
@@ -27,19 +27,19 @@ const LSREGISTER: &str = "/System/Library/Frameworks/CoreServices.framework/Fram
 const MACOS_DEV_ELECTRON_USAGE_DESCRIPTIONS: &[(&str, &str)] = &[
     (
         "NSMicrophoneUsageDescription",
-        "Fluxer needs access to your microphone to enable voice chat features.",
+        "ReOverChat needs access to your microphone to enable voice chat features.",
     ),
     (
         "NSCameraUsageDescription",
-        "Fluxer needs access to your camera to enable video chat features.",
+        "ReOverChat needs access to your camera to enable video chat features.",
     ),
     (
         "NSAppleEventsUsageDescription",
-        "Fluxer needs access to Apple Events for automation features.",
+        "ReOverChat needs access to Apple Events for automation features.",
     ),
     (
         "NSScreenCaptureUsageDescription",
-        "Fluxer captures the screen or window you choose to share.",
+        "ReOverChat captures the screen or window you choose to share.",
     ),
 ];
 

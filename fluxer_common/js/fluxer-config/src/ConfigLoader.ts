@@ -218,7 +218,7 @@ function defaultConfig(): MasterConfig {
 				session_lifetime_days: null,
 			},
 			passkeys: {
-				rp_name: 'Fluxer',
+				rp_name: 'ReOverChat',
 				rp_id: '',
 				additional_allowed_origins: [],
 			},
@@ -229,7 +229,7 @@ function defaultConfig(): MasterConfig {
 			},
 			bluesky: {
 				enabled: false,
-				client_name: 'Fluxer',
+				client_name: 'ReOverChat',
 				client_uri: '',
 				logo_uri: '',
 				tos_uri: '',
@@ -302,7 +302,7 @@ function defaultConfig(): MasterConfig {
 		instance: {
 			self_hosted: false,
 			branding: {
-				product_name: 'Fluxer',
+				product_name: 'ReOverChat',
 			},
 			setup: {
 				configured: false,
@@ -620,7 +620,7 @@ function validateAdminSsoPins(config: MasterConfig): void {
 	const {subjects, max_auth_age_seconds} = config.services.admin.sso;
 	if (!Array.isArray(subjects) || subjects.some((entry) => !/^[1-9][0-9]{0,19}:\S+$/.test(entry))) {
 		throw new Error(
-			'FLUXER_ADMIN_SSO_SUBJECTS must be pairs of a Fluxer account ID, a colon and a provider subject, separated by commas',
+			'FLUXER_ADMIN_SSO_SUBJECTS must be pairs of a ReOverChat account ID, a colon and a provider subject, separated by commas',
 		);
 	}
 	assertIntegerInRange(max_auth_age_seconds, 'FLUXER_ADMIN_SSO_MAX_AUTH_AGE_SECONDS', 0, 3600);

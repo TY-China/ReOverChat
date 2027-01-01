@@ -278,7 +278,7 @@ rexctl users list --admins --json`,
 	ban := &cobra.Command{
 		Use:   "ban <user>",
 		Short: "Ban an account",
-		Long:  "Ban an account so it can't sign in. With --delete-messages, Fluxer also deletes everything the account posted, in the background.",
+		Long:  "Ban an account so it can't sign in. With --delete-messages, ReOverChat also deletes everything the account posted, in the background.",
 		Example: `rexctl users ban spammer --reason spam
 rexctl users ban spammer --reason spam --delete-messages --yes`,
 		Args: exactArgs(userArg),
@@ -345,7 +345,7 @@ rexctl users ban spammer --reason spam --delete-messages --yes`,
 				app.UI.OK("Banned %s. They had no messages to delete.", u.Username)
 				return nil
 			}
-			app.UI.OK("Banned %s. Fluxer is deleting their %s in the background.", u.Username, plural(n, "message", "messages"))
+			app.UI.OK("Banned %s. ReOverChat is deleting their %s in the background.", u.Username, plural(n, "message", "messages"))
 			return nil
 		})
 	}

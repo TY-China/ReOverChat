@@ -44,7 +44,7 @@ describe('usernameBaseFromDisplayName', () => {
 	});
 
 	it('drops reserved terms and keeps the rest of the name', () => {
-		expect(usernameBaseFromDisplayName('Fluxer Fan', notBlocked)).toBe('Fan');
+		expect(usernameBaseFromDisplayName('ReOverChat Fan', notBlocked)).toBe('Fan');
 		expect(usernameBaseFromDisplayName('my system message', notBlocked)).toBe('my');
 	});
 

@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Ваш рахунак {documentNumber} далучаны да гэтага ліста ў фармаце PDF.} other {Ваша квітанцыя {documentNumber} далучана да гэтага ліста ў фармаце PDF.}}",
 		"footer_reason": "Вы атрымалі гэты ліст, бо аплацілі {premiumName} у {product_name}.",
-		"form_body": "Каму: Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nЯ адмаўляюся ад дагавора на {premiumName}, заключанага {paidAt, date, long}.\nНумар рахунку: {invoiceNumber}\nІмя:\nАдрас:\nДата:\nПодпіс (толькі на паперы):",
+		"form_body": "Каму: ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nЯ адмаўляюся ад дагавора на {premiumName}, заключанага {paidAt, date, long}.\nНумар рахунку: {invoiceNumber}\nІмя:\nАдрас:\nДата:\nПодпіс (толькі на паперы):",
 		"form_title": "Форма адмовы ад дагавора",
 		"gift_note": "Спасылка на падарунак ёсць у наладах, у раздзеле «Падарункі». Скапіюйце яе там і адпраўце чалавеку, якому хочаце падарыць {premiumName}. Актываваць падарунак можа кожны, хто мае гэту спасылку.",
 		"heading": "{gift, select, yes {Квітанцыя за ваш падарунак {premiumName}} other {Квітанцыя за {premiumName}}}",

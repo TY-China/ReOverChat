@@ -49,7 +49,7 @@ func checkVoiceMigrate(inst *instance.Instance, kind, to string) error {
 	for _, s := range inst.State.Voice {
 		switch s.Edge {
 		case voice.EdgeInstance:
-			return ui.Refused(fmt.Sprintf("The voice server %s uses the edge of the Fluxer instance on this machine.", s.ID), "Move that instance first, or join from a machine of its own.")
+			return ui.Refused(fmt.Sprintf("The voice server %s uses the edge of the ReOverChat instance on this machine.", s.ID), "Move that instance first, or join from a machine of its own.")
 		case voice.EdgeOwn:
 			if address != "" && address != s.Hostname {
 				return ui.Refused(fmt.Sprintf("The voice servers on this machine use both %s and %s, and the voice service serves one address.", address, s.Hostname), "Remove the servers on one of them with rexctl voice remove first.")
@@ -226,7 +226,7 @@ func runVoiceMigrate(ctx context.Context, app *App, inst *instance.Instance, to 
 			{Key: "Servers", Value: ui.JoinAnd(ids)},
 			{Key: "From", Value: voiceRuntimeLabel(old)},
 			{Key: "To", Value: voiceRuntimeLabel(next)},
-			{Key: "Release", Value: "Fluxer " + rel.Version},
+			{Key: "Release", Value: "ReOverChat " + rel.Version},
 		},
 		Body: []string{
 			"rexctl drains each server first, so new calls go to other servers while it moves. Calls still running on this machine end when it moves.",

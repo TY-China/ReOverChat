@@ -29,7 +29,7 @@ func runEdgeCaddyfile(_ context.Context, e *Env) Result {
 	info, err := os.Stat(dir)
 	switch {
 	case (err != nil || !info.IsDir()) && compose:
-		return pass("The edge gets Fluxer's Caddyfile.")
+		return pass("The edge gets ReOverChat's Caddyfile.")
 	case err != nil || !info.IsDir():
 		return skip("")
 	}

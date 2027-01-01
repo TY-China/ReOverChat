@@ -39,7 +39,7 @@ func runVoiceAddPrint(ctx context.Context, app *App, c *cobra.Command, f *voiceF
 		return err
 	}
 	if inst.State.IsVoice() {
-		return ui.Refused("This folder holds voice servers that joined another instance.", "Run rexctl voice add --print on the Fluxer machine.")
+		return ui.Refused("This folder holds voice servers that joined another instance.", "Run rexctl voice add --print on the ReOverChat machine.")
 	}
 	api, _, err := app.Admin(ctx)
 	if err != nil {
@@ -131,7 +131,7 @@ func plainServerRegion(regions []adminapi.VoiceRegion, inst *instance.Instance, 
 				continue
 			}
 			if s.Backend == adminapi.VoiceServerAdminResponseBackendFluxerVoice {
-				return "", false, ui.Refused(fmt.Sprintf("%s is a Fluxer voice server, and rexctl voice add --print only prints LiveKit configs.", id), fmt.Sprintf("To give the instance its key and secret again, run rexctl voice resync %s on the machine that runs it.", id))
+				return "", false, ui.Refused(fmt.Sprintf("%s is a ReOverChat voice server, and rexctl voice add --print only prints LiveKit configs.", id), fmt.Sprintf("To give the instance its key and secret again, run rexctl voice resync %s on the machine that runs it.", id))
 			}
 			return r.Id, true, nil
 		}

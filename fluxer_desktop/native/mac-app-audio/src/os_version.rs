@@ -68,7 +68,7 @@ pub fn classify_support(detected: Option<(i64, i64, i64)>) -> SupportClassificat
         reason: format!(
             "mac-app-audio requires macOS {min_sck}+ (ScreenCaptureKit audio capture). \
              This Mac is running macOS {detected_str}. Per-app audio capture \
-             unavailable; Fluxer must not use a broader audio route that could \
+             unavailable; ReOverChat must not use a broader audio route that could \
              include unrelated apps or call audio."
         ),
     }

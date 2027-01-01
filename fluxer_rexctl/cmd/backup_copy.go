@@ -21,7 +21,7 @@ func newBackupCopyCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "copy-to <user@host:/folder> [file]",
 		Short: "Copy a backup to another machine",
-		Long:  "Copy a backup to another machine over SSH. Without a file, rexctl copies your newest backup, including the ones Fluxer makes inside its container. It uses scp, so you need an account on the other machine. With --age-recipient, rexctl encrypts the copy with age first. To decrypt it, run rexctl restore --age-identity with the matching age key file.",
+		Long:  "Copy a backup to another machine over SSH. Without a file, rexctl copies your newest backup, including the ones ReOverChat makes inside its container. It uses scp, so you need an account on the other machine. With --age-recipient, rexctl encrypts the copy with age first. To decrypt it, run rexctl restore --age-identity with the matching age key file.",
 		Example: "rexctl backup copy-to --age-recipient age1... backup@storage.example.org:/srv/fluxer\n" +
 			"rexctl backup copy-to backup@storage.example.org:/srv/fluxer chat.example.org-20261114-1612.tar.zst",
 		Args: maxArgs(2),

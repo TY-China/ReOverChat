@@ -35,7 +35,7 @@ func (u containerUpgrades) Current(ctx context.Context) (string, error) {
 
 func (u containerUpgrades) Check(ctx context.Context, to *release.Release) error {
 	if !release.Valid(to.Version) {
-		return ui.Refused(fmt.Sprintf("Fluxer %s has no image to run in a container.", to.Version), "Pass a released version with --to.")
+		return ui.Refused(fmt.Sprintf("ReOverChat %s has no image to run in a container.", to.Version), "Pass a released version with --to.")
 	}
 	return nil
 }
@@ -126,7 +126,7 @@ func MissingImage(inst *instance.Instance, version string, err error) error {
 }
 
 func buildFix(inst *instance.Instance, version string) string {
-	return "Build Fluxer " + version + " with your change and tag it " + ImageRef(inst, version)
+	return "Build ReOverChat " + version + " with your change and tag it " + ImageRef(inst, version)
 }
 
 func registryHost(repo string) string {
@@ -199,14 +199,14 @@ func (r *containerRT) checkImage(ctx context.Context, s *ui.Step, inst *instance
 
 func (r *containerRT) fetch(ctx context.Context, s *ui.Step, version string) error {
 	if err := r.pull(ctx, s, version); err != nil {
-		return ContainerError(err, "Couldn't download Fluxer "+version+".")
+		return ContainerError(err, "Couldn't download ReOverChat "+version+".")
 	}
 	set, err := r.imageSet(ctx, version)
 	if err != nil {
-		return ContainerError(err, "Couldn't read the settings of Fluxer "+version+".")
+		return ContainerError(err, "Couldn't read the settings of ReOverChat "+version+".")
 	}
 	if err := release.WriteRelease(r.inst, set); err != nil {
-		return ui.Wrap(err, fmt.Sprintf("Couldn't write the settings of Fluxer %s to %s.", version, r.inst.Dir), "Check that you can write there, then try again.")
+		return ui.Wrap(err, fmt.Sprintf("Couldn't write the settings of ReOverChat %s to %s.", version, r.inst.Dir), "Check that you can write there, then try again.")
 	}
 	return saveState(r.inst)
 }
@@ -265,8 +265,8 @@ func checkRelease(ctx context.Context, e containerEngine, name string, inst *ins
 	data, err := e.ReadSingleFile(ctx, name, imageVersion)
 	if errors.Is(err, engine.ErrNoFile) && OwnImage(inst) {
 		ref := ImageRef(inst, version)
-		return ui.Refused(ref+" isn't a Fluxer image, because it has no "+imageVersion+".",
-			fmt.Sprintf("Build Fluxer %s from the tag fluxer-release@%s and tag it %s.", version, version, ref))
+		return ui.Refused(ref+" isn't a ReOverChat image, because it has no "+imageVersion+".",
+			fmt.Sprintf("Build ReOverChat %s from the tag fluxer-release@%s and tag it %s.", version, version, ref))
 	}
 	if errors.Is(err, engine.ErrNoFile) {
 		return nil
@@ -276,8 +276,8 @@ func checkRelease(ctx context.Context, e containerEngine, name string, inst *ins
 	}
 	if built := strings.TrimSpace(string(data)); built != version {
 		ref := ImageRef(inst, version)
-		return ui.Refused(fmt.Sprintf("%s is Fluxer %s.", ref, built),
-			fmt.Sprintf("Build Fluxer %s from the tag fluxer-release@%s and tag it %s.", version, version, ref))
+		return ui.Refused(fmt.Sprintf("%s is ReOverChat %s.", ref, built),
+			fmt.Sprintf("Build ReOverChat %s from the tag fluxer-release@%s and tag it %s.", version, version, ref))
 	}
 	return nil
 }
@@ -363,7 +363,7 @@ func (u containerUpgrades) switchTo(ctx context.Context, version string) error {
 }
 
 func (u containerUpgrades) Switch(ctx context.Context, s *ui.Step, to *release.Release) error {
-	return ContainerError(u.switchTo(ctx, to.Version), "Couldn't switch to Fluxer "+to.Version+".")
+	return ContainerError(u.switchTo(ctx, to.Version), "Couldn't switch to ReOverChat "+to.Version+".")
 }
 
 func (u containerUpgrades) StartVerify(ctx context.Context, s *ui.Step) error {
@@ -371,7 +371,7 @@ func (u containerUpgrades) StartVerify(ctx context.Context, s *ui.Step) error {
 }
 
 func (u containerUpgrades) GoBack(ctx context.Context, s *ui.Step, from string) error {
-	return ContainerError(u.switchTo(ctx, from), "Couldn't go back to Fluxer "+from+".")
+	return ContainerError(u.switchTo(ctx, from), "Couldn't go back to ReOverChat "+from+".")
 }
 
 func (u containerUpgrades) Prune(ctx context.Context, keep []string) error {
@@ -436,7 +436,7 @@ func (u containerUpgrades) DataNewer(version string) bool {
 
 func (u containerUpgrades) CheckBack(ctx context.Context, to string) error {
 	if u.DataNewer(to) {
-		return ui.Refused(fmt.Sprintf("Fluxer %s has changed your data, so Fluxer %s can't start on it.", u.r.inst.State.Release, to), u.r.inst.State.RestoreDatabaseFix())
+		return ui.Refused(fmt.Sprintf("ReOverChat %s has changed your data, so ReOverChat %s can't start on it.", u.r.inst.State.Release, to), u.r.inst.State.RestoreDatabaseFix())
 	}
 	return u.imageBack(ctx, to)
 }
@@ -451,7 +451,7 @@ func (u containerUpgrades) imageBack(ctx context.Context, to string) error {
 			return nil
 		}
 	}
-	return ui.Refused(ref+" isn't on this machine, and rexctl couldn't download it.", "Build Fluxer "+to+" with your change and tag it "+ref+", then run this again.")
+	return ui.Refused(ref+" isn't on this machine, and rexctl couldn't download it.", "Build ReOverChat "+to+" with your change and tag it "+ref+", then run this again.")
 }
 
 func CheckBackImage(ctx context.Context, r Runtime, version string) error {

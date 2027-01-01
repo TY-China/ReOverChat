@@ -171,7 +171,7 @@ func (v *configView) restarts(k settings.Key) []string {
 
 var rexctlKeyHelp = map[string]string{
 	stack.SettingsLoadedVar: "rexctl sets this. Docker Compose refuses to start without it.",
-	instance.SetupTokenVar:  "The token the setup wizard asks for before it creates the first admin account. rexctl generates it when it installs Fluxer, and rexctl setup token shows it.",
+	instance.SetupTokenVar:  "The token the setup wizard asks for before it creates the first admin account. rexctl generates it when it installs ReOverChat, and rexctl setup token shows it.",
 }
 
 func keyHelp(k settings.Key) string {
@@ -349,8 +349,8 @@ func (f listFilter) keep(r configRow) bool {
 func newConfigCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "config",
-		Short: "Read and change Fluxer's settings",
-		Long:  "Read and change Fluxer's settings. On a terminal, rexctl config opens a browser of every setting, grouped by what it changes. Pick one to see what it takes and change it.",
+		Short: "Read and change ReOverChat's settings",
+		Long:  "Read and change ReOverChat's settings. On a terminal, rexctl config opens a browser of every setting, grouped by what it changes. Pick one to see what it takes and change it.",
 		Example: `rexctl config
 rexctl config list email
 rexctl config set registration.mode invite`,
@@ -444,11 +444,11 @@ func explainInstanceKeys(app *App, inst *instance.Instance, apiErr error) {
 	switch {
 	case apiErr == nil:
 	case errors.Is(apiErr, adminapi.ErrNoRelay):
-		app.UI.Info("The other settings need a newer Fluxer release. Run rexctl upgrade to see them.")
+		app.UI.Info("The other settings need a newer ReOverChat release. Run rexctl upgrade to see them.")
 	case adminapi.PermissionDenied(apiErr):
 		app.UI.Info("The other settings need root on this machine. Run %s to see them.", sudoAgain(inst.Dir))
 	default:
-		app.UI.Info("The other settings need Fluxer running. Run rexctl start to see them.")
+		app.UI.Info("The other settings need ReOverChat running. Run rexctl start to see them.")
 		app.UI.Detail("%v", apiErr)
 	}
 }
@@ -526,7 +526,7 @@ func getInstanceKey(ctx context.Context, app *App, v *configView, name string, r
 		return adminapi.Explain(err)
 	}
 	if reveal && k.Type == "secret" {
-		return ui.Refused(fmt.Sprintf("Fluxer doesn't show %s once it's saved.", k.Key), fmt.Sprintf("Set a new value with rexctl config set %s.", k.Key))
+		return ui.Refused(fmt.Sprintf("ReOverChat doesn't show %s once it's saved.", k.Key), fmt.Sprintf("Set a new value with rexctl config set %s.", k.Key))
 	}
 	r := instanceRow(k)
 	if app.Flags.JSON {
@@ -826,14 +826,14 @@ func reportConfigChange(app *App, change *deploy.Change, admin []adminChange, up
 	case changed && upgrading:
 		app.UI.Info("rexctl upgrade uses the new setting when it finishes.")
 	case changed && !change.Applied:
-		app.UI.Info("Fluxer uses the new settings the next time it starts.")
+		app.UI.Info("ReOverChat uses the new settings the next time it starts.")
 	}
 }
 
 func deploymentDone(name string, value *string) string {
 	switch {
 	case name == settings.TurnServersVar && value == nil:
-		return "Fluxer uses no TURN servers now."
+		return "ReOverChat uses no TURN servers now."
 	case name == settings.TurnServersVar:
 		return "Saved the list of TURN servers."
 	case value == nil:
@@ -1008,7 +1008,7 @@ func openPorts(ctx context.Context, app *App, inst *instance.Instance, changes m
 		if change == nil || !change.Applied || change.Unchanged || len(closed) == 0 {
 			return
 		}
-		ok, err := app.UI.Confirm(fmt.Sprintf("Close port %s in the firewall? Fluxer doesn't use it any more.", deploy.PortList(closed)), true)
+		ok, err := app.UI.Confirm(fmt.Sprintf("Close port %s in the firewall? ReOverChat doesn't use it any more.", deploy.PortList(closed)), true)
 		if err != nil || !ok {
 			return
 		}
@@ -1021,8 +1021,8 @@ func openPorts(ctx context.Context, app *App, inst *instance.Instance, changes m
 func newConfigRenderCmd(app *App) *cobra.Command {
 	return &cobra.Command{
 		Use:    "render",
-		Short:  "Print what rexctl runs Fluxer with, with secrets hidden",
-		Long:   "Print what rexctl runs Fluxer with, with secrets hidden. That's the Compose project for a Docker or Podman instance, and the settings fluxerd starts with for a systemd install.",
+		Short:  "Print what rexctl runs ReOverChat with, with secrets hidden",
+		Long:   "Print what rexctl runs ReOverChat with, with secrets hidden. That's the Compose project for a Docker or Podman instance, and the settings fluxerd starts with for a systemd install.",
 		Hidden: true,
 		Args:   noArgs,
 		RunE: func(c *cobra.Command, _ []string) error {

@@ -202,7 +202,7 @@ pub(super) fn build_stream_configuration(
     cfg_set_preserves_aspect_ratio_if_available(&configuration);
     apply_capture_config(&configuration, &geometry.capture);
     let stream_name = NSString::from_str(&format!(
-        "Fluxer voice screen share ({}:{})",
+        "ReOverChat voice screen share ({}:{})",
         source.kind(),
         source.id()
     ));

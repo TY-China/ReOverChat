@@ -450,7 +450,7 @@ pub fn voice_qos_page(
     let content = html! {
         (page_header(
             "Voice quality",
-            Some("Limits, priority and live quality of calls on the Fluxer voice server"),
+            Some("Limits, priority and live quality of calls on the ReOverChat voice server"),
         ))
         (tab_nav(config, params.tab, acls))
         @if let Some(error) = &params.error {
@@ -1219,7 +1219,7 @@ fn nodes_tab(config: &AdminConfig, acls: &[String], params: &VoiceQosPageParams<
         }
         @if let Some(nodes) = &params.nodes {
             @if nodes.nodes.is_empty() {
-                p class="text-sm text-neutral-500" { "No Fluxer voice servers are registered." }
+                p class="text-sm text-neutral-500" { "No ReOverChat voice servers are registered." }
             }
             @for node in &nodes.nodes {
                 (node_card(config, params.csrf_token, node, can_update))

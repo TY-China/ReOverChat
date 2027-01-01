@@ -57,7 +57,7 @@ const (
 )
 
 func handRunOldLine(dir string) string {
-	return fmt.Sprintf("The Fluxer install in %s runs the older layout from compose files you set up yourself, and rexctl only moves it.", dir)
+	return fmt.Sprintf("The ReOverChat install in %s runs the older layout from compose files you set up yourself, and rexctl only moves it.", dir)
 }
 
 func adoptFix(dir string) string {
@@ -77,13 +77,13 @@ func folderRefusal(dir string, err error) error {
 		}
 		return &ui.ExitError{Code: ui.ExitRefused, Msg: msg, Fix: unclearFix, Err: err}
 	case instance.KindHandRunNew:
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("There's no Fluxer instance from rexctl in %s. The Fluxer there runs from compose.yaml without rexctl.", dir), Fix: adoptFix(dir), Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: fmt.Sprintf("There's no ReOverChat instance from rexctl in %s. The ReOverChat there runs from compose.yaml without rexctl.", dir), Fix: adoptFix(dir), Err: err}
 	}
 	return &ui.ExitError{Code: ui.ExitRefused, Msg: handRunOldLine(dir), Fix: handRunOldFix, Err: err}
 }
 
 func legacyNeedsMoveLine(cur, to string) string {
-	return fmt.Sprintf("Fluxer %s is the last release for this layout. Fluxer %s needs a move to one container or to systemd, which rexctl makes only when you ask.", cur, to)
+	return fmt.Sprintf("ReOverChat %s is the last release for this layout. ReOverChat %s needs a move to one container or to systemd, which rexctl makes only when you ask.", cur, to)
 }
 
 type moveChoice struct {
@@ -128,7 +128,7 @@ func runLegacyUpgrade(ctx context.Context, app *App, inst *instance.Instance, f 
 	}
 	cur, latest := inst.State.Release, rel.Version
 	if release.Compare(latest, cur) <= 0 {
-		app.UI.OK("Fluxer %s is the newest release for this layout.", cur)
+		app.UI.OK("ReOverChat %s is the newest release for this layout.", cur)
 		app.UI.Info("Run rexctl migrate to move it to one container or to systemd, which get new releases.")
 		return nil
 	}
@@ -153,10 +153,10 @@ func runLegacyUpgrade(ctx context.Context, app *App, inst *instance.Instance, f 
 		return runMigrate(ctx, app, &migrateFlags{To: f.MoveTo, confirmed: true})
 	}
 	if f.To != "" && f.To != to {
-		return ui.Refused(fmt.Sprintf("The move to the new layout installs Fluxer %s, the release of this rexctl.", to), "Run rexctl upgrade without --to, and run rexctl upgrade --to "+f.To+" after the move.")
+		return ui.Refused(fmt.Sprintf("The move to the new layout installs ReOverChat %s, the release of this rexctl.", to), "Run rexctl upgrade without --to, and run rexctl upgrade --to "+f.To+" after the move.")
 	}
 	if selfUpdated {
-		app.UI.Info("rexctl updated itself. Fluxer %s needs a move to the new layout first.", to)
+		app.UI.Info("rexctl updated itself. ReOverChat %s needs a move to the new layout first.", to)
 	}
 	if f.DryRun || f.Prefetch || !app.UI.Interactive() || app.UI.Yes() {
 		app.UI.Info("%s", legacyNeedsMoveLine(cur, to))
@@ -168,7 +168,7 @@ func runLegacyUpgrade(ctx context.Context, app *App, inst *instance.Instance, f 
 	}
 	moveCard(ctx, app, inst, to)
 	if release.Compare(latest, to) > 0 {
-		app.UI.Info("After the move, rexctl upgrade takes it on to Fluxer %s.", latest)
+		app.UI.Info("After the move, rexctl upgrade takes it on to ReOverChat %s.", latest)
 	}
 	choices := moveChoices(inst)
 	pick := choices[0].to
@@ -177,8 +177,8 @@ func runLegacyUpgrade(ctx context.Context, app *App, inst *instance.Instance, f 
 		for i, c := range choices {
 			items[i] = ui.PickItem{Value: c.to, Label: c.label}
 		}
-		if pick, err = app.UI.Pick("Where should Fluxer run?", items, choices[0].to); errors.Is(err, ui.ErrBack) {
-			app.UI.Info("Nothing changed. Fluxer %s keeps running. Run rexctl migrate when you're ready.", cur)
+		if pick, err = app.UI.Pick("Where should ReOverChat run?", items, choices[0].to); errors.Is(err, ui.ErrBack) {
+			app.UI.Info("Nothing changed. ReOverChat %s keeps running. Run rexctl migrate when you're ready.", cur)
 			return errUpgradeDeclined
 		} else if err != nil {
 			return err
@@ -189,7 +189,7 @@ func runLegacyUpgrade(ctx context.Context, app *App, inst *instance.Instance, f 
 		return err
 	}
 	if !ok {
-		app.UI.Info("Nothing changed. Fluxer %s keeps running. Run rexctl migrate when you're ready.", cur)
+		app.UI.Info("Nothing changed. ReOverChat %s keeps running. Run rexctl migrate when you're ready.", cur)
 		return errUpgradeDeclined
 	}
 	if askFirst {
@@ -264,8 +264,8 @@ func moveCard(ctx context.Context, app *App, inst *instance.Instance, to string)
 		stays += ", your own object store"
 	}
 	rows := []ui.KV{
-		{Key: "Now on", Value: "Fluxer " + inst.State.Release + ", one container per service"},
-		{Key: "After", Value: "Fluxer " + to + " in one container, or under systemd"},
+		{Key: "Now on", Value: "ReOverChat " + inst.State.Release + ", one container per service"},
+		{Key: "After", Value: "ReOverChat " + to + " in one container, or under systemd"},
 		{Key: "Backup", Value: "everything, into " + inst.BackupDir() + ", before anything stops"},
 		{Key: "Downtime", Value: "while the backup restores, longer with many uploads"},
 		{Key: "Stays", Value: stays},
@@ -273,13 +273,13 @@ func moveCard(ctx context.Context, app *App, inst *instance.Instance, to string)
 		{Key: "Undo", Value: "rexctl migrate --undo starts the old containers again until rexctl migrate --clean-up removes them. Changes to Valkey or SeaweedFS stay"},
 	}
 	if oneWayMove(inst, to) {
-		rows[len(rows)-1].Value = "not possible, because Fluxer " + to + " updates your own PostgreSQL database and the old containers can't run on it"
+		rows[len(rows)-1].Value = "not possible, because ReOverChat " + to + " updates your own PostgreSQL database and the old containers can't run on it"
 	}
 	if free, err := host.FreeDisk(inst.Dir); err == nil {
 		rows = append(rows, ui.KV{Key: "Free space", Value: ui.Bytes(int64(free))})
 	}
 	if s, ok := moveSpaceOf(ctx, app, inst); ok {
-		need := "about " + ui.Bytes(int64(s.need())) + " on the disk that gets Fluxer's data"
+		need := "about " + ui.Bytes(int64(s.need())) + " on the disk that gets ReOverChat's data"
 		if s.backup > 0 {
 			need += ", counting the backup the move restores from"
 		}

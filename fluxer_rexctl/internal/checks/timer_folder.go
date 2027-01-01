@@ -237,9 +237,9 @@ func runTimerFolder(ctx context.Context, e *Env) Result {
 		}
 	}
 	if len(wrong) == 1 {
-		return fixable(warn("The timer for "+what[0]+" runs rexctl for "+dirs[0]+", where Fluxer no longer runs.", "Run rexctl doctor --fix to make it run for this folder."))
+		return fixable(warn("The timer for "+what[0]+" runs rexctl for "+dirs[0]+", where ReOverChat no longer runs.", "Run rexctl doctor --fix to make it run for this folder."))
 	}
-	return fixable(warn("The timers for "+strings.Join(what, " and ")+" run rexctl for "+strings.Join(dirs, " and ")+", where Fluxer no longer runs.", "Run rexctl doctor --fix to make them run for this folder."))
+	return fixable(warn("The timers for "+strings.Join(what, " and ")+" run rexctl for "+strings.Join(dirs, " and ")+", where ReOverChat no longer runs.", "Run rexctl doctor --fix to make them run for this folder."))
 }
 
 func fixTimerFolder(ctx context.Context, e *Env) error {

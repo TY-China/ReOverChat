@@ -152,7 +152,7 @@ func (p acmeProblem) fix(domain string, ca acmeCA) string {
 	ports := FirewallFix + ", then run rexctl doctor."
 	switch p.kind {
 	case acmeDNS:
-		return fmt.Sprintf("%s couldn't look up %s in DNS. A new DNS record can take a while to show up everywhere and Fluxer keeps trying by itself. If it still fails later, check the record at your DNS provider, then run rexctl doctor.", ca.title(), domain)
+		return fmt.Sprintf("%s couldn't look up %s in DNS. A new DNS record can take a while to show up everywhere and ReOverChat keeps trying by itself. If it still fails later, check the record at your DNS provider, then run rexctl doctor.", ca.title(), domain)
 	case acmeCAA:
 		return fmt.Sprintf("A CAA record on %s or its parent domain doesn't allow %s. At your DNS provider, add a CAA record that allows %s, or delete the CAA records, then run rexctl doctor.", domain, ca.name, ca.caa)
 	case acmeRateLimited:
@@ -170,7 +170,7 @@ func (p acmeProblem) fix(domain string, ca acmeCA) string {
 	case acmeUnknown:
 		return fmt.Sprintf("%s returned an error. Run rexctl logs edge to see what it said.", ca.title())
 	}
-	return fmt.Sprintf("Fluxer hasn't got one from %s yet and keeps trying. Run rexctl logs edge to see why.", ca.name)
+	return fmt.Sprintf("ReOverChat hasn't got one from %s yet and keeps trying. Run rexctl logs edge to see why.", ca.name)
 }
 
 func (p acmeProblem) rateLimitFix(domain string, ca acmeCA) string {
@@ -187,9 +187,9 @@ func (p acmeProblem) rateLimitFix(domain string, ca acmeCA) string {
 	default:
 		why = fmt.Sprintf("%s is limiting requests for this name for now.", ca.title())
 	}
-	again := " Fluxer tries again by itself."
+	again := " ReOverChat tries again by itself."
 	if !p.until.IsZero() {
-		again = fmt.Sprintf(" Fluxer tries again by itself after %s.", p.until.Local().Format("15:04 MST on 2 January"))
+		again = fmt.Sprintf(" ReOverChat tries again by itself after %s.", p.until.Local().Format("15:04 MST on 2 January"))
 	}
 	if p.limit == limitFailedTries {
 		return why + again + " Run rexctl logs edge to see what failed."

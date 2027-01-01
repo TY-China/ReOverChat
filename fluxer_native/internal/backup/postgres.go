@@ -148,7 +148,7 @@ type PostgresServer struct {
 func (t Target) StartPostgres(ctx context.Context, sock string) (*PostgresServer, error) {
 	dir := cmp.Or(t.PGDataDir, t.Layout.PostgresDir())
 	if _, err := os.Stat(filepath.Join(dir, "PG_VERSION")); err != nil {
-		return nil, fmt.Errorf("backup: %s holds no database yet, start Fluxer once and stop it again first: %w", dir, err)
+		return nil, fmt.Errorf("backup: %s holds no database yet, start ReOverChat once and stop it again first: %w", dir, err)
 	}
 	if err := os.Chmod(dir, 0o700); err != nil {
 		return nil, err

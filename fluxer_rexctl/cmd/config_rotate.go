@@ -99,13 +99,13 @@ func rotateMediaKey(ctx context.Context, app *App, finish bool) error {
 	signing := strings.Join(append([]string{fresh}, keys...), ",")
 	err = changeConfig(ctx, app, []configChange{{name: settings.SignatureSecretsVar, value: &signing}}, nil)
 	if errors.Is(err, errKeptSettings) {
-		app.UI.Info("Fluxer accepts links signed with the new key but still signs them with the old one.")
+		app.UI.Info("ReOverChat accepts links signed with the new key but still signs them with the old one.")
 		return nil
 	}
 	if err != nil {
 		return err
 	}
-	app.UI.OK("Fluxer signs attachment links with the new key.")
+	app.UI.OK("ReOverChat signs attachment links with the new key.")
 	app.UI.Info("Run rexctl config rotate media-signing-key --finish tomorrow to drop the old key.")
 	return nil
 }

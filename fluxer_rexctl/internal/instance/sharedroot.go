@@ -34,7 +34,7 @@ type SharedRoot struct {
 	Dir      string            `json:"dir"`
 	Files    []string          `json:"files"`
 	EnvFiles []string          `json:"env_files,omitempty"`
-	Fluxer   []string          `json:"fluxer_files"`
+	ReOverChat   []string          `json:"fluxer_files"`
 	Included bool              `json:"included,omitempty"`
 	Services []string          `json:"services"`
 	Others   []string          `json:"others"`
@@ -106,7 +106,7 @@ func (h *HandRunFolder) readShared(ctx context.Context, e *engine.Engine, others
 		case s.Dir == "":
 			s.Dir, files, envFiles = filepath.Clean(wd), c.Labels[api.ConfigFilesLabel], c.Labels[api.EnvironmentFileLabel]
 		case filepath.Clean(wd) != s.Dir:
-			return sharedRefusal(fmt.Sprintf("The compose project %s runs containers from %s and %s, and rexctl can't tell which files run Fluxer.", h.Project, s.Dir, wd), "Start the project from one folder with docker compose up -d, then run this again.")
+			return sharedRefusal(fmt.Sprintf("The compose project %s runs containers from %s and %s, and rexctl can't tell which files run ReOverChat.", h.Project, s.Dir, wd), "Start the project from one folder with docker compose up -d, then run this again.")
 		}
 	}
 	if s.Dir == "" || files == "" {
@@ -152,7 +152,7 @@ func (h *HandRunFolder) readShared(ctx context.Context, e *engine.Engine, others
 		}
 	}
 	if len(s.Fluxer) == 0 {
-		return sharedRefusal(fmt.Sprintf("The compose project %s runs Fluxer, and none of its compose files in %s include the files in %s.", h.Project, s.Dir, h.Dir), fmt.Sprintf("Move by hand with docker compose and fluxerd import, as in %s.", MoveByHandDocs))
+		return sharedRefusal(fmt.Sprintf("The compose project %s runs ReOverChat, and none of its compose files in %s include the files in %s.", h.Project, s.Dir, h.Dir), fmt.Sprintf("Move by hand with docker compose and fluxerd import, as in %s.", MoveByHandDocs))
 	}
 	if s.Included {
 		if err := h.extendsFluxer(s, l, env); err != nil {
@@ -175,7 +175,7 @@ func (h *HandRunFolder) readShared(ctx context.Context, e *engine.Engine, others
 		}
 	}
 	if len(foreign) > 0 {
-		return sharedRefusal(fmt.Sprintf("The compose files in %s also run %s, which %s not part of Fluxer, and the move would stop and remove %s with Fluxer.", h.Dir, ui.JoinAnd(foreign), oneOrMany(len(foreign), "is", "are"), oneOrMany(len(foreign), "it", "them")), fmt.Sprintf("Move %s to compose files outside %s, run docker compose up -d in %s, then run this again.", ui.JoinAnd(foreign), h.Dir, s.Dir))
+		return sharedRefusal(fmt.Sprintf("The compose files in %s also run %s, which %s not part of ReOverChat, and the move would stop and remove %s with ReOverChat.", h.Dir, ui.JoinAnd(foreign), oneOrMany(len(foreign), "is", "are"), oneOrMany(len(foreign), "it", "them")), fmt.Sprintf("Move %s to compose files outside %s, run docker compose up -d in %s, then run this again.", ui.JoinAnd(foreign), h.Dir, s.Dir))
 	}
 	for name := range root.Model.Services {
 		if !slices.Contains(s.Services, name) {
@@ -237,7 +237,7 @@ func (s *SharedRoot) check(root, own *types.Project, dir string) error {
 		}
 		for _, ref := range serviceRefs(svc) {
 			if slices.Contains(s.Services, ref) {
-				return sharedRefusal(fmt.Sprintf("%s in the compose project %s depends on %s, which is part of Fluxer, and the move takes %s out of that project.", name, s.Project, ref, ref), fmt.Sprintf("Take %s out of the depends_on, links, volumes_from or network_mode of %s, run docker compose up -d in %s, then run this again.", ref, name, s.Dir))
+				return sharedRefusal(fmt.Sprintf("%s in the compose project %s depends on %s, which is part of ReOverChat, and the move takes %s out of that project.", name, s.Project, ref, ref), fmt.Sprintf("Take %s out of the depends_on, links, volumes_from or network_mode of %s, run docker compose up -d in %s, then run this again.", ref, name, s.Dir))
 			}
 		}
 		for _, v := range svc.Volumes {
@@ -245,7 +245,7 @@ func (s *SharedRoot) check(root, own *types.Project, dir string) error {
 				continue
 			}
 			if _, ok := own.Volumes[v.Source]; ok {
-				return sharedRefusal(fmt.Sprintf("%s in the compose project %s mounts the volume %s, which holds Fluxer's data.", name, s.Project, v.Source), fmt.Sprintf("Take that volume out of %s, run docker compose up -d in %s, then run this again.", name, s.Dir))
+				return sharedRefusal(fmt.Sprintf("%s in the compose project %s mounts the volume %s, which holds ReOverChat's data.", name, s.Project, v.Source), fmt.Sprintf("Take that volume out of %s, run docker compose up -d in %s, then run this again.", name, s.Dir))
 			}
 		}
 	}
@@ -268,7 +268,7 @@ func (s *SharedRoot) check(root, own *types.Project, dir string) error {
 		s.Network, s.Joined = root.Networks[shared[0]].Name, joined[shared[0]]
 	default:
 		slices.Sort(shared)
-		return sharedRefusal(fmt.Sprintf("%s in the compose project %s share the networks %s with Fluxer, and rexctl can put Fluxer's container on one of them.", ui.JoinAnd(s.Others), s.Project, ui.JoinAnd(shared)), fmt.Sprintf("Have them use one network for Fluxer, run docker compose up -d in %s, then run this again.", s.Dir))
+		return sharedRefusal(fmt.Sprintf("%s in the compose project %s share the networks %s with ReOverChat, and rexctl can put ReOverChat's container on one of them.", ui.JoinAnd(s.Others), s.Project, ui.JoinAnd(shared)), fmt.Sprintf("Have them use one network for ReOverChat, run docker compose up -d in %s, then run this again.", s.Dir))
 	}
 	if _, ok := own.Services[edgeService]; ok {
 		s.Aliases = []string{edgeService}
@@ -325,7 +325,7 @@ func (h *HandRunFolder) sameAsRoot(ctx context.Context, s *SharedRoot, root, own
 		}
 	}
 	if len(vars) > 0 {
-		return sharedRefusal(fmt.Sprintf("%s sets %s, which docker compose uses for Fluxer's files in place of the %s in %s.", ui.JoinAnd(s.EnvFiles), ui.JoinAnd(vars), oneOrMany(len(vars), "value", "values"), filepath.Join(h.Dir, ".env")), fmt.Sprintf("Set %s in %s to the same %s as in %s, then run this again.", ui.JoinAnd(vars), filepath.Join(h.Dir, ".env"), oneOrMany(len(vars), "value", "values"), ui.JoinAnd(s.EnvFiles)))
+		return sharedRefusal(fmt.Sprintf("%s sets %s, which docker compose uses for ReOverChat's files in place of the %s in %s.", ui.JoinAnd(s.EnvFiles), ui.JoinAnd(vars), oneOrMany(len(vars), "value", "values"), filepath.Join(h.Dir, ".env")), fmt.Sprintf("Set %s in %s to the same %s as in %s, then run this again.", ui.JoinAnd(vars), filepath.Join(h.Dir, ".env"), oneOrMany(len(vars), "value", "values"), ui.JoinAnd(s.EnvFiles)))
 	}
 	var where []string
 	for _, d := range diff {
@@ -334,7 +334,7 @@ func (h *HandRunFolder) sameAsRoot(ctx context.Context, s *SharedRoot, root, own
 			where = append(where, svc)
 		}
 	}
-	return sharedRefusal(fmt.Sprintf("The compose files in %s change %s, and rexctl moves Fluxer only as the files in %s run it.", s.Dir, ui.JoinAnd(where), h.Dir), fmt.Sprintf("Move those changes into %s in %s, run docker compose up -d in %s, then run this again.", CustomCompose, h.Dir, s.Dir))
+	return sharedRefusal(fmt.Sprintf("The compose files in %s change %s, and rexctl moves ReOverChat only as the files in %s run it.", s.Dir, ui.JoinAnd(where), h.Dir), fmt.Sprintf("Move those changes into %s in %s, run docker compose up -d in %s, then run this again.", CustomCompose, h.Dir, s.Dir))
 }
 
 func oneOrMany(n int, one, many string) string {
@@ -371,7 +371,7 @@ func (i *Instance) StubFiles(ctx context.Context) ([]string, error) {
 		return nil, nil
 	}
 	if !s.Included {
-		return nil, errors.New("instance: the root lists Fluxer's files itself")
+		return nil, errors.New("instance: the root lists ReOverChat's files itself")
 	}
 	env, err := readEnvFiles(s.EnvFiles)
 	if err != nil {

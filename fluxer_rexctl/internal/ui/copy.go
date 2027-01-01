@@ -4,7 +4,7 @@ package ui
 
 const (
 	Greeting    = "Hi, I'm Rex."
-	WelcomeLine = "Let's get your Fluxer instance running."
+	WelcomeLine = "Let's get your ReOverChat instance running."
 	finishLine  = "All set. Your instance is ready."
 
 	liveLine       = "Your instance is live."

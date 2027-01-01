@@ -153,7 +153,7 @@ func (c Config) fluxerVoiceServer(path, id string) (spec.Child, bool, error) {
 		return fail("%s %v", path, err)
 	}
 	if _, err := os.Stat(c.bin(fluxerVoiceBinary)); err != nil {
-		return fail("this release has no %s binary, upgrade Fluxer on this machine", fluxerVoiceBinary)
+		return fail("this release has no %s binary, upgrade ReOverChat on this machine", fluxerVoiceBinary)
 	}
 	name := FluxerVoiceChildPrefix + id
 	env := spec.Env{

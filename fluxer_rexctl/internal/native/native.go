@@ -745,7 +745,7 @@ func (s *Stack) apply(ctx context.Context, render func() (Rendered, error), warn
 	after, _ := os.ReadFile(path)
 	relaxed, _ := os.ReadFile(u.NoNamespacesPath())
 	if relaxed != nil && relaxedBefore == nil {
-		warn(fmt.Sprintf("Fluxer's service runs with %s turned off, because this machine can't give it its own mount namespace.", strings.Join(host.NoNamespacesOff, " and ")),
+		warn(fmt.Sprintf("ReOverChat's service runs with %s turned off, because this machine can't give it its own mount namespace.", strings.Join(host.NoNamespacesOff, " and ")),
 			fmt.Sprintf("In an LXC container, turn on nesting, then run rexctl restart to turn them back on. The setting is in %s.", u.NoNamespacesPath()))
 	}
 	mounted, err := s.MountedHash()

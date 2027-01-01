@@ -185,7 +185,7 @@ pub fn voice_info(error: GatewayError) -> Result(VoiceErrorInfo, Nil) {
     VoiceEngineUnsupported ->
       info(
         "VOICE_E2EE_REQUIRED",
-        "This call uses Fluxer's new voice system, which this app can't join yet.",
+        "This call uses ReOverChat's new voice system, which this app can't join yet.",
       )
     VoiceEngineUnavailable ->
       info(

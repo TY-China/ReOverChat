@@ -191,9 +191,9 @@ describe('planCassandraSchema', () => {
 	});
 
 	it('quotes a mixed-case keyspace the way the driver connects to it', () => {
-		const statements = planCassandraSchema(withoutTables(fullSchemaRows(), ['users_by_acl']), 'Fluxer');
+		const statements = planCassandraSchema(withoutTables(fullSchemaRows(), ['users_by_acl']), 'ReOverChat');
 		expect(statements).toHaveLength(1);
-		expect(statements[0]).toMatch(/^CREATE TABLE IF NOT EXISTS "Fluxer"\.users_by_acl \(/);
+		expect(statements[0]).toMatch(/^CREATE TABLE IF NOT EXISTS "ReOverChat"\.users_by_acl \(/);
 	});
 
 	it('refuses a keyspace name that is not a plain identifier', () => {
@@ -440,12 +440,12 @@ describe('logMissingCassandraKeyspace', () => {
 	it('quotes a mixed-case keyspace in the example statement', () => {
 		const logger = new RecordingLogger();
 		logMissingCassandraKeyspace(
-			cassandraError(0x2200, "Keyspace 'Fluxer' does not exist"),
-			'Fluxer',
+			cassandraError(0x2200, "Keyspace 'ReOverChat' does not exist"),
+			'ReOverChat',
 			'datacenter1',
 			logger,
 		);
-		expect(logger.errors[0]?.message).toContain('CREATE KEYSPACE "Fluxer" WITH');
+		expect(logger.errors[0]?.message).toContain('CREATE KEYSPACE "ReOverChat" WITH');
 	});
 
 	it('stays quiet for other connection errors', () => {

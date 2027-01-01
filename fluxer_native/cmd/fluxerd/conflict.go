@@ -16,7 +16,7 @@ import (
 	"github.com/fluxerapp/fluxer/fluxer_native/internal/spec"
 )
 
-var errOtherInstance = errors.New("another Fluxer instance runs on this machine")
+var errOtherInstance = errors.New("another ReOverChat instance runs on this machine")
 
 func otherInstance(specs []spec.Child) ([]string, error) {
 	owners := map[int]string{spec.PortNATS: "nats"}
@@ -53,7 +53,7 @@ func otherInstance(specs []spec.Child) ([]string, error) {
 		busy = append(busy, held)
 	}
 	if len(busy) > 0 {
-		return nil, fmt.Errorf("%w, or another program uses Fluxer's ports: %s. Stop it first", errOtherInstance, strings.Join(busy, ", "))
+		return nil, fmt.Errorf("%w, or another program uses ReOverChat's ports: %s. Stop it first", errOtherInstance, strings.Join(busy, ", "))
 	}
 	return warnings, nil
 }

@@ -9,4 +9,4 @@ into the libfluxvoice capture chain when DeepFilterNet noise suppression is on.
 It is distributed under MIT or Apache-2.0 terms, and the license texts are in
 `LICENSE-MIT` and `LICENSE-APACHE`.
 
-No Fluxer license notice grants rights to third-party trademarks or brand names.
+No ReOverChat license notice grants rights to third-party trademarks or brand names.

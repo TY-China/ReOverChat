@@ -51,7 +51,7 @@ func runFirewall(ctx context.Context, e *Env) Result {
 		return skip("")
 	}
 	if len(closed) == 0 {
-		return pass(fmt.Sprintf("The ports Fluxer needs are open in %s.", fw))
+		return pass(fmt.Sprintf("The ports ReOverChat needs are open in %s.", fw))
 	}
 	r := fail(fmt.Sprintf("%s %s closed in %s.", portNames(closed), pick(len(closed), "is", "are"), fw), fmt.Sprintf("Run rexctl doctor --fix to open %s.", pick(len(closed), "it", "them")))
 	r.Fixable = true

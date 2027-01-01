@@ -212,7 +212,7 @@ func (s *StorageStep) Migrate(ctx context.Context, r *Run) error {
 func (r storageReport) note(list string) string {
 	objects, bytes := r.totals()
 	missing := len(r.missing())
-	out := fmt.Sprintf("Moved %d files (%s) out of SeaweedFS, and left out %d that Fluxer no longer needs.", objects, ui.Bytes(bytes), len(r.Skipped)-missing)
+	out := fmt.Sprintf("Moved %d files (%s) out of SeaweedFS, and left out %d that ReOverChat no longer needs.", objects, ui.Bytes(bytes), len(r.Skipped)-missing)
 	if missing == 0 {
 		return out
 	}

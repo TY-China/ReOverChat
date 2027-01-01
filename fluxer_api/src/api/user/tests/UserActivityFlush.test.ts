@@ -129,7 +129,7 @@ describe('User activity buffering', () => {
 		if (debounced.length > 0) await harness.kvProvider.del(...debounced);
 		await createBuilder(harness, account.token)
 			.get('/users/@me')
-			.header('user-agent', 'Fluxer Android/2026.11.1 (beta)')
+			.header('user-agent', 'ReOverChat Android/2026.11.1 (beta)')
 			.header('x-fluxer-client-properties', Buffer.from(JSON.stringify(clientProperties)).toString('base64'))
 			.expect(HTTP_STATUS.OK)
 			.execute();

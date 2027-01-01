@@ -4,7 +4,7 @@ The Media Proxy builds these clips into its binary and serves them as the
 default soundboard sounds at `/soundboard-sounds/{sound_id}`. Every clip is a
 recording from Freesound that its author released under Creative Commons 0
 (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/). CC0 asks for no
-attribution, and Fluxer credits the authors anyway.
+attribution, and ReOverChat credits the authors anyway.
 
 Each clip was trimmed, faded, resampled to 48 kHz, levelled to about -16 LUFS
 with a true-peak limiter and encoded as MP3 (LAME, 192 kbps CBR).
@@ -26,4 +26,4 @@ with a true-peak limiter and encoded as MP3 (LAME, 192 kbps CBR).
 | 13 | Boing | `boing.mp3` | Boing 2 | magnuswaker | https://freesound.org/people/magnuswaker/sounds/540790/ |
 | 14 | Ta-da | `fanfare.mp3` | Tada Fanfare A | plasterbrain | https://freesound.org/people/plasterbrain/sounds/397355/ |
 
-No Fluxer license notice grants rights to third-party trademarks or brand names.
+No ReOverChat license notice grants rights to third-party trademarks or brand names.

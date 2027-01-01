@@ -355,7 +355,7 @@ mod tests {
     #[test]
     fn stamping_rewrites_only_the_update_information_section() {
         let temp = tempfile::tempdir().unwrap();
-        let path = temp.path().join("Fluxer.AppImage");
+        let path = temp.path().join("ReOverChat.AppImage");
         let payload = b"squashfs-payload-that-must-survive".to_vec();
         write_elf(&path, 1, SECTION_SIZE, &payload);
         let before = fs::read(&path).unwrap();
@@ -383,7 +383,7 @@ mod tests {
     #[test]
     fn stamping_refuses_update_information_that_does_not_fit() {
         let temp = tempfile::tempdir().unwrap();
-        let path = temp.path().join("Fluxer.AppImage");
+        let path = temp.path().join("ReOverChat.AppImage");
         write_elf(&path, 1, 32, b"payload");
 
         let error = write_update_information(&path, &"z".repeat(64))
@@ -396,7 +396,7 @@ mod tests {
     #[test]
     fn stamping_refuses_an_appimage_without_an_update_information_section() {
         let temp = tempfile::tempdir().unwrap();
-        let path = temp.path().join("Fluxer.AppImage");
+        let path = temp.path().join("ReOverChat.AppImage");
         write_elf(&path, 1, SECTION_SIZE, b"payload");
         let mut bytes = fs::read(&path).unwrap();
         let names_start = (ELF64_HEADER_LEN as u64 + SECTION_SIZE) as usize;
@@ -410,7 +410,7 @@ mod tests {
     #[test]
     fn stamping_refuses_a_section_that_occupies_no_file_space() {
         let temp = tempfile::tempdir().unwrap();
-        let path = temp.path().join("Fluxer.AppImage");
+        let path = temp.path().join("ReOverChat.AppImage");
         write_elf(&path, SHT_NOBITS, SECTION_SIZE, b"payload");
 
         let error = update_info_span(&path).unwrap_err().to_string();

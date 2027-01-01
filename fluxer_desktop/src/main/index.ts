@@ -415,7 +415,7 @@ export function prepareMainProcess(): boolean {
 		launchDiagnosticOptions = describeLaunchDiagnosticOptions(process.argv, app.isPackaged);
 	} catch (error) {
 		const message = errorMessage(error);
-		console.error(`Fluxer desktop launch configuration error: ${message}`);
+		console.error(`ReOverChat desktop launch configuration error: ${message}`);
 		log.error('Launch configuration error:', error);
 		app.exit(1);
 		return false;
@@ -431,7 +431,7 @@ export function prepareMainProcess(): boolean {
 			.catch((error: unknown) => {
 				const message = errorMessage(error);
 				log.error('Failed to collect desktop debug info:', error);
-				writeCliAndExit(process.stderr, `Failed to collect Fluxer desktop debug info: ${message}`, 1);
+				writeCliAndExit(process.stderr, `Failed to collect ReOverChat desktop debug info: ${message}`, 1);
 			});
 		return false;
 	}

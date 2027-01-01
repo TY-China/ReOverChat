@@ -306,7 +306,7 @@ func recoveryKitText(origin, name, username string, kit recoveryKitResponse) str
 	if t, err := time.Parse(time.RFC3339Nano, kit.CreatedAt); err == nil {
 		created = t.UTC().Format("2 January 2006 15:04 UTC")
 	}
-	title := "Fluxer recovery kit"
+	title := "ReOverChat recovery kit"
 	if name != "" {
 		title = name + " recovery kit"
 	}

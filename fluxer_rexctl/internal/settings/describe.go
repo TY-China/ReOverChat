@@ -23,7 +23,7 @@ var typeText = map[string]string{
 	"address":  "an address and port, like " + DefaultBind + ", or only a port to listen on this machine only",
 	"port":     "a port number from 1 to 65535",
 	"list":     "a comma-separated list",
-	"ip":       "an IP address, or nothing to let Fluxer find it",
+	"ip":       "an IP address, or nothing to let ReOverChat find it",
 	"url":      "a full address that starts with http:// or https://",
 	"bool":     "true or false",
 	"secret":   "a secret",

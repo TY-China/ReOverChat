@@ -87,7 +87,7 @@ func childrenOf(inst *instance.Instance, parts []string) ([]string, error) {
 		if len(inside) > 1 {
 			verb = "run"
 		}
-		return nil, unsupported("On this instance, "+ui.JoinAnd(inside)+" "+verb+" inside fluxerd.", "Run rexctl restart to restart all of Fluxer.")
+		return nil, unsupported("On this instance, "+ui.JoinAnd(inside)+" "+verb+" inside fluxerd.", "Run rexctl restart to restart all of ReOverChat.")
 	}
 	services, err := ServicesOf(rest)
 	if err != nil {

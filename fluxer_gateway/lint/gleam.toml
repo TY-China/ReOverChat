@@ -1,6 +1,6 @@
 name = "fluxer_lint"
 version = "0.1.0"
-description = "Structural lint for the Fluxer gateway Gleam packages"
+description = "Structural lint for the ReOverChat gateway Gleam packages"
 licences = ["AGPL-3.0-or-later"]
 target = "erlang"
 gleam = ">= 1.11.0"

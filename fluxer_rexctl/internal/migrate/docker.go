@@ -71,7 +71,7 @@ func ForNative(compose map[string]string, own []string) (NativeSettings, error) 
 	kept, left, refused := forNative(compose, own)
 	out := NativeSettings{Settings: kept, Left: left}
 	if len(refused) > 0 {
-		return out, fmt.Errorf("%w: Fluxer in the new layout doesn't use %s. Remove them with rexctl config unset %s first", ErrNoNativeEquivalent, strings.Join(refused, ", "), strings.Join(refused, " "))
+		return out, fmt.Errorf("%w: ReOverChat in the new layout doesn't use %s. Remove them with rexctl config unset %s first", ErrNoNativeEquivalent, strings.Join(refused, ", "), strings.Join(refused, " "))
 	}
 	return out, nil
 }

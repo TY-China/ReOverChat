@@ -285,7 +285,7 @@
 		"date_value": "{paidAt, date, long}",
 		"document_attached": "{business, select, yes {Tu factura {documentNumber} viene adjunta a este correo en PDF.} other {Tu recibo {documentNumber} viene adjunto a este correo en PDF.}}",
 		"footer_reason": "Recibiste este correo porque pagaste {premiumName} en {product_name}.",
-		"form_body": "A la atención de Fluxer Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nPor la presente comunico que desisto de mi contrato de {premiumName}, comprado el {paidAt, date, long}.\nNúmero de factura: {invoiceNumber}\nNombre:\nDirección:\nFecha:\nFirma (solo si se envía en papel):",
+		"form_body": "A la atención de ReOverChat Platform AB, {sellerAddress}, <mail>{sellerEmail}</mail>:\nPor la presente comunico que desisto de mi contrato de {premiumName}, comprado el {paidAt, date, long}.\nNúmero de factura: {invoiceNumber}\nNombre:\nDirección:\nFecha:\nFirma (solo si se envía en papel):",
 		"form_title": "Formulario de desistimiento",
 		"gift_note": "El enlace del regalo está en tu configuración, en \"Regalos\". Cópialo desde ahí y envíaselo a la persona a la que quieras regalarle {premiumName}. Cualquier persona que tenga el enlace puede canjearlo.",
 		"heading": "{gift, select, yes {Recibo de tu regalo de {premiumName}} other {Recibo de {premiumName}}}",

@@ -144,7 +144,7 @@ func (b nativeBackups) Create(ctx context.Context, s *ui.Step, o BackupOptions) 
 	if !st.Running {
 		return path, nil
 	}
-	if err := b.r.n.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, "Starting Fluxer again")); err != nil {
+	if err := b.r.n.WaitReady(ctx, engine.DefaultReadyTimeout, ShowReadiness(s, "Starting ReOverChat again")); err != nil {
 		return path, &StartAgainError{Path: path, Err: err}
 	}
 	return path, nil
@@ -152,7 +152,7 @@ func (b nativeBackups) Create(ctx context.Context, s *ui.Step, o BackupOptions) 
 
 func fullBackupInstead(s *ui.Step, release string) {
 	if s != nil {
-		s.Log("Fluxer " + release + " can't leave uploads out of a backup, so this backup holds them too.")
+		s.Log("ReOverChat " + release + " can't leave uploads out of a backup, so this backup holds them too.")
 	}
 }
 
@@ -181,17 +181,17 @@ const backupStagePrefix = "backup: "
 func (w *backupWatch) title(stage string) string {
 	switch stage {
 	case backup.StageDatabase:
-		return "Saving the database while Fluxer runs"
+		return "Saving the database while ReOverChat runs"
 	case backup.StageStopping:
 		w.paused = true
-		return "Pausing Fluxer to copy the rest of its data"
+		return "Pausing ReOverChat to copy the rest of its data"
 	case backup.StageVolumes:
 		if w.paused {
-			return "Copying Fluxer's data while it is paused"
+			return "Copying ReOverChat's data while it is paused"
 		}
-		return "Copying uploads while Fluxer runs"
+		return "Copying uploads while ReOverChat runs"
 	case backup.StageStarting:
-		return "Starting Fluxer again"
+		return "Starting ReOverChat again"
 	}
 	return ""
 }
@@ -246,7 +246,7 @@ func holdStopped(n *native.Stack) (func() error, error) {
 }
 
 func HalfRestored(ctx context.Context, err error, fix string) error {
-	const left = " Fluxer's data may be only partly restored, so rexctl left Fluxer stopped."
+	const left = " ReOverChat's data may be only partly restored, so rexctl left ReOverChat stopped."
 	msg, code := "Couldn't restore the backup."+left, ui.ExitFailed
 	var ee *ui.ExitError
 	switch {

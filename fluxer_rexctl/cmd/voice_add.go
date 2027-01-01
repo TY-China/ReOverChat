@@ -87,11 +87,11 @@ func checkEngine(f *voiceFlags) error {
 	case f.Engine != voice.EngineFluxerVoice:
 		return nil
 	case f.TCPPort > 0:
-		return ui.Usage("A Fluxer voice server takes media on one UDP port. Leave out --tcp-port.")
+		return ui.Usage("A ReOverChat voice server takes media on one UDP port. Leave out --tcp-port.")
 	case f.Image != "":
-		return ui.Usage("A Fluxer voice server runs from the Fluxer release itself. Leave out --image.")
+		return ui.Usage("A ReOverChat voice server runs from the ReOverChat release itself. Leave out --image.")
 	case f.Memory != "":
-		return ui.Usage(fmt.Sprintf("A Fluxer voice server sizes itself from %s. Leave out --memory.", fluxerVoiceMemoryText))
+		return ui.Usage(fmt.Sprintf("A ReOverChat voice server sizes itself from %s. Leave out --memory.", fluxerVoiceMemoryText))
 	case f.Print:
 		return ui.Usage("rexctl voice add --print prints a LiveKit config. Run rexctl voice token --engine fluxer-voice and join with it instead.")
 	}
@@ -256,7 +256,7 @@ func newVoiceAddCmd(app *App) *cobra.Command {
 	f := &voiceFlags{}
 	c := &cobra.Command{
 		Use:   "add",
-		Short: "Add voice servers on this Fluxer machine",
+		Short: "Add voice servers on this ReOverChat machine",
 		Long: "Add voice servers next to your instance on this machine. " +
 			"Each one gets its own ID, ports, keys and path on your domain, and rexctl registers it with your instance.",
 		Example: "  rexctl voice add\n" +
@@ -293,10 +293,10 @@ func newVoiceAddCmd(app *App) *cobra.Command {
 	c.Flags().IntVar(&f.Count, "count", 1, "how many servers to add")
 	c.Flags().StringVar(&f.NewRegion, "new-region", "", "create a voice region with this ID for the servers")
 	c.Flags().StringVar(&f.RegionName, "region-name", "", "name of the new region")
-	c.Flags().BoolVar(&f.Force, "force", false, "add servers even when Fluxer runs through a tunnel")
+	c.Flags().BoolVar(&f.Force, "force", false, "add servers even when ReOverChat runs through a tunnel")
 	c.Flags().BoolVar(&f.Print, "print", false, "register a server you run yourself with plain LiveKit and print its LiveKit config, with --endpoint")
 	c.Flags().StringVar(&f.Endpoint, "endpoint", "", "public wss:// URL of the LiveKit server you run yourself, with --print")
-	c.Flags().StringVar(&f.Hostname, "hostname", "", "DNS-only hostname that points at this machine, for call media of a Fluxer voice server")
+	c.Flags().StringVar(&f.Hostname, "hostname", "", "DNS-only hostname that points at this machine, for call media of a ReOverChat voice server")
 	_ = c.Flags().MarkHidden("hostname")
 	return c
 }
@@ -332,7 +332,7 @@ func runVoiceAdd(ctx context.Context, app *App, c *cobra.Command, f *voiceFlags)
 	switch inst.State.Settings[settings.EdgeMode] {
 	case settings.EdgeTunnel:
 		if !f.Force && f.IP == "" && strings.TrimSpace(inst.State.Settings[settings.VoicePublicIP]) == "" {
-			return ui.Refused("Fluxer runs through a tunnel here. A tunnel that passes only web traffic, such as Cloudflare Tunnel, passes signalling and not call audio.",
+			return ui.Refused("ReOverChat runs through a tunnel here. A tunnel that passes only web traffic, such as Cloudflare Tunnel, passes signalling and not call audio.",
 				"If your tunnel forwards UDP, such as Pangolin, run rexctl config set voice.public_ip with its public address first. Otherwise pass --force to add the server anyway, then open its ports to the internet.")
 		}
 	case settings.EdgeProxy:
@@ -590,7 +590,7 @@ func showVoiceAddSummary(app *App, inst *instance.Instance, region string, plans
 		}
 		card := ui.Card{Title: "Voice server " + s.ID + " on " + inst.Domain(), Rows: rows}
 		if i == len(plans)-1 {
-			card.Body = []string{"Adding a path to the edge reloads it, and people connected to Fluxer reconnect once.", "Open the same ports in your provider's firewall. rexctl can't see that one."}
+			card.Body = []string{"Adding a path to the edge reloads it, and people connected to ReOverChat reconnect once.", "Open the same ports in your provider's firewall. rexctl can't see that one."}
 			if f.NoFirewall {
 				var ports []string
 				for _, p := range plans {

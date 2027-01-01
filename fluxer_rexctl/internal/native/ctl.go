@@ -292,7 +292,7 @@ func (s *Stack) Halt(ctx context.Context) error {
 
 func (s *Stack) OwnsUnit(ctx context.Context) bool {
 	d := unitProperty(ctx, s.Unit(), "Description")
-	return d == "Fluxer in "+s.Inst.Dir || d == "Fluxer voice servers in "+s.Inst.Dir
+	return d == "ReOverChat in "+s.Inst.Dir || d == "ReOverChat voice servers in "+s.Inst.Dir
 }
 
 func (s *Stack) Restart(ctx context.Context, services ...string) error {

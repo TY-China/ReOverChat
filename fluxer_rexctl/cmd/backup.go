@@ -31,7 +31,7 @@ func newBackupCmd(app *App) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "backup",
 		Short: "Back up your instance",
-		Long:  "Back up your instance in one file that restores on this machine or a new one, with the database, search data and uploads that Fluxer stores itself. Fluxer pauses during the copy. Pass --skip to leave parts out, such as uploads that an object store already backs up. The parts are database, uploads, search, valkey and nats, plus certificates for one container or systemd. A restore keeps what the instance has for each part a backup leaves out.",
+		Long:  "Back up your instance in one file that restores on this machine or a new one, with the database, search data and uploads that ReOverChat stores itself. ReOverChat pauses during the copy. Pass --skip to leave parts out, such as uploads that an object store already backs up. The parts are database, uploads, search, valkey and nats, plus certificates for one container or systemd. A restore keeps what the instance has for each part a backup leaves out.",
 		Example: "rexctl backup\n" +
 			"rexctl backup --skip uploads\n" +
 			"rexctl backup --skip uploads,search --skip nats",
@@ -153,17 +153,17 @@ func backupWith(ctx context.Context, app *App, inst *instance.Instance, r rt.Run
 		if o.WithoutUploads || slices.Contains(o.Skip, backup.PartUploads) {
 			data = "search data"
 		}
-		what := "Fluxer's " + ui.JoinAnd(plan.PauseParts) + " parts pause while rexctl copies " + data + ", then start again by themselves."
+		what := "ReOverChat's " + ui.JoinAnd(plan.PauseParts) + " parts pause while rexctl copies " + data + ", then start again by themselves."
 		switch {
 		case len(plan.PauseParts) == 1:
-			what = "Fluxer's " + plan.PauseParts[0] + " part pauses while rexctl copies " + data + ", then starts again by itself."
+			what = "ReOverChat's " + plan.PauseParts[0] + " part pauses while rexctl copies " + data + ", then starts again by itself."
 		case len(plan.PauseParts) > 4:
-			what = "Fluxer pauses while rexctl copies " + data + ", then starts again by itself."
+			what = "ReOverChat pauses while rexctl copies " + data + ", then starts again by itself."
 		}
 		app.UI.Card(ui.Card{
-			Title: "Fluxer pauses for about " + aboutDuration(plan.PauseFor),
+			Title: "ReOverChat pauses for about " + aboutDuration(plan.PauseFor),
 			Tone:  ui.ToneWarn,
-			Body:  []string{what + " The rest of the backup runs while Fluxer is up."},
+			Body:  []string{what + " The rest of the backup runs while ReOverChat is up."},
 		})
 	}
 	var path string
@@ -182,9 +182,9 @@ func backupWith(ctx context.Context, app *App, inst *instance.Instance, r rt.Run
 	var again *rt.StartAgainError
 	switch {
 	case errors.As(err, &again) && errors.Is(err, context.Canceled):
-		return "", &ui.ExitError{Code: ui.ExitInterrupted, Msg: fmt.Sprintf("Saved the backup to %s, then stopped waiting for Fluxer to start again.", again.Path), Fix: "Run rexctl status to check that Fluxer is running.", Err: err}
+		return "", &ui.ExitError{Code: ui.ExitInterrupted, Msg: fmt.Sprintf("Saved the backup to %s, then stopped waiting for ReOverChat to start again.", again.Path), Fix: "Run rexctl status to check that ReOverChat is running.", Err: err}
 	case errors.As(err, &again):
-		return "", ui.Wrap(err, fmt.Sprintf("Saved the backup to %s, but Fluxer didn't start again.", again.Path), startAgainFix(ctx, app, inst, again.Err))
+		return "", ui.Wrap(err, fmt.Sprintf("Saved the backup to %s, but ReOverChat didn't start again.", again.Path), startAgainFix(ctx, app, inst, again.Err))
 	case err != nil:
 		return "", backupCreateErr(inst, err)
 	}
@@ -230,10 +230,10 @@ func aboutDuration(d time.Duration) string {
 
 func warnBackupSkipped(app *App, m *backup.Manifest) {
 	if m.HasSkipped(backup.SkippedDatabase) {
-		app.UI.Warn("This backup leaves out your database, which runs outside Fluxer.", "")
+		app.UI.Warn("This backup leaves out your database, which runs outside ReOverChat.", "")
 	}
 	if m.HasSkipped(backup.SkippedUploads) {
-		app.UI.Warn("This backup leaves out uploads, which are stored outside Fluxer.", "")
+		app.UI.Warn("This backup leaves out uploads, which are stored outside ReOverChat.", "")
 	}
 }
 
@@ -247,13 +247,13 @@ func backupCreateErr(inst *instance.Instance, err error) error {
 	var unknown *backup.SpaceUnknownError
 	switch {
 	case errors.As(err, &stopped) && stopped.Restarted:
-		return &ui.ExitError{Code: ui.ExitInterrupted, Msg: "Cancelled the backup. Fluxer is running again.", Err: err}
+		return &ui.ExitError{Code: ui.ExitInterrupted, Msg: "Cancelled the backup. ReOverChat is running again.", Err: err}
 	case errors.As(err, &compress):
-		return ui.Wrap(err, "Couldn't finish the backup while compressing it. Fluxer is running again.", "Free up some space or check the backup folder, then run rexctl backup again.")
+		return ui.Wrap(err, "Couldn't finish the backup while compressing it. ReOverChat is running again.", "Free up some space or check the backup folder, then run rexctl backup again.")
 	case errors.As(err, &ee), errors.Is(err, context.Canceled):
 		return err
 	case errors.Is(err, backup.ErrNeverStarted):
-		return &ui.ExitError{Code: ui.ExitRefused, Msg: "Fluxer hasn't started on this machine yet, and there's nothing to back up.", Fix: "Run rexctl start, then run rexctl backup.", Err: err}
+		return &ui.ExitError{Code: ui.ExitRefused, Msg: "ReOverChat hasn't started on this machine yet, and there's nothing to back up.", Fix: "Run rexctl start, then run rexctl backup.", Err: err}
 	case errors.As(err, &missing):
 		name := engine.Kind(inst.State.Engine.Kind).Name()
 		return ui.Failed(
@@ -286,12 +286,12 @@ func fetchOwnBackups(ctx context.Context, app *App, inst *instance.Instance) {
 	}
 	got, err := rt.FetchOwnBackups(ctx, r, inst.BackupDir())
 	if err != nil {
-		app.UI.Warn("Couldn't copy Fluxer's own backups into "+inst.BackupDir()+".", "Run the command again with --verbose to see why.")
+		app.UI.Warn("Couldn't copy ReOverChat's own backups into "+inst.BackupDir()+".", "Run the command again with --verbose to see why.")
 		app.UI.Detail("%v", err)
 		return
 	}
 	if len(got) > 0 && !app.Flags.JSON {
-		app.UI.Info("Copied %d of Fluxer's own backups to %s.", len(got), inst.BackupDir())
+		app.UI.Info("Copied %d of ReOverChat's own backups to %s.", len(got), inst.BackupDir())
 	}
 }
 
@@ -377,7 +377,7 @@ func backupFileErr(path string, err error) error {
 	case errors.Is(err, backup.ErrNewer):
 		return ui.Refused("This backup was made by a newer version of rexctl.", "Run rexctl upgrade, then try again.")
 	case errors.Is(err, backup.ErrNotBackup):
-		return ui.Failed(fmt.Sprintf("%s isn't a Fluxer backup, or it was cut short.", filepath.Base(path)), "Check that you picked the right file and that it copied in full.")
+		return ui.Failed(fmt.Sprintf("%s isn't a ReOverChat backup, or it was cut short.", filepath.Base(path)), "Check that you picked the right file and that it copied in full.")
 	case errors.Is(err, backup.ErrDamaged):
 		return ui.Wrap(err, fmt.Sprintf("%s is damaged.", filepath.Base(path)), "Use another backup, or make a new one with rexctl backup.")
 	}
@@ -566,7 +566,7 @@ func backupLocationProblem(ctx context.Context, app *App, inst *instance.Instanc
 	if r.Kind() == rt.Native {
 		data := r.Info(ctx).DataDir
 		if within(instance.RealPath(data), real) {
-			return refuse(fmt.Sprintf("%s is inside %s, where Fluxer keeps its data.", dir, data))
+			return refuse(fmt.Sprintf("%s is inside %s, where ReOverChat keeps its data.", dir, data))
 		}
 		if p := instance.RootPath(dir, false); p != "" {
 			return ui.Refused(fmt.Sprintf("Backups hold every secret of your instance, and accounts other than root can change %s.", p), "Pick a folder that root owns and only root can change.")

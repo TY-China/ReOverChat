@@ -59,7 +59,7 @@ const THE_PROVIDED_REDIRECT_URI_MUST_USE_HTTP_OR_DESCRIPTOR = msg({
 const UNSUPPORTED_SCOPE_DESCRIPTOR = msg({
 	message: "This app asked for something {productName} doesn't support. Try again from the app that sent you here.",
 	comment:
-		'OAuth authorize page error shown when the authorization link asks for a permission scope the app does not offer. productName is the app name, such as Fluxer.',
+		'OAuth authorize page error shown when the authorization link asks for a permission scope the app does not offer. productName is the app name, such as ReOverChat.',
 });
 const A_REDIRECT_URI_IS_REQUIRED_WHEN_THE_BOT_DESCRIPTOR = msg({
 	message: 'A redirect_uri is required when the bot scope is not the only scope.',
