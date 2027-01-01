@@ -7,26 +7,46 @@ Upstream project: Fluxer
   Repository : https://github.com/fluxerapp/fluxer
   Baseline   : fluxer-release@2026.1231.64307
   Commit     : 6c7fd85eb6b8405c9842bcd83af89ddbc72af665
+  License    : AGPL-3.0-or-later
 
-This repository is an independent repository maintained at
-https://github.com/TY-China/ReOverChat. It is not a fork hosted on
-github.com/fluxerapp; the upstream repository is used as a read-only reference
-source and as the base image for incremental image builds.
+This repository is maintained independently at
+https://github.com/TY-China/ReOverChat. It is not hosted under github.com/fluxerapp;
+the upstream repository is used only as a read-only reference source and as the
+base image for incremental image builds.
 
 Modifications made by ReOverChat (relative to the baseline above)
 ------------------------------------------------------------------
-- Repository re-initialised as an independent project with its own README,
-  NOTICE, container build workflow and deployment configuration.
-- Product branding replaced with ReOverChat (product name, icons, UI copy,
-  email templates, system messages, page titles).
-- Incremental container image builds added in
-  .github/workflows/reoverchat-image.yml, based on the upstream monolith image
-  and the upstream BASE/ONLY incremental build path.
-- Baota deployment configuration added under deploy/baota/.
+1. Repository re-initialised as an independent project (own git history, README,
+   NOTICE, contributing/security/governance documents and docs/ folder).
+2. Branding: user-facing product name, UI copy, page titles, email/system text,
+   i18n catalogs (all locales), default brand configuration, favicons/PWA icons,
+   email logos and app logo/wordmark assets now use ReOverChat and its own icon
+   (ReOverChat_ICON.png). Copyright headers, license identifiers, upstream URLs,
+   FLUXER_* environment variable names, API paths, cookies, database names,
+   package names, directory names and Fluxer font family names are unchanged.
+3. Container build: .github/workflows/reoverchat-image.yml builds and publishes
+   ghcr.io/ty-china/reoverchat incrementally on top of the upstream monolith
+   base image (BASE + ONLY incremental build). Upstream-specific CI workflows,
+   GitHub Actions and the upstream Astro documentation site (fluxer_docs/) were
+   removed because they are tied to the upstream organization and are not used
+   by this project.
+4. Deployment: deploy/baota/ holds the deployment configuration used for the
+   ReOverChat instance behind nginx on Baota (reverse proxy, TLS termination,
+   logging limits, rollback by image tag).
 
-All source files retain their original Fluxer copyright and AGPL-3.0-or-later
-license headers. The LICENSE file is kept verbatim from upstream. Artwork in
-fluxer_static/ remains under CC BY-SA 4.0 unless replaced by ReOverChat assets.
+Retained upstream notices
+-------------------------
+- Every source file keeps its original Fluxer copyright and
+  SPDX-License-Identifier: AGPL-3.0-or-later header; LICENSE is byte-identical
+  to upstream.
+- Artwork in fluxer_static/ derived from upstream remains under CC BY-SA 4.0
+  (see fluxer_static/LICENSE); ReOverChat brand assets are original works of
+  this project.
+- Third-party notices under */NOTICE.md and fluxer_static/THIRD_PARTY_LICENSES.md
+  are kept verbatim.
+- Fluxer font family names (Fluxer Sans, Fluxer Mono, Fluxer Symbols, Fluxer
+  Math, Fluxer Fallback) are kept because they are embedded font names of the
+  OFL-licensed renamed IBM Plex faces.
 
 License
 -------

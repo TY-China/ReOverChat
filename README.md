@@ -1,116 +1,129 @@
 <p align="center">
-  <img alt="ReOverChat" src="ReOverChat_ICON.png" width="160">
+  <img alt="ReOverChat" src="ReOverChat_ICON.png" width="140">
 </p>
 
 <h3 align="center">ReOverChat — 自托管即时通讯平台</h3>
 
-<p align="center">基于 <a href="https://github.com/fluxerapp/fluxer">Fluxer</a> 二次开发，采用 AGPL-3.0-or-later 许可证。</p>
+<p align="center">基于 <a href="https://github.com/fluxerapp/fluxer">Fluxer</a> 二次开发，AGPL-3.0-or-later 许可证。</p>
+
+ReOverChat 是自托管的即时通讯平台，包含 Web 客户端、API、网关、媒体代理与管理后台，以单个容器（`fluxerd` 托管全部组件）部署。项目由 ReOverChat 独立维护，上游 Fluxer 仅作只读参考源。
 
 ## 上游基线
 
 | 项目 | 值 |
 | --- | --- |
-| 上游仓库 | https://github.com/fluxerapp/fluxer |
-| 基线 release tag | `fluxer-release@2026.1231.64307` |
+| 上游仓库 | https://github.com/fluxerapp/fluxer（只读参考，不回推） |
+| 基线 tag | `fluxer-release@2026.1231.64307` |
 | 基线 commit | `6c7fd85eb6b8405c9842bcd83af89ddbc72af665` |
-| 引入方式 | 以浅克隆将 tag 对应源码完整导入本仓库，作为独立基线提交（未保留上游 git 历史，上游仅作只读参考） |
-| 许可证 | AGPL-3.0-or-later（根目录 `LICENSE` 与上游逐字节一致；修改说明见 `NOTICE`） |
+| 引入方式 | 浅克隆该 tag 后按受控文件导入本仓库，形成独立初始提交；不保留上游 git 历史 |
+| 许可证 | AGPL-3.0-or-later，`LICENSE` 与上游一致；修改说明见 `NOTICE` |
 
-上游代码仅作只读参考源，不向 `fluxerapp/fluxer` 回推。源码文件中的 Fluxer 版权头与 SPDX 许可证标识一律保留；Fluxer 一词只允许出现在版权/许可证/出处说明（`NOTICE`、本 README）中。
+品牌约定：产品名固定为 ReOverChat。Fluxer 字样只允许出现在版权头、许可证、`NOTICE`、出处说明及内部标识（`FLUXER_*` 环境变量、目录/包名、字体名等）中，详见 [docs/BRANDING.md](docs/BRANDING.md)。
 
-## 目录结构（沿用上游 monorepo）
+## 目录结构
 
-| 目录 | 说明 |
+| 路径 | 说明 |
 | --- | --- |
-| `fluxer_app` | Web 前端（React/Vite） |
+| `fluxer_app` | Web 前端（React + Vite） |
 | `fluxer_api` | API 服务（Node/TypeScript） |
 | `fluxer_server` | 核心服务与内部 API（Rust，含 `fluxer_admin` 管理后台） |
-| `fluxer_gateway` | 网关（Gleam/Erlang） |
-| `fluxer_media_proxy` | 媒体代理（Rust） |
-| `fluxer_native`、`fluxer_common` 等 | 其他服务与共享库 |
-| `fluxer_static` | 静态资源（图标、邮件模板等） |
+| `fluxer_gateway` | 实时网关（Gleam/Erlang） |
+| `fluxer_media_proxy`、`fluxer_voice` | 媒体代理、语音服务（Rust） |
+| `fluxer_native` | `fluxerd` 运行时监督程序（Go） |
+| `fluxer_static`、`fluxer_common` | 静态资源、共享库与配置加载 |
+| `fluxer_rexctl` | 自托管运维 CLI（Go） |
 | `config/env` | 开发环境变量 |
-| `deploy/baota` | 本项目新增：宝塔部署配置模板（compose / env / nginx） |
-| `packaging/monolith/Dockerfile` | 单体镜像构建（`fluxerd` 统一托管全部组件） |
-| `tools/dist/build.sh` | 构建脚本，支持 `--only <part>` 增量重建 |
-| `.github/workflows/reoverchat-image.yml` | 本项目新增：镜像构建与推送 |
+| `packaging/monolith/Dockerfile` | 单体镜像构建 |
+| `tools/dist/build.sh` | 分区件构建脚本（`--only` 增量） |
+| `.github/workflows/reoverchat-image.yml` | 本项目镜像构建工作流 |
+| `deploy/baota/` | 宝塔部署模板（compose、env、nginx） |
+| `docs/` | 项目文档（品牌、部署、上游说明、品牌审计清单） |
 
-## 本地开发环境
+上游专用 CI 工作流、上游文档站（`fluxer_docs/`）已移除，说明见 [docs/upstream-notes.md](docs/upstream-notes.md)。
 
-官方开发环境依赖 dev container（`.devcontainer/`），要求 Docker Engine/Desktop，以及 4 CPU / 8GB RAM / 32GB 磁盘；容器内预置 Node.js、pnpm、Rust、Erlang/Gleam、Go 等工具链。
+## 本地开发
+
+开发环境使用仓库自带 `.devcontainer/`，需要 Docker Engine/Desktop，建议 4 CPU / 8GB RAM / 32GB 磁盘；容器内提供 Node.js、pnpm、Rust、Erlang/Gleam、Go 工具链。
 
 ```sh
-# 在 VS Code 中通过 Dev Containers 打开仓库（容器内首次会自动执行 bootstrap）
-# 容器内启动完整栈（web app / api / gateway / media proxy / admin panel）
-pnpm dev          # 访问 http://localhost:8088，管理后台 http://localhost:8088/admin
+# 在 VS Code 中以 Dev Containers 打开仓库（首次自动执行 bootstrap）
+pnpm dev    # 启动完整栈，Web http://localhost:8088，管理后台 http://localhost:8088/admin
 ```
 
-本地仅做源码与 Git 管理；不要在宝塔服务器上执行全量克隆、Rust/Erlang 编译或完整 Docker 构建。
+本地只做源码与 Git 管理；不要在宝塔服务器上克隆源码、编译 Rust/Erlang 或执行完整 Docker 构建。
 
 ## 镜像构建（GitHub Actions）
 
-工作流：`.github/workflows/reoverchat-image.yml`，产物推送至 `ghcr.io/ty-china/reoverchat`。
+工作流 `.github/workflows/reoverchat-image.yml`，推送至 `ghcr.io/ty-china/reoverchat`。
 
-构建方式沿用上游官方增量路径：以预构建的单体基础镜像 `ghcr.io/fluxerapp/fluxer:2026.1231.64307` 为 `BASE`，只重建改动涉及的 part（`ONLY=...`，默认 `server,app,gateway,api`）；`fluxerd`、valkey、thirdparty、share 直接复用基础镜像内容，避免全量重编译。
+- 增量构建：以 `ghcr.io/fluxerapp/fluxer:2026.1231.64307` 为 `BASE`，构建 `packaging/monolith/Dockerfile` 的 `patched` 目标，`ONLY=server,app,gateway,api`（可在手动触发时覆盖）；`fluxerd`、valkey、thirdparty、share 复用基础镜像。
+- 上游 `make image BASE=...` 自带 `git merge-base --is-ancestor` 校验；本仓库为独立基线，不含上游提交历史，故工作流用等价的 `docker build --target patched --build-arg BASE=... --build-arg ONLY=...` 实现同一增量逻辑。
+- 缓存：`cache-from=ghcr.io/fluxerapp/fluxer-native:buildcache-amd64` 复用上游 toolchain/native 构建缓存。
+- 步骤：释放 runner 磁盘 → 计算 tag（`<UTC CalVer>-<short sha>`、`sha-<short sha>`、`latest`）→ Buildx 登录 GHCR → 构建推送 → 可选镜像同步 → 输出 digest。
+- 参数：`base_version`、`only`、`mirror`（需 `vars.MIRROR_REGISTRY`、`vars.MIRROR_NAMESPACE` 与 `secrets.MIRROR_USERNAME`、`secrets.MIRROR_PASSWORD`）。
 
-注：上游 `make image BASE=...` 的 Makefile 会校验 `git merge-base --is-ancestor`（要求当前仓库历史包含基础镜像的 revision）；本仓库为独立基线，不含上游提交历史，因此工作流直接以等价的 `docker build --target patched --build-arg BASE=... --build-arg ONLY=...` 实现同一增量逻辑，基础版本固定写在 `env.DEFAULT_BASE_VERSION`，与上表基线一致。
-
-工作流步骤：
-
-1. 释放 runner 磁盘空间（移除预装 SDK、清理 Docker 镜像与 swap）；
-2. 计算 tag：`<UTC CalVer>-<short sha>`、`sha-<short sha>`、`latest`；
-3. Buildx（docker.io 走 `mirror.gcr.io` 镜像）登录 `ghcr.io`，构建 `target: patched` 并推送 `ghcr.io/ty-china/reoverchat`；
-4. 可选：手动触发且勾选 `mirror` 时，用 `docker buildx imagetools create` 同步到国内镜像仓库；
-5. 输出镜像摘要到 Actions Summary。
-
-触发与参数（`workflow_dispatch`）：
-
-- `base_version`：覆盖基础镜像版本（默认 `2026.1231.64307`）；
-- `only`：覆盖重建的 part 列表；
-- `mirror`：是否同步国内镜像仓库（需配置 `vars.MIRROR_REGISTRY`、`vars.MIRROR_NAMESPACE` 与 `secrets.MIRROR_USERNAME`、`secrets.MIRROR_PASSWORD`）。
-
-密钥只放 GitHub Secrets 或服务器 `.env`，不入库。
+密钥只保存在 GitHub Secrets 或服务器 `.env`，不入库。
 
 ## 宝塔部署拓扑
 
-服务器：4 核 / 8GB（约 7.8GB 可用）/ 28.9GB 磁盘（可用约 10.6GB）/ Ubuntu 22.04 / Docker 26.1.4 + `docker-compose` v2.27.1（独立版，无 `docker compose` 插件），80/443 由宝塔 nginx 占用。
+服务器现状：Ubuntu 22.04，4 核 / 8GB 内存（无可用 Swap，容器限制 `mem_limit: 4g`），磁盘约 29GB，Docker 26.1.4 + 独立版 `docker-compose` v2.27.1（不使用 `docker compose` 插件命令），80/443 由宝塔 nginx 占用。
 
 ```
-浏览器 ──HTTPS──▶ 宝塔 nginx（80/443，TLS 终止）
+浏览器 ──HTTPS──▶ Cloudflare / 宝塔 nginx（TLS 终止，server_name chat.leatiny.icu）
                        │  proxy_pass http://127.0.0.1:18100
                        ▼
-        reoverchat 容器（ghcr.io/ty-china/reoverchat:<tag>）
-        fluxerd 托管：api / gateway / web / admin / postgres / valkey / meilisearch
-        数据卷 reoverchat-data → /var/lib/fluxer
+        reoverchat 容器（ghcr.io/ty-china/reoverchat:<tag>，FLUXER_EDGE_MODE=proxy）
+        容器内 8080；数据卷 reoverchat-data → /var/lib/fluxer
 ```
 
-- 部署目录：`/www/wwwroot/reoverchat`（`compose.yaml`、`reoverchat.env`、`.env`、`nginx-reoverchat.conf` 模板）；模板源文件在仓库 `deploy/baota/`。
-- 容器以 `FLUXER_EDGE_MODE=proxy` 运行，容器内监听 8080，仅绑定宿主机 `127.0.0.1:18100`；`FLUXER_LIVEKIT_ENABLED=false`（4 核已高负载，先不开语音）。
-- 日志：compose 层 `json-file`，`max-size=10m`，`max-file=3`。
-- 内存：宿主机执行 `swapon` 被内核能力限制（无 `CAP_SYS_ADMIN`），无法在系统内创建 Swap；改为容器 `mem_limit: 4g` 保护同机其他站点，Swap 需在宿主机/服务商层面开启（或改用 zram/外置数据盘）。
-- 首次准备（仅建目录、写配置，不启动）：
-
-```sh
-cd /www/wwwroot/reoverchat
-# 1) 在 .env 中把 REOVERCHAT_TAG 改为 Actions 产出的 tag
-# 2) 拉取镜像（GHCR 包为公开时无需登录；私有则先 docker login ghcr.io）
-set -a; . ./.env; set +a
-docker pull ghcr.io/ty-china/reoverchat:${REOVERCHAT_TAG}
-# 3) 确认无误后再启动
-docker-compose -f compose.yaml up -d
-docker-compose exec reoverchat fluxerd setup-token
-```
+- 部署目录 `/www/wwwroot/reoverchat`：`compose.yaml`、`reoverchat.env`、`.env`（`REOVERCHAT_TAG`）、`assets/`（品牌图片）、`nginx-reoverchat.conf`（模板）。
+- 反代要求：`FLUXER_EDGE_MODE=proxy`、`FLUXER_EDGE_TRUSTED_PROXIES=127.0.0.1`；nginx 设置 `X-Forwarded-For $remote_addr`、WebSocket 升级、`proxy_buffering off`、`client_max_body_size 512m`。
+- 日志：compose 级 `json-file`，`max-size=10m`、`max-file=3`。
+- 操作约定：仅拉取指定 tag 镜像、更新 compose、启动/重启、健康检查、查看日志；删除类操作先出清单再执行。详见 [deploy/baota/README.md](deploy/baota/README.md)。
 
 ### 回滚
 
-镜像 tag 不可变（`<CalVer>-<sha>` 与 `sha-<sha>`）。回滚只需把 `/www/wwwroot/reoverchat/.env` 里的 `REOVERCHAT_TAG` 改为上一个可用 tag，然后：
+镜像 tag 不可变。修改 `/www/wwwroot/reoverchat/.env` 中的 `REOVERCHAT_TAG` 为上一可用 tag 后执行：
 
 ```sh
-docker-compose -f compose.yaml up -d
+cd /www/wwwroot/reoverchat && docker-compose -f compose.yaml up -d
 ```
 
-数据卷 `reoverchat-data` 不随镜像变化，回滚前请先备份。
+数据卷 `reoverchat-data` 与镜像无关；回滚前先备份。
 
-## 许可证
+## 配置与环境变量
 
-AGPL-3.0-or-later，见 `LICENSE`。修改来源与修改说明见 `NOTICE`。
+配置优先级：管理后台（`/admin` 实例配置，写入数据库）> 环境变量 `FLUXER_APP_*` > 代码默认值（已设为 ReOverChat）。内部 key 仍沿用 `FLUXER_` 前缀以保持与上游代码兼容。
+
+| 变量 | 说明 | 当前值 / 示例 |
+| --- | --- | --- |
+| `FLUXER_DOMAIN` | 对外域名 | `chat.leatiny.icu` |
+| `FLUXER_EDGE_MODE` | 边缘模式 | `proxy`（由 nginx/CF 终止 TLS） |
+| `FLUXER_EDGE_TRUSTED_PROXIES` | 信任的反代地址 | `127.0.0.1` |
+| `FLUXER_PUBLIC_PORT` | 对外端口 | `443` |
+| `FLUXER_LIVEKIT_ENABLED` | 语音开关 | `false`（4 核高负载，未开语音） |
+| `FLUXER_BACKUP_SCHEDULE/KEEP/HOUR` | 备份策略 | `daily` / `7` / `3`，`FLUXER_BACKUP_SKIP=uploads` |
+| `FLUXER_APP_PRODUCT_NAME` | 产品名（品牌兜底） | `ReOverChat` |
+| `FLUXER_APP_LOGO_URL`、`FLUXER_APP_ICON_URL` | Logo/Icon 地址 | `https://chat.leatiny.icu/branding/reoverchat-icon.png` |
+| `FLUXER_APP_FAVICON_URL` | Favicon 地址 | `https://chat.leatiny.icu/branding/reoverchat-favicon.png` |
+| `FLUXER_APP_THEME_COLOR` | 主题色 | `#0B1230` |
+
+数据库、签名密钥、setup token 等在容器首次启动时由 `fluxerd` 生成并保存在数据卷 `/var/lib/fluxer` 中。
+
+## 品牌与中文本地化
+
+- 品牌色 `#0B1230`（取自 `ReOverChat_ICON.png` 底色）；默认 favicon/PWA 图标、邮件 Logo、前端 Logo 与 wordmark 均由该图标生成。
+- 运行态：`/admin` 品牌设置（优先级最高）与 `FLUXER_APP_*` 环境变量；源码默认值 `product_name`、passkey `rp_name`、OAuth `client_name` 已改为 ReOverChat。
+- 文案：全部语言包（`fluxer_app/src/features/i18n/locales/*/messages.po`，含 `zh-CN`）中面向用户的 Fluxer 产品名已替换为 ReOverChat；中文界面可直接使用。
+- 保留项：版权/许可证头、上游 URL、`FLUXER_*` 变量名、API 路径、cookie、数据库/表、包名、目录名、字体族名（Fluxer Sans 等）。审计清单见 `docs/branding/`。
+
+## 文档
+
+- [docs/BRANDING.md](docs/BRANDING.md)：品牌规则、替换/保留清单、中文本地化
+- [docs/upstream-notes.md](docs/upstream-notes.md)：上游来源、改动与移除项
+- [docs/deployment.md](docs/deployment.md)：宝塔部署与运维
+- [CONTRIBUTING.md](CONTRIBUTING.md)、[SECURITY.md](SECURITY.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+## 许可证与来源
+
+AGPL-3.0-or-later，见 `LICENSE`；来源归属与修改说明见 `NOTICE`。

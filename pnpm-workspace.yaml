@@ -10,7 +10,6 @@ packages:
   - '!fluxer_app/pkgs/libfluxwebp'
   - fluxer_desktop
   - fluxer_admin
-  - fluxer_docs
   - fluxer_voice/client
 
 allowBuilds:

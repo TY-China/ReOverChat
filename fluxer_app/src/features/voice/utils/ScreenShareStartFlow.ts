@@ -264,7 +264,7 @@ export async function reconfigureActiveLinuxAppShareAudio(
 	const electronApi = getElectronAPI();
 	if (electronApi?.platform !== 'linux') return false;
 	if (ActiveScreenShareSource.isOwnWindow()) {
-		logger.warn('Refusing to route audio into a Fluxer-owned window share');
+		logger.warn('Refusing to route audio into a ReOverChat-owned window share');
 		await stopActiveLinuxScreenShareAudioLink();
 		return false;
 	}
@@ -528,7 +528,7 @@ function nativeShareAudioTarget(
 	options: ConfiguredDisplayScreenShareOptions | undefined,
 ): NativeShareAudioTarget | null {
 	if (options?.isOwnWindow === true && sourceId?.startsWith('window:')) {
-		logger.warn('Fluxer-owned window audio is excluded from screen share capture; continuing video-only', {
+		logger.warn('ReOverChat-owned window audio is excluded from screen share capture; continuing video-only', {
 			sourceId,
 			platform,
 		});
@@ -810,7 +810,7 @@ async function runConfiguredDisplayScreenShare(
 		let audioDegraded: ScreenShareAudioCaptureDebugInfo | null = null;
 		const isOwnWindowShare = options?.isOwnWindow === true && sourceId?.startsWith('window:');
 		if (isOwnWindowShare && requestedAudio) {
-			logger.warn('Fluxer-owned window audio is excluded from screen share capture; continuing video-only', {
+			logger.warn('ReOverChat-owned window audio is excluded from screen share capture; continuing video-only', {
 				sourceId,
 				platform: electronApi.platform,
 			});

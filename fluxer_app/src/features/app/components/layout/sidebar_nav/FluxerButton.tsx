@@ -42,7 +42,7 @@ const UNREAD_DMS_DESCRIPTOR = msg({
 const FRIEND_REQUESTS_DESCRIPTOR = msg({
 	message: '{displayedIncomingFriendRequestCount, plural, one {# friend request} other {# friend requests}}',
 	comment:
-		'Sidebar Fluxer-home button tooltip showing how many incoming friend requests are pending. Count is interpolated.',
+		'Sidebar ReOverChat-home button tooltip showing how many incoming friend requests are pending. Count is interpolated.',
 });
 const FRIENDS_DESCRIPTOR = msg({
 	message: 'Friends',

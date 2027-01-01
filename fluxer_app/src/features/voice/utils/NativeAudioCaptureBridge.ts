@@ -936,7 +936,7 @@ export async function captureNativeAudioTrackForWindowPid(targetPid: number): Pr
 			detail,
 		});
 		if (refusedSelf) {
-			logger.debug('Native window audio capture refused for Fluxer-owned process', {targetPid, detail});
+			logger.debug('Native window audio capture refused for ReOverChat-owned process', {targetPid, detail});
 		} else {
 			logger.warn('Cannot capture native window audio track: native audio start failed', {error, targetPid});
 		}
