@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# ReOverChat on Baota: single monolith container behind the panel's nginx.
+# Deployed to /www/wwwroot/reoverchat/compose.yaml.
+# Image tag lives in .env (REOVERCHAT_TAG) so a rollback is a one-line change.
+name: reoverchat
+
+services:
+  reoverchat:
+    image: ghcr.io/ty-china/reoverchat:${REOVERCHAT_TAG:?set REOVERCHAT_TAG in .env}
+    restart: unless-stopped
+    stop_grace_period: 130s
+    env_file:
+      - reoverchat.env
+    environment:
+      FLUXER_INSTALL_METHOD: compose
+    ports:
+      # nginx on the host terminates TLS and forwards to this loopback port.
+      - "127.0.0.1:18100:8080"
+    volumes:
+      - reoverchat-data:/var/lib/fluxer
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  reoverchat-data:
+    name: reoverchat-data

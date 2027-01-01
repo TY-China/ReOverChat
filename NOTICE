@@ -1,0 +1,33 @@
+ReOverChat
+==========
+
+ReOverChat is a self-hosted instant messaging platform derived from Fluxer.
+
+Upstream project: Fluxer
+  Repository : https://github.com/fluxerapp/fluxer
+  Baseline   : fluxer-release@2026.1231.64307
+  Commit     : 6c7fd85eb6b8405c9842bcd83af89ddbc72af665
+
+This repository is an independent repository maintained at
+https://github.com/TY-China/ReOverChat. It is not a fork hosted on
+github.com/fluxerapp; the upstream repository is used as a read-only reference
+source and as the base image for incremental image builds.
+
+Modifications made by ReOverChat (relative to the baseline above)
+------------------------------------------------------------------
+- Repository re-initialised as an independent project with its own README,
+  NOTICE, container build workflow and deployment configuration.
+- Product branding replaced with ReOverChat (product name, icons, UI copy,
+  email templates, system messages, page titles).
+- Incremental container image builds added in
+  .github/workflows/reoverchat-image.yml, based on the upstream monolith image
+  and the upstream BASE/ONLY incremental build path.
+- Baota deployment configuration added under deploy/baota/.
+
+All source files retain their original Fluxer copyright and AGPL-3.0-or-later
+license headers. The LICENSE file is kept verbatim from upstream. Artwork in
+fluxer_static/ remains under CC BY-SA 4.0 unless replaced by ReOverChat assets.
+
+License
+-------
+AGPL-3.0-or-later. See LICENSE.

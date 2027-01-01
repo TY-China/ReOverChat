@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Modified by ReOverChat (2027): builds the ReOverChat image from the pinned
+# Fluxer base image using the upstream incremental BASE/ONLY build path.
+name: reoverchat image
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "deploy/baota/**"
+  workflow_dispatch:
+    inputs:
+      base_version:
+        description: "Fluxer base image version (ghcr.io/fluxerapp/fluxer:<version>)"
+        type: string
+        required: false
+        default: ""
+      only:
+        description: "Parts to rebuild inside the base image (tools/dist/build.sh --only list)"
+        type: string
+        required: false
+        default: ""
+      mirror:
+        description: "Also mirror the image to the domestic registry (needs MIRROR_* secrets)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: reoverchat-image-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GHCR_OWNER: ${{ github.repository_owner }}
+  IMAGE_NAME: reoverchat
+  # Pinned upstream baseline (fluxer-release@2026.1231.64307, commit 6c7fd85eb6b8405c9842bcd83af89ddbc72af665)
+  DEFAULT_BASE_VERSION: "2026.1231.64307"
+  # Parts rebuilt when nothing is specified. Fluxerd, valkey, thirdparty and share
+  # stay as shipped in the base image.
+  DEFAULT_ONLY: "server,app,gateway,api"
+
+jobs:
+  build:
+    name: build and push
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Free runner disk space
+        run: |
+          set -euo pipefail
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /usr/local/.ghcup \
+            /opt/az \
+            /usr/local/share/chromium \
+            /usr/lib/jvm
+          sudo docker image prune -af || true
+          sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile || true
+          df -h /
+
+      - name: Resolve tags and build arguments
+        id: meta
+        env:
+          INPUT_BASE: ${{ inputs.base_version }}
+          INPUT_ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          base="${INPUT_BASE:-$DEFAULT_BASE_VERSION}"
+          only="${INPUT_ONLY:-$DEFAULT_ONLY}"
+          stamp="$(date -u +%Y.%-m%d.%H%M%S)"
+          short="$(git rev-parse --short=7 HEAD)"
+          echo "base_version=${base}" >> "$GITHUB_OUTPUT"
+          echo "only=${only}" >> "$GITHUB_OUTPUT"
+          echo "short=${short}" >> "$GITHUB_OUTPUT"
+          echo "version=${stamp}-${short}" >> "$GITHUB_OUTPUT"
+          echo "Base: ghcr.io/fluxerapp/fluxer:${base}"
+          echo "Only: ${only}"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+        with:
+          driver-opts: image=mirror.gcr.io/moby/buildkit:buildx-stable-1
+          buildkitd-config-inline: |
+            [registry."docker.io"]
+              mirrors = ["mirror.gcr.io"]
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Build and push the patched image
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: packaging/monolith/Dockerfile
+          target: patched
+          platforms: linux/amd64
+          push: true
+          provenance: mode=min
+          tags: |
+            ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
+            ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:sha-${{ steps.meta.outputs.short }}
+            ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:latest
+          labels: |
+            org.opencontainers.image.title=ReOverChat
+            org.opencontainers.image.description=ReOverChat, a self-hosted chat platform derived from Fluxer
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+            org.opencontainers.image.vendor=ReOverChat
+          build-args: |
+            BASE=ghcr.io/fluxerapp/fluxer:${{ steps.meta.outputs.base_version }}
+            ONLY=${{ steps.meta.outputs.only }}
+            PROFILE=release
+            CARGO_BUILD_JOBS=4
+
+      - name: Mirror to the domestic registry
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mirror }}
+        env:
+          MIRROR_REGISTRY: ${{ vars.MIRROR_REGISTRY }}
+          MIRROR_NAMESPACE: ${{ vars.MIRROR_NAMESPACE }}
+          MIRROR_USERNAME: ${{ secrets.MIRROR_USERNAME }}
+          MIRROR_PASSWORD: ${{ secrets.MIRROR_PASSWORD }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          SHORT: ${{ steps.meta.outputs.short }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MIRROR_REGISTRY}" ] || [ -z "${MIRROR_PASSWORD}" ]; then
+            echo "MIRROR_REGISTRY / MIRROR_USERNAME / MIRROR_PASSWORD are not configured; skipping mirror." >&2
+            exit 0
+          fi
+          prefix="${MIRROR_REGISTRY}/${MIRROR_NAMESPACE:-$GHCR_OWNER}"
+          echo "${MIRROR_PASSWORD}" | docker login "${MIRROR_REGISTRY}" -u "${MIRROR_USERNAME}" --password-stdin
+          src="ghcr.io/${GHCR_OWNER}/${IMAGE_NAME}"
+          for tag in "${VERSION}" "sha-${SHORT}" latest; do
+            docker buildx imagetools create -t "${prefix}/${IMAGE_NAME}:${tag}" "${src}:${tag}"
+          done
+          echo "Mirrored to ${prefix}/${IMAGE_NAME}:${VERSION}"
+
+      - name: Summary
+        run: |
+          {
+            echo "### ReOverChat image"
+            echo ""
+            echo "- Base: \`ghcr.io/fluxerapp/fluxer:${{ steps.meta.outputs.base_version }}\`"
+            echo "- Rebuilt parts: \`${{ steps.meta.outputs.only }}\`"
+            echo "- Pushed: \`ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}\`"
+            echo "- Digest: \`${{ steps.build.outputs.digest }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
