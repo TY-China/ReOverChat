@@ -87,7 +87,7 @@ pnpm dev          # 访问 http://localhost:8088，管理后台 http://localhost
 - 部署目录：`/www/wwwroot/reoverchat`（`compose.yaml`、`reoverchat.env`、`.env`、`nginx-reoverchat.conf` 模板）；模板源文件在仓库 `deploy/baota/`。
 - 容器以 `FLUXER_EDGE_MODE=proxy` 运行，容器内监听 8080，仅绑定宿主机 `127.0.0.1:18100`；`FLUXER_LIVEKIT_ENABLED=false`（4 核已高负载，先不开语音）。
 - 日志：compose 层 `json-file`，`max-size=10m`，`max-file=3`。
-- Swap：服务器原本无 swap，已创建 4GB `/swapfile` 并写入 `/etc/fstab`。
+- 内存：宿主机执行 `swapon` 被内核能力限制（无 `CAP_SYS_ADMIN`），无法在系统内创建 Swap；改为容器 `mem_limit: 4g` 保护同机其他站点，Swap 需在宿主机/服务商层面开启（或改用 zram/外置数据盘）。
 - 首次准备（仅建目录、写配置，不启动）：
 
 ```sh
