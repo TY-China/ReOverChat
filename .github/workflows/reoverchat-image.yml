@@ -40,7 +40,6 @@ defaults:
     shell: bash
 
 env:
-  GHCR_OWNER: ${{ github.repository_owner }}
   IMAGE_NAME: reoverchat
   # Pinned upstream baseline (fluxer-release@2026.1231.64307, commit 6c7fd85eb6b8405c9842bcd83af89ddbc72af665)
   DEFAULT_BASE_VERSION: "2026.1231.64307"
@@ -92,6 +91,7 @@ jobs:
           echo "base_version=${base}" >> "$GITHUB_OUTPUT"
           echo "only=${only}" >> "$GITHUB_OUTPUT"
           echo "short=${short}" >> "$GITHUB_OUTPUT"
+          echo "owner=$(printf '%s' "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
           echo "version=${stamp}-${short}" >> "$GITHUB_OUTPUT"
           echo "Base: ghcr.io/fluxerapp/fluxer:${base}"
           echo "Only: ${only}"
@@ -122,9 +122,9 @@ jobs:
           push: true
           provenance: mode=min
           tags: |
-            ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
-            ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:sha-${{ steps.meta.outputs.short }}
-            ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:latest
+            ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:sha-${{ steps.meta.outputs.short }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:latest
           labels: |
             org.opencontainers.image.title=ReOverChat
             org.opencontainers.image.description=ReOverChat, a self-hosted chat platform derived from Fluxer
@@ -153,9 +153,10 @@ jobs:
             echo "MIRROR_REGISTRY / MIRROR_USERNAME / MIRROR_PASSWORD are not configured; skipping mirror." >&2
             exit 0
           fi
-          prefix="${MIRROR_REGISTRY}/${MIRROR_NAMESPACE:-$GHCR_OWNER}"
+          owner="${{ steps.meta.outputs.owner }}"
+          prefix="${MIRROR_REGISTRY}/${MIRROR_NAMESPACE:-$owner}"
           echo "${MIRROR_PASSWORD}" | docker login "${MIRROR_REGISTRY}" -u "${MIRROR_USERNAME}" --password-stdin
-          src="ghcr.io/${GHCR_OWNER}/${IMAGE_NAME}"
+          src="ghcr.io/${owner}/${IMAGE_NAME}"
           for tag in "${VERSION}" "sha-${SHORT}" latest; do
             docker buildx imagetools create -t "${prefix}/${IMAGE_NAME}:${tag}" "${src}:${tag}"
           done
@@ -168,6 +169,6 @@ jobs:
             echo ""
             echo "- Base: \`ghcr.io/fluxerapp/fluxer:${{ steps.meta.outputs.base_version }}\`"
             echo "- Rebuilt parts: \`${{ steps.meta.outputs.only }}\`"
-            echo "- Pushed: \`ghcr.io/${{ env.GHCR_OWNER }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}\`"
+            echo "- Pushed: \`ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}\`"
             echo "- Digest: \`${{ steps.build.outputs.digest }}\`"
           } >> "$GITHUB_STEP_SUMMARY"
