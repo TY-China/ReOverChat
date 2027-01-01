@@ -137,6 +137,9 @@ jobs:
             ONLY=${{ steps.meta.outputs.only }}
             PROFILE=release
             CARGO_BUILD_JOBS=4
+          # Reuse the upstream toolchain/native build cache (public), so the
+          # toolchain and native dependency layers are not rebuilt on every run.
+          cache-from: type=registry,ref=ghcr.io/fluxerapp/fluxer-native:buildcache-amd64
 
       - name: Mirror to the domestic registry
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.mirror }}

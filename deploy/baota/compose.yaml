@@ -9,6 +9,9 @@ services:
     image: ghcr.io/ty-china/reoverchat:${REOVERCHAT_TAG:?set REOVERCHAT_TAG in .env}
     restart: unless-stopped
     stop_grace_period: 130s
+    # Host has no usable swap (swapon is blocked in this VM), so cap the container
+    # to protect the other sites on the box.
+    mem_limit: 4g
     env_file:
       - reoverchat.env
     environment:
