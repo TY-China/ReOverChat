@@ -1,53 +1,65 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Memes
-description: Routes for saving, listing, changing and deleting your memes, and for looking up GIF URLs.
+title: 表情包
+description: 保存、列出、修改和删除表情包的接口，以及查询 GIF URL 的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A meme is an image, video or audio file you save to your account. Memes are the [Favorites](/http-api/favorites/) items that older clients show as saved media, and a meme saved here keeps a copy of its file. Bot tokens get 403 `ACCESS_DENIED` on these routes, and you send a saved meme with `favorite_meme_id` in [Create message](/http-api/messages/#create-message).
+meme是您保存到您的账户上的图像，视频或音频文件。Memes是旧客户端显示为已保存的媒体的[爱好](/http-api/favorites/)项目，在这里保存的一个meme保存着它的文件副本。瓶子代币在这些路线上得到403个`ACCESS_DENIED`,你用`favorite_meme_id`在[创建信件](/http-api/messages/#create-message)中发送了被保存的meme.
 
-## Limits
+<a id="limits"></a>
 
-There is no limit on how many memes you can save. Each meme takes up to `max_favorite_meme_tags` tags (default 10). The list routes return the newest 1000. ReOverChat compares the stored bytes, and saving a file you already have returns `MEDIA_ALREADY_IN_FAVORITE_MEMES`, even from a different URL or message.
+## 限制
 
-## Meme object
+有多少元音可以保存，没有限制。每个 meme 需要最多 `max_favorite_meme_tags` 标记(默认 10)。列表路线回放最新1000. ReOverChat 比较所存储的字节，并保存一个您已经返回了`MEDIA_ALREADY_IN_FAVORITE_MEMES` 的文件，甚至从不同的URL 或信件中返回。
 
-A meme object is one saved file, and you can change only its `name`, `alt_text` and `tags` after you save it.
+<a id="meme-object"></a>
 
-### Structure
+## Meme object (英语).
 
-| Field | Type | Description |
+一个meme object是一个被保存的文件，在保存后只能更改它的`name`,`alt_text`和`tags`.
+
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the meme |
-| user_id | snowflake | The ID of the owning account |
-| name | string | The display name of the meme (1-100 characters) |
-| alt_text | ?string | The accessibility description of the media |
-| tags | array[string] | The search tags, each 1-30 characters |
-| attachment_id | snowflake | The ID of the attachment holding the stored copy |
-| filename | string | The filename of the stored copy |
-| content_type | string | The MIME type of the stored copy |
-| content_hash | ?string | The content hash used for [duplicate checks](#limits) |
-| size | integer | The size of the copy in bytes |
-| width | ?integer | The width of the media in pixels |
-| height | ?integer | The height of the media in pixels |
-| duration | ?number | The duration of the media in seconds |
-| url<sup>1</sup> | string | The signed attachment URL of the stored copy |
-| is_gifv | boolean | Whether the media is animated or a video converted from a GIF |
-| gif_slug<sup>2</sup> | ?string | The provider slug the meme came from |
-| gif_provider<sup>2</sup> | ?string | The name of the GIF provider that issued `gif_slug` |
-| media<sup>3</sup> | ?map[string, [GIF media format](#gif-media-format-object) object] | The provider formats for a GIF-sourced meme |
-| placeholder | ?string | The thumbhash placeholder recorded at save time |
-| nsfw | boolean | Whether the media is flagged as explicit, from the source message or the media scan |
+| id | snowflake | 迷宫的ID |
+| user_id | snowflake | 拥有账户的 ID |
+| name | string | meme 的显示名( 1- 100 个字符) |
+| alt_text | ?string | 媒体无障碍介绍 |
+| tags | array [ string ] | 搜索标记，每个字符 1- 30 |
+| attachment_id | snowflake | 保存所存储副本的附件的 ID |
+| filename | string | 存储副本的文件名 |
+| content_type | string | 存储副本的 MIME 类型 |
+| content_hash | ?string | [重复检查](#limits) 使用的内容散列 |
+| size | integer | 以字节表示的副本大小 |
+| width | ?integer | 媒体的宽度，像素 |
+| height | ?integer | 媒体在像素中的高度 |
+| duration | ?number | 媒体持续时间(秒) |
+| url <sup> 1 </sup> 单曲 | string | 所存储副本的签名附件 URL |
+| is_gifv | boolean | 媒体是动画还是从GIF转换的视频 |
+| gif_slug  <sup> 2 </sup> | ?string | 供货商打出迷你药 |
+| gif_provider  <sup> 2 </sup> | ?string | 发布 `gif_slug` 的 GIF 提供者的名称 |
+| 媒体 <sup> 3 </sup> | *map [string, [GIF media format](#gif-media-format-object) object] (英语). | GIF - sourced meme 的提供者格式 |
+| placeholder | ?string | 保存时间记录的缩略图占位符 |
+| nsfw | boolean | 无论是从源信息还是从媒体扫描中标出媒体为明确 |
 
-<sup>1</sup> A new [signed attachment URL](/http-api/messages/#signed-attachment-urls) on every read, or an [attachment URL on the API](/http-api/messages/#attachment-urls-on-the-api) that you alone can open
+<sup> 1 </sup> A 在每个读取上新建 [已签名的附件 URL](/http-api/messages/#signed-attachment-urls),或者一个 [API 上的附件 URL](/http-api/messages/#attachment-urls-on-the-api),您可以单独打开
 
-<sup>2</sup> Both are set or both are null. The value is `klipy` or `tenor`
+<sup> 2 </sup> 两者均被设定或同时被null. 数值为`klipy`或`tenor`
 
-<sup>3</sup> Set only by [Save meme from URL](#save-meme-from-url)
+<sup> 3 </sup> Set 仅由 [从 URL 中保存 me](#save-meme-from-url) 指定
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -73,241 +85,287 @@ A meme object is one saved file, and you can change only its `name`, `alt_text` 
 }
 ```
 
-## GIF media format object
+<a id="gif-media-format-object"></a>
 
-A GIF media format object is one size and file type of a provider GIF.
+## GIF 媒体格式 object
 
-### Structure
+GIF介质格式为object,是提供者GIF的一大小与文件类型。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| src | string | The direct media URL of this format |
-| proxy_src | string | The [Media Proxy](/media-proxy/overview/) URL of this format |
-| width | integer | The width in pixels |
-| height | integer | The height in pixels |
+| src | string | 此格式的直接媒体 URL |
+| proxy_src | string | 此格式的 [媒体代理](/media-proxy/overview/) URL |
+| width | integer | 宽度，像素 |
+| height | integer | 像素中的高度 |
 
-## GIF media format names
+<a id="gif-media-format-names"></a>
 
-| Value | Description |
+## GIF 媒体格式名称
+
+| 数值 | 说明 |
 | --- | --- |
-| webm | Full-size WebM video |
-| mp4 | Full-size MP4 video |
-| webp | Full-size WebP image |
-| gif | Full-size GIF image |
-| mediumwebm | Medium WebM video |
-| mediummp4 | Medium MP4 video |
-| mediumwebp | Medium WebP image |
-| mediumgif | Medium GIF image |
-| tinywebm | Small WebM video |
-| tinymp4 | Small MP4 video |
-| tinywebp | Small WebP image |
-| tinygif | Small GIF image |
-| nanowebm | Smallest WebM video |
-| nanomp4 | Smallest MP4 video |
-| nanowebp | Smallest WebP image |
-| nanogif | Smallest GIF image |
-| loopedmp4 | Looping MP4 video |
+| webm | 全尺寸 WebM 视频 |
+| mp4 | 全尺寸 MP4 视频 |
+| webp | 完整大小的 WebP 图像 |
+| gif | 全尺寸 GIF 图像 |
+| mediumwebm | 中度 WebM 视频 |
+| mediummp4 | 中度 MP4 视频 |
+| mediumwebp | 中度 WebP 图像 |
+| mediumgif | 中度 GIF 图像 |
+| tinywebm | 小WebM视频 |
+| tinymp4 | 小的MP4视频 |
+| tinywebp | 小WebP 图像 |
+| tinygif | 小的GIF图像 |
+| nanowebm | 最小的网络M视频 |
+| nanomp4 | 最小的MP4视频 |
+| nanowebp | 最小的 WebP 图像 |
+| nanogif | 最小的 GIF 图像 |
+| loopedmp4 | 循环 MP4 视频 |
 
-A map has only the formats the provider returned. Use the first format from your own order of preference that the map has.
+地图只包含提供者返回的格式。使用您自己选择的首个格式。
 
-## Resolved GIF entry object
+<a id="resolved-gif-entry-object"></a>
 
-One entry for one URL submitted to [Resolve GIF URLs](#resolve-gif-urls).
+## 解析 GIF 条目 object
 
-### Structure
+一个URL的条目提交[解析 GIF URL](#resolve-gif-urls).
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url<sup>1</sup> | string | The source GIF URL |
-| proxy_url | string | The signed [Media Proxy](/media-proxy/overview/) URL for the preview format |
-| width<sup>2</sup> | integer | The width of the preview format in pixels |
-| height<sup>2</sup> | integer | The height of the preview format in pixels |
-| media<sup>3</sup> | map[string, [GIF media format](#gif-media-format-object) object] | The formats for the URL, keyed by [format name](#gif-media-format-names) |
-| content_type<sup>4</sup> | string | The MIME type of the media at `proxy_url` |
-| placeholder | ?string | The thumbhash placeholder |
+| url <sup> 1 </sup> 单曲 | string | 来源：GIF URL |
+| proxy_url | string | 预览格式所签名的 [媒体代理](/media-proxy/overview/) URL |
+| 宽度 <sup> 2 </sup> | integer | 像素预览格式的宽度 |
+| 高度 <sup> 2 </sup> | integer | 像素预览格式的高度 |
+| 媒体 <sup> 3 </sup> | 地图 [string, [GIF media format](#gif-media-format-object) object ] | 由 [格式名称](#gif-media-format-names) 键入的 URL 格式 |
+| content_type  <sup> 4 </sup> | string | `proxy_url` 的媒体类型 |
+| placeholder | ?string | 缩略图占位符 |
 
-<sup>1</sup> The provider's canonical URL when the provider recognises the URL, and the submitted URL otherwise
+<sup> 1 </sup> 当提供者承认 URL 时，提供者的 URL , 而提交的 URL 否则
 
-<sup>2</sup> Zero when unknown
+不明时为 <sup> 2 </sup> 0
 
-<sup>3</sup> Empty when ReOverChat can't find the GIF
+当 ReOverChat 找不到 <sup> 3 时，</sup> 空出
 
-<sup>4</sup> Empty when unknown, and an empty value means `image/gif`
+不明时为 <sup> 4 </sup> 空，空值表示 `image/gif`
 
-## List memes
+<a id="list-memes"></a>
+
+## 列出元件
 
 <RouteHeader method="GET" path="/v1/users/@me/memes" />
 
-Returns your memes, newest first.
+回到你的迷因，最新的第一。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[meme](#meme-object) object] | The collection was returned |
+| 200 | array  [[meme](#meme-object)   object ] | 藏品已经归还 |
 
-The rate limit is 60 requests per 10 seconds, on the `favorite_meme:list` bucket.
+速率限制为每10秒60个请求，在`favorite_meme:list`桶上。
 
-## Save meme from URL
+<a id="save-meme-from-url"></a>
+
+## 从URL中保存 me
 
 <RouteHeader method="POST" path="/v1/users/@me/memes" />
 
-Fetches a media URL, stores a copy and returns the new meme. Sends [Favorite Meme Create](/gateway/events/#favorite-meme-create).
+获取媒体 URL , 存储副本并返回新的 meme。发送[最爱的 meme 创建](/gateway/events/#favorite-meme-create).
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url | string | The absolute media URL to fetch and store |
-| name?<sup>1</sup> | ?string | The display name of the meme (1-100 characters) |
-| alt_text? | ?string | The accessibility description of the media (0-500 characters) |
-| tags? | ?array[string] | The search tags to store, each 1-30 characters |
-| gif_slug?<sup>2</sup> | ?string | The provider slug or slug-id token for the GIF (1-300 characters) |
-| gif_provider?<sup>2</sup> | ?string | The name of the provider that issued `gif_slug` (1-32 characters) |
-| media?<sup>3</sup> | ?map[string, [GIF media format](#gif-media-format-object) object] | The provider formats captured at save time |
+| url | string | 获取和存储的绝对媒体 URL |
+| 名字吗？<sup> 1 个</sup> | ?string | meme 的显示名( 1- 100 个字符) |
+| alt_text? | ?string | 媒体的无障碍描述(0-500个字符) |
+| tags? | ? array [ string ] | 要存储的搜索标签，每个 1- 30 个字符 |
+| gif_slug ? <sup> 2 </sup> | ?string | GIF (1-300个字符) 的提供方 swit或 swit- id 令牌 |
+| gif_provider ? <sup> 2 </sup> | ?string | 发布 `gif_slug` (1-32 个字符) 的提供者名称 |
+| 媒体？<sup> 3个</sup> 时间轴： | *map [string, [GIF media format](#gif-media-format-object) object] (英语). | 在节省时间时捕获到的提供者格式 |
 
-<sup>1</sup> Defaults to the stored `filename`, truncated to 100 characters
+<sup> 1 </sup> 默认为所存储的 `filename` , 切入为 100 个字符
 
-<sup>2</sup> Used only when both are set and `gif_provider` matches the provider configured on the instance. Otherwise ReOverChat takes the slug from `url`
+<sup> 2 </sup> 仅在设置和`gif_provider` 都匹配实例配置的提供者时使用。 否则，雷奥维查特从`url`取出子弹
 
-<sup>3</sup> Stored only when the URL resolved to a provider GIF and the map is not empty
+<sup> 3 </sup> 仅当 URL 解析到提供者 GIF 且地图不为空时才存储
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 201 | [meme](#meme-object) object | The meme was created |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` when the body is invalid, as with `MAX_FAVORITE_MEME_TAGS_EXCEEDED` or `MEDIA_ALREADY_IN_FAVORITE_MEMES` |
-| 400 | [error response](/http-api/#error-response) | `MEDIA_METADATA_ERROR` when the URL has no usable media |
+| 201 | [来，我](#meme-object)   object | 记忆是创建的 |
+| 400 | [错误回应](/http-api/#error-response) | 身体无效时为`INVALID_FORM_BODY`, 如`MAX_FAVORITE_MEME_TAGS_EXCEEDED`或`MEDIA_ALREADY_IN_FAVORITE_MEMES` |
+| 400 | [错误回应](/http-api/#error-response) | `MEDIA_METADATA_ERROR` 当URL没有可用的介质时 |
 
-The rate limit is 20 requests per minute, on the `favorite_meme:create:url` bucket.
+速率限制是每分钟20个请求，在`favorite_meme:create:url`桶上。
 
-## Save meme from message
+<a id="save-meme-from-message"></a>
+
+## 从信件中保存 me
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages/{message_id}/memes" />
 
-Copies one attachment or embed asset from a message you can read into your collection and returns the new meme. You need [VIEW_CHANNEL](/http-api/permissions/) in a guild channel. Sends [Favorite Meme Create](/gateway/events/#favorite-meme-create).
+复制一个附件或从信件中嵌入资产，您可以读取到您的收藏并返回新的 meme。你需要[维尤克·钱内尔](/http-api/permissions/)在一个盾频道。发送[最爱的 meme 创建](/gateway/events/#favorite-meme-create).
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The display name of the meme (1-100 characters) |
-| attachment_id?<sup>1</sup> | ?snowflake | The ID of an attachment in the message or one of its forwarded snapshots |
-| embed_index?<sup>1</sup> | ?integer | The zero-based index of an embed in the message or one of its snapshots |
-| alt_text?<sup>2</sup> | ?string | The accessibility description of the media (0-500 characters) |
-| tags? | ?array[string] | The search tags to store, each 1-30 characters |
+| name | string | meme 的显示名( 1- 100 个字符) |
+| attachment_id ? <sup> 1 </sup> | ?snowflake | 信件中附件的 ID 或信件中传送的快照 |
+| embed_index ? <sup> 1 </sup> | ?integer | 嵌入在信件或其快照之一的零基索引 |
+| alt_text ? <sup> 2 </sup> | ?string | 媒体的无障碍描述(0-500个字符) |
+| tags? | ? array [ string ] | 要存储的搜索标签，每个 1- 30 个字符 |
 
-<sup>1</sup> Send at least one of these keys. If both are null, ReOverChat takes the first attachment, then the first usable embed. From an embed, ReOverChat takes the image, then the video, then the thumbnail
+<sup> 1 </sup> 发送至少一个这些密钥。如果两者都是null ,ReOverChat则取取第一个附件，然后将第一个可用嵌入。从一个嵌入，ReOverChat取出图像，然后取出视频，然后取出缩略图
 
-<sup>2</sup> Defaults to the selected attachment's own description when omitted, null or blank
+<sup> 2 </sup> 被选中的附件在省略、 null 或空白时默认为自己的描述
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 201 | [meme](#meme-object) object | The meme was created |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY`<sup>3</sup> when the body or selection fails validation |
-| 400 | [error response](/http-api/#error-response) | `MEDIA_METADATA_ERROR` when the media cannot be loaded |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS`, `MISSING_ACCESS` or `NSFW_CONTENT_AGE_RESTRICTED` when you can't see the channel or it's marked 18+ |
+| 201 | [来，我](#meme-object)   object | 记忆是创建的 |
+| 400 | [错误回应](/http-api/#error-response) | 当主体或选择失败时，`INVALID_FORM_BODY` <sup> 3 </sup> |
+| 400 | [错误回应](/http-api/#error-response) | 无法装入媒体时的`MEDIA_METADATA_ERROR` |
+| 403 | [错误回应](/http-api/#error-response) | 无法看到频道或标出18+时，可使用`MISSING_PERMISSIONS`,`MISSING_ACCESS`或`NSFW_CONTENT_AGE_RESTRICTED`. |
 
-<sup>3</sup> The validation code is `ATTACHMENT_ID_NOT_FOUND_IN_MESSAGE`, `EMBED_INDEX_OUT_OF_BOUNDS`, `NO_VALID_MEDIA_IN_MESSAGE`, `MEDIA_ALREADY_IN_FAVORITE_MEMES` or `MAX_FAVORITE_MEME_TAGS_EXCEEDED`
+<sup> 3 </sup> 验证代码为：`ATTACHMENT_ID_NOT_FOUND_IN_MESSAGE` ,`EMBED_INDEX_OUT_OF_BOUNDS` ,`NO_VALID_MEDIA_IN_MESSAGE` ,`MEDIA_ALREADY_IN_FAVORITE_MEMES` 或 `MAX_FAVORITE_MEME_TAGS_EXCEEDED` .
 
-The rate limit is 10 requests per minute, on the `favorite_meme:create:message` bucket.
+速率限制是每分钟10个请求，在`favorite_meme:create:message`桶上。
 
-## Get meme
+<a id="get-meme"></a>
+
+## 给我拿来
 
 <RouteHeader method="GET" path="/v1/users/@me/memes/{meme_id}" />
 
-Returns one of your memes.
+返回您的一个迷因。
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [meme](#meme-object) object | The meme was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_FAVORITE_MEME` when you own no meme with that ID |
+| 200 | [来，我](#meme-object)   object | 纪念品还了 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_FAVORITE_MEME`,当你拥有没有meme 与ID |
 
-The rate limit is 100 requests per 10 seconds, on the `favorite_meme:get` bucket.
+速率限制是每10秒100个请求，在`favorite_meme:get`桶上。
 
-## Modify meme
+<a id="modify-meme"></a>
+
+## 修改meme
 
 <RouteHeader method="PATCH" path="/v1/users/@me/memes/{meme_id}" />
 
-Changes the name, alt text or tags of one of your memes and returns it. Sends [Favorite Meme Update](/gateway/events/#favorite-meme-update).
+更改您一个元件的名称、备选案文或标签并返回。发送[最爱的 Meme 更新](/gateway/events/#favorite-meme-update).
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | string | The replacement display name (1-100 characters) |
-| alt_text?<sup>1</sup> | ?string | The replacement accessibility description (0-500 characters) |
-| tags?<sup>2</sup> | ?array[string] | The replacement tags, each 1-30 characters |
+| name? | string | 替换显示名(1-100个字符) |
+| alt_text ? <sup> 1 </sup> | ?string | 替换无障碍描述( 0- 500 个字符) |
+| 标签？<sup> 2 </sup> 时间轴： | ? array [ string ] | 替换标记，每个字符 1-30 |
 
-<sup>1</sup> Null clears it, and an omitted field stays unchanged
+<sup> 1 </sup> Null 清除，一个省略的字段保持不变
 
-<sup>2</sup> Omit it or send null to keep the current tags
+<sup> 2 </sup> 关闭它或发送 null 保留当前标记
 
-:::caution[Sending `tags` replaces the whole list]
-An empty array removes every tag.
-:::
+q4zq 单数一个空的 array 清除了每个标记。：: 时间轴
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [meme](#meme-object) object | The meme was updated |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY`, including `MAX_FAVORITE_MEME_TAGS_EXCEEDED` at `tags` |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_FAVORITE_MEME` when you own no meme with that ID |
+| 200 | [来，我](#meme-object)   object | 迷因更新了 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_FORM_BODY` , 包括 `MAX_FAVORITE_MEME_TAGS_EXCEEDED` at `tags` |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_FAVORITE_MEME`,当你拥有没有meme 与ID |
 
-The rate limit is 30 requests per 10 seconds, on the `favorite_meme:update` bucket.
+速率限制是每10秒30个请求，在`favorite_meme:update`桶上。
 
-## Delete meme
+<a id="delete-meme"></a>
+
+## 删除meme
 
 <RouteHeader method="DELETE" path="/v1/users/@me/memes/{meme_id}" />
 
-Deletes one of your memes and returns 204, also when the meme doesn't exist. ReOverChat sends [Favorite Meme Delete](/gateway/events/#favorite-meme-delete) only when it deleted one.
+删除您的一个元音，并返回204, 当元音不存在时也是如此。ReOverChat只在删除一时发送[最爱的 meme 删除](/gateway/events/#favorite-meme-delete).
 
-:::caution[Deleting a meme also deletes ReOverChat's copy of the file]
-You can't restore it.
-:::
+zq1 ⁇ 不能还取。：: 时间轴
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The meme was deleted, or none existed |
+| 204 | empty | 迷因被删除，或者不存在 |
 
-The rate limit is 30 requests per 10 seconds, on the `favorite_meme:delete` bucket.
+速率限制是每10秒30个请求，在`favorite_meme:delete`桶上。
 
-## Resolve GIF URLs
+<a id="resolve-gif-urls"></a>
+
+## 解析GIF URL
 
 <RouteHeader method="POST" path="/v1/users/@me/favorite-gifs/resolve" />
 
-Looks up GIF URLs and returns a [resolved GIF entry](#resolved-gif-entry-object) for each one without saving anything. A URL ReOverChat can't find still gets an entry, with an empty `media` map. When [attachment URLs point at the API](/http-api/messages/#attachment-urls-on-the-api), an attachment you can't read gets that empty entry too, and the entries for attachments you can read point at the API.
+查找 GIF URL, 并返回 [解析的 GIF 条目](#resolved-gif-entry-object) , 每张都无需保存任何内容。URL ReOverChat 无法找到仍然得到一个条目，带有空的`media`地图。当 [API 点的附件 URL](/http-api/messages/#attachment-urls-on-the-api) 时，一个无法读取的附件也会得到该空条目，以及您可以在 API 读取的附件的条目。
 
-### Request headers
+<a id="request-headers"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| Accept-Language? | string | The preferred locale for the GIF provider lookup |
+| 接受语言吗？ | string | GIF 提供者查询的首选地块 |
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| urls | array[string] | The absolute GIF URLs to resolve (1-200) |
+| urls | array [ string ] | 要解决的绝对 GIF URL (1- 200) |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| entries | array[[resolved GIF entry](#resolved-gif-entry-object) object] | One entry for each submitted URL, in the same order |
+| entries | array  [[resolved GIF entry](#resolved-gif-entry-object)   object ] | 每个提交URL的条目，顺序相同 |
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | An entry was returned for each URL |
+| 200 | 回应机构 | 返回每个URL的条目 |
 
-The rate limit is 30 requests per minute, on the `favorite_gif:resolve` bucket.
+速率限制为每分钟30个请求，在`favorite_gif:resolve`桶上。

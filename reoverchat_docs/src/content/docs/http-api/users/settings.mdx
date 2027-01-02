@@ -1,129 +1,161 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: User settings
-description: Get and change your account settings, guild folders and notification settings for guilds and DMs.
+title: 用户设置
+description: 获取和修改账号设置、服务器文件夹，以及服务器与私信的响应通知设置。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-These routes change your account-wide [user settings](/http-api/users/#user-settings-object) and the [notification settings](#user-guild-settings-object) for each guild and for DMs. Only user tokens can call them, and bot and OAuth2 tokens get 403 `ACCESS_DENIED`.
+这些路由会改变您的账户 [用户设置](/http-api/users/#user-settings-object) 和 [通知设置](#user-guild-settings-object) , 每个行码和 DMs。只有用户代币才能称呼它们，而bot和OAuth2代币则得到403 `ACCESS_DENIED`.
 
-## Presence status values
+<a id="presence-status-values"></a>
 
-| Value | Description |
+## 存在状态值
+
+| 数值 | 说明 |
 | --- | --- |
-| online | Shown as online |
-| dnd | Shown as do not disturb |
-| idle | Shown as idle |
-| invisible | Shown as offline to everyone else while the account stays connected |
+| online | 显示为在线 |
+| dnd | 显示为不扰动 |
+| idle | 显示为闲置 |
+| invisible | 在账户保持连接时显示为离线 |
 
-## Theme values
+<a id="theme-values"></a>
 
-| Value | Description |
+## 主题值
+
+| 数值 | 说明 |
 | --- | --- |
-| dark | Dark theme |
-| dark_legacy | Previous dark theme |
-| coal | Coal theme |
-| light | Light theme |
-| system | Follows the operating system |
+| dark | 黑暗主题 |
+| dark_legacy | 上一个黑暗主题 |
+| coal | 煤炭主题 |
+| light | 轻主题 |
+| system | 遵循操作系统 |
 
-## Notification levels
+<a id="notification-levels"></a>
 
-| Value | Name | Description |
+## 通知级别
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | ALL_MESSAGES | Notify for every message |
-| 1 | ONLY_MENTIONS | Notify only for mentions |
-| 2 | NO_MESSAGES | Do not notify for messages |
-| 3 | INHERIT | Use the parent setting |
+| 0 | ALL_MESSAGES | 通知每封信件 |
+| 1 | ONLY_MENTIONS | 仅供参考 |
+| 2 | NO_MESSAGES | 不通知信件 |
+| 3 | INHERIT | 使用父设置 |
 
-## Guild mute configuration object
+<a id="guild-mute-configuration-object"></a>
 
-Mute expiry for a guild, for DMs, for a channel override or for a [thread member](/http-api/thread-members/#thread-member-object).
+## 关节哑弹配置 object
 
-### Structure
+哑弹过期，用于盾牌、DMs、频道覆盖或[线程成员](/http-api/thread-members/#thread-member-object)。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| end_time | ?ISO8601 timestamp | When the mute stops, or null for no expiry |
-| selected_time_window | integer | The mute duration the client selected, or 0 |
+| end_time | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当哑巴停止，或null,没有过期 |
+| selected_time_window | integer | 选择的客户端的哑巴持续时间，或 0 |
 
-## Guild mute configuration input object
+<a id="guild-mute-configuration-input-object"></a>
 
-The input form of the [guild mute configuration object](#guild-mute-configuration-object).
+## 关节哑弹配置输入object
 
-### Structure
+[盾形哑弹配置对象](#guild-mute-configuration-object)的输入形式。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| end_time?<sup>1</sup> | ?ISO8601 timestamp \| integer | When the mute stops, or null for no expiry |
-| selected_time_window | integer | The mute duration the client selected |
+| end_time ? <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 时间戳 # # #integer | 当哑巴停止，或null,没有过期 |
+| selected_time_window | integer | 选择的客户端的变音持续时间 |
 
-<sup>1</sup> An ISO 8601 string or Unix milliseconds
+<sup> 1 </sup> An ISO 8601 string 或 Unix毫秒
 
-## Channel notification override object
+<a id="channel-notification-override-object"></a>
 
-Notification settings for one channel.
+## 频道通知覆盖 object
 
-### Structure
+一个频道的通知设置。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| collapsed | boolean | Whether the channel category is collapsed |
-| message_notifications | integer | [Notification level](#notification-levels) |
-| muted | boolean | Whether the channel is muted |
-| mute_config | ?[guild mute configuration](#guild-mute-configuration-object) object | The mute configuration, or null when none is stored |
-| unread_badges | ?integer | [Notification level](#notification-levels) for unread badges, or null to inherit |
-| flags?<sup>1</sup> | integer | [New post notification](/http-api/forums/#new-post-notifications) flags, `NEW_FORUM_THREADS_OFF` (`1 << 13`) and `NEW_FORUM_THREADS_ON` (`1 << 14`) |
+| collapsed | boolean | 频道类别是否崩溃 |
+| message_notifications | integer | [通知级别](#notification-levels) |
+| muted | boolean | 频道是否变音 |
+| mute_config | ? [盾形哑弹配置](#guild-mute-configuration-object)   object | 哑弹配置，或当无保存时的null |
+| unread_badges | ?integer | 未读徽章的[通知级别](#notification-levels), 或继承的null |
+| 标志？<sup> 1 个</sup> | integer | [新员额通知](/http-api/forums/#new-post-notifications)旗 (`NEW_FORUM_THREADS_OFF`) (`1 << 13`)和`NEW_FORUM_THREADS_ON` (`1 << 14`) |
 
-<sup>1</sup> Only in guild settings, when the value is not zero and the session declares the [`channel_threads` client capability](/http-api/threads/#client-capability)
+<sup> 1 </sup> 仅在 guild 设置中，当值为 0 时，会话宣布为 [`channel_threads` client capability](/http-api/threads/#client-capability)
 
-## Channel notification override input object
+<a id="channel-notification-override-input-object"></a>
 
-The input form of the [channel notification override object](#channel-notification-override-object).
+## 频道通知覆盖输入 object
 
-### Structure
+[频道通知覆盖对象](#channel-notification-override-object)的输入形式。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| collapsed | boolean | Whether the channel category is collapsed |
-| message_notifications | integer | [Notification level](#notification-levels) |
-| muted | boolean | Whether the channel is muted |
-| mute_config? | ?[guild mute configuration input](#guild-mute-configuration-input-object) object | The mute configuration, or null to clear it |
-| unread_badges? | ?integer | [Notification level](#notification-levels) for unread badges, or null to inherit |
-| flags?<sup>1</sup> | integer | [New post notification](/http-api/forums/#new-post-notifications) flags |
+| collapsed | boolean | 频道类别是否崩溃 |
+| message_notifications | integer | [通知级别](#notification-levels) |
+| muted | boolean | 频道是否变音 |
+| mute_config? | ? [盾形哑弹配置输入](#guild-mute-configuration-input-object)   object | 哑巴配置，或null来清除它 |
+| unread_badges? | ?integer | 未读徽章的[通知级别](#notification-levels), 或继承的null |
+| 标志？<sup> 1 个</sup> | integer | [新员额通知](/http-api/forums/#new-post-notifications) 标志 |
 
-<sup>1</sup> ReOverChat keeps only `NEW_FORUM_THREADS_OFF` and `NEW_FORUM_THREADS_ON`. It ignores `flags` in DM settings and when the session doesn't declare `channel_threads`. An omitted or ignored `flags` keeps the stored value
+<sup> 1 </sup> ReOverChat只保留`NEW_FORUM_THREADS_OFF`和`NEW_FORUM_THREADS_ON`. 它在DM的设置中忽略了`flags`,当会话不声明`channel_threads`. 省略或忽略了 `flags` 保存存储值
 
-## User guild settings object
+<a id="user-guild-settings-object"></a>
 
-Notification settings for one guild, or for all DMs when `guild_id` is null.
+## 用户盾设置 object
 
-### Structure
+当 `guild_id` 是 null 时，一个行码的通知设置，或者所有 DMs 的通知设置。
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id | ?snowflake | The ID of the guild, or null for DM settings |
-| message_notifications | integer | The default [notification level](#notification-levels) |
-| muted | boolean | Whether the guild or DMs are muted |
-| mute_config | ?[guild mute configuration](#guild-mute-configuration-object) object | The mute configuration, or null when none is stored |
-| mobile_push | boolean | Whether push notifications are enabled |
-| suppress_everyone | boolean | Whether `@everyone` mentions are suppressed |
-| suppress_roles | boolean | Whether role mentions are suppressed |
-| hide_muted_channels | boolean | Whether muted channels are hidden |
-| channel_overrides<sup>1</sup> | ?map[snowflake, [channel notification override](#channel-notification-override-object) object] | The per-channel overrides, or null when none are set |
-| unread_badges | ?integer | The default [notification level](#notification-levels) for unread badges, or null to follow `message_notifications` |
-| join_sound<sup>3</sup> | ?[join sound](#join-sound-object) object | Your entrance sound in this guild, or in every guild without its own on the DM row, or null |
-| version<sup>2</sup> | integer | The revision of this settings object |
+| guild_id | ?snowflake | 盾的ID, 或为 DM 设置的null |
+| message_notifications | integer | 默认的 [通知级别](#notification-levels) |
+| muted | boolean | 盾牌或马克牌是否变音 |
+| mute_config | ? [盾形哑弹配置](#guild-mute-configuration-object)   object | 哑弹配置，或当无保存时的null |
+| mobile_push | boolean | 是否启用了驱动通知 |
+| suppress_everyone | boolean | `@everyone` 是否被压制 |
+| suppress_roles | boolean | 角色提及是否被压制 |
+| hide_muted_channels | boolean | 是否隐藏了哑声频道 |
+| channel_overrides  <sup> 1 </sup> | *map [snowflake, [channel notification override](#channel-notification-override-object) object] (英语). | 每道覆盖，或未设置时为null |
+| unread_badges | ?integer | 未读徽章的默认 [通知级别](#notification-levels), 或 null 遵循 `message_notifications` |
+| join_sound  <sup> 3 </sup> | ? [加入声音](#join-sound-object)   object | 您的出入口在这个盾，或每个盾没有自己的在DM行，或null |
+| 版本为<sup> 2 </sup> | integer | 此设置的修订 object |
 
-<sup>1</sup> Without `channel_threads`, a session gets no override for a forum or media channel
+<sup> 1 </sup> 不使用 `channel_threads` 的会话不会为论坛或媒体频道获得任何覆盖
 
-<sup>2</sup> Increases on every write. Ignore a [User Guild Settings Update](/gateway/events/#user-guild-settings-update) whose `version` is lower than the one you have
+<sup> 2 </sup> 在每个写作上增加。忽略一个 [用户关联设置更新](/gateway/events/#user-guild-settings-update) , 其 `version` 低于您拥有的
 
-<sup>3</sup> [Send custom call sound](/http-api/soundboard/#send-custom-call-sound) plays it when you join a guild voice channel. It is always null while the instance has the [soundboard](/http-api/soundboard/) off
+<sup> 3 </sup> [发送自定义调用声音](/http-api/soundboard/#send-custom-call-sound) 加入一吉德语音频道时播放。总是null,而实例却关闭了[声音板](/http-api/soundboard/)
 
-`suppress_everyone` and `suppress_roles` apply only in guilds, and a suppressed mention doesn't add to `mention_count` or [recent mentions](/http-api/users/content/#list-recent-mentions).
+`suppress_everyone`和`suppress_roles`仅适用于盾，被压制的提法不会给`mention_count`或[最近提到](/http-api/users/content/#list-recent-mentions)添加。
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -142,276 +174,324 @@ Notification settings for one guild, or for all DMs when `guild_id` is null.
 }
 ```
 
-## Guild settings update fields
+<a id="guild-settings-update-fields"></a>
 
-Both notification settings routes accept these fields, and keep the stored value of any field you leave out.
+## 关节设置更新字段
 
-### Structure
+两种通知设置路由都接受这些字段，并保留您省略的任何字段的存储值。
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| message_notifications? | integer | The default [notification level](#notification-levels), default `INHERIT` |
-| muted? | boolean | Whether the guild is muted, default false |
-| mute_config? | ?[guild mute configuration input](#guild-mute-configuration-input-object) object | The mute configuration, or null to clear it |
-| mobile_push? | boolean | Whether push notifications are enabled, default true |
-| suppress_everyone? | boolean | Whether `@everyone` mentions are suppressed, default false |
-| suppress_roles? | boolean | Whether role mentions are suppressed, default false |
-| hide_muted_channels? | boolean | Whether muted channels are hidden, default false |
-| channel_overrides?<sup>1</sup> | ?map[snowflake, [channel notification override input](#channel-notification-override-input-object) object] | The complete per-channel override map, or null to clear it |
-| unread_badges? | ?integer | The default [notification level](#notification-levels) for unread badges, or null to follow `message_notifications` |
-| join_sound?<sup>2</sup> | ?[join sound](#join-sound-object) object | Your entrance sound, or null to clear it |
+| message_notifications? | integer | 默认的 [通知级别](#notification-levels) , 默认的 `INHERIT` |
+| muted? | boolean | 盾牌是否变音，默认为假 |
+| mute_config? | ? [盾形哑弹配置输入](#guild-mute-configuration-input-object)   object | 哑巴配置，或null来清除它 |
+| mobile_push? | boolean | 是否启用了按下通知，默认为真实 |
+| suppress_everyone? | boolean | `@everyone` 是否被压制，默认虚假 |
+| suppress_roles? | boolean | 角色是否被压制，默认虚假 |
+| hide_muted_channels? | boolean | 是否隐藏变声频道，默认为虚假 |
+| channel_overrides ? <sup> 1 </sup> | *map [snowflake, [channel notification override input](#channel-notification-override-input-object) object] (英语). | 每个通道覆盖完整的地图，或 null 来清除它 |
+| unread_badges? | ?integer | 未读徽章的默认 [通知级别](#notification-levels), 或 null 遵循 `message_notifications` |
+| join_sound ? <sup> 2 </sup> | ? [加入声音](#join-sound-object)   object | 你的入口声音，或者null来清除它 |
 
-<sup>1</sup> The map replaces every override, and an empty map clears them. Without `channel_threads`, the stored overrides of forum and media channels stay
+<sup> 1 </sup> 地图替换了每个覆盖，一个空的地图可以清除它们。没有`channel_threads`,论坛和媒体频道的存储覆盖将保持不变
 
-<sup>2</sup> Only accepted while the instance has the [soundboard](/http-api/soundboard/) on. Setting an entrance sound needs premium. A default sound or one of your earlier entrance sounds uses `guild_id` `"0"`. A guild sound needs you to be a member of its guild, and on another guild's row or on the DM row it also counts as a sound from another guild. A sound that doesn't exist returns 404 `UNKNOWN_SOUNDBOARD_SOUND`, and a missing perk returns 403 `MISSING_PERMISSIONS`.
+<sup> 2 </sup> 仅被接受，而该实例的[声音板](/http-api/soundboard/)上。设置入口声音需要额外补偿。一个默认的声音或您先前的入口声音使用`guild_id` `"0"`。一个盾形的声音需要你成为它的盾形成员，在另一个盾形的行上或者在DM行上它也算作从另一个盾形上发出的声音。一个不存在的声音返回了404 `UNKNOWN_SOUNDBOARD_SOUND` ,一个缺失的 perk返回了403 `MISSING_PERMISSIONS` .
 
-## Join sound object
+<a id="join-sound-object"></a>
 
-The soundboard sound you play when you join a voice channel.
+## 加入声音 object
 
-### Structure
+加入语音频道时会播放音板。
 
-| Field | Type | Description |
+<a id="structure-6"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| sound_id | snowflake | The ID of the [soundboard sound](/http-api/soundboard/#soundboard-sound-object) |
-| guild_id | snowflake | The ID of the sound's guild, `"0"` for default sounds and your earlier entrance sounds |
+| sound_id | snowflake | [声音板声音](/http-api/soundboard/#soundboard-sound-object) 的 ID 单曲 |
+| guild_id | snowflake | 声音的 ID 为默认声音的 `"0"` 和您早先的入声 |
 
-## User settings update object
+<a id="user-settings-update-object"></a>
 
-The input form of the [user settings object](/http-api/users/#user-settings-object). An omitted field keeps its stored value, and a field you send replaces the stored value in full.
+## 用户设置更新 object
 
-### Structure
+[用户设置对象](/http-api/users/#user-settings-object)的输入形式。省略的字段保留其存储值，而您发送的字段将全部替换所存储值。
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| status? | string | [Presence status](#presence-status-values), not `offline` |
-| status_resets_at?<sup>1</sup> | ?ISO8601 timestamp \| integer | The time your client should switch `status` to `status_resets_to`, or null to clear it |
-| status_resets_to? | ?string | [Presence status](#presence-status-values) to set at `status_resets_at`, not `offline`, or null to clear it |
-| theme? | string | [Theme value](#theme-values) |
-| locale?<sup>2</sup> | string | Interface [locale](/topics/locales/#supported-locales) |
-| regional_format? | ?string | [Regional format](/http-api/users/#regional-formats) such as `de-DE` or `system`, or null to follow `locale`. Anything else fails with `INVALID_FORMAT` |
-| restricted_guilds?<sup>3</sup> | array[snowflake] | The guilds where member direct messages are restricted (max 200) |
-| bot_restricted_guilds?<sup>3</sup> | array[snowflake] | The guilds where bot direct messages are restricted (max 200) |
-| default_guilds_restricted? | boolean | Whether new guilds restrict member direct messages |
-| bot_default_guilds_restricted? | boolean | Whether new guilds restrict bot direct messages |
-| inline_attachment_media? | boolean | Whether attachment media is shown inline |
-| inline_embed_media? | boolean | Whether embed media is shown inline |
-| gif_auto_play? | boolean | Whether GIFs play automatically |
-| render_embeds? | boolean | Whether message embeds are shown |
-| render_reactions? | boolean | Whether message reactions are shown |
-| animate_emoji? | boolean | Whether custom emoji animate |
-| animate_stickers? | integer | [Sticker animation setting](/http-api/users/#sticker-animation-settings) |
-| render_spoilers? | integer | [Spoiler rendering setting](/http-api/users/#spoiler-rendering-settings) |
-| message_display_compact? | boolean | Whether messages use compact display |
-| flags?<sup>4</sup> | integer | [Friend source flags](/http-api/users/#friend-source-flags) |
-| friend_source_flags?<sup>4</sup> | integer | [Friend source flags](/http-api/users/#friend-source-flags) |
-| incoming_call_flags?<sup>5</sup> | integer | [Incoming call flags](/http-api/users/#incoming-call-flags) |
-| group_dm_add_permission_flags?<sup>5</sup> | integer | [Group DM add permission flags](/http-api/users/#group-dm-add-permission-flags) |
-| guild_folders? | array[[guild folder input](#guild-folder-input-object) object] | The complete guild folder layout (max 100) |
-| custom_status? | ?[custom status input](#custom-status-input-object) object | The custom status, or null to clear it |
-| afk_timeout? | integer | Idle seconds before the account is shown as away (60-600) |
-| time_format? | integer | [Time format setting](/http-api/users/#time-format-settings) |
-| timestamp_format? | integer | [Timestamp format setting](/http-api/users/#timestamp-format-settings) |
-| developer_mode? | boolean | Whether developer mode is on |
-| trusted_domains?<sup>6</sup> | array[string] | The trusted external link domains (max 1000, each 1-253 characters) |
-| default_hide_muted_channels? | boolean | Whether new guilds hide muted channels |
-| sensitive_content_friend_dm_filter?<sup>7</sup> | integer | [Sensitive media filter](/http-api/users/#sensitive-media-filters) for friend direct messages |
-| sensitive_content_non_friend_dm_filter?<sup>7</sup> | integer | [Sensitive media filter](/http-api/users/#sensitive-media-filters) for non-friend direct messages |
-| sensitive_content_guild_filter?<sup>8</sup> | integer | [Guild sensitive media filter](/http-api/users/#guild-sensitive-media-filters) |
-| allow_mature_content_on_ios? | boolean | Whether the iOS app allows 18+ communities, channels and the "Show" media option. Only adults can turn it on |
-| staff_dm_access_user_ids?<sup>9</sup> | ?array[snowflake] | The users granted staff direct message access |
-| profile_privacy? | integer | [Profile privacy level](/http-api/users/#profile-privacy-levels) |
-| privacy_setup_version? | integer | The privacy setup version the user reviewed (1-1000). Setting it also sets `privacy_setup_completed_at` to the current time |
-| synced_preferences?<sup>10</sup> | ?string | The base64 `fluxer.user.preferences.v1.SyncedPreferences` snapshot. Send null to clear the snapshot. |
-| synced_preferences_base_hash?<sup>11</sup> | string | The lowercase hex SHA-256 of the decoded bytes of the stored snapshot the new one was built on |
-| guild_positions? | array[snowflake] | Accepted and ignored (max 200) |
-| default_share_voice_activity? | boolean | Accepted and ignored |
+| status? | string | [出席情况](#presence-status-values) , 不为`offline` , 而非 `offline`。 |
+| status_resets_at ? <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 时间戳 # # #integer | 您的客户端应该将 `status` 切换为 `status_resets_to` , 或者 null 以清除它的时间。 |
+| status_resets_to? | ?string | [出席情况](#presence-status-values) 设置为 `status_resets_at` ,而非 `offline` ,或 null 来清除它 |
+| theme? | string | [主题值](#theme-values) |
+| 地方吗？<sup> 2 </sup> 时间轴： | string | 接口 [语言](/topics/locales/#supported-locales) |
+| regional_format? | ?string | [区域格式](/http-api/users/#regional-formats) 如`de-DE`或`system`,或null以跟随`locale`. `INVALID_FORMAT` 其他任何失败 |
+| restricted_guilds ? <sup> 3 </sup> | array [ snowflake ] | 限制成员直接信件的盾( 最多 200个) |
+| bot_restricted_guilds ? <sup> 3 </sup> | array [ snowflake ] | 限制机器人直接消息的盾( 最大 200) |
+| default_guilds_restricted? | boolean | 新盾是否限制成员直接消息 |
+| bot_default_guilds_restricted? | boolean | 新的盾是否限制 Bot 直接消息 |
+| inline_attachment_media? | boolean | 附件介质是否显示内含 |
+| inline_embed_media? | boolean | 内嵌媒体是否显示内含 |
+| gif_auto_play? | boolean | GIFs 是否自动播放 |
+| render_embeds? | boolean | 信件嵌入是否显示 |
+| render_reactions? | boolean | 是否显示信件回应 |
+| animate_emoji? | boolean | 是否自定义 emoji 动画 |
+| animate_stickers? | integer | [粘贴动画设置](/http-api/users/#sticker-animation-settings) |
+| render_spoilers? | integer | [破坏器渲染设置](/http-api/users/#spoiler-rendering-settings) |
+| message_display_compact? | boolean | 信件是否使用紧凑显示 |
+| 标志？<sup> 4 </sup> 时间轴： | integer | [朋友来源旗](/http-api/users/#friend-source-flags) |
+| friend_source_flags ? <sup> 4 </sup> | integer | [朋友来源旗](/http-api/users/#friend-source-flags) |
+| incoming_call_flags ? <sup> 5 </sup> | integer | [来电信号旗](/http-api/users/#incoming-call-flags) |
+| group_dm_add_permission_flags ? <sup> 5 </sup> | integer | [组 DM 添加权限旗](/http-api/users/#group-dm-add-permission-flags) |
+| guild_folders? | array  [[guild folder input](#guild-folder-input-object)   object ] | 完整盾形文件夹布局( 最大 100) |
+| custom_status? | ? [自定义状态输入](#custom-status-input-object)   object | 习惯状态，或 null 来清除它 |
+| afk_timeout? | integer | 账户显示为去处( 60-600) 之前的空闲秒 |
+| time_format? | integer | [时间格式设置](/http-api/users/#time-format-settings) |
+| timestamp_format? | integer | [时间戳格式设置](/http-api/users/#timestamp-format-settings) |
+| developer_mode? | boolean | 开发者模式是否打开 |
+| trusted_domains ? <sup> 6 </sup> | array [ string ] | 信任的外部链接域( 最大 1000, 每个 1-253 个字符) |
+| default_hide_muted_channels? | boolean | 新盾是否隐藏变声道 |
+| sensitive_content_friend_dm_filter ? <sup> 7 </sup> | integer | 朋友直接信件的[敏感媒体过滤器](/http-api/users/#sensitive-media-filters) |
+| sensitive_content_non_friend_dm_filter ? <sup> 7 </sup> | integer | 用于非朋友直接信件的[敏感媒体过滤器](/http-api/users/#sensitive-media-filters) |
+| sensitive_content_guild_filter ? <sup> 8 </sup> | integer | [关节敏感媒体过滤器](/http-api/users/#guild-sensitive-media-filters) |
+| allow_mature_content_on_ios? | boolean | iOS应用程序是否允许18+社区，频道和"显示"媒体选项。只有大人才能打开 |
+| staff_dm_access_user_ids ? <sup> 9 </sup> | ? array [ snowflake ] | 用户允许工作人员直接获取信息 |
+| profile_privacy? | integer | [配置隐私级别](/http-api/users/#profile-privacy-levels) |
+| privacy_setup_version? | integer | 用户审查的隐私设置版本(1-1000). 设置它也会将 `privacy_setup_completed_at` 设置到当前时间 |
+| synced_preferences ? <sup> 10 </sup> | ?string | 基础64 `fluxer.user.preferences.v1.SyncedPreferences`快照。发送null来清除快照。 |
+| synced_preferences_base_hash ? <sup> 11 </sup> | string | 存储快照解码字节的小写 ix SHA -256 新的快照是建立在 |
+| guild_positions? | array [ snowflake ] | 接受并被忽略(最多200个) |
+| default_share_voice_activity? | boolean | 接受和忽视 |
 
-<sup>1</sup> An ISO 8601 string or Unix milliseconds. Anything else fails with the field code `INVALID_ISO_TIMESTAMP` on this field
+<sup> 1 </sup> An ISO 8601 string或 Unix毫秒。此字段的字段代码 `INVALID_ISO_TIMESTAMP` 其他任何失败
 
-<sup>2</sup> Must match a supported locale exactly. It also sets the language of emails from ReOverChat
+<sup> 2 </sup> 必须完全匹配一个支持的地块。 它还设置了来自ReOverChat的电子邮件语言
 
-<sup>3</sup> Duplicates are removed
+<sup> 3 </sup> 复制件被删除
 
-<sup>4</sup> `flags` is a legacy alias for `friend_source_flags`, which wins when both are sent
+<sup> 4 </sup> `flags`是 `friend_source_flags` 的后遗症别名，两者发出后均取胜。
 
-<sup>5</sup> When the value has `FRIENDS_ONLY`, ReOverChat keeps only that flag. Otherwise, when it has `NOBODY`, ReOverChat keeps only `NOBODY`. `incoming_call_flags` also keeps `SILENT_EVERYONE` in both cases
+<sup> 5 </sup> 当值有`FRIENDS_ONLY`时，ReOverChat只保留了这面旗帜。否则，当它拥有`NOBODY`时，ReOverChat只保留`NOBODY`. `incoming_call_flags`在这两种情况下也保留`SILENT_EVERYONE`
 
-<sup>6</sup> The single entry `*` trusts every domain. Combining it with another entry fails with the field code `INVALID_TRUSTED_DOMAINS`
+<sup> 6 </sup> 单条目 `*` 信任每个域。将它与另一个条目合并失败。
 
-<sup>7</sup> An account under 18 can set only blur or block, and any other value fails with the field code `AGE_RESTRICTED`
+<sup> 7 </sup> 18岁以下的账户只能设置模糊或块状，其他任何值都会与字段代码 `AGE_RESTRICTED`相悖
 
-<sup>8</sup> An account under 18 can't change this field, and the change fails with the field code `AGE_RESTRICTED` for it
+<sup> 8 </sup> An以下账户不能更改此字段，更改失败时其字段代码为`AGE_RESTRICTED`.
 
-<sup>9</sup> Only staff accounts can set this field
+<sup> 9 </sup> 只有工作人员账户可以设置此字段
 
-<sup>10</sup> At most 524288 bytes once decoded. A value that is too large fails with the field code `TOO_LARGE`, and one that doesn't decode fails with `INVALID_FORMAT`
+<sup> 10 </sup> 最多524288字节一度解码。字段代码为 `TOO_LARGE` 的值大于 `INVALID_FORMAT` 的值失败，而不解码的值则与 `INVALID_FORMAT` 的值失败
 
-<sup>11</sup> ReOverChat checks the hash only when `synced_preferences` is also sent. It hashes the stored snapshot exactly as the settings object returns it, and an empty snapshot hashes as zero bytes. When the hashes differ, ReOverChat writes nothing and returns 409 `SYNCED_PREFERENCES_CONFLICT`. Without this field, the new snapshot replaces the stored one unchecked
+<sup> 11 </sup> ReOverChat 仅在 `synced_preferences` 也发送时才检查散列。它将存储的快照与设置 object 返回时的精确时间和空快照的快取作为0字节。当散列不同时，ReOverChat 写作无所事事并返回 409 `SYNCED_PREFERENCES_CONFLICT`。没有此字段，新的快照将替换存储的不选中的
 
-## Guild folder input object
+<a id="guild-folder-input-object"></a>
 
-One folder of a submitted guild folder layout.
+## 关节文件夹输入 object
 
-### Structure
+一个已提交的盾形文件夹布局的文件夹。
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id<sup>1</sup> | integer | The ID of the folder |
-| name? | ?string | The name of the folder (0-100 characters) |
-| color?<sup>2</sup> | ?integer | The packed 24-bit RGB colour (0-16777215), default 0 |
-| flags? | integer | [Guild folder flags](/http-api/users/#guild-folder-flags), default 0 |
-| icon? | string | [Guild folder icon](/http-api/users/#guild-folder-icons), default `folder` |
-| guild_ids | array[snowflake] | The guild IDs in display order (max 200) |
+| id <sup> 1 </sup> 维基百科中的相关条目：克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克。 | integer | 文件夹的 ID |
+| name? | ?string | 文件夹的名称( 0- 100 个字符) |
+| 颜色？<sup> 2 </sup> 时间轴： | ?integer | 已装入的24位 RGB 颜色 (0-16777215), 默认 0 |
+| flags? | integer | [关节文件夹旗](/http-api/users/#guild-folder-flags) , 默认 0 |
+| icon? | string | [关节文件夹图标](/http-api/users/#guild-folder-icons) , 默认为 `folder` |
+| guild_ids | array [ snowflake ] | 按显示顺序排列的盾标识 (最大 200) |
 
-<sup>1</sup> At least `-1`, which is the uncategorised folder
+<sup> 1 </sup> 至少 `-1` 是一个未分类的文件夹
 
-<sup>2</sup> Out-of-range values fail with `COLOR_VALUE_TOO_LOW` or `COLOR_VALUE_TOO_HIGH`
+<sup> 2 </sup> 值与 `COLOR_VALUE_TOO_LOW` 或 `COLOR_VALUE_TOO_HIGH` 值的离域失败
 
-ReOverChat adds an empty uncategorised folder when your layout has none. A guild ID in more than one folder stays in only one of them. A folder with a name wins over one without, then any folder wins over the uncategorised folder, then the earlier folder wins.
+ReOverChat 在您的布局没有时添加一个未分类的空文件夹。一个以上文件夹中的 ID 仅保留其中之一。一个有名的文件夹胜过一个没有名的文件夹，那么任何文件夹胜过未分类的文件夹，然后更早的文件夹胜出。
 
-:::caution[Send back guild IDs you don't show]
-The array replaces the stored layout, including guild IDs your client can't resolve. Send those IDs back too, or the update deletes them from the layout.
-:::
+:::caution[Send back guild IDs you don't show] 时间轴 array取代了存储的布局，包括您客户端无法解析的盾ID. 把这些ID也发回，否则更新会从布局中删除。：: 单曲
 
-Joining a guild adds it to the uncategorised folder. Leaving a guild removes it from every folder and deletes every folder left empty except the uncategorised folder. Both send [User Settings Update](/gateway/events/#user-settings-update).
+加入一个盾将其添加到未分类的文件夹中。留下一个盾从每个文件夹中删除，并删除除未分类文件夹以外的每个空文件夹。两者都发送[用户设置更新](/gateway/events/#user-settings-update).
 
-## Custom status input object
+<a id="custom-status-input-object"></a>
 
-A custom status in a settings update.
+## 自定义状态输入 object
 
-### Structure
+设置更新中的自定义状态。
 
-| Field | Type | Description |
+<a id="structure-9"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text?<sup>1</sup> | ?string | The status text (1-128 characters) |
-| expires_at?<sup>2</sup> | ?ISO8601 timestamp \| integer | The expiry as a timestamp string or Unix milliseconds, or null for no expiry |
-| emoji_id?<sup>3</sup> | ?snowflake | The custom emoji to show |
-| emoji_name?<sup>3</sup> | ?string | The Unicode emoji to show (1-32 characters) |
+| 短信吗？<sup> 1 个</sup> | ?string | 状态文本 (1- 128 个字符) |
+| expires_at ? <sup> 2 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 时间戳 # # #integer | 以时间戳 string 或 Unix 毫秒，或 null 表示无过期 |
+| emoji_id ? <sup> 3 </sup> | ?snowflake | 要显示的自定义的 emoji |
+| emoji_name ? <sup> 3 </sup> | ?string | 要显示的 Unicode emoji (1- 32 个字符) |
 
-<sup>1</sup> Blocked text or links fail with 403 `CONTENT_BLOCKED`
+<sup> 1 </sup> 以 403 `CONTENT_BLOCKED` 屏蔽文本或链接失败
 
-<sup>2</sup> Must be in the future
+<sup> 2 </sup> 必须是未来
 
-<sup>3</sup> `emoji_name` is ignored when `emoji_id` is set. An unknown `emoji_id` fails with `CUSTOM_EMOJI_NOT_FOUND`. ReOverChat drops the emoji for an account whose `feature_global_expressions` [limit](/http-api/instance/#limit-keys) is 0
+<sup> 3 </sup> `emoji_name` 被设定为`emoji_id`时被忽略。未知的 `emoji_id` 与 `CUSTOM_EMOJI_NOT_FOUND` 失败。 ReOverChat 将emoji 切换为一个账户，其 `feature_global_expressions` [限制](/http-api/instance/#limit-keys) 为 0
 
-Settings can keep a custom status after it expires. Hide it once `expires_at` is in the past.
+设置可以在自定义到期后保留自定义状态。藏到`expires_at`过去的时候
 
-## Initial settings
+<a id="initial-settings"></a>
 
-A new account starts with these settings.
+## 初始设置
 
-| Setting | Initial value |
+新账户从这些设置开始。
+
+| 设置 | 初始价值 |
 | --- | --- |
-| Theme | The theme chosen at registration, or `dark` |
-| Status | `online` |
-| Rendering | Everything shown and animated, spoilers hidden until clicked |
-| Incoming calls and group direct message additions | Friends only |
-| Guild DM restrictions | None for members and bots |
-| Guild folders | One empty uncategorised folder |
-| AFK timeout | 600 seconds |
-| Time format | Automatic |
-| Profile privacy | Visible to all guild members |
-| Voice activity sharing | On |
-| Friend sources | Mutual friends and mutual guilds, and anyone for an account 18 or over |
-| Sensitive media filters | Friend DMs show for an account 18 or over and blur otherwise, non-friend DMs block, guilds blur |
+| 主题 | 注册时选择的主题，或 `dark` |
+| 状态 | `online` |
+| 渲染 | 所有显示和动画，破坏器隐藏到点击为止 |
+| 来电和组直接消息添加 | 仅是朋友 |
+| Guild DM 限制 | 会员和兄弟无 |
+| 关节文件夹 | 一个未分类的空文件夹 |
+| AFK 超时 | 600 秒( X) |
+| 时间格式 | 自动 |
+| 配置隐私 | 所有盾牌成员都能看见 |
+| 语音活动共享 | 打开 |
+| 朋友来源 | 朋友和共同盾 18岁或以上账户的任何人 |
+| 敏感介质过滤器 | 朋友DMs显示一个账户18或18以上并模糊其他，非朋友DMs块，盾模糊 |
 
-## Get current user settings
+<a id="get-current-user-settings"></a>
+
+## 获取当前用户设置
 
 <RouteHeader method="GET" path="/v1/users/@me/settings" />
 
-Returns the [user settings](/http-api/users/#user-settings-object) object.
+返回 [用户设置](/http-api/users/#user-settings-object) object。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user settings](/http-api/users/#user-settings-object) object | Settings were returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the account has no settings record |
+| 200 | [用户设置](/http-api/users/#user-settings-object)   object | 设置已返回 |
+| 404 | [错误回应](/http-api/#error-response) | 账户没有设置记录时的`UNKNOWN_USER` |
 
-The rate limit is 40 requests per 10 seconds, on the `user:settings:get` bucket.
+速率限制为每10秒40个请求，在`user:settings:get`桶上。
 
-## Modify current user settings
+<a id="modify-current-user-settings"></a>
+
+## 修改当前用户设置
 
 <RouteHeader method="PATCH" path="/v1/users/@me/settings" />
 
-Modifies the account-wide settings and returns the full [user settings](/http-api/users/#user-settings-object) object. Sends [User Settings Update](/gateway/events/#user-settings-update), and also [User Update](/gateway/events/#user-update) when the locale changes.
+修改全账户设置并返回完整的 [用户设置](/http-api/users/#user-settings-object) object。发送[用户设置更新](/gateway/events/#user-settings-update) ,当地语变化时，也会发送[用户更新](/gateway/events/#user-update).
 
-The `status` you set applies to every session of the account.
+您设置的 `status` 适用于账户的每个会话。
 
-### JSON body
+<a id="json-body"></a>
 
-The body uses the [user settings update object](#user-settings-update-object).
+### JSON 体积
 
-### Response
+身体使用[用户设置更新对象](#user-settings-update-object)来表示。
 
-| Status | Body | Condition |
+<a id="response-1"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user settings](/http-api/users/#user-settings-object) object | Settings were applied |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` or `VALIDATION_ERROR` when a field is invalid, with the field code from the footnotes |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` for blocked status text |
-| 403 | [error response](/http-api/#error-response) | `ACCOUNT_LIMITED` when a [limited](/http-api/users/#account-limitation) account sets a custom status |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the account has no settings record |
-| 409 | [error response](/http-api/#error-response) | `SYNCED_PREFERENCES_CONFLICT` when `synced_preferences_base_hash` doesn't match the stored snapshot |
+| 200 | [用户设置](/http-api/users/#user-settings-object)   object | 已应用设置 |
+| 400 | [错误回应](/http-api/#error-response) | 字段无效时的`INVALID_FORM_BODY`或`VALIDATION_ERROR`,脚注中的字段代码 |
+| 403 | [错误回应](/http-api/#error-response) | 屏蔽状态文本的`CONTENT_BLOCKED` |
+| 403 | [错误回应](/http-api/#error-response) | [有限](/http-api/users/#account-limitation) 账户设置自定义状态时的`ACCOUNT_LIMITED` |
+| 404 | [错误回应](/http-api/#error-response) | 账户没有设置记录时的`UNKNOWN_USER` |
+| 409 | [错误回应](/http-api/#error-response) | `SYNCED_PREFERENCES_CONFLICT` 当 `synced_preferences_base_hash` 不符合存储快照时 |
 
-The rate limit is 20 requests per 10 seconds, on the `user:settings:update` bucket.
+速率限制为每10秒有20个请求，在`user:settings:update`桶上。
 
-## Modify voice activity sharing
+<a id="modify-voice-activity-sharing"></a>
+
+## 修改语音活动共享
 
 <RouteHeader method="PUT" path="/v1/users/@me/settings/voice-activity-sharing" />
 
-Sets the default for sharing voice activity, applies it to your side of every friendship and returns your [user](/http-api/users/#user-object) object. Sends [Relationship Update](/gateway/events/#relationship-update) and [User Update](/gateway/events/#user-update). When the default changes, it also sends [User Settings Update](/gateway/events/#user-settings-update).
+设定共享语音活动的默认值，将其应用到您在每种友谊中的一方，并返回您的 [用户](/http-api/users/#user-object) object。发送[关系更新](/gateway/events/#relationship-update)和[用户更新](/gateway/events/#user-update). 当默认更改时，它也会发送[用户设置更新](/gateway/events/#user-settings-update).
 
-You can change this once every 24 hours, even to the same value. `last_voice_activity_sharing_change_at` on the user object has the time of the last change.
+你可以每24小时改变一次，甚至改变一个值。用户object上的`last_voice_activity_sharing_change_at`有上个更改的时间。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| share_voice_activity | boolean | Whether voice activity is shared |
+| share_voice_activity | boolean | 语音活动是否共享 |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user](/http-api/users/#user-object) object | The new sharing state was applied |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `VOICE_ACTIVITY_SHARING_ON_COOLDOWN` and `retry_after` on `share_voice_activity` during the cooldown |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the account has no settings record |
+| 200 | [用户](/http-api/users/#user-object)   object | 应用了新的共享状态 |
+| 400 | [错误回应](/http-api/#error-response) | 在冷却过程中`INVALID_FORM_BODY`与`VOICE_ACTIVITY_SHARING_ON_COOLDOWN`和`retry_after`在`share_voice_activity`上 |
+| 404 | [错误回应](/http-api/#error-response) | 账户没有设置记录时的`UNKNOWN_USER` |
 
-The rate limit is 20 requests per 10 seconds, on the `user:settings:update` bucket.
+速率限制为每10秒有20个请求，在`user:settings:update`桶上。
 
-## Modify DM notification settings
+<a id="modify-dm-notification-settings"></a>
+
+## 修改 DM 通知设置
 
 <RouteHeader method="PATCH" path="/v1/users/@me/guilds/@me/settings" />
 
-Modifies and returns the [user guild settings](#user-guild-settings-object) for direct messages and group direct messages, with `guild_id` null. Sends [User Guild Settings Update](/gateway/events/#user-guild-settings-update) to your own sessions.
+修改并返回 [用户盾设置](#user-guild-settings-object) 用于直接信件和组直接信件，其中 `guild_id` null . 将 [用户关联设置更新](/gateway/events/#user-guild-settings-update) 发送给您自己的会话。
 
-### JSON body
+<a id="json-body-2"></a>
 
-The body uses the [guild settings update fields](#guild-settings-update-fields).
+### JSON 体积
 
-### Response
+身体使用[盾牌设置更新字段](#guild-settings-update-fields)来表示。
 
-| Status | Body | Condition |
+<a id="response-3"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user guild settings](#user-guild-settings-object) object | The settings were applied |
+| 200 | [用户盾设置](#user-guild-settings-object)   object | 设置已应用 |
 
-The rate limit is 30 requests per 10 seconds, on the `user:guild_settings:update` bucket.
+速率限制是每10秒30个请求，在`user:guild_settings:update`桶上。
 
-## Modify guild notification settings
+<a id="modify-guild-notification-settings"></a>
+
+## 修改盾形通知设置
 
 <RouteHeader method="PATCH" path="/v1/users/@me/guilds/{guild_id}/settings" />
 
-Modifies and returns the [user guild settings](#user-guild-settings-object) for a guild. Sends [User Guild Settings Update](/gateway/events/#user-guild-settings-update) to your own sessions.
+修改并返回 [用户盾设置](#user-guild-settings-object) 表示一个盾。将 [用户关联设置更新](/gateway/events/#user-guild-settings-update) 发送给您自己的会话。
 
-### JSON body
+<a id="json-body-3"></a>
 
-The body uses the [guild settings update fields](#guild-settings-update-fields).
+### JSON 体积
 
-### Response
+身体使用[盾牌设置更新字段](#guild-settings-update-fields)来表示。
 
-| Status | Body | Condition |
+<a id="response-4"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user guild settings](#user-guild-settings-object) object | The settings were applied |
+| 200 | [用户盾设置](#user-guild-settings-object)   object | 设置已应用 |
 
-The rate limit is 30 requests per 10 seconds, on the `user:guild_settings:update` bucket.
+速率限制是每10秒30个请求，在`user:guild_settings:update`桶上。

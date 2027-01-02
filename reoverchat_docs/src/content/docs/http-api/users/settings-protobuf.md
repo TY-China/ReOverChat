@@ -1,803 +1,1044 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: User settings Protobuf
-description: The Protobuf messages and enumerations in the synced_preferences field of user settings.
+title: 用户设置 Protobuf
+description: 用户设置中 synced_preferences 字段的 Protobuf 消息与枚举。
 ---
 
-The `synced_preferences` field of the [user settings object](/http-api/users/#user-settings-object) is a base64-encoded `fluxer.user.preferences.v1.SyncedPreferences` message with the client preferences an account shares between its devices. The API stores the snapshot and doesn't act on any field in it, apart from dropping the retired [favourite GIF](#favorite-gif-settings-object) entries. The schema is in this folder of the ReOverChat repository.
+[用户设置对象](/http-api/users/#user-settings-object)的`synced_preferences`字段是一个基础64-encoded `fluxer.user.preferences.v1.SyncedPreferences`消息，客户端偏好在其设备间共享一个账户。API存储了快照，除了将已退休的[最喜欢的GIF](#favorite-gif-settings-object)条目丢出外，不会在其中的任何一字段上行动。计划位于ReOverChat仓库的这个文件夹中。
 
 ```text
 fluxer_common/js/fluxer-schema/proto/fluxer/user/preferences/v1
 ```
 
-## Reading and writing the snapshot
+<a id="reading-and-writing-the-snapshot"></a>
 
-[Modify current user settings](/http-api/users/settings/#modify-current-user-settings) replaces the whole snapshot. To change one preference, decode the stored snapshot, change it and send all of it back. Sending null or the empty string clears it, and the API returns the empty string when nothing is stored. Each change goes to every session of the account in [User Settings Update](/gateway/events/#user-settings-update).
+## 阅读和写快照
 
-The API accepts standard or URL-safe base64, with or without padding, and returns standard base64 with padding. The API re-encodes what you send and keeps unknown fields. A snapshot with only default values comes back as the empty string.
+[修改当前用户设置](/http-api/users/settings/#modify-current-user-settings)取代了整个快照。要改变一个偏好，解码所储存的快照，更改后将全部发回。发送null或空取的string清除后，API返回空取的string,当空取被存储时。每一次更改都以[用户设置更新](/gateway/events/#user-settings-update)表示账户的每次会话。
 
-An invalid snapshot returns 400 with errors at the path `synced_preferences`.
+API接受标准或URL - safe base64,有或无被垫入，并用被垫入返回标准base64. API 重新编码您发送的并保留未知字段。一个只有默认值的快照会以空的string 返回。
 
-| Condition | Status and code | Element codes |
+一个无效的快照返回了 400 , 路径 `synced_preferences` 错误。
+
+| 条件 | 状况和代码 | 元素代码 |
 | --- | --- | --- |
-| Encoded string longer than 699052 characters | 400 `INVALID_FORM_BODY` | `CONTENT_EXCEEDS_MAX_LENGTH` and `INVALID_FORMAT` |
-| Encoded string outside the base64 alphabet | 400 `INVALID_FORM_BODY` | `INVALID_FORMAT` |
-| Decoded message above 524288 bytes (512 KiB) | 400 `VALIDATION_ERROR` | `TOO_LARGE` |
-| Bytes that don't decode as `SyncedPreferences` | 400 `VALIDATION_ERROR` | `INVALID_FORMAT` |
-## Synced preferences object
+| 编码后长于699052字符的string | 400  `INVALID_FORM_BODY` | `CONTENT_EXCEEDS_MAX_LENGTH` 和 `INVALID_FORMAT` 时间 |
+| 在基数64字母表外编码为string | 400  `INVALID_FORM_BODY` | `INVALID_FORMAT` |
+| 524288字节以上的解码消息( 512 KiB) | 400  `VALIDATION_ERROR` | `TOO_LARGE` |
+| 不解码为`SyncedPreferences`的字节 | 400  `VALIDATION_ERROR` | `INVALID_FORMAT` |
 
-A field marked `?` is absent until a client sets it. Every other scalar field is 0, false or empty when unset. An enumeration field has the type `int32` and links to its values.
+<a id="synced-preferences-object"></a>
 
-`SyncedPreferences` is the root message.
+## 同步首选项 object
 
-### Structure
+一个标记为`?`的字段在客户端设置之前是缺席的。其它的平板球场为0,不设时为假或空。一个计数字段有 `int32` 类型并与其值链接。
 
-| Field | Type | Description |
+`SyncedPreferences`为根信息。
+
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| accessibility? | [accessibility settings](#accessibility-settings-object) object | Display, motion, media and other accessibility preferences |
-| accessibility_overrides? | [accessibility overrides](#accessibility-overrides-object) object | Media setting dirty flags |
-| textual_preview? | [textual preview settings](#textual-preview-settings-object) object | Textual attachment preview preferences |
-| emoji_picker? | [emoji picker state](#emoji-picker-state-object) object | Emoji picker usage and favourites |
-| sticker_picker? | [sticker picker state](#sticker-picker-state-object) object | Sticker picker usage and favourites |
-| memes_picker? | [memes picker state](#memes-picker-state-object) object | Memes picker usage and favourites |
-| emoji? | [emoji state](#emoji-state-object) object | Emoji skin tone |
-| emoji_sticker_layout? | [emoji and sticker layout settings](#emoji-and-sticker-layout-settings-object) object | Emoji and sticker picker layout |
-| favorite_gifs? | [favourite GIF settings](#favorite-gif-settings-object) object | Retired favourite GIF list |
-| favorites? | [favourites state](#favorites-state-object) object | Favourite channels and their categories |
-| recent_mentions? | [recent mentions settings](#recent-mentions-settings-object) object | Recent mentions filters |
-| sidebar? | [sidebar preferences](#sidebar-preferences-object) object | Direct message sidebar state |
-| member_list? | [member list state](#member-list-state-object) object | Member list visibility |
-| unread_channels? | [unread channels state](#unread-channels-state-object) object | Collapsed unread channels |
-| mention_frecency? | [mention frecency state](#mention-frecency-state-object) object | Mention autocomplete ranking per guild |
-| nagbars? | [nagbar dismissals](#nagbar-dismissals-object) object | Dismissed notices |
-| dismissed_upsells? | [dismissed upsells](#dismissed-upsells-object) object | Dismissed upsells |
-| guild_nsfw_agreements? | [guild mature content agreements](#guild-mature-content-agreements-object) object | Accepted mature content notices |
-| whats_new? | [what's new state](#whats-new-state-object) object | Last dismissed update entry |
-| privacy? | [privacy preferences](#privacy-preferences-object) object | Client privacy preferences |
-| local_spam_overrides? | [local user spam overrides](#local-user-spam-overrides-object) object | Local spammer overrides |
-| sanitize_urls | bool | Whether to strip tracking parameters from URLs in outgoing messages |
-| sound? | [sound settings](#sound-settings-object) object | Sound preferences |
-| spellcheck? | [spellcheck settings](#spellcheck-settings-object) object | Spellcheck preferences |
-| search_engines? | [search engine settings](#search-engine-settings-object) object | Search and translation providers |
-| permission_layout? | [permission layout settings](#permission-layout-settings-object) object | Permission editor layout |
-| guild_member_layout? | [guild member layout settings](#guild-member-layout-settings-object) object | Guild member view layout |
-| guild_folders? | [guild folder expanded state](#guild-folder-expanded-state-object) object | Expanded guild folders |
-| hidden_guild_buttons? | [hidden guild list buttons](#hidden-guild-list-buttons-object) object | Hidden guild list buttons |
-| keyboard_mode_intro? | [keyboard mode intro state](#keyboard-mode-intro-state-object) object | Keyboard mode introduction state |
-| input_monitoring? | [input monitoring prompts state](#input-monitoring-prompts-state-object) object | Input monitoring prompt state |
-| voice_prompts? | [voice prompts state](#voice-prompts-state-object) object | Skipped voice confirmations |
-| sudo_prompt? | [sudo prompt state](#sudo-prompt-state-object) object | Last sudo verification method |
-| keybinds? | [keybind settings](#keybind-settings-object) object | Custom keybinds and transmit mode |
-| chat_input? | [chat input settings](#chat-input-settings-object) object | Message composer preferences |
-| save_camera_uploads_to_device? | bool | Whether camera uploads are also saved to the device |
-| double_tap_reaction? | [reaction emoji](#reaction-emoji-object) object | Emoji that a double tap on a message adds |
-| channel_frecency? | [channel frecency state](#channel-frecency-state-object) object | Channel usage for ranking channel search |
-| announcement_prompts? | [announcement prompts state](#announcement-prompts-state-object) object | Hidden announcement channel prompts |
-| double_tap_action | int32 | [Double tap action](#double-tap-actions) on a message |
-| swipe_right_to_left_action | int32 | [Swipe right to left action](#swipe-right-to-left-actions) in a channel |
+| accessibility? | [无障碍设置](#accessibility-settings-object)   object | 显示、移动、媒体和其他无障碍偏好 |
+| accessibility_overrides? | [访问权限](#accessibility-overrides-object)   object | 媒体设置脏旗 |
+| textual_preview? | [文本预览设置](#textual-preview-settings-object)   object | 文本附件预览偏好 |
+| emoji_picker? | [爱莫吉采摘器状态](#emoji-picker-state-object)   object | Emoji 拾取器的用法和最爱 |
+| sticker_picker? | [贴子拾取状态](#sticker-picker-state-object)   object | 贴纸取用和最爱 |
+| memes_picker? | [拾取墨斯状态](#memes-picker-state-object)   object | 金属拾取器的用法和最爱 |
+| emoji? | [emoji状态](#emoji-state-object)   object | Emoji 皮肤色调 |
+| emoji_sticker_layout? | [emoji 和贴纸布局设置](#emoji-and-sticker-layout-settings-object)   object | Emoji和贴纸取纸布局 |
+| favorite_gifs? | [最喜欢的 GIF 设置](#favorite-gif-settings-object)   object | 退休最爱的GIF列表 |
+| favorites? | [最爱状态](#favorites-state-object)   object | 优惠频道及其类别 |
+| recent_mentions? | [最近提及设置](#recent-mentions-settings-object)   object | 最近提及过滤器 |
+| sidebar? | [侧边栏首选项](#sidebar-preferences-object)   object | 直接消息侧边栏状态 |
+| member_list? | [成员列表状态](#member-list-state-object)   object | 成员名单可见度 |
+| unread_channels? | [未读频道状态](#unread-channels-state-object)   object | 折叠未读通道 |
+| mention_frecency? | [提及风寒状态](#mention-frecency-state-object)   object | 提及每个盾的自动完成排名 |
+| nagbars? | [纳格巴解雇](#nagbar-dismissals-object)   object | 解除通知 |
+| dismissed_upsells? | [开除的升职](#dismissed-upsells-object)   object | 解除销售 |
+| guild_nsfw_agreements? | [盾成熟内容协议](#guild-mature-content-agreements-object)   object | 已接受的成熟内容通知 |
+| whats_new? | [新状态是什么](#whats-new-state-object)   object | 上次驳回的更新条目 |
+| privacy? | [隐私偏好](#privacy-preferences-object)   object | 客户隐私偏好 |
+| local_spam_overrides? | [本地用户垃圾邮件覆盖](#local-user-spam-overrides-object)   object | 本地垃圾邮件覆盖 |
+| sanitize_urls | bool | 是否从发送信件的 URL 中剥离跟踪参数 |
+| sound? | [声音设置](#sound-settings-object)   object | 声音偏好 |
+| spellcheck? | [拼写检查设置](#spellcheck-settings-object)   object | 拼写检查偏好 |
+| search_engines? | [搜索引擎设置](#search-engine-settings-object)   object | 搜索和翻译提供者 |
+| permission_layout? | [权限布局设置](#permission-layout-settings-object)   object | 权限编辑器布局 |
+| guild_member_layout? | [成员布局设置](#guild-member-layout-settings-object)   object | 会员视图布局 |
+| guild_folders? | [盾形文件夹扩展状态](#guild-folder-expanded-state-object)   object | 已扩展的盾形文件夹 |
+| hidden_guild_buttons? | [隐藏盾牌列表按钮](#hidden-guild-list-buttons-object)   object | 隐藏盾牌列表按钮 |
+| keyboard_mode_intro? | [键盘模式内入状态](#keyboard-mode-intro-state-object)   object | 键盘模式引入状态 |
+| input_monitoring? | [输入监测提示状态](#input-monitoring-prompts-state-object)   object | 输入监测快速状态 |
+| voice_prompts? | [语音提示状态](#voice-prompts-state-object)   object | 语音确认跳过 |
+| sudo_prompt? | [sudo 提示状态](#sudo-prompt-state-object)   object | 最后一个 sudo 验证方法 |
+| keybinds? | [密钥连接设置](#keybind-settings-object)   object | 自定义密钥连接和传输模式 |
+| chat_input? | [聊天输入设置](#chat-input-settings-object)   object | 信件撰写偏好 |
+| save_camera_uploads_to_device? | bool | 是否将相机上传保存到设备 |
+| double_tap_reaction? | [回应emoji](#reaction-emoji-object)   object | Emoji,一个双音响在一条消息上加 |
+| channel_frecency? | [频道节能状态](#channel-frecency-state-object)   object | 排名频道搜索所用的频道 |
+| announcement_prompts? | [通知提示状态](#announcement-prompts-state-object)   object | 隐藏通知频道提示 |
+| double_tap_action | int32 | 消息上的 [双拍动作](#double-tap-actions) 语句 |
+| swipe_right_to_left_action | int32 | 频道中的[右向左移动动作](#swipe-right-to-left-actions) |
 
-## Accessibility settings object
+<a id="accessibility-settings-object"></a>
 
-Display, motion, message, media, voice and interaction preferences.
+## 无障碍环境object
 
-### Structure
+显示，移动，消息，媒体，语音和交互偏好。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| saturation_factor? | double | Colour saturation multiplier, where 1 is unchanged |
-| always_underline_links | bool | Whether links are always underlined |
-| enable_text_selection? | bool | Whether message text can be selected |
-| show_message_send_button? | bool | Whether the composer shows a send button |
-| show_textarea_focus_ring? | bool | Whether the composer shows a focus ring |
-| hide_keyboard_hints | bool | Whether keyboard shortcut hints are hidden |
-| escape_exits_keyboard_mode? | bool | Whether Escape exits keyboard navigation mode |
-| sync_reduced_motion_with_system? | bool | Whether reduced motion follows the operating system |
-| reduced_motion_override? | bool | Reduced motion setting, used when it doesn't follow the operating system |
-| message_group_spacing? | double | Spacing between message groups in CSS pixels |
-| message_gutter? | double | Message gutter width in CSS pixels |
-| font_size? | double | Message font size in CSS pixels |
-| show_user_avatars_in_compact_mode? | bool | Whether compact mode shows avatars |
-| mobile_sticker_animation_overridden | bool | Whether the mobile sticker animation value is used |
-| mobile_gif_autoplay_overridden | bool | Whether the mobile GIF autoplay value is used |
-| mobile_animate_emoji_overridden | bool | Whether the mobile emoji animation value is used |
-| mobile_sticker_animation_value? | int32 | Mobile [sticker animation setting](/http-api/users/#sticker-animation-settings) |
-| mobile_gif_autoplay_value? | bool | Mobile GIF autoplay |
-| mobile_animate_emoji_value? | bool | Mobile emoji animation |
-| auto_send_klipy_gifs | bool | Whether picking a GIF sends it immediately |
-| show_gif_button? | bool | Whether the composer shows the GIF button |
-| show_memes_button? | bool | Whether the composer shows the memes button |
-| show_stickers_button? | bool | Whether the composer shows the sticker button |
-| show_emoji_button? | bool | Whether the composer shows the emoji button |
-| show_media_favorite_button? | bool | Whether media shows the favourite button |
-| show_media_download_button? | bool | Whether media shows the download button |
-| show_media_delete_button? | bool | Whether media shows the delete button |
-| show_suppress_embeds_button? | bool | Whether messages show the suppress embeds button |
-| show_gif_indicator? | bool | Whether GIFs show a GIF indicator |
-| show_attachment_expiry_indicator? | bool | Whether attachments show their expiry indicator |
-| channel_typing_indicator_mode | int32 | [Channel typing indicator mode](#channel-typing-indicator-modes) |
-| show_selected_channel_typing_indicator? | bool | Whether the selected channel shows its typing indicator |
-| show_message_action_bar? | bool | Whether messages show the action bar |
-| show_message_action_bar_quick_reactions? | bool | Whether the action bar shows quick reactions |
-| show_message_action_bar_shift_expand? | bool | Whether holding Shift expands the action bar |
-| show_message_action_bar_only_more_button? | bool | Whether the action bar shows only the more button |
-| show_default_emojis_in_autocomplete? | bool | Whether autocomplete includes standard emoji |
-| show_custom_emojis_in_autocomplete? | bool | Whether autocomplete includes custom emoji |
-| show_stickers_in_autocomplete? | bool | Whether autocomplete includes stickers |
-| show_memes_in_autocomplete? | bool | Whether autocomplete includes memes |
-| voice_channel_join_requires_double_click? | bool | Whether joining a voice channel needs a double click |
-| custom_theme_css? | string | CSS of the synced custom theme |
-| show_favorites? | bool | Whether the favourites section is shown |
-| zoom_level? | double | App zoom multiplier, where 1 is unscaled |
-| dm_message_preview_mode | int32 | [Direct message preview mode](#direct-message-preview-modes) |
-| enable_tts_command? | bool | Whether the text-to-speech command is on |
-| tts_rate? | double | Text-to-speech rate multiplier, where 1 is normal |
-| show_faded_unread_on_muted_channels? | bool | Whether muted channels show a faded unread indicator |
-| show_context_menu_shortcuts? | bool | Whether context menus show keyboard shortcuts |
-| confirm_before_starting_calls? | bool | Whether starting a call asks for confirmation |
-| hdr_display_mode | int32 | [HDR display mode](#hdr-display-modes) |
-| preserve_edit_draft? | bool | Whether cancelling an edit keeps its draft |
-| stay_interactive_when_unfocused? | bool | Whether animation and interaction continue while the app is unfocused |
-| confirm_before_joining_voice_channels? | bool | Whether joining a voice channel asks for confirmation |
-| screen_reader_announce_new_messages? | bool | Whether a screen reader announces new messages |
-| first_click_pass_through_when_unfocused? | bool | Whether the first click on an unfocused app also activates the control |
-| compact_message_group_spacing? | double | Spacing between compact message groups in CSS pixels |
-| scroll_to_bottom_on_message_send? | bool | Whether sending a message scrolls to the bottom |
-| dim_strikethrough_text? | bool | Whether strikethrough text is dimmed |
-| sequential_file_send? | bool | Whether multiple files are sent one message at a time |
-| mobile_splash_zoom_animation? | bool | Whether the mobile splash screen plays its zoom animation |
-| message_double_click_actions? | bool | Whether double-clicking a message edits your own message or replies to others |
-| announce_call_joins_and_leaves? | bool | Whether a screen reader announces people joining and leaving calls. Clients treat it as on when it's unset |
-| animate_gif_picker? | bool | Whether GIFs in the GIF picker play without hovering them. Clients treat it as on when it's unset |
+| saturation_factor? | double | 颜色饱和乘数，1 不变 |
+| always_underline_links | bool | 链接是否总是被下划线 |
+| enable_text_selection? | bool | 是否可以选择信件文本 |
+| show_message_send_button? | bool | 编曲是否显示发送按钮 |
+| show_textarea_focus_ring? | bool | 编曲是否显示焦点环 |
+| hide_keyboard_hints | bool | 是否隐藏键盘快捷键提示 |
+| escape_exits_keyboard_mode? | bool | 是否退出键盘导航模式 |
+| sync_reduced_motion_with_system? | bool | 是否遵循操作系统 |
+| reduced_motion_override? | bool | 减少运动起动，不遵循操作系统时使用 |
+| message_group_spacing? | double | 以 CSS 像素显示的消息组之间的间隔 |
+| message_gutter? | double | 以 CSS 像素表示的消息沟宽 |
+| font_size? | double | 以 CSS 像素表示的信件字体大小 |
+| show_user_avatars_in_compact_mode? | bool | 压缩模式是否显示外观 |
+| mobile_sticker_animation_overridden | bool | 是否使用移动贴纸动画值 |
+| mobile_gif_autoplay_overridden | bool | 是否使用移动 GIF 自动播放值 |
+| mobile_animate_emoji_overridden | bool | 是否使用移动的 emoji 动画值 |
+| mobile_sticker_animation_value? | int32 | 移动 [贴纸动画设置](/http-api/users/#sticker-animation-settings) |
+| mobile_gif_autoplay_value? | bool | 移动 GIF 自动播放 |
+| mobile_animate_emoji_value? | bool | 移动情感动画 |
+| auto_send_klipy_gifs | bool | 是否选择 GIF 立即发送 |
+| show_gif_button? | bool | 编曲是否显示 GIF 按钮 |
+| show_memes_button? | bool | 编曲是否显示元音按钮 |
+| show_stickers_button? | bool | 编曲是否显示标签按钮 |
+| show_emoji_button? | bool | 编曲是否显示 emoji 按钮 |
+| show_media_favorite_button? | bool | 媒体是否显示最喜欢的按钮 |
+| show_media_download_button? | bool | 媒体是否显示下载按钮 |
+| show_media_delete_button? | bool | 媒体是否显示删除按钮 |
+| show_suppress_embeds_button? | bool | 信件是否显示抑制嵌入按钮 |
+| show_gif_indicator? | bool | GIFs 是否显示 GIF 指标 |
+| show_attachment_expiry_indicator? | bool | 附件是否显示过期指标 |
+| channel_typing_indicator_mode | int32 | [频道打字指示模式](#channel-typing-indicator-modes) |
+| show_selected_channel_typing_indicator? | bool | 选中的频道是否显示其打字指标 |
+| show_message_action_bar? | bool | 信件是否显示动作栏 |
+| show_message_action_bar_quick_reactions? | bool | 动作栏是否显示快速回应 |
+| show_message_action_bar_shift_expand? | bool | 是否持有 Shift 扩展动作栏 |
+| show_message_action_bar_only_more_button? | bool | 动作栏是否只显示更多按钮 |
+| show_default_emojis_in_autocomplete? | bool | 自动完成是否包含标准 emoji |
+| show_custom_emojis_in_autocomplete? | bool | 自动完成是否包括自定义的 emoji |
+| show_stickers_in_autocomplete? | bool | 自动补全是否包含标签 |
+| show_memes_in_autocomplete? | bool | 自动补全是否包含元件 |
+| voice_channel_join_requires_double_click? | bool | 加入语音频道是否需要双击 |
+| custom_theme_css? | string | 同步自定义主题的 CSS |
+| show_favorites? | bool | 是否显示首选部分 |
+| zoom_level? | double | 应用缩放乘数，其中 1 未缩放 |
+| dm_message_preview_mode | int32 | [直接消息预览模式](#direct-message-preview-modes) |
+| enable_tts_command? | bool | 文本对语音命令是否打开 |
+| tts_rate? | double | 文字对语音的乘以，1 是正常的 |
+| show_faded_unread_on_muted_channels? | bool | 变声频道是否显示已淡出未读指示器 |
+| show_context_menu_shortcuts? | bool | 上下文菜单是否显示键盘快捷键 |
+| confirm_before_starting_calls? | bool | 是否启动呼叫请求确认 |
+| hdr_display_mode | int32 | [HDR 显示模式](#hdr-display-modes) |
+| preserve_edit_draft? | bool | 是否取消编辑保留其草稿 |
+| stay_interactive_when_unfocused? | bool | 动画和互动是否在应用程序无重点时继续 |
+| confirm_before_joining_voice_channels? | bool | 加入语音频道是否要求确认 |
+| screen_reader_announce_new_messages? | bool | 屏幕阅读器是否宣布新信件 |
+| first_click_pass_through_when_unfocused? | bool | 点击未聚焦的应用程序是否也激活控制 |
+| compact_message_group_spacing? | double | 以 CSS 像素显示的紧凑消息组之间的间距 |
+| scroll_to_bottom_on_message_send? | bool | 是否向下方发送信件滚动 |
+| dim_strikethrough_text? | bool | 是否通过文本删除 |
+| sequential_file_send? | bool | 多个文件是否一次发送一个消息 |
+| mobile_splash_zoom_animation? | bool | 移动溅射屏幕是否播放其缩放动画 |
+| message_double_click_actions? | bool | 双击消息是编辑您自己的消息还是回复他人 |
+| announce_call_joins_and_leaves? | bool | 屏幕阅读器是否宣布人们加入并离开电话。客户端在未设置时就当是 |
+| animate_gif_picker? | bool | GIF采取器中的GIFs是否在不盘旋的情况下进行游戏。客户端在未设置时就当是 |
 
-### Channel typing indicator modes
+<a id="channel-typing-indicator-modes"></a>
 
-| Value | Name | Description |
+### 频道打字指标模式
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | CHANNEL_TYPING_INDICATOR_MODE_UNSPECIFIED | No mode is set |
-| 1 | CHANNEL_TYPING_INDICATOR_MODE_AVATARS | Show typing users as avatars |
-| 2 | CHANNEL_TYPING_INDICATOR_MODE_INDICATOR_ONLY | Show the indicator without avatars |
-| 3 | CHANNEL_TYPING_INDICATOR_MODE_HIDDEN | Hide the indicator |
+| 0 | CHANNEL_TYPING_INDICATOR_MODE_UNSPECIFIED | 未设置模式 |
+| 1 | CHANNEL_TYPING_INDICATOR_MODE_AVATARS | 将用户显示为外观 |
+| 2 | CHANNEL_TYPING_INDICATOR_MODE_INDICATOR_ONLY | 显示该指示器，不显示外观 |
+| 3 | CHANNEL_TYPING_INDICATOR_MODE_HIDDEN | 隐藏指示器 |
 
-### Direct message preview modes
+<a id="direct-message-preview-modes"></a>
 
-| Value | Name | Description |
+### 直接消息预览模式
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | DM_MESSAGE_PREVIEW_MODE_UNSPECIFIED | No mode is set |
-| 1 | DM_MESSAGE_PREVIEW_MODE_ALL | Preview all direct messages |
-| 2 | DM_MESSAGE_PREVIEW_MODE_UNREAD_ONLY | Preview only unread direct messages |
-| 3 | DM_MESSAGE_PREVIEW_MODE_NONE | Hide previews |
+| 0 | DM_MESSAGE_PREVIEW_MODE_UNSPECIFIED | 未设置模式 |
+| 1 | DM_MESSAGE_PREVIEW_MODE_ALL | 预览所有直接信件 |
+| 2 | DM_MESSAGE_PREVIEW_MODE_UNREAD_ONLY | 只预览未读直接信件 |
+| 3 | DM_MESSAGE_PREVIEW_MODE_NONE | 隐藏预览 |
 
-### HDR display modes
+<a id="hdr-display-modes"></a>
 
-| Value | Name | Description |
+### HDR 显示模式
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | HDR_DISPLAY_MODE_UNSPECIFIED | No mode is set |
-| 1 | HDR_DISPLAY_MODE_FULL | Show HDR media at full range |
-| 2 | HDR_DISPLAY_MODE_STANDARD | Limit HDR media to standard dynamic range |
+| 0 | HDR_DISPLAY_MODE_UNSPECIFIED | 未设置模式 |
+| 1 | HDR_DISPLAY_MODE_FULL | 在全程显示 HDR 介质 |
+| 2 | HDR_DISPLAY_MODE_STANDARD | 将 HDR 介质限制在标准动态范围内 |
 
-## Accessibility overrides object
+<a id="accessibility-overrides-object"></a>
 
-### Structure
+## 无障碍覆盖 object
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| gif_autoplay_dirty | bool | GIF autoplay dirty flag |
-| animate_emoji_dirty | bool | Emoji animation dirty flag |
-| animate_stickers_dirty | bool | Sticker animation dirty flag |
+| gif_autoplay_dirty | bool | GIF 自动播放脏旗 |
+| animate_emoji_dirty | bool | Emoji动画下流旗子 |
+| animate_stickers_dirty | bool | 贴纸动画下流旗子 |
 
-## Textual preview settings object
+<a id="textual-preview-settings-object"></a>
 
-Line wrapping in the inline preview of a text attachment.
+## 文本预览设置 object
 
-### Structure
+在文本附件的内含预览中行包。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| wrap_text | bool | Whether long lines wrap |
+| wrap_text | bool | 长行是否包 |
 
-## Usage stat object
+<a id="usage-stat-object"></a>
 
-How often and how recently one emoji, sticker or meme was used.
+## 使用量 object
 
-### Structure
+多久一次，最近多久一次使用一种情感、贴纸或迷因。
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| count | uint32 | Number of uses |
-| last_used_ms | int64 | Unix time in milliseconds of the last use |
-| score | double | Recent use weight as of `last_used_ms`, rounded. ReOverChat clients write it for older clients and ignore it when reading |
-| recent_uses_ms | array[int64] | Unix times in milliseconds of up to 10 of the newest uses, oldest first. ReOverChat clients rank by these and `count`, and use `last_used_ms` when it's empty |
+| count | uint32 | 用途数量 |
+| last_used_ms | int64 | 将时间解开，以最后一次使用的毫秒计 |
+| score | double | 最近的使用重量为`last_used_ms`,四舍五入。ReOverChat 客户端为年长的客户端撰写并读取时忽略它 |
+| recent_uses_ms | array [int64] (韩语). | 以毫秒为单位的Unix倍数最多为10个最新用途，最古老的先用。ReOverChat 客户端按这些和 `count` 排序，当为空时使用 `last_used_ms` |
 
-## Emoji picker state object
+<a id="emoji-picker-state-object"></a>
 
-Emoji usage, favourites and collapsed categories. ReOverChat clients key emoji as `unicode:<name>` or `custom:<guild id>:<emoji id>`.
+## Emoji 拾取器状态 object
 
-### Structure
+爱莫吉的用法，最喜欢的和崩溃的类别。ReOverChat客户端的关键emoji为`unicode: <name> `或`custom: <guild id> : <emoji id> `.
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| usage | map[string, [usage stat](#usage-stat-object) object] | Usage keyed by emoji key |
-| favorite_emoji_ids | array[string] | Favourite emoji keys in display order |
-| collapsed_category_ids | array[string] | Collapsed category IDs |
-| reaction_usage | map[string, [usage stat](#usage-stat-object) object] | Usage of emoji added as reactions, keyed by emoji key. ReOverChat clients start it as a copy of `usage` when it's empty |
+| usage | 地图 [string, [usage stat](#usage-stat-object) object ] | 用 Emoji 键 |
+| favorite_emoji_ids | array [ string ] | 按显示顺序排列的最爱的 emoji 密钥 |
+| collapsed_category_ids | array [ string ] | 折叠的类别ID |
+| reaction_usage | 地图 [string, [usage stat](#usage-stat-object) object ] | 使用emoji作为回应添加，由emoji键键来键入。ReOverChat 客户端在空出时以 `usage` 的副本开始 |
 
-## Sticker picker state object
+<a id="sticker-picker-state-object"></a>
 
-Sticker usage, favourites and collapsed categories.
+## 粘贴采取器状态 object
 
-### Structure
+粘贴的使用，最喜欢和崩溃的类别。
 
-| Field | Type | Description |
+<a id="structure-6"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| usage | map[string, [usage stat](#usage-stat-object) object] | Usage keyed by sticker ID |
-| favorite_sticker_ids | array[string] | Favourite sticker IDs in display order |
-| collapsed_category_ids | array[string] | Collapsed category IDs |
+| usage | 地图 [string, [usage stat](#usage-stat-object) object ] | 由标签 ID 键入 |
+| favorite_sticker_ids | array [ string ] | 按显示顺序排列的首选标签标识 |
+| collapsed_category_ids | array [ string ] | 折叠的类别ID |
 
-## Memes picker state object
+<a id="memes-picker-state-object"></a>
 
-Meme usage, favourites and collapsed categories. The memes are in the account's [memes](/http-api/memes/).
+## 梅斯采摘器状态 object
 
-### Structure
+记忆的使用，最喜欢的和崩溃的类别。元音在帐号的[缩略语](/http-api/memes/)中。
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| usage | map[string, [usage stat](#usage-stat-object) object] | Usage keyed by meme ID |
-| favorite_meme_ids | array[string] | Favourite meme IDs in display order |
-| collapsed_category_ids | array[string] | Collapsed category IDs |
+| usage | 地图 [string, [usage stat](#usage-stat-object) object ] | 用法由 meme ID 键入 |
+| favorite_meme_ids | array [ string ] | 按显示顺序喜好 meme 标识 |
+| collapsed_category_ids | array [ string ] | 折叠的类别ID |
 
-## Emoji state object
+<a id="emoji-state-object"></a>
 
-### Structure
+## Emoji 状态 object
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| skin_tone | string | Unicode skin tone modifier (U+1F3FB to U+1F3FF), or empty for the default |
+| skin_tone | string | Unicode 外观色调修饰( U+1F3FB 为 U+1F3FF), 或默认为空 |
 
-## Emoji and sticker layout settings object
+<a id="emoji-and-sticker-layout-settings-object"></a>
 
-### Structure
+## Emoji 和贴子布局设置 object
 
-| Field | Type | Description |
+<a id="structure-9"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| emoji_layout | int32 | [Emoji picker layout](#emoji-picker-layouts) |
-| sticker_view_mode | int32 | [Sticker picker view mode](#sticker-picker-view-modes) |
+| emoji_layout | int32 | [Emoji 拾取器布局](#emoji-picker-layouts) |
+| sticker_view_mode | int32 | [粘贴取景模式](#sticker-picker-view-modes) |
 
-### Emoji picker layouts
+<a id="emoji-picker-layouts"></a>
 
-| Value | Name | Description |
+### Emoji 拾取器布局
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | EMOJI_PICKER_LAYOUT_UNSPECIFIED | No layout is set |
-| 1 | EMOJI_PICKER_LAYOUT_LIST | List layout |
-| 2 | EMOJI_PICKER_LAYOUT_GRID | Grid layout |
+| 0 | EMOJI_PICKER_LAYOUT_UNSPECIFIED | 没有设置布局 |
+| 1 | EMOJI_PICKER_LAYOUT_LIST | 列表布局 |
+| 2 | EMOJI_PICKER_LAYOUT_GRID | 网格布局 |
 
-### Sticker picker view modes
+<a id="sticker-picker-view-modes"></a>
 
-| Value | Name | Description |
+### 粘贴取景模式
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | STICKER_PICKER_VIEW_MODE_UNSPECIFIED | No view mode is set |
-| 1 | STICKER_PICKER_VIEW_MODE_COZY | Roomy layout |
-| 2 | STICKER_PICKER_VIEW_MODE_COMPACT | Compact layout |
+| 0 | STICKER_PICKER_VIEW_MODE_UNSPECIFIED | 未设定视图模式 |
+| 1 | STICKER_PICKER_VIEW_MODE_COZY | 房间布局 |
+| 2 | STICKER_PICKER_VIEW_MODE_COMPACT | 压缩布局 |
 
-<a id="favorite-gif-settings-object"></a>
 
-## Favourite GIF settings object
+ <a id="favorite-gif-settings-object">  </a> 
 
-Retired. Favourite GIFs live in [Favorites](/http-api/favorites/). The API ignores `entries` and drops them from the stored snapshot once the account's GIFs are in Favorites. Older clients can still send the field.
 
-<a id="favorite-gif-settings-object-structure"></a>
+<a id="favourite-gif-settings-object"></a>
 
-### Structure
+## 最喜欢的 GIF 设置 object
 
-| Field | Type | Description |
+退会。最受欢迎的GIFs居住在[爱好](/http-api/favorites/). API忽略了`entries`,并在账户的GIFs在Favorites后从存储快照中将其从快取出。老年客户仍然可以发送出场。
+
+ <a id="favorite-gif-settings-object-structure">  </a> 
+
+
+<a id="structure-10"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| entries | array[[favourite GIF entry](#favorite-gif-entry-object) object] | Ignored. Favourite GIFs from older clients |
-| save_as_saved_media | bool | Whether favouriting a GIF saves it as a meme |
-| seen_first_time_prompt | bool | Whether the first-time favourite prompt was shown |
+| entries | array  [[favourite GIF entry](#favorite-gif-entry-object)   object ] | 被忽略了，我被忽略了，我被忽略了，我被忽略了老年客户最喜爱的GIF |
+| save_as_saved_media | bool | 是否偏向 GIF 保存为meme |
+| seen_first_time_prompt | bool | 是否显示第一次最喜欢的提示 |
 
-<a id="favorite-gif-entry-object"></a>
 
-## Favourite GIF entry object
+ <a id="favorite-gif-entry-object">  </a> 
 
-One favourite GIF, in the same format as a [resolved GIF entry](/http-api/memes/#resolved-gif-entry-object).
 
-<a id="favorite-gif-entry-object-structure"></a>
+<a id="favourite-gif-entry-object"></a>
 
-### Structure
+## 最爱的GIF条目为object
 
-| Field | Type | Description |
+一个最受欢迎的GIF, 格式与[解析的 GIF 条目](/http-api/memes/#resolved-gif-entry-object)相同。
+
+ <a id="favorite-gif-entry-object-structure">  </a> 
+
+
+<a id="structure-11"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url | string | Source URL of the GIF |
-| proxy_url | string | [Media Proxy](/media-proxy/overview/) URL of the preview |
-| width | uint32 | Preview width in pixels, or 0 if unknown |
-| height | uint32 | Preview height in pixels, or 0 if unknown |
-| media | map[string, [favourite GIF media format](#favorite-gif-media-format-object) object] | Formats keyed by [format name](/http-api/memes/#gif-media-format-names) |
-| content_type | string | Media type of the preview, or empty for `image/gif` |
-| placeholder | string | Thumbhash placeholder, or empty |
+| url | string | GIF的出处 |
+| proxy_url | string | 预览的[媒体代理](/media-proxy/overview/) URL |
+| width | uint32 | 以像素预览宽度，如果未知，则为 0 |
+| height | uint32 | 以像素预览高度，如果未知，则为 0 |
+| media | 地图 [string, [favourite GIF media format](#favorite-gif-media-format-object) object ] | 由 [格式名称](/http-api/memes/#gif-media-format-names) 键入的格式 |
+| content_type | string | 预览的媒体类型，或`image/gif`的空 |
+| placeholder | string | 缩略图占位符，或为空 |
 
-<a id="favorite-gif-media-format-object"></a>
 
-## Favourite GIF media format object
+ <a id="favorite-gif-media-format-object">  </a> 
 
-One encoding of a favourite GIF, in the same format as a [GIF media format](/http-api/memes/#gif-media-format-object).
 
-<a id="favorite-gif-media-format-object-structure"></a>
+<a id="favourite-gif-media-format-object"></a>
 
-### Structure
+## 最喜欢的GIF 媒体格式为object
 
-| Field | Type | Description |
+一个最爱的GIF的编码，格式与[GIF 媒体格式](/http-api/memes/#gif-media-format-object)相同。
+
+ <a id="favorite-gif-media-format-object-structure">  </a> 
+
+
+<a id="structure-12"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| src | string | Direct URL of this format |
-| proxy_src | string | [Media Proxy](/media-proxy/overview/) URL of this format |
-| width | uint32 | Width in pixels |
-| height | uint32 | Height in pixels |
+| src | string | 此格式的直接 URL |
+| proxy_src | string | 此格式的[媒体代理](/media-proxy/overview/) URL |
+| width | uint32 | 像素宽度 |
+| height | uint32 | 高度( 像素) |
 
-<a id="favorites-state-object"></a>
 
-## Favourites state object
+ <a id="favorites-state-object">  </a> 
 
-Favourite channels and the categories they're grouped in. They aren't guild categories.
 
-<a id="favorites-state-object-structure"></a>
+<a id="favourites-state-object"></a>
 
-### Structure
+## 喜好状态 object
 
-| Field | Type | Description |
+喜欢的频道和他们分类他们不是荷兰人
+
+ <a id="favorites-state-object-structure">  </a> 
+
+
+<a id="structure-13"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channels | array[[favourite channel](#favorite-channel-object) object] | Favourite channels |
-| categories | array[[favourite category](#favorite-category-object) object] | Favourite categories |
-| collapsed_category_ids | array[string] | Collapsed favourite category IDs |
-| hide_muted_channels | bool | Whether muted channels are hidden |
-| muted | bool | Whether favourites are muted |
+| channels | array  [[favourite channel](#favorite-channel-object)   object ] | 喜好频道 |
+| categories | array  [[favourite category](#favorite-category-object)   object ] | 喜好类别 |
+| collapsed_category_ids | array [ string ] | 折叠的首选类别ID |
+| hide_muted_channels | bool | 是否隐藏了哑声频道 |
+| muted | bool | 喜好是否变音 |
 
-<a id="favorite-channel-object"></a>
 
-## Favourite channel object
+ <a id="favorite-channel-object">  </a> 
 
-<a id="favorite-channel-object-structure"></a>
 
-### Structure
+<a id="favourite-channel-object"></a>
 
-| Field | Type | Description |
+## 最喜欢的频道 object
+
+
+ <a id="favorite-channel-object-structure">  </a> 
+
+
+<a id="structure-14"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | string | The ID of the channel |
-| guild_id | string | The ID of the guild |
-| parent_id? | string | The `id` of the [favourite category](#favorite-category-object) it's in |
-| position | int32 | Position in the favourites list |
-| nickname? | string | Nickname the user gave the channel |
+| channel_id | string | 频道的 ID |
+| guild_id | string | 吉德的ID 符号 |
+| parent_id? | string | [最爱的类别](#favorite-category-object)的`id` 它位于 |
+| position | int32 | 在最爱列表中的位置 |
+| nickname? | string | 用户给频道的昵称 |
 
-<a id="favorite-category-object"></a>
 
-## Favourite category object
+ <a id="favorite-category-object">  </a> 
 
-<a id="favorite-category-object-structure"></a>
 
-### Structure
+<a id="favourite-category-object"></a>
 
-| Field | Type | Description |
+## 喜好类别 object
+
+
+ <a id="favorite-category-object-structure">  </a> 
+
+
+<a id="structure-15"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | Category ID chosen by the client, not a snowflake |
-| name | string | Category name |
-| position | int32 | Category position |
+| id | string | 客户选择的类别为ID,而非snowflake |
+| name | string | 类别名称 |
+| position | int32 | 职类职位 |
 
-## Recent mentions settings object
+<a id="recent-mentions-settings-object"></a>
 
-### Structure
+## 最近提及设置 object
 
-| Field | Type | Description |
+<a id="structure-16"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| include_everyone? | bool | Whether to include `@everyone` mentions (true when absent) |
-| include_roles? | bool | Whether to include role mentions (true when absent) |
-| include_guilds? | bool | Whether to include mentions in guild channels (true when absent) |
+| include_everyone? | bool | 是否包含 `@everyone` 提及( 缺席时为真实) |
+| include_roles? | bool | 是否包含角色提及( 缺席时为真实) |
+| include_guilds? | bool | 是否在盾形频道中包含提及( 缺席时为真实) |
 
-## Sidebar preferences object
+<a id="sidebar-preferences-object"></a>
 
-### Structure
+## 侧边栏偏好object
 
-| Field | Type | Description |
+<a id="structure-17"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| inline_dms_collapsed | bool | Whether the inline direct message section is collapsed |
-| show_collapsed_unread_dms_badge? | bool | Whether the collapsed section shows an unread badge (true when absent) |
-| show_incoming_friend_request_badge? | bool | Whether the sidebar shows a friend request badge (true when absent) |
+| inline_dms_collapsed | bool | 内置直接信件部分是否崩溃 |
+| show_collapsed_unread_dms_badge? | bool | 崩溃的部分是否显示未读的徽章( 缺席时为正文) |
+| show_incoming_friend_request_badge? | bool | 侧边栏是否显示朋友请求徽章( 缺席时为真) |
 
-## Member list state object
+<a id="member-list-state-object"></a>
 
-### Structure
+## 成员列表国家 object
 
-| Field | Type | Description |
+<a id="structure-18"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| members_open? | bool | Whether the member list is open |
+| members_open? | bool | 成员列表是否打开 |
 
-## Unread channels state object
+<a id="unread-channels-state-object"></a>
 
-### Structure
+## 未读频道状态 object
 
-| Field | Type | Description |
+<a id="structure-19"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| collapsed_channel_ids | array[string] | IDs of collapsed channels in the unread view |
+| collapsed_channel_ids | array [ string ] | 未读视图中已倒闭频道的ID |
 
-## Mention frecency state object
+<a id="mention-frecency-state-object"></a>
 
-How often and how recently the account mentioned each user, per guild, for ranking mention autocomplete.
+## 提到节俭状态object
 
-### Structure
+账户中有多少次和最近提到每个用户，按荷兰盾计算，用于自动完成排名。
 
-| Field | Type | Description |
+<a id="structure-20"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| scopes | array[[mention frecency scope](#mention-frecency-scope-object) object] | Mention records per guild |
+| scopes | array  [[mention frecency scope](#mention-frecency-scope-object)   object ] | 每荷兰盾的参考记录 |
 
-## Mention frecency scope object
+<a id="mention-frecency-scope-object"></a>
 
-The mention records for one guild, declared as `MentionFrecencyState.Scope`.
+## 提到节俭范围object
 
-### Structure
+被宣布为`MentionFrecencyState.Scope`的一行行记
 
-| Field | Type | Description |
+<a id="structure-21"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id | string | The ID of the guild |
-| entries | array[[mention frecency entry](#mention-frecency-entry-object) object] | Mention records for the guild |
+| guild_id | string | 吉德的ID 符号 |
+| entries | array  [[mention frecency entry](#mention-frecency-entry-object)   object ] | 印尼盾的参考记录 |
 
-## Mention frecency entry object
+<a id="mention-frecency-entry-object"></a>
 
-Mentions of one user, declared as `MentionFrecencyState.Entry`.
+## 提到节俭条目object
 
-### Structure
+提到一个用户，被宣布为`MentionFrecencyState.Entry`.
 
-| Field | Type | Description |
+<a id="structure-22"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user_id | string | The ID of the mentioned user |
-| count | uint32 | Number of mentions |
-| last_at_ms | int64 | Unix time in milliseconds of the last mention |
+| user_id | string | 上述用户的ID |
+| count | uint32 | 提及次数 |
+| last_at_ms | int64 | 将时间以最后一次提及数以毫秒计 |
 
-## Channel frecency state object
+<a id="channel-frecency-state-object"></a>
 
-How often and how recently the account opened each channel.
+## 频道节能状态 object
 
-### Structure
+该账户多久和多久才打开每个频道。
 
-| Field | Type | Description |
+<a id="structure-23"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| usage | map[string, [channel frecency entry](#channel-frecency-entry-object) object] | Usage keyed by channel ID |
+| usage | 地图 [string, [channel frecency entry](#channel-frecency-entry-object) object ] | 频道 ID 用法 |
 
-## Channel frecency entry object
+<a id="channel-frecency-entry-object"></a>
 
-### Structure
+## 频道节能条目 object
 
-| Field | Type | Description |
+<a id="structure-24"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| total_uses | uint32 | Number of uses |
-| recent_uses_ms | array[int64] | Unix times in milliseconds of recent uses |
+| total_uses | uint32 | 用途数量 |
+| recent_uses_ms | array [int64] (韩语). | 以毫秒为单位的最近用途解离九次 |
 
-## Nagbar dismissals object
+<a id="nagbar-dismissals-object"></a>
 
-Each field is true when the account dismissed that notice. In the map fields, a missing key means the notice wasn't dismissed.
+## 纳格巴尔解雇
 
-### Structure
+当账户驳回该通知时，每个字段都是真实的。在地图字段中，一个缺失的密钥表示通知没有被解除。
 
-| Field | Type | Description |
+<a id="structure-25"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ios_install | bool | iOS install notice |
-| pwa_install | bool | Progressive web app install notice |
-| push_notification | bool | Push notification notice |
-| desktop_notification | bool | Desktop notification notice |
-| premium_grace_period | bool | Premium grace period notice |
-| premium_expired | bool | Premium expired notice |
-| premium_onboarding | bool | Premium onboarding notice |
-| premium_trial_expiring | bool | Premium trial expiring notice |
-| gift_inventory | bool | Gift inventory notice |
-| desktop_download | bool | Desktop download notice |
-| guild_membership_cta | bool | Guild membership notice |
-| pending_bulk_deletion | map[string, bool] | Pending bulk deletion notices, keyed by deletion ID |
-| invites_disabled | map[string, bool] | Disabled invites notices, keyed by guild ID |
-| guild_mfa_requirement | map[string, bool] | Guild MFA requirement notices, keyed by guild ID |
+| ios_install | bool | iOS 安装通知 |
+| pwa_install | bool | 渐进的网络应用程序安装通知 |
+| push_notification | bool | 推动通知 |
+| desktop_notification | bool | 桌面通知通知 |
+| premium_grace_period | bool | 优等宽限期通知 |
+| premium_expired | bool | 过期通知 |
+| premium_onboarding | bool | 入职通知 |
+| premium_trial_expiring | bool | 通知期满的预审 |
+| gift_inventory | bool | 礼品库存通知 |
+| desktop_download | bool | 桌面下载通知 |
+| guild_membership_cta | bool | 会员通知 |
+| pending_bulk_deletion | 地图 [string, bul] | 等待批量删除通知，以删除 ID键 |
+| invites_disabled | 地图 [string, bul] | 已禁用邀请通知，由 guild ID 键入 |
+| guild_mfa_requirement | 地图 [string, bul] | Guild MFA 要求通知，由 guild ID 键入 |
 
-## Dismissed upsells object
+<a id="dismissed-upsells-object"></a>
 
-### Structure
+## 解职上市object
 
-| Field | Type | Description |
+<a id="structure-26"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| picker_premium | bool | Whether the premium upsell in the picker is dismissed |
+| picker_premium | bool | 拾取器的溢价涨价是否解除 |
 
-## Guild mature content agreements object
+<a id="guild-mature-content-agreements-object"></a>
 
-The guilds, categories and channels where the account accepted the mature content notice, each accepted separately.
+## 普通成熟内容协议 object
 
-### Structure
+账户接受成熟内容通知的盾、类别和频道，各自接受。
 
-| Field | Type | Description |
+<a id="structure-27"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| agreed_channel_ids | array[string] | Channel IDs |
-| agreed_guild_ids | array[string] | Guild IDs |
-| agreed_category_ids | array[string] | Category IDs |
+| agreed_channel_ids | array [ string ] | 频道标识 |
+| agreed_guild_ids | array [ string ] | 关节雪花 ID |
+| agreed_category_ids | array [ string ] | 类别标识 |
 
-## What's new state object
+<a id="whats-new-state-object"></a>
 
-### Structure
+## 新状态是什么？object
 
-| Field | Type | Description |
+<a id="structure-28"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| last_dismissed_entry_id? | string | ID of the last dismissed update entry |
+| last_dismissed_entry_id? | string | 最后一个已删除的更新条目的ID |
 
-## Privacy preferences object
+<a id="privacy-preferences-object"></a>
 
-These preferences don't change the privacy fields of the [user settings object](/http-api/users/#user-settings-object).
+## 隐私偏好object
 
-### Structure
+这些偏好不会改变[用户设置对象](/http-api/users/#user-settings-object)的隐私域。
 
-| Field | Type | Description |
+<a id="structure-29"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| disable_stream_previews | bool | Whether the client stops uploading stream preview frames |
-| show_active_now? | bool | Whether the active now view is shown |
-| preupload_message_attachments? | bool | Whether attachments upload before the message is sent |
+| disable_stream_previews | bool | 客户端是否停止上传流预览框架 |
+| show_active_now? | bool | 现在是否显示活动视图 |
+| preupload_message_attachments? | bool | 信件发送前是否上传附件 |
 
-## Local user spam overrides object
+<a id="local-user-spam-overrides-object"></a>
 
-Overrides for how the client shows the [SPAMMER public user flag](/http-api/users/#public-user-flags). They change only the display, and `not_spammer_user_ids` wins over both the other list and the flag.
+## 本地用户垃圾邮件覆盖 object
 
-### Structure
+覆盖客户端显示 [SPAMMER 公共用户旗](/http-api/users/#public-user-flags) 的方式。他们只更改了显示，而`not_spammer_user_ids`胜过其他列表和标志。
 
-| Field | Type | Description |
+<a id="structure-30"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| spammer_user_ids | array[string] | User IDs shown as spammers |
-| not_spammer_user_ids | array[string] | User IDs shown as not spammers |
+| spammer_user_ids | array [ string ] | 显示为垃圾邮件的用户ID |
+| not_spammer_user_ids | array [ string ] | 显示为非垃圾邮件的用户ID |
 
-## Sound settings object
+<a id="sound-settings-object"></a>
 
-Volumes are percentages from 0 to 200, where 100 is the default.
+## 声音设置 object
 
-### Structure
+量是0到200的百分比，其中100是默认值。
 
-| Field | Type | Description |
+<a id="structure-31"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| all_sounds_disabled | bool | Whether all sounds are off |
-| master_volume? | double | Master volume |
-| disabled_sounds | map[string, bool] | Disabled sounds keyed by [sound identifier](#sound-identifiers) |
-| sound_overrides | map[string, double] | Volume per sound, keyed by [sound identifier](#sound-identifiers) |
+| all_sounds_disabled | bool | 是否关闭所有声音 |
+| master_volume? | double | 主音量 |
+| disabled_sounds | 地图 [string, bul] | 由 [声音标识符](#sound-identifiers) 键入的已禁用声音 |
+| sound_overrides | 映射 [string, 双 | 每个声音的音量，按[声音标识符](#sound-identifiers)键 |
 
-### Sound identifiers
+<a id="sound-identifiers"></a>
 
-The API accepts any key. ReOverChat clients use these.
+### 声音标识符
 
-| Value | Description |
+API接受任意密钥。ReOverChat客户端使用这些。
+
+| 数值 | 说明 |
 | --- | --- |
-| deaf | Deafen |
-| undeaf | Undeafen |
-| mute | Mute |
-| unmute | Unmute |
-| message | Message notification |
-| direct-message | Direct message notification |
-| same-channel-message | Message in the channel you're viewing |
-| incoming-ring | Incoming call |
-| user-join | Someone joins voice |
-| user-leave | Someone leaves voice |
-| user-move | Someone is moved in voice |
-| viewer-join | Stream viewer joins |
-| viewer-leave | Stream viewer leaves |
-| voice-disconnect | Voice disconnects |
-| camera-on | Camera on |
-| camera-off | Camera off |
-| screen-share-start | Screen share starts |
-| screen-share-stop | Screen share stops |
+| deaf | 聋人 |
+| undeaf | 无聋 |
+| mute | 静音 |
+| unmute | 解密( E) |
+| message | 信件通知 |
+| 直接消息 | 直接信息通知 |
+| 同声道消息 | 您正在收看的频道中的消息 |
+| 接环 | 来电了 |
+| 用户连接 | 有人加入声音 |
+| 用户页 | 有人留下声音 |
+| 用户移动 | 有人在声音中移动 |
+| 查看器连接 | 串流视图器加入 |
+| 视图- 叶 | 流出取景器叶 |
+| 语音断开连接 | 语音断开 |
+| 相机启动 | 摄像头打开 |
+| 相机关闭 | 关闭相机 |
+| 屏幕共享启动 | 屏幕共享开始 |
+| 屏幕共享停止 | 屏幕共享停止 |
 
-## Spellcheck settings object
+<a id="spellcheck-settings-object"></a>
 
-### Structure
+## 拼写检查设置 object
 
-| Field | Type | Description |
+<a id="structure-32"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| enabled? | bool | Whether spellcheck is on |
-| languages | array[string] | Spellcheck languages |
-| personal_dictionary | array[string] | Words in the personal dictionary |
-| auto_detect? | bool | Whether languages are detected automatically |
-| engine? | string | Spellcheck engine (`auto`, `system` or `hunspell`) |
+| enabled? | bool | 拼写检查是否打开 |
+| languages | array [ string ] | 拼写检查语言 |
+| personal_dictionary | array [ string ] | 个人词典中的单词 |
+| auto_detect? | bool | 语言是否被自动检测 |
+| engine? | string | 拼写检查引擎 (`auto` , `system` 或 `hunspell` ) |
 
-## Search engine settings object
+<a id="search-engine-settings-object"></a>
 
-Provider IDs that the client defines.
+## 搜索引擎设置 object
 
-### Structure
+客户端定义的提供方ID.
 
-| Field | Type | Description |
+<a id="structure-33"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text_search_engine_id? | string | Text search engine |
-| reverse_image_search_engine_id? | string | Reverse image search engine |
-| translation_provider_id? | string | Translation provider |
+| text_search_engine_id? | string | 文本搜索引擎 |
+| reverse_image_search_engine_id? | string | 反向图像搜索引擎 |
+| translation_provider_id? | string | 翻译提供者 |
 
-## Permission layout settings object
+<a id="permission-layout-settings-object"></a>
 
-Layout of the [permission](/http-api/permissions/) editor.
+## 权限布局设置 object
 
-### Structure
+[权限](/http-api/permissions/) 编辑器的布局。
 
-| Field | Type | Description |
+<a id="structure-34"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| layout | int32 | [Permission layout mode](#permission-layout-modes) |
-| grid | int32 | [Permission grid mode](#permission-grid-modes) |
+| layout | int32 | [权限布局模式](#permission-layout-modes) |
+| grid | int32 | [权限网格模式](#permission-grid-modes) |
 
-### Permission layout modes
+<a id="permission-layout-modes"></a>
 
-| Value | Name | Description |
+### 权限布局模式
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | PERMISSION_LAYOUT_MODE_UNSPECIFIED | No layout is set |
-| 1 | PERMISSION_LAYOUT_MODE_COMFY | Roomy layout |
-| 2 | PERMISSION_LAYOUT_MODE_DENSE | Dense layout |
+| 0 | PERMISSION_LAYOUT_MODE_UNSPECIFIED | 没有设置布局 |
+| 1 | PERMISSION_LAYOUT_MODE_COMFY | 房间布局 |
+| 2 | PERMISSION_LAYOUT_MODE_DENSE | 深层布局 |
 
-### Permission grid modes
+<a id="permission-grid-modes"></a>
 
-| Value | Name | Description |
+### 权限网格模式
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | PERMISSION_GRID_MODE_UNSPECIFIED | No grid mode is set |
-| 1 | PERMISSION_GRID_MODE_SINGLE | One category at a time |
-| 2 | PERMISSION_GRID_MODE_GRID | Categories in a grid |
+| 0 | PERMISSION_GRID_MODE_UNSPECIFIED | 没有设置网格模式 |
+| 1 | PERMISSION_GRID_MODE_SINGLE | 一次一个类别 |
+| 2 | PERMISSION_GRID_MODE_GRID | 网格中的类别 |
 
-## Guild member layout settings object
+<a id="guild-member-layout-settings-object"></a>
 
-### Structure
+## 成员布局设置 object
 
-| Field | Type | Description |
+<a id="structure-35"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| mode | int32 | [Guild member view mode](#guild-member-view-modes) |
+| mode | int32 | [会员视图模式](#guild-member-view-modes) |
 
-### Guild member view modes
+<a id="guild-member-view-modes"></a>
 
-| Value | Name | Description |
+### 会员视图模式
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | GUILD_MEMBER_VIEW_MODE_UNSPECIFIED | No view mode is set |
-| 1 | GUILD_MEMBER_VIEW_MODE_TABLE | Table |
-| 2 | GUILD_MEMBER_VIEW_MODE_GRID | Grid |
+| 0 | GUILD_MEMBER_VIEW_MODE_UNSPECIFIED | 未设定视图模式 |
+| 1 | GUILD_MEMBER_VIEW_MODE_TABLE | 图表 |
+| 2 | GUILD_MEMBER_VIEW_MODE_GRID | 网格 |
 
-## Guild folder expanded state object
+<a id="guild-folder-expanded-state-object"></a>
 
-The folders themselves are `guild_folders` on the [user settings object](/http-api/users/#user-settings-object).
+## Guild 文件夹扩展状态 object
 
-### Structure
+文件夹本身为`guild_folders` 在[用户设置对象](/http-api/users/#user-settings-object)上。
 
-| Field | Type | Description |
+<a id="structure-36"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| expanded_folder_ids | array[fixed64] | IDs of expanded [guild folders](/http-api/users/#guild-folder-object) |
+| expanded_folder_ids | array [固定64] (中文(简体) ). | 扩展后 [盾形文件夹](/http-api/users/#guild-folder-object) 的标识 |
 
-## Hidden guild list buttons object
+<a id="hidden-guild-list-buttons-object"></a>
 
-### Structure
+## 隐藏盾牌列表按钮 object
 
-| Field | Type | Description |
+<a id="structure-37"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| download_button | bool | Whether the download button is hidden |
-| help_button | bool | Whether the help button is hidden |
+| download_button | bool | 是否隐藏下载按钮 |
+| help_button | bool | 是否隐藏帮助按钮 |
 
-## Keyboard mode intro state object
+<a id="keyboard-mode-intro-state-object"></a>
 
-### Structure
+## 键盘模式内置状态 object
 
-| Field | Type | Description |
+<a id="structure-38"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| seen | bool | Whether the keyboard navigation introduction was shown |
+| seen | bool | 是否显示键盘导航介绍 |
 
-## Input monitoring prompts state object
+<a id="input-monitoring-prompts-state-object"></a>
 
-### Structure
+## 输入监测提示状态 object
 
-| Field | Type | Description |
+<a id="structure-39"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| seen_cta | bool | Whether the input monitoring prompt was shown |
+| seen_cta | bool | 是否显示输入监测提示 |
 
-## Voice prompts state object
+<a id="voice-prompts-state-object"></a>
 
-Voice confirmations the account chose to skip.
+## 语音提示状态 object
 
-### Structure
+声音确认账户选择跳过。
 
-| Field | Type | Description |
+<a id="structure-40"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| skip_hide_own_camera_confirm | bool | Skip confirming before hiding your own camera |
-| skip_hide_own_screenshare_confirm | bool | Skip confirming before hiding your own screen share |
-| skip_p2p_join_confirm | bool | Skip confirming before joining a peer-to-peer call |
+| skip_hide_own_camera_confirm | bool | 在隐藏相机前先跳过确认 |
+| skip_hide_own_screenshare_confirm | bool | 在隐藏您的屏幕共享前先跳过确认 |
+| skip_p2p_join_confirm | bool | 在加入对等呼叫前跳过确认 |
 
-## Announcement prompts state object
+<a id="announcement-prompts-state-object"></a>
 
-### Structure
+## 通知提示状态 object
 
-| Field | Type | Description |
+<a id="structure-41"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| hide_publish_nudge | bool | Whether the prompt to publish in an [announcement channel](/topics/announcement-channels/) is hidden |
+| hide_publish_nudge | bool | 是否隐藏要在 [宣布频道](/topics/announcement-channels/) 中发布的提示 |
 
-## Sudo prompt state object
+<a id="sudo-prompt-state-object"></a>
 
-The verification method used last for [sudo mode](/http-api/users/mfa/#sudo-mode), which clients preselect next time.
+## Sudo 提示状态 object
 
-### Structure
+最后一次用于[sudo 模式](/http-api/users/mfa/#sudo-mode)的校验方法，客户端在下次预选。
 
-| Field | Type | Description |
+<a id="structure-42"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| last_used_mfa_method? | int32 | [MFA method](#mfa-methods) |
+| last_used_mfa_method? | int32 | [外交部方法](#mfa-methods) |
 
-### MFA methods
+<a id="mfa-methods"></a>
 
-| Value | Name | Description |
+### MFA 方法
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | MFA_METHOD_UNSPECIFIED | No method is recorded |
-| 1 | MFA_METHOD_TOTP | Authenticator app (`totp`) |
-| 3 | MFA_METHOD_WEBAUTHN | Security key or passkey (`webauthn`) |
+| 0 | MFA_METHOD_UNSPECIFIED | 没有记录方法 |
+| 1 | MFA_METHOD_TOTP | 认证程序 (`totp`) |
+| 3 | MFA_METHOD_WEBAUTHN | 安全密钥或密码(`webauthn`) |
 
-## Keybind settings object
+<a id="keybind-settings-object"></a>
 
-### Structure
+## 键位设置 object
 
-| Field | Type | Description |
+<a id="structure-43"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| custom_keybinds | array[[custom keybind](#custom-keybind-object) object] | Custom keybinds |
-| transmit_mode | string | `voice_activity` (default) or `voice_push_to_talk` |
-| push_to_talk_release_delay_ms? | uint32 | Push-to-talk release delay in milliseconds (20-2000) |
+| custom_keybinds | array  [[custom keybind](#custom-keybind-object)   object ] | 自定义密钥框 |
+| transmit_mode | string | `voice_activity`( 默认) 或 `voice_push_to_talk` |
+| push_to_talk_release_delay_ms? | uint32 | 按毫秒( 20-2000) 推- 对讲器释放延迟 |
 
-## Custom keybind object
+<a id="custom-keybind-object"></a>
 
-### Structure
+## 自定义密钥宾德 object
 
-| Field | Type | Description |
+<a id="structure-44"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | Keybind ID chosen by the client |
-| action? | string | Action the client runs |
-| combo? | [keybind combo](#keybind-combo-object) object | Input combination |
-| enabled | bool | Whether the keybind is on |
+| id | string | 客户端选择的 keybind ID |
+| action? | string | 动作客户端运行 |
+| combo? | [密钥宾德组合](#keybind-combo-object)   object | 输入组合 |
+| enabled | bool | 键盘是否打开 |
 
-## Keybind combo object
+<a id="keybind-combo-object"></a>
 
-The key, modifiers and buttons that trigger a keybind.
+## 键宾克组合 object
 
-### Structure
+键，调制和按钮会触发键边。
 
-| Field | Type | Description |
+<a id="structure-45"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| key | string | Key value |
-| code? | string | Physical key code |
-| ctrl_or_meta | bool | Whether Meta on macOS or Control elsewhere is needed |
-| ctrl | bool | Whether Control is needed |
-| alt | bool | Whether Alt is needed |
-| shift | bool | Whether Shift is needed |
-| meta | bool | Whether Meta is needed |
-| global? | bool | Whether the combination works when the app is unfocused |
-| enabled? | bool | Ignored for custom keybinds, which use the keybind's own `enabled` |
-| modifier_only | bool | Whether the combination is only modifier keys |
-| both_sides | bool | Whether either side of a paired modifier works |
-| mouse_button? | uint32 | Mouse button number |
-| gamepad_button? | uint32 | Gamepad button number |
+| key | string | 键值 |
+| code? | string | 物理密钥代码 |
+| ctrl_or_meta | bool | 是否需要在 macOS 上使用 Meta 或控制其它处 |
+| ctrl | bool | 是否需要控制 |
+| alt | bool | 是否需要 Alt |
+| shift | bool | 是否需要移动 |
+| meta | bool | 是否需要元数据 |
+| global? | bool | 当应用程序不突出重点时组合是否有效 |
+| enabled? | bool | 忽略了自定义密钥宾，它使用密钥宾的 `enabled` |
+| modifier_only | bool | 组合是否只是修改键 |
+| both_sides | bool | 配对修饰器的两边是否有效 |
+| mouse_button? | uint32 | 鼠标按钮编号 |
+| gamepad_button? | uint32 | 游戏板按钮号 |
 
-## Chat input settings object
+<a id="chat-input-settings-object"></a>
 
-### Structure
+## 聊天输入设置 object
 
-| Field | Type | Description |
+<a id="structure-46"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| convert_emoticons? | bool | Whether emoticons turn into emoji |
+| convert_emoticons? | bool | 表情是否变成emoji |
 
-## Reaction emoji object
+<a id="reaction-emoji-object"></a>
 
-The same format as the [reaction emoji object](/gateway/events/#reaction-emoji-object).
+## 回应emoji object
 
-### Structure
+与 [回应emoji对象](/gateway/events/#reaction-emoji-object) 格式相同。
 
-| Field | Type | Description |
+<a id="structure-47"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | string | The ID of a custom emoji, absent for a Unicode emoji |
-| name | string | The Unicode emoji, or the custom emoji's name |
+| id? | string | 一个自定义的 emoji 的 ID , 一个 Unicode emoji 缺席 |
+| name | string | Unicode emoji, 或自定义的 emoji 名称 |
 
-## Double tap actions
+<a id="double-tap-actions"></a>
 
-What a double tap on a message does on mobile.
+## 双击动作
 
-| Value | Name | Description |
+手机上对消息的双回放有多管用
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | DOUBLE_TAP_ACTION_UNSPECIFIED | No action is set, which ReOverChat clients treat as react |
-| 1 | DOUBLE_TAP_ACTION_REACT | React with `double_tap_reaction` |
-| 2 | DOUBLE_TAP_ACTION_EDIT | Edit the message if it's your own |
-| 3 | DOUBLE_TAP_ACTION_NONE | Do nothing |
+| 0 | DOUBLE_TAP_ACTION_UNSPECIFIED | 没有设定动作，ReOverChat 客户端视其为回应 |
+| 1 | DOUBLE_TAP_ACTION_REACT | 与 `double_tap_reaction` 回应 |
+| 2 | DOUBLE_TAP_ACTION_EDIT | 如果是你自己的，请编辑信件 |
+| 3 | DOUBLE_TAP_ACTION_NONE | 无所事事 |
 
-## Swipe right to left actions
+<a id="swipe-right-to-left-actions"></a>
 
-What a right to left swipe in a channel does on mobile.
+## 右向左移动动作
 
-| Value | Name | Description |
+在频道里左转的右转在手机上会怎样
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | SWIPE_ACTION_UNSPECIFIED | No action is set |
-| 1 | SWIPE_ACTION_CHANNEL_DETAILS | Open the channel details |
-| 2 | SWIPE_ACTION_REPLY | Reply to the message |
+| 0 | SWIPE_ACTION_UNSPECIFIED | 没有设定动作 |
+| 1 | SWIPE_ACTION_CHANNEL_DETAILS | 打开频道细节 |
+| 2 | SWIPE_ACTION_REPLY | 对信息的答复 |

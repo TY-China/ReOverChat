@@ -1,52 +1,64 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: GIFs
-description: GIF search, featured and trending listings, search suggestions and share registration.
+title: GIF
+description: GIF 搜索、精选与热门列表、搜索建议以及分享登记。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-These routes search the instance's GIF provider. They need a session token. A bot token or OAuth2 bearer token gets 403 `ACCESS_DENIED`.
+这些线路搜索了该案例的GIF供应商。他们需要一个会话代号。机器人指使或OAuth2无记名指使得到403个`ACCESS_DENIED`.
 
-[Get instance discovery](/http-api/instance/#gif-provider-object) says in its `gif` object whether the instance has a GIF provider.
+[获取实例发现](/http-api/instance/#gif-provider-object)在其`gif` object中表示，该实例是否有GIF提供商。
 
-## Provider headers
+<a id="provider-headers"></a>
 
-When the instance has a GIF provider, every response from these routes has these headers.
+## 提供者请求头
 
-| Field | Type | Description |
+当实例有GIF供应商时，这些线路的每一个响应都有这些头。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Fluxer-GIF-Provider | string | The provider ID, such as `klipy` |
-| X-Fluxer-GIF-Provider-Display-Name | string | The provider name to show |
-| X-Fluxer-GIF-Provider-Attribution-Required | string | `true` when you must show the provider's attribution |
+| X-Fluxer-GIF-Provider | string | 提供商ID, 如`klipy` |
+| X-Fluxer-GIF-Provider-Display-Name | string | 要显示的提供者名称 |
+| X-Fluxer-GIF-Provider-Attribution-Required | string | `true` 当您必须显示提供者的归属 |
 
-## GIF object
+<a id="gif-object"></a>
 
-A GIF object is one result from the provider. [Save meme from URL](/http-api/memes/#save-meme-from-url) saves one to your collection.
+##  GIF   object 
 
-### Structure
+一个GIF object是提供者的一个产物。[从 URL 中保存 me](/http-api/memes/#save-meme-from-url) 保存到您的收藏中。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id<sup>1</sup> | string | The provider's identifier of the GIF |
-| slug<sup>1</sup> | string | The canonical slug of the GIF |
-| provider | string | The name of the provider (1-32 characters) |
-| title | string | The title of the GIF |
-| url | string | The provider page URL |
-| src<sup>2</sup> | string | The direct media URL |
-| proxy_src<sup>2</sup> | string | The [Media Proxy](/media-proxy/overview/) URL |
-| width<sup>2</sup> | integer | The width in pixels |
-| height<sup>2</sup> | integer | The height in pixels |
-| media | map[string, [GIF media format](/http-api/memes/#gif-media-format-object) object] | The formats keyed by [format name](/http-api/memes/#gif-media-format-names) |
-| placeholder?<sup>3</sup> | ?string | The thumbhash placeholder |
+| id <sup> 1 </sup> 维基百科中的相关条目：克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克。 | string | 提供方的 GIF 标识符 |
+| 弹壳 <sup> 1 </sup> | string | 克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克 |
+| provider | string | 提供者名称( 1- 32 个字符) |
+| title | string | GIF 的名称 |
+| url | string | 提供者页面 URL |
+| rc <sup> 2 </sup> 单曲 | string | 直接媒体 URL |
+| proxy_src  <sup> 2 </sup> | string | [媒体代理](/media-proxy/overview/) URL 单曲 |
+| 宽度 <sup> 2 </sup> | integer | 宽度，像素 |
+| 高度 <sup> 2 </sup> | integer | 像素中的高度 |
+| media | 地图 [string, [GIF media format](/http-api/memes/#gif-media-format-object) object ] | 由 [格式名称](/http-api/memes/#gif-media-format-names) 键入的格式 |
+| 占位符吗？<sup> 3个</sup> 时间轴： | ?string | 缩略图占位符 |
 
-<sup>1</sup> Both have the same value
+<sup> 1 </sup> 两者具有相同的值
 
-<sup>2</sup> From the `webm` entry of `media` when there is one, and from the first entry otherwise
+<sup> 2 </sup> 从`webm`的条目中，当有 `media` 时，则从第一个条目中，另加
 
-<sup>3</sup> Always absent from the GIFs these routes return
+<sup> 3 </sup> 总是不出现在GIFs中这些路线返回
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -76,155 +88,193 @@ A GIF object is one result from the provider. [Save meme from URL](/http-api/mem
 }
 ```
 
-## GIF category object
+<a id="gif-category-object"></a>
 
-A category is a search term with a preview GIF. Send `name` as the `q` of [Search GIFs](#search-gifs) to get the GIFs for it.
+## GIF 类别 object
 
-### Structure
+一个类别是一个带有预览 GIF 的搜索名词。将`name`作为[搜索 GIFs](#search-gifs)的`q`,以获得GIFs来进行。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The search term, translated for the locale |
-| src<sup>1</sup> | string | The direct media URL of the preview |
-| proxy_src<sup>1</sup> | string | The [Media Proxy](/media-proxy/overview/) URL of the preview |
-| gif | ?[GIF](#gif-object) object | The preview GIF |
+| name | string | 搜索词，翻译为 locale |
+| rc <sup> 1 </sup> 单曲 | string | 预览的直接媒体 URL |
+| proxy_src  <sup> 1 </sup> | string | 预览的 [媒体代理](/media-proxy/overview/) URL |
+| gif | ? [GIF (英语).](#gif-object)   object | 预览 GIF |
 
-<sup>1</sup> The empty string when `gif` is null
+<sup> 1 </sup> 当 `gif` 为 null 时，空出 string
 
-## Deprecated vendor paths
+<a id="deprecated-vendor-paths"></a>
 
-These paths work like their successors and add `Deprecation`, `Link` and `Warning` headers.
+## 供应商路径折旧
 
-| Method | Deprecated path | Successor |
+这些路径与他们的后继者一样有效，并增加了`Deprecation` ,`Link`和`Warning`头。
+
+| 方法 | 折旧路径 | 继任者 |
 | --- | --- | --- |
-| GET | `/v1/tenor/search` | [Search GIFs](#search-gifs) |
-| GET | `/v1/tenor/featured` | [Get featured GIFs](#get-featured-gifs) |
-| GET | `/v1/tenor/trending-gifs` | [Get trending GIFs](#get-trending-gifs) |
-| GET | `/v1/tenor/suggest` | [Get GIF search suggestions](#get-gif-search-suggestions) |
-| POST | `/v1/tenor/register-share` | [Register a GIF share](#register-a-gif-share) |
-| GET | `/v1/klipy/search` | [Search GIFs](#search-gifs) |
-| GET | `/v1/klipy/featured` | [Get featured GIFs](#get-featured-gifs) |
-| GET | `/v1/klipy/trending-gifs` | [Get trending GIFs](#get-trending-gifs) |
-| GET | `/v1/klipy/suggest` | [Get GIF search suggestions](#get-gif-search-suggestions) |
-| POST | `/v1/klipy/register-share` | [Register a GIF share](#register-a-gif-share) |
+| GET | `/v1/tenor/search` | [搜索 GIFs](#search-gifs) |
+| GET | `/v1/tenor/featured` | [获取已显示的 GIFs](#get-featured-gifs) |
+| GET | `/v1/tenor/trending-gifs` | [获得全球投资框架的趋势](#get-trending-gifs) |
+| GET | `/v1/tenor/suggest` | [获取 GIF 搜索建议](#get-gif-search-suggestions) |
+| POST | `/v1/tenor/register-share` | [注册全球信息框架共享](#register-a-gif-share) |
+| GET | `/v1/klipy/search` | [搜索 GIFs](#search-gifs) |
+| GET | `/v1/klipy/featured` | [获取已显示的 GIFs](#get-featured-gifs) |
+| GET | `/v1/klipy/trending-gifs` | [获得全球投资框架的趋势](#get-trending-gifs) |
+| GET | `/v1/klipy/suggest` | [获取 GIF 搜索建议](#get-gif-search-suggestions) |
+| POST | `/v1/klipy/register-share` | [注册全球信息框架共享](#register-a-gif-share) |
 
-## Search GIFs
+<a id="search-gifs"></a>
+
+## 搜索 GIFs
 
 <RouteHeader method="GET" path="/v1/gifs/search" />
 
-Returns at most 50 [GIF objects](#gif-object) matching a search term.
+最多返回50个匹配搜索名词的[GIF 对象](#gif-object)。
 
-### <span id="locale"></span>Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### <span id="locale"> </span> 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| q | string | The search term (1-256 characters) |
-| locale? | string | A [supported locale](/topics/locales/#supported-locales), default `en-US` |
+| q | string | 搜索名词(1-256个字符) |
+| locale? | string | 一个[支持的地盘](/topics/locales/#supported-locales), 默认为`en-US` |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[GIF](#gif-object) object] | The matches |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when the instance has no GIF provider |
-| 503 | [error response](/http-api/#error-response) | `SERVICE_UNAVAILABLE` when the provider fails or times out |
+| 200 | array  [[GIF](#gif-object)   object ] | 比赛 |
+| 403 | [错误回应](/http-api/#error-response) | 当实例没有 GIF 提供者时 `FEATURE_TEMPORARILY_DISABLED` |
+| 503 | [错误回应](/http-api/#error-response) | 当提供者失败或出局时，`SERVICE_UNAVAILABLE` |
 
-The rate limit is 40 requests per 10 seconds, on the `gif:search` bucket.
+速率限制为每10秒40个请求，在`gif:search`桶上。
 
-## Get featured GIFs
+<a id="get-featured-gifs"></a>
+
+## 获取已显示的 GIFs
 
 <RouteHeader method="GET" path="/v1/gifs/featured" />
 
-Returns a featured GIF and a list of category terms.
+返回一个功能化的GIF和一个类别术语列表。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| locale? | string | A [supported locale](/topics/locales/#supported-locales), default `en-US` |
+| locale? | string | 一个[支持的地盘](/topics/locales/#supported-locales), 默认为`en-US` |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| gifs | array[[GIF](#gif-object) object] | The featured GIF (0 or 1 items) |
-| categories | array[[GIF category](#gif-category-object) object] | The categories (at most 50) |
+| gifs | array  [[GIF](#gif-object)   object ] | 所展示的GIF( 0或1个项目) |
+| categories | array  [[GIF category](#gif-category-object)   object ] | 类别(最多50个) |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The featured GIFs and categories |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when the instance has no GIF provider |
-| 503 | [error response](/http-api/#error-response) | `SERVICE_UNAVAILABLE` when the provider fails or times out |
+| 200 | 回应机构 | 全球投资框架和类别 |
+| 403 | [错误回应](/http-api/#error-response) | 当实例没有 GIF 提供者时 `FEATURE_TEMPORARILY_DISABLED` |
+| 503 | [错误回应](/http-api/#error-response) | 当提供者失败或出局时，`SERVICE_UNAVAILABLE` |
 
-The rate limit is 40 requests per 10 seconds, on the `gif:featured` bucket.
+速率限制为每10秒40个请求，在`gif:featured`桶上。
 
-## Get trending GIFs
+<a id="get-trending-gifs"></a>
+
+## 获得全球投资框架的趋势
 
 <RouteHeader method="GET" path="/v1/gifs/trending" />
 
-Returns at most 50 trending [GIF objects](#gif-object).
+返回最多50个趋势为[GIF 对象](#gif-object)。
 
-### Query parameters
+<a id="query-parameters-2"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| locale? | string | A [supported locale](/topics/locales/#supported-locales), default `en-US` |
+| locale? | string | 一个[支持的地盘](/topics/locales/#supported-locales), 默认为`en-US` |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[GIF](#gif-object) object] | The trending GIFs |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when the instance has no GIF provider |
-| 503 | [error response](/http-api/#error-response) | `SERVICE_UNAVAILABLE` when the provider fails or times out |
+| 200 | array  [[GIF](#gif-object)   object ] | G. 全球投资框架的趋势 |
+| 403 | [错误回应](/http-api/#error-response) | 当实例没有 GIF 提供者时 `FEATURE_TEMPORARILY_DISABLED` |
+| 503 | [错误回应](/http-api/#error-response) | 当提供者失败或出局时，`SERVICE_UNAVAILABLE` |
 
-The rate limit is 40 requests per 10 seconds, on the `gif:trending` bucket.
+速率限制为每10秒40个请求，在`gif:trending`桶上。
 
-## Get GIF search suggestions
+<a id="get-gif-search-suggestions"></a>
+
+## 获取 GIF 搜索建议
 
 <RouteHeader method="GET" path="/v1/gifs/suggest" />
 
-Returns search term suggestions for a partial query.
+返回用于部分查询的搜索名词建议。
 
-### Query parameters
+<a id="query-parameters-3"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| q | string | The partial search term (1-256 characters) |
-| locale? | string | A [supported locale](/topics/locales/#supported-locales), default `en-US` |
+| q | string | 部分搜索名词 (1-256个字符) |
+| locale? | string | 一个[支持的地盘](/topics/locales/#supported-locales), 默认为`en-US` |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[string] | The suggestions |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when the instance has no GIF provider |
-| 503 | [error response](/http-api/#error-response) | `SERVICE_UNAVAILABLE` when the provider fails or times out |
+| 200 | array [ string ] | 建议 |
+| 403 | [错误回应](/http-api/#error-response) | 当实例没有 GIF 提供者时 `FEATURE_TEMPORARILY_DISABLED` |
+| 503 | [错误回应](/http-api/#error-response) | 当提供者失败或出局时，`SERVICE_UNAVAILABLE` |
 
-The rate limit is 40 requests per 10 seconds, on the `gif:suggest` bucket.
+速率限制为每10秒40个请求，在`gif:suggest`桶上。
 
-## Register a GIF share
+<a id="register-a-gif-share"></a>
+
+## 注册 GIF 共享
 
 <RouteHeader method="POST" path="/v1/gifs/register-share" />
 
-Tells the provider that a user sent one of its GIFs. ReOverChat stores nothing.
+告诉提供者，一个用户发送了其GIF中的一个。重覆的聊天什么都没有
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The `id` of the shared [GIF object](#gif-object) (1-300 characters) |
-| q? | ?string | The search term that found the GIF (0-256 characters) |
-| locale? | string | A [supported locale](/topics/locales/#supported-locales), default `en-US` |
+| id | string | 共享 [GIF 对象](#gif-object) (1- 300 个字符) 的 `id` |
+| q? | ?string | 找到 GIF (0-256 个字符) 的搜索名词 |
+| locale? | string | 一个[支持的地盘](/topics/locales/#supported-locales), 默认为`en-US` |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The provider accepted the registration |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when the instance has no GIF provider |
-| 503 | [error response](/http-api/#error-response) | `SERVICE_UNAVAILABLE` when the provider fails or times out |
+| 204 | empty | 提供者接受登记 |
+| 403 | [错误回应](/http-api/#error-response) | 当实例没有 GIF 提供者时 `FEATURE_TEMPORARILY_DISABLED` |
+| 503 | [错误回应](/http-api/#error-response) | 当提供者失败或出局时，`SERVICE_UNAVAILABLE` |
 
-The rate limit is 60 requests per 10 seconds, on the `gif:register_share` bucket.
+速率限制为每10秒60个请求，在`gif:register_share`桶上。

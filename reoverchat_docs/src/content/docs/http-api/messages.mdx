@@ -1,67 +1,79 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Messages
-description: Message objects and the routes for messages, attachments, pins, reactions, typing and acknowledgements.
+title: 消息
+description: 消息对象，以及消息、附件、置顶、回应、输入状态与确认的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A message is one post in a [channel](/http-api/channels/), with its text, attachments, embeds, stickers and reactions. Categories, link channels, forum channels and media channels don't have messages of their own.
+讯息是[频道](/http-api/channels/)的一篇文章，分类，链接频道，论坛频道和媒体频道没有自己的消息。
 
-## Access and history
+<a id="access-and-history"></a>
 
-A private channel returns 404 `UNKNOWN_CHANNEL` when you're not a recipient. A guild channel needs [VIEW_CHANNEL](/http-api/permissions/), and in a thread you also need [access](/http-api/threads/#thread-permissions) to the parent and to a private thread.
+## 访问和历史
 
-In a guild channel without [READ_MESSAGE_HISTORY](/http-api/permissions/), you only see messages created after the guild's message history cutoff, and nothing when the guild has no cutoff. In a channel marked 18+, the routes that read, send, edit or delete messages return 403 `NSFW_CONTENT_AGE_RESTRICTED` until the account can see mature content.
+一个私人频道在您不是接收者时返回了404 `UNKNOWN_CHANNEL`. 一个行道需要[维尤克·钱内尔](/http-api/permissions/) ,在一条线中，您还需要[访问](/http-api/threads/#thread-permissions)到父线和一个私线。
 
-Routes that need `MANAGE_MESSAGES` also follow the guild's [MFA level](/http-api/guilds/#mfa-levels) for [elevated permissions](/http-api/permissions/#elevated-permissions).
+在没有[读取_ 主题_ 历史](/http-api/permissions/)的盾形通道中，您只看到盾形消息历史断接后创建的消息，当盾形消息没有断接时则无消息。在标有"18+"的频道中，读取，发送，编辑或删除消息的路由返回403 `NSFW_CONTENT_AGE_RESTRICTED`,直到账户能够看到成熟的内容。
 
-## Message object
+需要`MANAGE_MESSAGES`的路线也跟随被克勒德所取的[外交部一级](/http-api/guilds/#mfa-levels)为[提升权限](/http-api/permissions/#elevated-permissions).
 
-### Structure
+<a id="message-object"></a>
 
-| Field | Type | Description |
+## 信件 object 语句
+
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the message |
-| channel_id | snowflake | The ID of the channel |
-| author<sup>1</sup> | [partial user](/http-api/users/#partial-user-object) object | The user who sent the message |
-| webhook_id? | snowflake | The ID of the webhook that sent the message |
-| type | integer | [Message type](#message-types) |
-| flags | integer | [Message flags](#message-flags) |
-| content | string | The text of the message, empty when it only has media |
-| timestamp | ISO8601 timestamp | When the message was created |
-| edited_timestamp | ?ISO8601 timestamp | When the message was last edited |
-| pinned | boolean | Whether the message is pinned |
-| mention_everyone | boolean | Whether the message mentions everyone |
-| tts | boolean | Whether the create request asked for text-to-speech |
-| mentions | array[[partial user](/http-api/users/#partial-user-object) object] | The users the message mentions |
-| mention_roles | array[snowflake] | The IDs of the roles the message mentions |
-| mention_channels? | array[[channel mention](#channel-mention-object) object] | The channels the content links to |
-| users?<sup>2</sup> | array[[partial user](/http-api/users/#partial-user-object) object] | Users referred to in the message who weren't mentioned |
-| embeds | array[[embed](#embed-object) object] | The embeds, empty while `SUPPRESS_EMBEDS` is set |
-| poll? | [poll](/http-api/polls/#poll-object) object | The poll sent with the message |
-| attachments | array[[message attachment](#message-attachment-object) object] | The files attached to the message |
-| stickers | array[[sticker item](#sticker-item-object) object] | The stickers sent with the message |
-| reactions? | array[[reaction](#reaction-object) object] | The reactions on the message |
-| message_reference? | [message reference](#message-reference-object) object | The message this one replies to, forwards or copies |
-| message_snapshots? | array[[message snapshot](#message-snapshot-object) object] | Copies of a forwarded message |
-| nonce?<sup>3</sup> | string | The nonce from the create request |
-| call? | [message call](#message-call-object) object | The call a `CALL` message records |
-| referenced_message?<sup>4</sup> | ?[message](#message-object) object | The message a reply points to |
-| thread? | [thread](/http-api/threads/#thread-object) object | The thread started from this message |
-| saved?<sup>5</sup> | boolean | Whether you saved the message |
+| id | snowflake | 消息的 ID 语句 |
+| channel_id | snowflake | 频道的 ID |
+| 作者 <sup> 1 </sup> 时间 | [部分用户](/http-api/users/#partial-user-object)   object | 发送消息的用户 |
+| webhook_id? | snowflake | 发送消息的网路上速记的ID |
+| type | integer | [信件类型](#message-types) |
+| flags | integer | [信件标记](#message-flags) |
+| content | string | 消息的文本，当它只有媒体时为空 |
+| timestamp | ISO8601 乘以时标 | 当信件创建时 |
+| edited_timestamp | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 上次编辑信件时 |
+| pinned | boolean | 信件是否被绑定 |
+| mention_everyone | boolean | 信件是否提及每个人 |
+| tts | boolean | 创建请求是否要求文本对语音 |
+| mentions | array  [[partial user](/http-api/users/#partial-user-object)   object ] | 信件提到的用户 |
+| mention_roles | array [ snowflake ] | 信件中提及的角色的标识 |
+| mention_channels? | array  [[channel mention](#channel-mention-object)   object ] | 频道内容链接到 |
+| 用户？<sup> 2 </sup> 时间轴： | array  [[partial user](/http-api/users/#partial-user-object)   object ] | 消息中提到的未提及用户 |
+| embeds | array  [[embed](#embed-object)   object ] | 嵌入，`SUPPRESS_EMBEDS` 设置时为空 |
+| poll? | [民意调查](/http-api/polls/#poll-object)   object | 民意调查与消息 |
+| attachments | array  [[message attachment](#message-attachment-object)   object ] | 信件所附文件 |
+| stickers | array  [[sticker item](#sticker-item-object)   object ] | 贴纸随信寄出 |
+| reactions? | array  [[reaction](#reaction-object)   object ] | 信息上的回应 |
+| message_reference? | [消息参考](#message-reference-object)   object | 此信件的回复、转发或副本 |
+| message_snapshots? | array  [[message snapshot](#message-snapshot-object)   object ] | 转发信件的副本 |
+| 诺斯？<sup> 3个</sup> 时间轴： | string | 创建请求中的非ce |
+| call? | [信件呼叫](#message-call-object)   object | 调用 `CALL` 信件记录 |
+| referenced_message ? <sup> 4 </sup> | ? [消息](#message-object)   object | 回复的信息指向 |
+| thread? | [线程](/http-api/threads/#thread-object)   object | 线程从此信件开始 |
+| 保存吗？<sup> 5 </sup> 时间轴： | boolean | 是否保存信件 |
 
-<sup>1</sup> ReOverChat builds the author of a webhook message from the webhook, with `bot` set to true
+<sup> 1 </sup> ReOverChat 创建了来自 webhook 的网络hook 消息的作者，`bot` 设置为 true
 
-<sup>2</sup> A user is in `mentions` or in `users`, never both. Resolve the IDs in a snapshot's `mentions` against this array
+<sup> 2 </sup> A 用户在 `mentions` 或 `users` 中，从未同时使用。在快照的 `mentions` 中解析 ID 与 array 相对应
 
-<sup>3</sup> Only in the create response and its [Message Create](/gateway/events/#message-create) event
+<sup> 3 </sup> 仅在创建响应及其[信件创建](/gateway/events/#message-create)事件中
 
-<sup>4</sup> Absent when the message isn't a reply, and null when the message it replies to is gone
+<sup> 4 </sup> 当消息不是答复时缺席，null 当它答复的消息消失时缺席
 
-<sup>5</sup> Only when the request has the `with_saved=true` query parameter, which the routes that list, get, search and pin messages, list your mentions and return forum post messages accept. Bots never get it, and it's absent when ReOverChat couldn't read your saved messages. Gateway events never include it
+<sup> 5 </sup> 只有当请求有 `with_saved=true` 查询参数时，才会有 `with_saved=true` 查询参数，该参数是列出、获取、搜索和标注消息、列出您的引用和返回论坛的邮递消息的路径。博茨永远得不到它，当ReOverChat无法读取你保存的信息时，它就不见了。网关事件从不包含
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -89,104 +101,120 @@ Routes that need `MANAGE_MESSAGES` also follow the guild's [MFA level](/http-api
 }
 ```
 
-## Message types
+<a id="message-types"></a>
 
-| Value | Name | Description |
+## 信件类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | DEFAULT | Ordinary message |
-| 1 | RECIPIENT_ADD | Someone was added to a group direct message or thread |
-| 2 | RECIPIENT_REMOVE | Someone was removed from a group direct message or thread |
-| 3 | CALL | A call in a private channel |
-| 4 | CHANNEL_NAME_CHANGE | A group direct message or thread was renamed |
-| 5 | CHANNEL_ICON_CHANGE | A group direct message icon was changed |
-| 6 | CHANNEL_PINNED_MESSAGE | A message was pinned |
-| 7 | USER_JOIN | A member joined |
-| 12 | CHANNEL_FOLLOW_ADD | The channel started following an announcement channel |
-| 18 | THREAD_CREATED | A thread was created from the channel |
-| 19 | REPLY | A reply to another message |
-| 21 | THREAD_STARTER_MESSAGE | The first message of a thread started from a message |
-| 27 | STAGE_START<sup>1</sup> | A stage started, with the topic as `content` |
-| 28 | STAGE_END<sup>1</sup> | A stage ended, with the topic as `content` |
-| 29 | STAGE_SPEAKER<sup>1</sup> | The author became a speaker in a stage |
-| 30 | STAGE_RAISE_HAND<sup>1</sup> | The author raised a hand in a stage for the first time. ReOverChat posts it only in stages on the ReOverChat voice server, and older messages keep the type |
-| 31 | STAGE_TOPIC<sup>1</sup> | The topic of a stage changed, with the new topic as `content` |
-| 46 | POLL_RESULT | A poll ended, with the results in a [`poll_result` embed](/http-api/polls/#poll-result-messages) |
+| 0 | DEFAULT | 一般信件 |
+| 1 | RECIPIENT_ADD | 某个人被添加到一个组的直接消息或子区中 |
+| 2 | RECIPIENT_REMOVE | 从一个组的直接信件或子区中移除了某人 |
+| 3 | CALL | 一个私人频道的电话 |
+| 4 | CHANNEL_NAME_CHANGE | 一组直接信件或子区被重新命名 |
+| 5 | CHANNEL_ICON_CHANGE | 组直接信件图标被更改 |
+| 6 | CHANNEL_PINNED_MESSAGE | 一条信息被钉住 |
+| 7 | USER_JOIN | 一名成员加入 |
+| 12 | CHANNEL_FOLLOW_ADD | 频道开始跟随公告频道 |
+| 18 | THREAD_CREATED | 从频道创建了子区 |
+| 19 | REPLY | 对另一信息的答复 |
+| 21 | THREAD_STARTER_MESSAGE | 线程的第一个消息来自消息 |
+| 27 | STAGE_START  <sup> 1 </sup> | 开始一个阶段，题目是`content` |
+| 28 | STAGE_END  <sup> 1 </sup> | 阶段结束，题目为 `content` |
+| 29 | STAGE_SPEAKER  <sup> 1 </sup> | 作者在舞台上成为演说家 |
+| 30 | STAGE_RAISE_HAND  <sup> 1 </sup> | 作者首次在舞台上举起一手。ReOverChat 只在 ReOverChat 语音服务器上分阶段发布，旧信件保留类型 |
+| 31 | STAGE_TOPIC  <sup> 1 </sup> | 阶段专题有所改变，新专题为`content` |
+| 46 | POLL_RESULT | 民意调查结束，结果为[`poll_result` embed](/http-api/polls/#poll-result-messages) |
 
-<sup>1</sup> Posted in the [stage channel](/voice/#stage-channels). The author is the member who started, ended or changed the stage, or who became a speaker or raised a hand. A `STAGE_END` from a stage that [ended on its own](/http-api/stage-instances/#automatic-end) has the member who started it as the author
+<sup> 1 </sup> 在[舞台频道](/voice/#stage-channels)中贴出。作者是开始，结束或改变舞台，或成为演说者或举起手来的成员。一个`STAGE_END`来自一个 [独自结束](/http-api/stage-instances/#automatic-end) 的成员作为作者发起它
 
-You can only edit, pin or reply to `DEFAULT` and `REPLY` messages, and you can't edit a message that has a poll. Threads add the `THREAD_CREATED` and `THREAD_STARTER_MESSAGE` [system messages](/http-api/threads/#thread-messages).
+您只能编辑，pin 或回复 `DEFAULT` 和 `REPLY` 消息，并且不能编辑有民调的消息。线条会添加`THREAD_CREATED`和`THREAD_STARTER_MESSAGE`zqz2zq.
 
-## Message flags
+<a id="message-flags"></a>
 
-| Value | Name | Description |
+## 信件标记
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | CROSSPOSTED | The message was published to following channels |
-| 1 &lt;&lt; 1 | IS_CROSSPOST | The message is a copy from a followed announcement channel |
-| 1 &lt;&lt; 2 | SUPPRESS_EMBEDS | Embeds are hidden |
-| 1 &lt;&lt; 3 | SOURCE_MESSAGE_DELETED | The published message this copy came from was deleted |
-| 1 &lt;&lt; 5 | HAS_THREAD | A thread was started from this message |
-| 1 &lt;&lt; 8 | FAILED_TO_MENTION_SOME_ROLES_IN_THREAD | Some members of a mentioned role weren't added to the thread |
-| 1 &lt;&lt; 12 | SUPPRESS_NOTIFICATIONS | The message sends no mention notifications |
-| 1 &lt;&lt; 13 | VOICE_MESSAGE | The message is a voice message |
-| 1 &lt;&lt; 24 | STAGE_ENDED_AUTOMATICALLY | A `STAGE_END` message for a stage that ended on its own, with no speakers and no moderator for 5 minutes, or no moderator for 60 seconds. The author is the member who started the stage |
+| 1(lt;) &lt; 0 | CROSSPOSTED | 消息发布到以下频道 |
+| 1(lt;) &lt; 1 | IS_CROSSPOST | 留言是随后的公告频道的复制件 |
+| 1(lt;) &lt; 2 | SUPPRESS_EMBEDS | 内嵌被隐藏 |
+| 1 &lt; &lt; 3 数据 | SOURCE_MESSAGE_DELETED | 此副本的已发布消息被删除 |
+| 1(lt;) &lt; 5 | HAS_THREAD | 从此信件开始一条子区 |
+| 1(lt;) &lt; 8 | FAILED_TO_MENTION_SOME_ROLES_IN_THREAD | 上面提到的角色的一些成员没有加入到线程中 |
+| 1(lt;) &lt; 12 | SUPPRESS_NOTIFICATIONS | 信件未发送提及通知 |
+| 1(lt;) &lt; 13 | VOICE_MESSAGE | 讯息是语音讯息 |
+| 1(lt;) &lt; 24 | STAGE_ENDED_AUTOMATICALLY | 一个`STAGE_END`留言，用于一个单打结束的舞台，5分钟内没有演讲者和主持人，60秒内没有主持人。作者是开始这个舞台的人 |
 
-You can set `SUPPRESS_EMBEDS`, `SUPPRESS_NOTIFICATIONS` and `VOICE_MESSAGE`. ReOverChat ignores any other bit you send and sets the rest itself.
+您可以设置 `SUPPRESS_EMBEDS` , `SUPPRESS_NOTIFICATIONS` 和 `VOICE_MESSAGE`。ReOverChat 忽略了您发送的任何其他位，并设置了其余的本身。
 
-## Message attachment object
+<a id="message-attachment-object"></a>
 
-### Structure
+## 信件附件 object
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the attachment |
-| filename | string | The filename |
-| title | ?string | The display title |
-| description | ?string | The alt text |
-| content_type | string | The media type ReOverChat detected |
-| content_hash | ?string | The hash of the file |
-| size | integer | The size in bytes |
-| url | ?string | The [signed](#signed-attachment-urls) URL, or null once the attachment has expired |
-| proxy_url | ?string | The same URL as `url` |
-| width? | integer | The width in pixels |
-| height? | integer | The height in pixels |
-| placeholder? | string | An encoded placeholder image |
-| flags | integer | [Attachment flags](#attachment-flags) |
-| nsfw? | boolean | Whether media inspection marked the file as explicit |
-| duration? | integer | The audio or video length in seconds |
-| waveform? | string | The base64 voice waveform |
-| expires_at | ?ISO8601 timestamp | When the attachment expires, or null if it doesn't |
-| expired? | boolean | Present and true once the attachment has expired |
+| id | snowflake | 附件的 ID 类型 |
+| filename | string | 文件名 |
+| title | ?string | 显示标题 |
+| description | ?string | 备选案文 |
+| content_type | string | 检测到的媒体类型 ReOverChat |
+| content_hash | ?string | 文件的散列 |
+| size | integer | 以字节表示的大小 |
+| url | ?string | [签名](#signed-attachment-urls) URL, 或附件已过期后 null |
+| proxy_url | ?string | 与 `url` 相同的 URL |
+| width? | integer | 宽度，像素 |
+| height? | integer | 像素中的高度 |
+| placeholder? | string | 编码占位符图像 |
+| flags | integer | [附件标记](#attachment-flags) |
+| nsfw? | boolean | 媒体检查是否将文件标为明确 |
+| duration? | integer | 音频或视频长度以秒计 |
+| waveform? | string | 基础64 语音波形 |
+| expires_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当附件过期时，或如果不过期，null |
+| expired? | boolean | 当附件过期时，真实存在 |
 
-### Signed attachment URLs
+<a id="signed-attachment-urls"></a>
 
-When the instance has attachment URL secrets, ReOverChat adds these query parameters to both `url` and `proxy_url`.
+### 已签名的附件 URL
 
-| Field | Type | Description |
+当实例有附件 URL 机密时，ReOverChat 将这些查询参数添加到 `url` 和 `proxy_url` 中。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ex | string | When the URL expires, as Unix seconds in 8 hex digits |
-| is | string | When the URL was issued, as Unix seconds in 8 hex digits |
-| hm | string | The signature, as 64 hex digits |
-| uc | string | `dp` on a data package URL, absent otherwise |
+| ex | string | URL 过期时，以 8 六进制位数的 Unix 秒数 |
+| is | string | 当 URL 发布时，作为 8 六进制数的 Unix 秒 |
+| hm | string | 签名，作为 64 六进制数字 |
+| uc | string | 数据包上的`dp` URL , 其它内容不在此列 |
 
-A URL is valid for 24 hours from `is`. Keep the four parameters as they are, and add others such as a [transformation](/media-proxy/transformations/) if you need them. When `ex` is less than an hour away, get a new URL from [Refresh attachment URLs](#refresh-attachment-urls) or fetch the message again. An expired or changed URL returns 404 from the [Media Proxy](/media-proxy/overview/#signed-attachment-urls).
+URL有效期为24小时，从`is`. 保留原样的四个参数，如果需要，则加入其他参数，如[转变](/media-proxy/transformations/). 当`ex`不到一小时的出站时间时，从[刷新附件 URL](#refresh-attachment-urls)获得一个新的URL,或者再次取回消息。一个已过期或已更改的 URL 从 [媒体代理](/media-proxy/overview/#signed-attachment-urls) 返回 404。
 
-### Data package attachment URLs
+<a id="data-package-attachment-urls"></a>
 
-A [data export](/http-api/users/data-harvest/) archive links each attachment with `uc=dp` and `ex=0`. These URLs don't expire and work until the instance removes the secret that signed them.
+### 数据包附件 URL
 
-### Attachment URLs on the API
+[数据导出](/http-api/users/data-harvest/)存档将每个附件与`uc=dp`和`ex=0`相链接。这些URL不会过期，并且工作到实例去除签名的秘密。
 
-When [`proxy_attachments_through_api`](/http-api/instance/#instance-features-object) is true, `url` and `proxy_url` point at [Get attachment file](#get-attachment-file) on the API and have no signature.
+<a id="attachment-urls-on-the-api"></a>
+
+### API 上的附件 URL
+
+当[`proxy_attachments_through_api`](/http-api/instance/#instance-features-object)属实时，`url`和`proxy_url`在API上的[获取附件文件](#get-attachment-file)点，没有签名。
 
 ```text
 /v1/channels/{channel_id}/attachments/{attachment_id}/{filename}?mid={message_id}
 ```
 
-Fetching one needs the same access as reading the message. Send your token in the `Authorization` header. When a request can't send a header, such as a video player, a download or a link opened in the browser, add `mt` from [Create attachment token](#create-attachment-token), which opens only that one file for a few minutes. Keep `mid` as issued. A link copied for someone else should leave out `mt`.
+获取需要与读取信件相同的访问权限。以 `Authorization` 标题发送您的令牌。当请求无法发送一个标题，例如视频播放器，下载或浏览器打开的链接时，从[创建附件符号](#create-attachment-token)中添加`mt`,只打开一个文件几分钟。保持`mid`的发售状态。复制给他人的链接应该省去`mt`.
 
-An embed image uploaded with `attachment://` has the ID of its own message in `mid`. Any other embed URL that points to a stored file has the ID of the file's channel and no `mid`, and it opens only for people who can read the message the file came from. ReOverChat doesn't build link previews for attachment URLs in message text while the setting is on.
+一个被嵌入了用`attachment://`上传的图像，在`mid`中拥有自己的消息的ID. 任何其他嵌入到已存储文件的URL中，则有文件频道的ID,没有`mid`,它只为能够读取文件来自的信息的人打开。ReOverChat在设置时不会为消息文本中的附件 URL构建链接预览。
 
-### Example
+<a id="example-1"></a>
+
+### 示例
 
 ```json
 {
@@ -206,149 +234,191 @@ An embed image uploaded with `attachment://` has the ID of its own message in `m
 }
 ```
 
-## Attachment flags
+<a id="attachment-flags"></a>
 
-| Value | Name | Description |
+## 附件标记
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 3 | IS_SPOILER | The attachment is a spoiler |
-| 1 &lt;&lt; 4 | CONTAINS_EXPLICIT_MEDIA | The attachment has explicit media |
-| 1 &lt;&lt; 5 | IS_ANIMATED | The attachment is animated |
+| 1 &lt; &lt; 3 数据 | IS_SPOILER | 附属物是破坏者 |
+| 1(lt;) &lt; 4 | CONTAINS_EXPLICIT_MEDIA | 附件有明确的媒体 |
+| 1(lt;) &lt; 5 | IS_ANIMATED | 附件为动画 |
 
-## Emoji object
+<a id="emoji-object"></a>
 
-### Structure
+## Emoji object (英语).
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | snowflake | The ID of a custom emoji |
-| name | string | The custom emoji name, or the Unicode emoji itself |
-| animated? | boolean | Whether the custom emoji is animated |
+| id? | snowflake | 一个自定义的emoji的ID |
+| name | string | 自定义的 emoji 名称，或 Unicode emoji 本身 |
+| animated? | boolean | 定制的emoji是否为动画 |
 
-## Reaction object
+<a id="reaction-object"></a>
 
-### Structure
+## 回应 object
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| emoji | [emoji](#emoji-object) object | The emoji |
-| count | integer | How many users reacted with it |
-| me? | boolean | Present and true when you reacted with it |
+| emoji | [爱莫吉](#emoji-object)   object | 爱莫吉 |
+| count | integer | 有多少用户对此作出回应 |
+| me? | boolean | 当你对它作出回应时，是现在和真实的 |
 
-A message can have up to `max_reactions_per_message` different emoji (default 30), and each up to `max_users_per_message_reaction` users (default 1,000,000).
+一个消息可以拥有最多`max_reactions_per_message`不同的emoji(默认为30),每个最多`max_users_per_message_reaction`用户(默认为1000000).
 
-## Message reference object
+<a id="message-reference-object"></a>
 
-### Structure
+## 信件参考 object
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | snowflake | The ID of the referenced channel |
-| message_id? | snowflake | The ID of the referenced message |
-| guild_id? | snowflake | The ID of the referenced guild |
-| type | integer | [Message reference type](#message-reference-types) |
+| channel_id | snowflake | 引用频道的 ID |
+| message_id? | snowflake | 引用信件的 ID |
+| guild_id? | snowflake | 引用的盾的ID |
+| type | integer | [信件参考类型](#message-reference-types) |
 
-## Message reference types
+<a id="message-reference-types"></a>
 
-| Value | Name | Description |
+## 信件参考类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | DEFAULT | A reply, a published copy's source or a thread |
-| 1 | FORWARD | A forward, with the content in `message_snapshots` |
+| 0 | DEFAULT | 答复、已出版副本的来源或子区 |
+| 1 | FORWARD | 前进，内容为 `message_snapshots` |
 
-## Message reference input object
+<a id="message-reference-input-object"></a>
 
-### Structure
+## 信件引用输入 object
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| message_id | snowflake | The ID of the message to reply to or forward |
-| channel_id? | snowflake | The ID of its channel, required for a forward |
-| guild_id? | snowflake | The ID of its guild |
-| type? | integer | [Message reference type](#message-reference-types) (default `DEFAULT`) |
-| attachment_ids? | array[snowflake] | The attachments to forward (at most 10) |
-| embed_indices? | array[integer] | The embeds to forward (at most 10) |
+| message_id | snowflake | 要回复或转发的信件的 ID |
+| channel_id? | snowflake | 其频道的 ID , 为前进所需的 |
+| guild_id? | snowflake | 其盾的ID |
+| type? | integer | [信件参考类型](#message-reference-types) (默认为`DEFAULT` ) |
+| attachment_ids? | array [ snowflake ] | 转发附件( 最多10个) |
+| embed_indices? | array [ integer ] | 嵌入到前进( 最多10个) |
 
-A forward copies all the source's media, unless you pick some of it with `attachment_ids` or `embed_indices` in the body.
+转发所有来源的媒体除非你在身体中用`attachment_ids`或`embed_indices`来选择其中的一部分。
 
-## Message snapshot object
+<a id="message-snapshot-object"></a>
 
-A snapshot is a copy of a forwarded message, and it doesn't change when the source is edited or deleted.
+## 信件快照 object
 
-### Structure
+快照是转发消息的复制件，当源被编辑或删除时不会改变。
 
-| Field | Type | Description |
+<a id="structure-6"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| content? | string | The text |
-| timestamp | ISO8601 timestamp | When the source was created |
-| edited_timestamp? | ISO8601 timestamp | When the source was last edited |
-| mentions? | array[snowflake] | The IDs of mentioned users |
-| mention_roles? | array[snowflake] | The IDs of mentioned roles |
-| mention_channels? | array[[channel mention](#channel-mention-object) object] | The mentioned channels |
-| embeds? | array[[embed](#embed-object) object] | The embeds |
-| attachments? | array[[message attachment](#message-attachment-object) object] | The attachments |
-| stickers? | array[[sticker item](#sticker-item-object) object] | The stickers |
-| type | integer | The source's [message type](#message-types) |
-| flags | integer | The source's [message flags](#message-flags) |
+| content? | string | 案文 |
+| timestamp | ISO8601 乘以时标 | 当源创建时 |
+| edited_timestamp? | ISO8601 乘以时标 | 上次编辑源时 |
+| mentions? | array [ snowflake ] | 上述用户的雪花 ID |
+| mention_roles? | array [ snowflake ] | 以上角色的标识 |
+| mention_channels? | array  [[channel mention](#channel-mention-object)   object ] | 所述频道 |
+| embeds? | array  [[embed](#embed-object)   object ] | 嵌入层 |
+| attachments? | array  [[message attachment](#message-attachment-object)   object ] | 附录 |
+| stickers? | array  [[sticker item](#sticker-item-object)   object ] | 贴纸 |
+| type | integer | 来源的[消息类型](#message-types) |
+| flags | integer | 来源的[信件标记](#message-flags) |
 
-## Message call object
+<a id="message-call-object"></a>
 
-### Structure
+## 信件呼叫 object
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| participants | array[snowflake] | The IDs of the users in the call |
-| ended_timestamp | ?ISO8601 timestamp | When the call ended, or null while it's ongoing |
+| participants | array [ snowflake ] | 呼叫中的用户身份 |
+| ended_timestamp | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当电话结束，或null 当它持续 |
 
-## Channel mention object
+<a id="channel-mention-object"></a>
 
-### Structure
+## 频道提及 object
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the channel |
-| name | string | The channel name |
-| type | integer | [Channel type](/http-api/channels/#channel-types) |
+| id | snowflake | 频道的 ID |
+| name | string | 频道名称 |
+| type | integer | [频道类型](/http-api/channels/#channel-types) |
 
-## Sticker item object
+<a id="sticker-item-object"></a>
 
-### Structure
+## 粘贴项 object
 
-| Field | Type | Description |
+<a id="structure-9"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the sticker |
-| name | string | The sticker name |
-| animated | boolean | Whether the sticker is animated |
+| id | snowflake | 贴纸上的ID |
+| name | string | 贴名 |
+| animated | boolean | 贴纸是否被动画 |
 
-## Embed object
+<a id="embed-object"></a>
 
-An embed is a link preview ReOverChat builds, or a rich embed you send.
+## 嵌入 object 时
 
-### Structure
+嵌入是链接预览 ReOverChat 构建，或者是您发送的丰富的嵌入。
 
-| Field | Type | Description |
+<a id="structure-10"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type | string | [Embed type](#embed-types) |
-| title? | string | The title |
-| description? | string | The description |
-| url? | string | The link |
-| timestamp? | ISO8601 timestamp | The timestamp |
-| color? | integer | The colour |
-| author? | [embed author](#embed-author-object) object | The author |
-| provider?<sup>1</sup> | [embed provider](#embed-provider-object) object | The site the link is from |
-| thumbnail? | [embed media](#embed-media-object) object | The thumbnail |
-| image? | [embed media](#embed-media-object) object | The main image |
-| video?<sup>1</sup> | [embed media](#embed-media-object) object | The video |
-| audio?<sup>1</sup> | [embed media](#embed-media-object) object | The audio |
-| footer? | [embed footer](#embed-footer-object) object | The footer |
-| fields? | array[[embed field](#embed-field-object) object] | The fields |
-| nsfw? | boolean | Whether the embed has explicit media |
-| html?<sup>1</sup> | string | Sanitised oEmbed markup |
-| html_width?<sup>1</sup> | integer | The width of the oEmbed markup in pixels |
-| html_height?<sup>1</sup> | integer | The height of the oEmbed markup in pixels |
-| children?<sup>1</sup> | array[[embed](#embed-object) object] | At most one nested embed |
+| type | string | [嵌入类型](#embed-types) |
+| title? | string | 标题 |
+| description? | string | 说明 |
+| url? | string | 链接 |
+| timestamp? | ISO8601 乘以时标 | 时间戳 |
+| color? | integer | 颜色 |
+| author? | [嵌入的作者](#embed-author-object)   object | 提交人 |
+| 供应商？<sup> 1 个</sup> | [嵌入式提供者](#embed-provider-object)   object | 链接来自 |
+| thumbnail? | [嵌入媒体](#embed-media-object)   object | 缩略图 |
+| image? | [嵌入媒体](#embed-media-object)   object | 主要图像 |
+| 视频？<sup> 1 个</sup> | [嵌入媒体](#embed-media-object)   object | 视频 |
+| 音频？<sup> 1 个</sup> | [嵌入媒体](#embed-media-object)   object | 音频 |
+| footer? | [嵌入页脚](#embed-footer-object)   object | 页脚 |
+| fields? | array  [[embed field](#embed-field-object)   object ] | 田园 |
+| nsfw? | boolean | 嵌入器是否有明显的介质 |
+| html吗？<sup> 1 个</sup> | string | 被麻醉的 ombed 标记 |
+| html_width ? <sup> 1 </sup> | integer | 以像素计的 ombed 标记的宽度 |
+| html_height ? <sup> 1 </sup> | integer | 以像素计的 ombed 标记的高度 |
+| 孩子们？<sup> 1 个</sup> | array  [[embed](#embed-object)   object ] | 最多一个嵌入地 |
 
-<sup>1</sup> Only on link previews, and you can't send it
+<sup> 1 </sup> 仅在链接预览上，无法发送
 
-### Example
+<a id="example-2"></a>
+
+### 示例
 
 ```json
 {
@@ -361,1133 +431,1429 @@ An embed is a link preview ReOverChat builds, or a rich embed you send.
 }
 ```
 
-## Embed types
+<a id="embed-types"></a>
 
-| Value | Description |
+## 嵌入类型
+
+| 数值 | 说明 |
 | --- | --- |
-| rich | A rich embed, and the type of every embed you send |
-| link | A link preview with no media |
-| image | An image preview |
-| video | A video preview |
-| audio | An audio preview |
-| gifv | A looping video preview |
-| article | An article preview |
-| bluesky | A Bluesky post preview |
-| poll_result | The results of an ended poll, on a [`POLL_RESULT`](/http-api/polls/#poll-result-messages) message |
+| rich | 一个丰富的嵌入物，和每个嵌入物的类型你发送 |
+| link | 无媒体的链接预览 |
+| image | 图像预览 |
+| video | 视频预览 |
+| audio | 音频预览 |
+| gifv | 循环视频预览 |
+| article | 文章预览 |
+| bluesky | 布鲁斯基文章预览 |
+| poll_result | 在[`POLL_RESULT`](/http-api/polls/#poll-result-messages)消息上结束投票的结果 |
 
-## Embed author object
+<a id="embed-author-object"></a>
 
-### Structure
+## 嵌入的作者 object
 
-| Field | Type | Description |
+<a id="structure-11"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The author name |
-| url? | string | The author link |
-| icon_url? | string | The icon URL |
-| proxy_icon_url? | string | The icon URL through the Media Proxy |
+| name | string | 作者姓名 |
+| url? | string | 作者链接 |
+| icon_url? | string | 图标 URL |
+| proxy_icon_url? | string | 图标 URL 通过媒体代理 |
 
-## Embed media object
+<a id="embed-media-object"></a>
 
-### Structure
+## 嵌入媒体 object
 
-| Field | Type | Description |
+<a id="structure-12"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url | string | The media URL |
-| proxy_url | string | The media URL through the Media Proxy |
-| width? | integer | The width in pixels |
-| height? | integer | The height in pixels |
-| duration? | integer | The length in seconds |
-| description? | string | The alt text |
-| content_type? | string | The media type |
-| content_hash? | string | The content hash |
-| placeholder? | string | An encoded placeholder image |
-| flags? | integer | `CONTAINS_EXPLICIT_MEDIA` and `IS_ANIMATED` from [attachment flags](#attachment-flags) |
+| url | string | 媒体 URL |
+| proxy_url | string | 媒体 URL 通过媒体代理 |
+| width? | integer | 宽度，像素 |
+| height? | integer | 像素中的高度 |
+| duration? | integer | 以秒计的长度 |
+| description? | string | 备选案文 |
+| content_type? | string | 媒体类型 |
+| content_hash? | string | 内容散列 |
+| placeholder? | string | 编码占位符图像 |
+| flags? | integer | `CONTAINS_EXPLICIT_MEDIA` 从[附件标记](#attachment-flags)得到`IS_ANIMATED` |
 
-ReOverChat signs every embed URL that points to an attachment on this instance, the same way as [attachment URLs](#signed-attachment-urls). When [attachment URLs point at the API](#attachment-urls-on-the-api), so do these.
+ReOverChat 标记每个嵌入的URL, 指向此实例上的附件，与[附件 URL 属性](#signed-attachment-urls) 相同。当[API 点的附件 URL](#attachment-urls-on-the-api)时，这些也是。
 
-## Embed footer object
+<a id="embed-footer-object"></a>
 
-### Structure
+## 嵌入式脚印object
 
-| Field | Type | Description |
+<a id="structure-13"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text | string | The footer text |
-| icon_url? | string | The icon URL |
-| proxy_icon_url? | string | The icon URL through the Media Proxy |
+| text | string | 页脚文本 |
+| icon_url? | string | 图标 URL |
+| proxy_icon_url? | string | 图标 URL 通过媒体代理 |
 
-## Embed field object
+<a id="embed-field-object"></a>
 
-### Structure
+## 嵌入字段 object
 
-| Field | Type | Description |
+<a id="structure-14"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The field name |
-| value | string | The field value |
-| inline | boolean | Whether the field shows inline |
+| name | string | 字段名称 |
+| value | string | 字段值 |
+| inline | boolean | 字段是否显示内含 |
 
-## Embed provider object
+<a id="embed-provider-object"></a>
 
-### Structure
+## 嵌入式提供者 object
 
-| Field | Type | Description |
+<a id="structure-15"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The provider name |
-| url? | string | The provider URL |
+| name | string | 提供者名称 |
+| url? | string | 提供方 URL |
 
-## Allowed mentions object
+<a id="allowed-mentions-object"></a>
 
-An allowed mentions object picks which mentions in the text notify anyone.
+## 允许引用 object
 
-### Structure
+一个允许引用的object 选择在文本中提及通知任何人。
 
-| Field | Type | Description |
+<a id="structure-16"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| parse?<sup>1</sup> | array[string] | [Allowed mention parse values](#allowed-mention-parse-values) |
-| users? | array[snowflake] | The users who can be mentioned (at most 100) |
-| roles? | array[snowflake] | The roles that can be mentioned (at most 100) |
-| replied_user? | boolean | Whether a reply mentions the author of the message it replies to (default true) |
+| 剖析？<sup> 1 个</sup> | array [ string ] | [允许引用的解析值](#allowed-mention-parse-values) |
+| users? | array [ snowflake ] | 可提及用户(最多100个) |
+| roles? | array [ snowflake ] | 可提及的角色(最多100个) |
+| replied_user? | boolean | 答复中是否提及其回复信件的发件人( 默认为真实) |
 
-<sup>1</sup> Leaving out the whole object allows every value, except on webhook messages, where it allows only `users`. Sending `users` or `roles` without `parse` allows none of them. You can't send `parse` together with `users` or `roles`
+<sup> 1 </sup> 离开整个 object 允许每个值，除了在 webhook 消息中，它只允许 `users` . 发送`users`或`roles`而不发送`parse`,则不允许其中任何一个。不能将`parse`与`users`或`roles`一起发送。
 
-:::caution
-Sending `allowed_mentions` as `{}` turns off every mention, `@everyone` and `@here` included.
-:::
+:::caution 时间轴将`allowed_mentions`发送到`{}`时，将每一次提及都关闭，`@everyone`和`@here`包含在内。：: 时间轴
 
-## Allowed mention parse values
+<a id="allowed-mention-parse-values"></a>
 
-| Value | Description |
+## 允许引用的解析值
+
+| 数值 | 说明 |
 | --- | --- |
-| users | User mentions |
-| roles | Role mentions |
-| everyone | `@everyone` and `@here` |
+| users | 用户提及 |
+| roles | 角色提及 |
+| everyone | `@everyone` 和 `@here` 时间 |
 
-## Message attachment input objects
+<a id="message-attachment-input-objects"></a>
 
-Each entry in a message's `attachments` array is one of these.
+## 信件附件输入对象
 
-### Pre-uploaded attachment object
+消息中每个条目的`attachments` array就是其中之一。
 
-#### Structure
+<a id="pre-uploaded-attachment-object"></a>
 
-| Field | Type | Description |
+### 预装附件 object
+
+<a id="structure-17"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer \| integer string | The attachment's position |
-| filename | string | The filename |
-| upload_filename | string | The upload key from [Request attachment upload URLs](#request-attachment-upload-urls) |
-| file_size | integer | The size in bytes |
-| content_type | string | The media type (1-255 characters) |
-| title? | ?string | The display title (1-1,024 characters) |
-| description? | ?string | The alt text (1-4,096 characters) |
-| duration?<sup>1</sup> | ?integer | The voice message length in seconds |
-| waveform?<sup>1</sup> | ?string | The base64 voice waveform (1-4,096 characters) |
-| flags? | integer | [Attachment flags](#attachment-flags) (default `0`) |
+| id | integer  \\|  integer   string | 该附件的位置 |
+| filename | string | 文件名 |
+| upload_filename | string | 从 [请求附件上传 URL](#request-attachment-upload-urls) 上传密钥 |
+| file_size | integer | 以字节表示的大小 |
+| content_type | string | 媒体类型(1-255个字符) |
+| title? | ?string | 显示标题(1至1,024个字符) |
+| description? | ?string | 备选案文(1-4,096个字符) |
+| 持续时间？<sup> 1 个</sup> | ?integer | 语音信息以秒计 |
+| 波形吗？<sup> 1 个</sup> | ?string | Base64 语音波形 (1-4,096个字符) |
+| flags? | integer | [附件标记](#attachment-flags) (默认为`0` ) |
 
-<sup>1</sup> Required for a voice message
+<sup> 1 </sup> 语音信息需要
 
-### Direct multipart attachment metadata object
+<a id="direct-multipart-attachment-metadata-object"></a>
 
-#### Structure
+### 直接多段附件元数据object
 
-| Field | Type | Description |
+<a id="structure-18"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer \| integer string | The index of the `files[N]` field |
-| filename | string | The filename |
-| content_type? | string | The media type (1-255 characters) |
-| title? | ?string | The display title (1-1,024 characters) |
-| description? | ?string | The alt text (1-4,096 characters) |
-| flags? | integer | [Attachment flags](#attachment-flags) (default `0`) |
-| duration?<sup>1</sup> | ?integer | The voice message length in seconds |
-| waveform?<sup>1</sup> | ?string | The base64 voice waveform (1-4,096 characters) |
+| id | integer  \\|  integer   string | `files[N]` 字段的索引 |
+| filename | string | 文件名 |
+| content_type? | string | 媒体类型(1-255个字符) |
+| title? | ?string | 显示标题(1至1,024个字符) |
+| description? | ?string | 备选案文(1-4,096个字符) |
+| flags? | integer | [附件标记](#attachment-flags) (默认为`0` ) |
+| 持续时间？<sup> 1 个</sup> | ?integer | 语音信息以秒计 |
+| 波形吗？<sup> 1 个</sup> | ?string | Base64 语音波形 (1-4,096个字符) |
 
-<sup>1</sup> Required for a voice message
+<sup> 1 </sup> 语音信息需要
 
-### Existing attachment reference object
+<a id="existing-attachment-reference-object"></a>
 
-Use this in [Modify message](#modify-message) to keep an attachment and change its `title` or `description`. When you edit someone else's message, sending `filename`, `duration` or `waveform` returns `INVALID_FORM_BODY` with `CANNOT_EDIT_ATTACHMENT_METADATA`.
+### 现有附件参考object
 
-#### Structure
+在 [修改信件](#modify-message) 中使用它来保存附件并更改其 `title` 或 `description` . 当您编辑他人的消息时，发送 `filename` , `duration` 或 `waveform` 返回 `INVALID_FORM_BODY` 与 `CANNOT_EDIT_ATTACHMENT_METADATA`。
 
-| Field | Type | Description |
+<a id="structure-19"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake \| integer | The ID of the attachment, or its position in the message |
-| title? | ?string | A new display title (1-1,024 characters) |
-| description? | ?string | New alt text (1-4,096 characters) |
-| flags? | integer | Ignored |
-| filename? | string | Ignored |
-| duration? | ?integer | Ignored |
-| waveform? | ?string | Ignored |
+| id | snowflake  \\|  integer | 附件的 ID , 或其在信件中的位置 |
+| title? | ?string | 一个新的显示标题( 1-1 024 个字符) |
+| description? | ?string | 新建备选案文文本(1-4,096个字符) |
+| flags? | integer | 已忽略 |
+| filename? | string | 已忽略 |
+| duration? | ?integer | 已忽略 |
+| waveform? | ?string | 已忽略 |
 
-## Rich embed input objects
+<a id="rich-embed-input-objects"></a>
 
-A message can have up to `max_embeds_per_message` embeds (default 10).
+## 丰富的嵌入式输入对象
 
-### Rich embed object
+一个消息可以有最多`max_embeds_per_message`嵌入(默认为10).
 
-#### Structure
+<a id="rich-embed-object"></a>
 
-| Field | Type | Description |
+### 富人嵌入object
+
+<a id="structure-20"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url? | ?string | The link (1-2,048 characters) |
-| title? | ?string | The title (at most 256 characters) |
-| color? | ?integer | The colour |
-| timestamp? | ?ISO8601 timestamp | The timestamp |
-| description? | ?string | The description (1-4,096 characters) |
-| author? | ?[embed author input](#embed-author-input-object) object | The author |
-| image? | ?[embed media input](#embed-media-input-object) object | The main image |
-| thumbnail? | ?[embed media input](#embed-media-input-object) object | The thumbnail |
-| footer? | ?[embed footer input](#embed-footer-input-object) object | The footer |
-| fields? | ?array[[embed field input](#embed-field-input-object) object] | The fields (at most 25) |
+| url? | ?string | 链接 (1-2, 048 个字符) |
+| title? | ?string | 标题( 最多256个字符) |
+| color? | ?integer | 颜色 |
+| timestamp? | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 时间戳 |
+| description? | ?string | 描述(1-4,096个字符) |
+| author? | ? [嵌入作者输入](#embed-author-input-object)   object | 提交人 |
+| image? | ? [嵌入媒体输入](#embed-media-input-object)   object | 主要图像 |
+| thumbnail? | ? [嵌入媒体输入](#embed-media-input-object)   object | 缩略图 |
+| footer? | ? [嵌入页脚输入](#embed-footer-input-object)   object | 页脚 |
+| fields? | ? array  [[embed field input](#embed-field-input-object)   object ] | 田地(最多25个) |
 
-### Embed author input object
+<a id="embed-author-input-object"></a>
 
-#### Structure
+### 嵌入作者输入 object
 
-| Field | Type | Description |
+<a id="structure-21"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The author name (1-256 characters) |
-| url? | ?string | The author link (1-2,048 characters) |
-| icon_url? | ?string | The icon URL (1-2,048 characters) |
+| name | string | 作者姓名(1-256个字符) |
+| url? | ?string | 作者链接 (1-2,048个字符) |
+| icon_url? | ?string | 图标 URL (1-2, 048 个字符) |
 
-### Embed media input object
+<a id="embed-media-input-object"></a>
 
-#### Structure
+### 嵌入媒体输入object
 
-| Field | Type | Description |
+<a id="structure-22"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url<sup>1</sup> | string | The media URL (1-2,048 characters) |
-| description? | ?string | The alt text (1-4,096 characters) |
+| url <sup> 1 </sup> 单曲 | string | 媒体URL (1-2,048个字符) |
+| description? | ?string | 备选案文(1-4,096个字符) |
 
-<sup>1</sup> An `http` or `https` URL. In `image` and `thumbnail`, it can also be `attachment://<filename>` for a `png`, `jpg`, `jpeg`, `webp` or `gif` file in the same request
+<sup> 1 </sup> An `http`或`https` URL. 在`image`和`thumbnail`中，也可以是`attachment:// <filename> `表示一个`png`,`jpg`,`jpeg`,`webp`或`gif`文件在同一请求中。
 
-### Embed footer input object
+<a id="embed-footer-input-object"></a>
 
-#### Structure
+### 嵌入页脚输入 object
 
-| Field | Type | Description |
+<a id="structure-23"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text | string | The footer text (1-2,048 characters) |
-| icon_url? | ?string | The icon URL (1-2,048 characters) |
+| text | string | 页脚文本 (1-2, 048 个字符) |
+| icon_url? | ?string | 图标 URL (1-2, 048 个字符) |
 
-### Embed field input object
+<a id="embed-field-input-object"></a>
 
-#### Structure
+### 嵌入字段输入object
 
-| Field | Type | Description |
+<a id="structure-24"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The field name (1-256 characters) |
-| value | string | The field value (at most 1,024 characters) |
-| inline? | boolean | Whether the field shows inline (default `false`) |
+| name | string | 字段名(1-256个字符) |
+| value | string | 字段值( 最多 1 024 个字符) |
+| inline? | boolean | 字段是否显示内入( 默认为 `false` ) |
 
-## Attachment upload objects
+<a id="attachment-upload-objects"></a>
 
-To upload a file before you send the message:
+## 附件上传对象
 
-1. Get upload URLs from [Request attachment upload URLs](#request-attachment-upload-urls).
-2. `PUT` the file to `upload_url`, or each part to its own URL for a file over 10 MiB, then call [Complete attachment upload](#complete-attachment-upload).
-3. Send the `upload_filename` in a [pre-uploaded attachment](#pre-uploaded-attachment-object).
+要在发送消息前上传文件：
 
-The upload only works for a message in the same channel, which in a forum or media channel is the first message of a post from [Start thread](/http-api/threads/#start-thread).
+1. 国家从 [请求附件上传 URL](#request-attachment-upload-urls) 上传 URL。2. 国家 `PUT` 的文件到 `upload_url` ,或者每个部分到自己的 URL ,一个超过 10 MiB 的文件，然后调用 [完整附件上传](#complete-attachment-upload) . 3个以 [预装附件](#pre-uploaded-attachment-object) 发送 `upload_filename`。
 
-### Attachment upload request item object
+上传只为同一频道的一条消息工作，在论坛或媒体频道中，这是从[开始线程](/http-api/threads/#start-thread).
 
-#### Structure
+<a id="attachment-upload-request-item-object"></a>
 
-| Field | Type | Description |
+### 附件上传请求项 object
+
+<a id="structure-25"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer | Your position for the attachment (0-2,147,483,647) |
-| filename | string | The filename |
-| file_size | integer | The size in bytes |
-| content_type | string | The media type (1-255 characters) |
+| id | integer | 随函附上你的位置(0-2,147,483,647) |
+| filename | string | 文件名 |
+| file_size | integer | 以字节表示的大小 |
+| content_type | string | 媒体类型(1-255个字符) |
 
-### Singlepart attachment upload object
+<a id="singlepart-attachment-upload-object"></a>
 
-Returned for a file of 10 MiB or less.
+### 单段附件上传 object
 
-#### Structure
+返回的档案为10个米B或更小。
 
-| Field | Type | Description |
+<a id="structure-26"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer | The `id` from the request |
-| filename | string | The filename from the request |
-| upload_filename | string | The upload key to send with the message |
-| file_size | integer | The size from the request |
-| content_type | string | The media type ReOverChat derived from `filename` |
-| upload_mode | string | Always `singlepart` |
-| upload_url | string | The URL to `PUT` the whole file to |
+| id | integer | 请求中的 `id` |
+| filename | string | 请求中的文件名 |
+| upload_filename | string | 要随信件一起发送的上传密钥 |
+| file_size | integer | 请求的大小 |
+| content_type | string | 媒体类型 ReOverChat 来源于 `filename` |
+| upload_mode | string | 总是`singlepart` |
+| upload_url | string | 整个文件的 URL 到 `PUT` 到 |
 
-### Multipart attachment upload object
+<a id="multipart-attachment-upload-object"></a>
 
-Returned for a file over 10 MiB.
+### 多段附件上传 object
 
-#### Structure
+10多米B的档案
 
-| Field | Type | Description |
+<a id="structure-27"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer | The `id` from the request |
-| filename | string | The filename from the request |
-| upload_filename | string | The upload key to send with the message |
-| file_size | integer | The size from the request |
-| content_type | string | The media type ReOverChat derived from `filename` |
-| upload_mode | string | Always `multipart` |
-| upload_id | string | The ID of the multipart upload |
-| part_size | integer | The size of every part except the last, in bytes |
-| parts | array[[attachment upload part](#attachment-upload-part-object) object] | The parts in order |
+| id | integer | 请求中的 `id` |
+| filename | string | 请求中的文件名 |
+| upload_filename | string | 要随信件一起发送的上传密钥 |
+| file_size | integer | 请求的大小 |
+| content_type | string | 媒体类型 ReOverChat 来源于 `filename` |
+| upload_mode | string | 总是`multipart` |
+| upload_id | string | 多段上传的 ID |
+| part_size | integer | 除了最后一个部分，每个部分的大小，以字节表示 |
+| parts | array  [[attachment upload part](#attachment-upload-part-object)   object ] | 按顺序排列 |
 
-Each part except the last must be exactly `part_size` bytes, and all parts together must add up to `file_size`.
+除了最后一个部分必须完全为`part_size`字节，所有部分必须加起来为`file_size`.
 
-### Attachment upload part object
+<a id="attachment-upload-part-object"></a>
 
-#### Structure
+### 附件上传部分 object
 
-| Field | Type | Description |
+<a id="structure-28"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| part_number | integer | The part number, starting at 1 |
-| upload_url | string | The URL to `PUT` this part to |
+| part_number | integer | 从 1 起的分号 |
+| upload_url | string | URL 到 `PUT` 这部分 |
 
-### Multipart upload completion item object
+<a id="multipart-upload-completion-item-object"></a>
 
-#### Structure
+### 多段上传完成项目 object
 
-| Field | Type | Description |
+<a id="structure-29"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| upload_filename | string | The upload key |
-| upload_id | string | The ID of the multipart upload |
+| upload_filename | string | 上传密钥 |
+| upload_id | string | 多段上传的 ID |
 
-## Refreshed attachment URL object
+<a id="refreshed-attachment-url-object"></a>
 
-### Structure
+## 刷新附件 URL object
 
-| Field | Type | Description |
+<a id="structure-30"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| original | string | The URL you sent |
-| refreshed | string | The URL with a new [signature](#signed-attachment-urls) |
+| original | string | 你送来的URL |
+| refreshed | string | 带新[签名](#signed-attachment-urls)的URL |
 
-When the URL isn't an attachment URL of this instance, `refreshed` and `original` are the same URL.
+当URL不是此例的子附件URL时，`refreshed`和`original`是同为URL.
 
-## Channel pin object
+<a id="channel-pin-object"></a>
 
-### Structure
+## 频道接头object
 
-| Field | Type | Description |
+<a id="structure-31"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| message | [message](#message-object) object | The pinned message, without `referenced_message` and `reactions` |
-| pinned_at | ISO8601 timestamp | When the message was pinned |
+| message | [消息](#message-object)   object | 被绑住的消息，没有`referenced_message`和`reactions` |
+| pinned_at | ISO8601 乘以时标 | 当留言被封住 |
 
-## Channel pins page object
+<a id="channel-pins-page-object"></a>
 
-### Structure
+## 频道指针页面 object
 
-| Field | Type | Description |
+<a id="structure-32"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| items | array[[channel pin](#channel-pin-object) object] | The pins, newest first |
-| has_more | boolean | Whether there are older pins |
+| items | array  [[channel pin](#channel-pin-object)   object ] | 针头，最新颖的第一 |
+| has_more | boolean | 是否有更古老的针头 |
 
-To get the next page, set `before` to the `pinned_at` of the last item. Skip messages you already have, because two pins can share a timestamp.
+要获得下页，请将 `before` 设置为最后一个项目的 `pinned_at`。跳过您已经收到的消息，因为两个针可以共享一个时间戳。
 
-## Reaction users page object
+<a id="reaction-users-page-object"></a>
 
-### Structure
+## 回应用户页面 object
 
-| Field | Type | Description |
+<a id="structure-33"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| items | array[[partial user](/http-api/users/#partial-user-object) object] | The users, by ascending ID |
-| has_more | boolean | Whether there's another page |
-| next_after | ?snowflake | The `after` value for the next page |
+| items | array  [[partial user](/http-api/users/#partial-user-object)   object ] | 用户通过 ID 递升 |
+| has_more | boolean | 是否有另一页 |
+| next_after | ?snowflake | 下一页的`after`值 |
 
-## Bulk message request object
+<a id="bulk-message-request-object"></a>
 
-### Structure
+## 批量信件请求 object
 
-| Field | Type | Description |
+<a id="structure-34"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | snowflake | The ID of the channel |
-| limit | integer | The number of messages to return (1-50) |
-| before? | snowflake | Get messages before this message ID |
-| after? | snowflake | Get messages after this message ID |
-| around? | snowflake | Get messages around this message ID |
+| channel_id | snowflake | 频道的 ID |
+| limit | integer | 要返回的信件数量 (1-50) |
+| before? | snowflake | 在此信件 ID 之前获取信件 |
+| after? | snowflake | 在此信件 ID 后获取信件 |
+| around? | snowflake | 将信件带入此信件 ID |
 
-## Bulk message channel object
+<a id="bulk-message-channel-object"></a>
 
-### Structure
+## 散装消息通道 object
 
-| Field | Type | Description |
+<a id="structure-35"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | snowflake | The ID of the channel |
-| messages | array[[message](#message-object) object] | The messages, newest first |
+| channel_id | snowflake | 频道的 ID |
+| messages | array  [[message](#message-object)   object ] | 信息，最先更新的 |
 
-## Crosspost source object
+<a id="crosspost-source-object"></a>
 
-### Structure
+## 交叉邮站来源 object
 
-| Field | Type | Description |
+<a id="structure-36"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild | [crosspost source guild](#crosspost-source-guild-object) object | The guild the message was published from |
+| guild | [跨邮局来源盾](#crosspost-source-guild-object)   object | 文稿发表于 |
 
-## Crosspost source guild object
+<a id="crosspost-source-guild-object"></a>
 
-### Structure
+## 交叉邮站源代码 object
 
-| Field | Type | Description |
+<a id="structure-37"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the guild |
-| name | string | The guild name |
-| icon | ?string | The guild icon hash |
-| banner | ?string | The guild banner hash |
-| description | ?string | The discovery description, or null when the guild isn't in discovery |
-| features | array of strings | `VERIFIED`, `PARTNERED` and `DISCOVERABLE` from [guild features](/http-api/guilds/#guild-features) |
-| badge_ids | array[snowflake] | The [custom badges](/http-api/instance/#guild-badge-object) of the guild. Look them up with [List guild badges](/http-api/instance/#list-guild-badges) |
-| approximate_member_count | ?integer | About how many members the guild has |
-| approximate_presence_count | ?integer | About how many members are online |
-| discoverable | boolean | Whether you can join through [Join discovery guild](/http-api/discovery/#join-discovery-guild) |
+| id | snowflake | 吉德的ID 符号 |
+| name | string | 盾牌名称 |
+| icon | ?string | 盾形图标散列 |
+| banner | ?string | 盾牌的散列 |
+| description | ?string | 发现描述，或null 当盾不在发现中 |
+| features | 字符串的正弦 | `VERIFIED` 从[盾形特征](/http-api/guilds/#guild-features)得到`PARTNERED`和`DISCOVERABLE` |
+| badge_ids | array [ snowflake ] | 盾的[自定义徽章](/http-api/instance/#guild-badge-object)(英语：[自定义徽章](/http-api/instance/#guild-badge-object) of the guild). 用[列出盾牌](/http-api/instance/#list-guild-badges)查查他们 |
+| approximate_member_count | ?integer | 关于有多少成员盾有 |
+| approximate_presence_count | ?integer | 关于有多少成员在线 |
+| discoverable | boolean | 您是否可以通过 [加入发现盾](/http-api/discovery/#join-discovery-guild) 加入 |
 
-## List channel messages
+<a id="list-channel-messages"></a>
+
+## 列出频道消息
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/messages" bot />
 
-Returns messages from a channel, newest first. A page can have fewer than `limit` messages when some are older than your [history cutoff](#access-and-history).
+从一个频道返回消息，首先是最新消息。当一些消息比您的 [历史断接点](#access-and-history) 年长时，页面可以有少于 `limit` 的消息。
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| limit? | integer | The number of messages to return (1-100, default 50) |
-| before? | snowflake | Get messages before this message ID |
-| after? | snowflake | Get messages after this message ID |
-| around? | snowflake | Get messages around this message ID, ignoring `before` and `after` |
-| with_saved? | boolean | Whether to add [`saved`](#message-object) to each message (default false) |
+| limit? | integer | 要返回的信件数量( 1- 100, 默认为 50) |
+| before? | snowflake | 在此信件 ID 之前获取信件 |
+| after? | snowflake | 在此信件 ID 后获取信件 |
+| around? | snowflake | 将信件带入此信件 ID , 忽略 `before` 和 `after`。 |
+| with_saved? | boolean | 是否在每个信件中添加 [`saved`](#message-object)( 默认为假) |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[message](#message-object) object] | The messages were returned |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` for a forum or media channel |
+| 200 | array  [[message](#message-object)   object ] | 信件被退回 |
+| 400 | [错误回应](/http-api/#error-response) | 用于论坛或媒体频道的`INVALID_CHANNEL_TYPE` |
 
-The `channel:messages:read::channel_id` bucket allows 100 requests per 10 seconds.
+`channel:messages:read::channel_id`桶允许每10秒100个请求。
 
-## List messages from multiple channels
+<a id="list-messages-from-multiple-channels"></a>
+
+## 列出多个频道的消息
 
 <RouteHeader method="POST" path="/v1/channels/messages/bulk" />
 
-Returns messages from up to 25 channels in one request. Each channel needs the same access as [List channel messages](#list-channel-messages), and one channel you can't see fails the whole request. Bots can't use this route.
+在一个请求中从最多25个频道返回信件。每个频道需要与[列出频道消息](#list-channel-messages)相同的访问权限，一个无法看到整个请求失败的频道。波茨不能使用这条路线。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| requests | array[[bulk message request](#bulk-message-request-object) object] | 1-25 channels, with `limit` adding up to at most 250 |
+| requests | array  [[bulk message request](#bulk-message-request-object)   object ] | 1-25个频道，其中`limit`加起来最多250个 |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channels | array[[bulk message channel](#bulk-message-channel-object) object] | One result for each request, in the same order |
+| channels | array  [[bulk message channel](#bulk-message-channel-object)   object ] | 每个请求都有一个结果，顺序相同 |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The messages were returned |
+| 200 | 回应机构 | 信件被退回 |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:messages:bulk_read` bucket.
+速率限制为每10秒有20个请求，在`channel:messages:bulk_read`桶上。
 
-## Get message
+<a id="get-message"></a>
+
+## 获取消息
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/messages/{message_id}" bot />
 
-Returns one message, or 404 `UNKNOWN_MESSAGE` when it's older than your [history cutoff](#access-and-history).
+返回一个消息，或404 `UNKNOWN_MESSAGE` 当它比您的 [历史断接点](#access-and-history) 年长。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| with_saved? | boolean | Whether to add [`saved`](#message-object) to the message (default false) |
+| with_saved? | boolean | 是否将 [`saved`](#message-object) 添加到信件中( 默认为假) |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](#message-object) object | The message was returned |
+| 200 | [消息](#message-object)   object | 信件被退回 |
 
-The `channel:message:read::channel_id` bucket allows 100 requests per 10 seconds.
+`channel:message:read::channel_id`桶允许每10秒100个请求。
 
-## Request attachment upload URLs
+<a id="request-attachment-upload-urls"></a>
+
+## 请求附件上传 URL
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/attachments" bot />
 
-Returns [upload URLs](#attachment-upload-objects) for 1 to 10 files. In a guild channel you need `SEND_MESSAGES` and `ATTACH_FILES`.
+返回 [上传 URL](#attachment-upload-objects) 为 1 到 10 文件。在一个盾形频道中，您需要`SEND_MESSAGES`和`ATTACH_FILES`.
 
-Each file can be up to the [`max_attachment_file_size`](/http-api/instance/#limit-keys) limit, which defaults to 524288000 bytes (500 MiB), or 26214400 bytes (25 MiB) without premium on an instance with premium tiers. A bot gets the lower of that limit and [`max_bot_attachment_file_size`](/http-api/instance/#limit-keys), which defaults to 52428800 bytes (50 MiB).
+每个文件可以达到[`max_attachment_file_size`](/http-api/instance/#limit-keys)的极限，默认为524288000字节(500 MiB),或者2621400字节(25 MiB),在有溢价分级的实例上不增加溢价。一个bot获得该限制和[`max_bot_attachment_file_size`](/http-api/instance/#limit-keys)的下限，默认为52428800字节(50 MiB).
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| attachments | array[[attachment upload request item](#attachment-upload-request-item-object) object] | The files to upload (1-10) |
+| attachments | array  [[attachment upload request item](#attachment-upload-request-item-object)   object ] | 要上传的文件 (1- 10) |
 
-### Response body
+<a id="response-body-1"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| attachments | array[[singlepart](#singlepart-attachment-upload-object) or [multipart](#multipart-attachment-upload-object) attachment upload object] | One upload for each file, in request order |
+| attachments | array [[singlepart](#singlepart-attachment-upload-object) 或 [多块](#multipart-attachment-upload-object) 附件上传 object ] | 每个文件上传一个，按请求顺序 |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The upload URLs were returned |
-| 400 | [error response](/http-api/#error-response) | `FILE_SIZE_TOO_LARGE` when a file is over the size limit |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SEND_MESSAGES_IN_NON_TEXT_CHANNEL` when the channel has no messages |
-| 403 | [error response](/http-api/#error-response) | `COMMUNICATION_DISABLED` when you're timed out |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when the instance has turned off uploads |
+| 200 | 回应机构 | 上传的 URL 已返回 |
+| 400 | [错误回应](/http-api/#error-response) | 当文件超过大小限制时 `FILE_SIZE_TOO_LARGE` |
+| 400 | [错误回应](/http-api/#error-response) | 当频道没有消息时 `CANNOT_SEND_MESSAGES_IN_NON_TEXT_CHANNEL` |
+| 403 | [错误回应](/http-api/#error-response) | `COMMUNICATION_DISABLED` 当你超时 |
+| 403 | [错误回应](/http-api/#error-response) | 当实例已关闭上传时 `FEATURE_TEMPORARILY_DISABLED` |
 
-The `channel:attachment:upload::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:attachment:upload::channel_id`桶允许每10秒有10个请求。
 
-## Complete attachment upload
+<a id="complete-attachment-upload"></a>
+
+## 完整附件上传
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/attachments/complete" bot />
 
-Finishes 1 to 10 multipart uploads after you've uploaded every part. If completion fails, ReOverChat discards the upload and you have to start again.
+完成1到10个多段上传，所有部分上传完毕后。如果完成失败，ReOverChat 将放弃上传，您必须重新开始。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| uploads | array[[multipart upload completion item](#multipart-upload-completion-item-object) object] | The uploads to finish (1-10) |
+| uploads | array  [[multipart upload completion item](#multipart-upload-completion-item-object)   object ] | 要完成的上传( 1- 10) |
 
-### Response body
+<a id="response-body-2"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| uploads | array[object] | One object with `upload_filename` for each upload |
+| uploads | array [ object ] | 每个上传一个object和`upload_filename` |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The uploads were finished |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `UPLOADED_ATTACHMENT_NOT_FOUND` for an unknown upload |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `NO_UPLOADED_PARTS_TO_FINALIZE` when no part was uploaded |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `UPLOADED_PARTS_MISSING` when a part is missing or the parts don't add up to the planned file size |
-| 400 | [error response](/http-api/#error-response) | `FILE_SIZE_TOO_LARGE` when the uploaded file is over the size limit |
+| 200 | 回应机构 | 上传完成 |
+| 400 | [错误回应](/http-api/#error-response) | 未知上传的 `INVALID_FORM_BODY` 和 `UPLOADED_ATTACHMENT_NOT_FOUND` |
+| 400 | [错误回应](/http-api/#error-response) | 当没有部件上传时，`INVALID_FORM_BODY` 与 `NO_UPLOADED_PARTS_TO_FINALIZE` |
+| 400 | [错误回应](/http-api/#error-response) | 当一个部件缺失或部件不与计划的文件大小相加时，`INVALID_FORM_BODY` 与 `UPLOADED_PARTS_MISSING` |
+| 400 | [错误回应](/http-api/#error-response) | 当上传文件超过大小限制时 `FILE_SIZE_TOO_LARGE` |
 
-The `channel:attachment:upload::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:attachment:upload::channel_id`桶允许每10秒有10个请求。
 
-## Refresh attachment URLs
+<a id="refresh-attachment-urls"></a>
+
+## 刷新附件 URL
 
 <RouteHeader method="POST" path="/v1/attachments/refresh-urls" bot />
 
-Signs 1 to 50 attachment URLs again. A refreshed URL is valid until its `ex`, which is 12 to 24 hours away. Check `ex` on each URL, because it isn't always a full day. OAuth2 tokens can't use this route.
+再次签署 1 到 50 个附件 URL。一个被刷新过的URL有效，直到它的`ex`.,即12到24小时外。检查每个URL上的`ex`,因为并不总是一个完整的一天。OAuth2令牌不能使用这条路由。
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| attachment_urls | array[string] | The URLs to sign (1-50, each at most 2,048 characters) |
+| attachment_urls | array [ string ] | 要签名的 URL (1- 50, 每个最多 2 048个字符) |
 
-### Response body
+<a id="response-body-3"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| refreshed_urls | array[[refreshed attachment URL](#refreshed-attachment-url-object) object] | One result for each URL, in request order |
+| refreshed_urls | array  [[refreshed attachment URL](#refreshed-attachment-url-object)   object ] | 按请求顺序，每个 URL 得到一个结果。 |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The URLs were signed |
+| 200 | 回应机构 | URL已经签名 |
 
-When [`proxy_attachments_through_api`](/http-api/instance/#instance-features-object) is true, a URL of this instance comes back as an [attachment URL on the API](#attachment-urls-on-the-api) with no `mid`.
+当[`proxy_attachments_through_api`](/http-api/instance/#instance-features-object)属实时，此例中的URL会以[API 上的附件 URL](#attachment-urls-on-the-api)而回无`mid`.
 
-The rate limit is 60 requests per 10 seconds, on the `attachment:refresh_urls` bucket.
+速率限制为每10秒60个请求，在`attachment:refresh_urls`桶上。
 
-## Get attachment file
+<a id="get-attachment-file"></a>
+
+## 获取附件文件
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/attachments/{attachment_id}/{filename}" bot />
 
-Streams an attachment file. Only works when [`proxy_attachments_through_api`](/http-api/instance/#instance-features-object) is true, and returns 404 otherwise. You need to be able to [read the message](#access-and-history) the file belongs to. `HEAD` and `Range` work as they do on the Media Proxy.
+流出附件文件。只有在[`proxy_attachments_through_api`](/http-api/instance/#instance-features-object)属实时才有效，否则返回404. 您需要能够将文件归属到 [读取信件](#access-and-history)。`HEAD`和`Range`在"媒体代理"上同样工作。
 
-### Query string
+<a id="query-string"></a>
 
-| Field | Type | Description |
+### 查询 string
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| mid? | snowflake | The message the file belongs to, as issued in the URL |
-| mt? | string | A token for this file from [Create attachment token](#create-attachment-token), for a request without an `Authorization` header |
-| width? | integer | Resize to this width (1-8,192) |
-| height? | integer | Resize to this height (1-8,192) |
-| format? | string | A [transformation](/media-proxy/transformations/) output format |
-| quality? | string | `low`, `high`, `lossless` or `auto` |
-| fmt? | string | The same as `format` |
-| animated? | boolean | Whether to keep animation |
-| effort? | integer | Encoder effort, 0 to 9 |
-| download? | boolean | Whether to send the file as a download |
+| mid? | snowflake | 文件属于的邮件，以 URL 格式发布 |
+| mt? | string | 从 [创建附件符号](#create-attachment-token) 获取此文件的代号，用于请求，没有 `Authorization` 头 |
+| width? | integer | 调整到此宽度 (1- 8,192) |
+| height? | integer | 调整为此高度(1-8,192) |
+| format? | string | [转变](/media-proxy/transformations/) 输出格式 |
+| quality? | string | `low` , `high` , `lossless` 或 `auto` |
+| fmt? | string | 和`format`一样 |
+| animated? | boolean | 是否保留动画 |
+| effort? | integer | 编码器工作，0至9 |
+| download? | boolean | 是否将文件作为下载发送 |
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | file | The file |
-| 206 | file | Part of the file, for a `Range` request |
-| 400 | empty | A query value is out of range |
-| 401 | empty | `mt` is expired or invalid, or was made for another file |
-| 404 | empty | The file doesn't exist or you can't read its message |
-| 416 | empty | The range is outside the file |
+| 200 | file | 文件 |
+| 206 | file | 文件的一部分，用于 `Range` 请求 |
+| 400 | empty | 查询值超出范围 |
+| 401 | empty | `mt` 已过期或无效，或为其它文件所制作 |
+| 404 | empty | 文件不存在或者您无法读取其信件 |
+| 416 | empty | 范围在文件之外 |
 
-The response has `Cache-Control: private`, and `Cache-Control: private, no-store` for a request with `mt`. The rate limit is 600 requests per 10 seconds, on the `channel:attachment:read` bucket.
+回应有`Cache-Control: private` ,而`Cache-Control: private, no-store`请求有`mt`. 速率限制是每10秒600个请求，在`channel:attachment:read`桶上。
 
-## Create attachment token
+<a id="create-attachment-token"></a>
+
+## 创建附件符号
 
 <RouteHeader method="POST" path="/v1/users/@me/attachment-token" />
 
-Creates a token for the `mt` query parameter of one [attachment URL on the API](#attachment-urls-on-the-api). Only works when [`proxy_attachments_through_api`](/http-api/instance/#instance-features-object) is true, and returns 404 otherwise. Bot and OAuth2 tokens can't use this route.
+为一个[API 上的附件 URL](#attachment-urls-on-the-api)的`mt`查询参数创建一个令牌。只有在[`proxy_attachments_through_api`](/http-api/instance/#instance-features-object)属实时才有效，否则返回404. Bot和OAuth2的指使不能使用这条路线。
 
-### JSON body
+<a id="json-body-4"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url | string | The attachment URL the token is for |
+| url | string | 符号为附件 URL |
 
-The token opens only the file in `url`, and only for 5 minutes. Get a new one before `expires_at` if a player still needs the file. It stops working when the session it came from signs out, and requests with it fail within 15 seconds of losing access to the message.
+符号只打开以`url`为单位的文件，只打开5分钟。如果玩家仍然需要文件，则在 `expires_at` 之前获得一个新的文件。当会话出现信号时，它停止工作，在失去对消息的访问后15秒内，它请求中断。
 
-### Response body
+<a id="response-body-4"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| token | string | The value for `mt` |
-| expires_at | ISO8601 timestamp | When the token stops working |
+| token | string | `mt` 的值 |
+| expires_at | ISO8601 乘以时标 | 当标志停止工作 |
 
-### Response
+<a id="response-7"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The token |
-| 400 | error | `url` is missing |
-| 404 | empty | The setting is off, `url` isn't an attachment URL on the API, or you can't read its file |
+| 200 | 回应机构 | 标志 |
+| 400 | error | `url` 失踪 |
+| 404 | empty | 设定关闭了，`url`不是 URL 在 API 上的附件，或者你不能读取它的文件。 |
 
-The rate limit is 120 requests per 10 seconds, on the `user:attachment_token` bucket.
+速率限制为每10秒120个请求，在`user:attachment_token`桶上。
 
-## Create message
+<a id="create-message"></a>
+
+## 创建信件
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages" bot />
 
-Sends a message and returns it, and ReOverChat sends [Message Create](/gateway/events/#message-create). In a guild channel you need `SEND_MESSAGES`, or `SEND_MESSAGES_IN_THREADS` in a thread. Embeds need `EMBED_LINKS`, files need `ATTACH_FILES` and `@everyone` needs `MENTION_EVERYONE`.
+发送消息并返回，ReOverChat发送[信件创建](/gateway/events/#message-create)。在一个盾形通道中，您需要 `SEND_MESSAGES` , 或 `SEND_MESSAGES_IN_THREADS` 在一个线程中。嵌入需要`EMBED_LINKS` ,文件需要`ATTACH_FILES`,而`@everyone`需要`MENTION_EVERYONE` .
 
-A message needs text, an embed, an attachment, a meme, a sticker or a poll. Text can be up to the [`max_message_length`](/http-api/instance/#limit-keys) limit, and bots and webhooks always get at least 4,000 characters.
+信息需要文本，嵌入，附件，meme,贴纸或民意调查。文本可以达到[`max_message_length`](/http-api/instance/#limit-keys)的极限，bots和webhooks总是得到至少4000个字符。
 
-### JSON body
+<a id="json-body-5"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| nonce?<sup>1</sup> | string \| integer | Your ID for the message (up to 32 characters, or a non-negative integer) |
-| content? | ?string | The text |
-| embeds? | array[[rich embed](#rich-embed-object) object] | The embeds |
-| attachments? | array[[pre-uploaded attachment](#pre-uploaded-attachment-object) object] | The attachments (default limit 10) |
-| message_reference? | ?[message reference input](#message-reference-input-object) object | The message to reply to or forward |
-| allowed_mentions? | ?[allowed mentions](#allowed-mentions-object) object | Which mentions notify anyone |
-| flags? | integer | [Message flags](#message-flags) (default `0`) |
-| favorite_meme_id? | ?snowflake | A saved meme to attach |
-| favorite_item_id? | ?snowflake | A [favorites item](/http-api/favorites/) to attach as a file. Takes precedence over `favorite_meme_id` |
-| sticker_ids? | ?array[snowflake] | The stickers (at most 3) |
-| poll? | ?[poll create](/http-api/polls/#poll-create-object) object | A [poll](/http-api/polls/), which needs `SEND_POLLS` in a guild |
-| tts? | boolean | Whether to use text-to-speech, which needs `SEND_TTS_MESSAGES` |
+| 诺斯？<sup> 1 个</sup> | string  \\|  integer | 您的 ID 用于信件( 最多 32 个字符，或非阴性 integer ) |
+| content? | ?string | 案文 |
+| embeds? | array  [[rich embed](#rich-embed-object)   object ] | 嵌入层 |
+| attachments? | array  [[pre-uploaded attachment](#pre-uploaded-attachment-object)   object ] | 附件( 默认限制 10) |
+| message_reference? | ? [消息参考输入](#message-reference-input-object)   object | 要回复或转发的信息 |
+| allowed_mentions? | ? [允许引用](#allowed-mentions-object)   object | 上面提到通知任何人 |
+| flags? | integer | [信件标记](#message-flags) (默认为`0` ) |
+| favorite_meme_id? | ?snowflake | 一个保存的 meme 要附加 |
+| favorite_item_id? | ?snowflake | 一个[最喜欢的项目](/http-api/favorites/)作为文件附加。胜于 `favorite_meme_id` 的位数 |
+| sticker_ids? | ? array [ snowflake ] | 贴纸(最多3个) |
+| poll? | ? [民意调查创建](/http-api/polls/#poll-create-object)   object | 需要以 `SEND_POLLS` 为单位的 [民意调查](/http-api/polls/)。 |
+| tts? | boolean | 是否使用需要`SEND_TTS_MESSAGES`的文本对语音 |
 
-<sup>1</sup> ReOverChat remembers a nonce for 5 minutes, and sending it again in the same channel returns the first message. Reuse the nonce when you retry a send. Reusing it in a different channel within that time returns 404 `UNKNOWN_MESSAGE`
+<sup> 1 </sup> ReOverChat 记取了5分钟的非ce,在同一频道再次发送它返回了第一个消息。重试寄件时重用非ce。在同一时间内在不同的通道中重用它返回 404 `UNKNOWN_MESSAGE`
 
-A forward has only `message_reference`, with `type` `1` and `channel_id`.
+向前方只有`message_reference` ,有`type` `1`和`channel_id`.
 
-### Multipart body
+<a id="multipart-body"></a>
 
-Send files as `multipart/form-data`, with the JSON body in `payload_json`. In `payload_json`, `attachments` uses the [direct multipart attachment metadata](#direct-multipart-attachment-metadata-object) object.
+### 多部分机构
 
-| Field | Type | Description |
+将文件以`multipart/form-data` 发送，其正文为 JSON 以 `payload_json` . 在`payload_json`中，`attachments`使用[直接多部分附件元数据](#direct-multipart-attachment-metadata-object) object.
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| payload_json? | string | The JSON body |
-| files[N]? | binary | A file, where `N` starts at 0 |
-| content? | string | Replaces `content` in `payload_json` |
-| nonce? | string | Replaces `nonce` in `payload_json` |
-| tts? | string | Replaces `tts` in `payload_json` (`true` or `false`) |
-| flags? | string | Replaces `flags` in `payload_json` |
-| favorite_meme_id? | string | Replaces `favorite_meme_id` in `payload_json` |
-| favorite_item_id? | string | Replaces `favorite_item_id` in `payload_json` |
-| sticker_ids? | string | Replaces `sticker_ids` in `payload_json`, once for each sticker |
+| payload_json? | string | JSON身体(英语：JSON system) 维基月球在线解说-克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克 |
+| 文件[N]吗？ | binary | 文件，`N` 以 0 开头 |
+| content? | string | 以 `payload_json` 替换 `content` |
+| nonce? | string | 以 `payload_json` 替换 `nonce` |
+| tts? | string | 以 `payload_json` (`true` 或 `false` ) 替换 `tts`。 |
+| flags? | string | 以 `payload_json` 替换 `flags` |
+| favorite_meme_id? | string | 以 `payload_json` 替换 `favorite_meme_id` |
+| favorite_item_id? | string | 以 `payload_json` 替换 `favorite_item_id` |
+| sticker_ids? | string | 以 `payload_json` 替换 `sticker_ids` , 每标签一次 |
 
-These field codes come back in a 400 `INVALID_FORM_BODY`.
+这些场码以400 `INVALID_FORM_BODY` 返回。
 
-| Condition | Field code |
+| 条件 | 字段代码 |
 | --- | --- |
-| A `files[N]` index is over the attachment limit | `FILE_INDEX_EXCEEDS_MAXIMUM` |
-| Two fields use the same index | `DUPLICATE_FILE_INDEX` |
-| There are more files than the attachment limit | `TOO_MANY_FILES` |
-| An `attachments` entry with a `filename` has no matching file | `NO_FILE_FOR_ATTACHMENT_METADATA` |
+| `files[N]` 索引超过附件限制 | `FILE_INDEX_EXCEEDS_MAXIMUM` |
+| 两个字段使用相同的索引 | `DUPLICATE_FILE_INDEX` |
+| 超过附件限制的文件 | `TOO_MANY_FILES` |
+| 带有`filename`的`attachments`条目没有匹配文件 | `NO_FILE_FOR_ATTACHMENT_METADATA` |
 
-### Voice messages
+<a id="voice-messages"></a>
 
-A message with the `VOICE_MESSAGE` flag has one audio attachment with `duration` and `waveform`, and nothing else. It can be up to `max_voice_message_duration` seconds long (default 1200).
+### 语音信息
 
-| Condition | Field code |
+有`VOICE_MESSAGE`旗的讯息有一个带`duration`和`waveform`的音频附件，没有其它信息。它可长达`max_voice_message_duration`秒(默认为1200).
+
+| 条件 | 字段代码 |
 | --- | --- |
-| The message has text | `VOICE_MESSAGES_CANNOT_HAVE_CONTENT` |
-| The message doesn't have exactly one attachment | `VOICE_MESSAGES_REQUIRE_SINGLE_ATTACHMENT` |
-| The attachment has no `waveform` | `VOICE_MESSAGES_ATTACHMENT_WAVEFORM_REQUIRED` |
-| The attachment has no `duration` | `VOICE_MESSAGES_ATTACHMENT_DURATION_REQUIRED` |
-| The recording is too long | `VOICE_MESSAGES_DURATION_EXCEEDS_LIMIT` |
+| 消息有文本 | `VOICE_MESSAGES_CANNOT_HAVE_CONTENT` |
+| 信息没有完全一个附件 | `VOICE_MESSAGES_REQUIRE_SINGLE_ATTACHMENT` |
+| 附件没有 `waveform` | `VOICE_MESSAGES_ATTACHMENT_WAVEFORM_REQUIRED` |
+| 附件没有 `duration` | `VOICE_MESSAGES_ATTACHMENT_DURATION_REQUIRED` |
+| 录音太长了 | `VOICE_MESSAGES_DURATION_EXCEEDS_LIMIT` |
 
-### Response
+<a id="response-8"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](#message-object) object | The message was sent |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SEND_EMPTY_MESSAGE` when the message has nothing in it |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SEND_MESSAGES_TO_USER` when the recipient's DM settings block you |
-| 400 | [error response](/http-api/#error-response) | `COMMUNITY_MEMBER_DMS_DISABLED` when the only guilds you share with the recipient have `MEMBER_DMS_DISABLED` |
-| 400 | [error response](/http-api/#error-response) | `SLOWMODE_RATE_LIMITED` with `retry_after` when slowmode is on |
-| 400 | [error response](/http-api/#error-response) | `THREAD_LOCKED` or `MAX_ACTIVE_THREADS` in a thread |
-| 403 | [error response](/http-api/#error-response) | `COMMUNICATION_DISABLED` when you're timed out |
-| 403 | [error response](/http-api/#error-response) | `NEW_CONVERSATIONS_LIMITED` when you can't start new DMs |
-| 403 | [error response](/http-api/#error-response) | `ACCOUNT_LIMITED` when your account is [limited](/http-api/users/#account-limitation) |
-| 403 | [error response](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_SEND_MESSAGES` outside personal notes |
+| 200 | [消息](#message-object)   object | 消息已经发出 |
+| 400 | [错误回应](/http-api/#error-response) | `CANNOT_SEND_EMPTY_MESSAGE` 当信件里什么都没有时 |
+| 400 | [错误回应](/http-api/#error-response) | 当收件人的 DM 设置阻挡您时 `CANNOT_SEND_MESSAGES_TO_USER` |
+| 400 | [错误回应](/http-api/#error-response) | `COMMUNITY_MEMBER_DMS_DISABLED` 当您与收件人共享的唯一的 guilds 有 `MEMBER_DMS_DISABLED` |
+| 400 | [错误回应](/http-api/#error-response) | 慢速模式打开时，`SLOWMODE_RATE_LIMITED` 与 `retry_after` |
+| 400 | [错误回应](/http-api/#error-response) | 线程中的`THREAD_LOCKED`或`MAX_ACTIVE_THREADS` |
+| 403 | [错误回应](/http-api/#error-response) | `COMMUNICATION_DISABLED` 当你超时 |
+| 403 | [错误回应](/http-api/#error-response) | 无法启动新模式时的`NEW_CONVERSATIONS_LIMITED` |
+| 403 | [错误回应](/http-api/#error-response) | 当您的账户是 [有限](/http-api/users/#account-limitation) 时，`ACCOUNT_LIMITED` |
+| 403 | [错误回应](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_SEND_MESSAGES` 个人笔记 |
 
-The `channel:message:create::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:message:create::channel_id`桶允许每10秒有20个请求。
 
-## Modify message
+<a id="modify-message"></a>
+
+## 修改信件
 
 <RouteHeader method="PATCH" path="/v1/channels/{channel_id}/messages/{message_id}" bot />
 
-Edits a message and returns it, and ReOverChat sends [Message Update](/gateway/events/#message-update). The author can change any field. Someone else with `MANAGE_MESSAGES` can only change `SUPPRESS_EMBEDS` and the title and alt text of existing attachments. The author of a [published](#crosspost-message) message can edit it 3 times in a row, then once every 20 minutes.
+编辑一个消息并返回它，ReOverChat 发送[信件更新](/gateway/events/#message-update)。作者可以改变任何字段。拥有`MANAGE_MESSAGES`的其他人只能更改`SUPPRESS_EMBEDS`以及现有附件的标题和备选案文。[已出版](#crosspost-message)消息的作者可以连续3次编辑，再每20分钟编辑一次。
 
-The body works like [Create message](#create-message), multipart included, and every field you leave out keeps its current value.
+身体的工作像 [创建信件](#create-message) , 包含多个部分，每一个你留下的字段都保持它的当前值。
 
-### JSON body
+<a id="json-body-6"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| content? | ?string | The new text |
-| embeds?<sup>1</sup> | array[[rich embed](#rich-embed-object) object] | The embeds |
-| allowed_mentions? | ?[allowed mentions](#allowed-mentions-object) object | Which mentions notify anyone |
-| flags? | integer | [Message flags](#message-flags) |
-| attachments?<sup>1</sup> | array[[pre-uploaded attachment](#pre-uploaded-attachment-object) object \| [existing attachment reference](#existing-attachment-reference-object) object] | The attachments to keep and add |
-| message_snapshots? | array | Not accepted, and returns 403 `MISSING_PERMISSIONS` |
+| content? | ?string | 新案文 |
+| 内嵌？<sup> 1 个</sup> | array  [[rich embed](#rich-embed-object)   object ] | 嵌入层 |
+| allowed_mentions? | ? [允许引用](#allowed-mentions-object)   object | 上面提到通知任何人 |
+| flags? | integer | [信件标记](#message-flags) |
+| 附件吗？<sup> 1 个</sup> | array  [[pre-uploaded attachment](#pre-uploaded-attachment-object)   object  \\|  [现有附件参考](#existing-attachment-reference-object)   object ] | 要保存并添加的附件 |
+| message_snapshots? | array | 未接受，返回 403 `MISSING_PERMISSIONS` |
 
-<sup>1</sup> Replaces the whole list. Include every existing item you want to keep
+<sup> 1 </sup> 替换整个列表。包含您想要保存的每个现有项目
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](#message-object) object | The message was edited |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_MODIFY_SYSTEM_WEBHOOK` for a system message |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `MESSAGES_WITH_SNAPSHOTS_CANNOT_BE_EDITED` for a forwarded message |
-| 400 | [error response](/http-api/#error-response) | `THREAD_ARCHIVED` or `THREAD_LOCKED` in a thread |
-| 403 | [error response](/http-api/#error-response) | `CANNOT_EDIT_OTHER_USER_MESSAGE` when you can't edit someone else's message |
-| 429 | [error response](/http-api/#error-response) | `PUBLISHED_MESSAGE_EDIT_RATE_LIMITED` for a published message |
+| 200 | [消息](#message-object)   object | 消息已经编辑过 |
+| 400 | [错误回应](/http-api/#error-response) | 一个系统消息的`CANNOT_MODIFY_SYSTEM_WEBHOOK` |
+| 400 | [错误回应](/http-api/#error-response) | 转发信件时使用 `INVALID_FORM_BODY` 与 `MESSAGES_WITH_SNAPSHOTS_CANNOT_BE_EDITED` |
+| 400 | [错误回应](/http-api/#error-response) | 线程中的`THREAD_ARCHIVED`或`THREAD_LOCKED` |
+| 403 | [错误回应](/http-api/#error-response) | 无法编辑他人消息时的`CANNOT_EDIT_OTHER_USER_MESSAGE` |
+| 429 | [错误回应](/http-api/#error-response) | 已发布消息的`PUBLISHED_MESSAGE_EDIT_RATE_LIMITED` |
 
-The `channel:message:update::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:message:update::channel_id`桶允许每10秒有20个请求。
 
-## Crosspost message
+<a id="crosspost-message"></a>
+
+## 交叉张贴消息
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages/{message_id}/crosspost" bot />
 
-Publishes a message in an announcement channel to every channel that follows it, and returns the message with the `CROSSPOSTED` flag. You need `SEND_MESSAGES`, and `MANAGE_MESSAGES` for someone else's message. Only a `DEFAULT` message that isn't a forward can be published, and only once. ReOverChat creates the [copies](/topics/announcement-channels/#publishing) in the background, and a channel that follows later never gets the message.
+在公告频道中发布消息给每个随行的频道，并用`CROSSPOSTED`旗回回消息。你需要`SEND_MESSAGES`, 和`MANAGE_MESSAGES` 为别人的消息。只有`DEFAULT`消息不是前传，才可以被发布，只有一次。ReOverChat在背景中创建了[副本](/topics/announcement-channels/#publishing),一个之后跟踪的频道永远不会收到消息。
 
-Each announcement channel can publish 10 messages in a row, then one every 6 minutes.
+每个公告频道可以连续发布10条消息，再每6分钟发布一通。
 
-### Response
+<a id="response-10"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](#message-object) object | The message was published |
-| 400 | [error response](/http-api/#error-response) | `ANNOUNCEMENT_CHANNEL_REQUIRED` for another channel type |
-| 400 | [error response](/http-api/#error-response) | `MESSAGE_NOT_CROSSPOSTABLE` for a message that can't be published |
-| 400 | [error response](/http-api/#error-response) | `MESSAGE_ALREADY_CROSSPOSTED` when it's already published |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` when the message matches an instance blocklist |
-| 429 | [error response](/http-api/#error-response) | `MESSAGE_CROSSPOST_RATE_LIMITED` when the channel has published too many |
+| 200 | [消息](#message-object)   object | 消息已经发布 |
+| 400 | [错误回应](/http-api/#error-response) | 用于另一个频道类型的`ANNOUNCEMENT_CHANNEL_REQUIRED` |
+| 400 | [错误回应](/http-api/#error-response) | `MESSAGE_NOT_CROSSPOSTABLE` 无法发布的消息 |
+| 400 | [错误回应](/http-api/#error-response) | 已经出版时的`MESSAGE_ALREADY_CROSSPOSTED` |
+| 403 | [错误回应](/http-api/#error-response) | 当消息匹配实例块列表时 `CONTENT_BLOCKED` |
+| 429 | [错误回应](/http-api/#error-response) | 频道发布过多时的`MESSAGE_CROSSPOST_RATE_LIMITED` |
 
-The `channel:message:crosspost::channel_id` bucket allows 5 requests per 5 seconds.
+`channel:message:crosspost::channel_id`桶允许每5秒有5个请求。
 
-## Get message crosspost source
+<a id="get-message-crosspost-source"></a>
+
+## 获取信件交叉邮递源
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/messages/{message_id}/crosspost-source" bot />
 
-Returns the guild a published copy came from, for a message with `IS_CROSSPOST` or a `CHANNEL_FOLLOW_ADD` message. You don't need to be a member of that guild.
+返回已发布副本的盾牌，用于带`IS_CROSSPOST`或`CHANNEL_FOLLOW_ADD`消息的邮件。你不需要成为那个盾的成员。
 
-### Response
+<a id="response-11"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [crosspost source](#crosspost-source-object) object | The guild was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MESSAGE` for any other message |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_GUILD` when the guild was deleted |
+| 200 | [跨员额来源](#crosspost-source-object)   object | 盾牌还了 |
+| 404 | [错误回应](/http-api/#error-response) | 其他信件的`UNKNOWN_MESSAGE` |
+| 404 | [错误回应](/http-api/#error-response) | 删除盾时的`UNKNOWN_GUILD` |
 
-The `channel:message:crosspost_source::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:message:crosspost_source::channel_id`桶允许每10秒有20个请求。
 
-## Clear channel read state
+<a id="clear-channel-read-state"></a>
+
+## 清除频道读取状态
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/messages/ack" bot />
 
-This route is deprecated, and it returns 204 without changing anything.
+这个路线被贬值了，它返回204而不改变任何东西。
 
-### Response
+<a id="response-12"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | Always |
+| 204 | empty | 永远 |
 
-The `channel:read_state:delete::channel_id` bucket allows 40 requests per 10 seconds.
+`channel:read_state:delete::channel_id`桶允许每10秒40个请求。
 
-## Delete message
+<a id="delete-message"></a>
+
+## 删除信件
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/messages/{message_id}" bot auditReason />
 
-Deletes a message and its attachments, and ReOverChat sends [Message Delete](/gateway/events/#message-delete). You can delete your own messages, and someone else's message in a guild needs `MANAGE_MESSAGES`. Only `DEFAULT`, `REPLY`, `CHANNEL_PINNED_MESSAGE`, `USER_JOIN`, `CHANNEL_FOLLOW_ADD` and `THREAD_CREATED` messages can be deleted. In a guild, every delete adds a `MESSAGE_DELETE` audit log entry.
+删除信件及其附件，ReOverChat 发送 [信件删除](/gateway/events/#message-delete)。您可以删除您自己的消息，而其他人在 guild 中的信息需要 `MANAGE_MESSAGES`。只有`DEFAULT`.,`REPLY`.,`CHANNEL_PINNED_MESSAGE`.,`USER_JOIN`.,`CHANNEL_FOLLOW_ADD`和`THREAD_CREATED`等消息可以被删除。在行码中，每个删除都添加了`MESSAGE_DELETE`审计日志条目。
 
-Deleting a [published](#crosspost-message) message replaces each copy with `[Original message deleted]` and sets `SOURCE_MESSAGE_DELETED`.
+删除一个 [已出版](#crosspost-message) 消息将每个副本替换为 `[Original message deleted]` , 并设置 `SOURCE_MESSAGE_DELETED` .
 
-### Response
+<a id="response-13"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The message was deleted |
+| 204 | empty | 信件被删除 |
 
-The `channel:message:delete::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:message:delete::channel_id`桶允许每10秒有20个请求。
 
-## Delete message attachment
+<a id="delete-message-attachment"></a>
+
+## 删除信件附件
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/messages/{message_id}/attachments/{attachment_id}" bot />
 
-Deletes one attachment from your own message, and ReOverChat sends [Message Update](/gateway/events/#message-update). When it's the last thing in the message, ReOverChat deletes the whole message and sends [Message Delete](/gateway/events/#message-delete) instead.
+从您自己的信件中删除一个附件，而 ReOverChat 发送 [信件更新](/gateway/events/#message-update)。当这是消息中最后一件事时，ReOverChat删除了整个消息，转而发送[信件删除](/gateway/events/#message-delete).
 
-### Response
+<a id="response-14"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The attachment was deleted |
+| 204 | empty | 附件被删除 |
 
-The `channel:message:delete::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:message:delete::channel_id`桶允许每10秒有20个请求。
 
-## Bulk delete messages
+<a id="bulk-delete-messages"></a>
+
+## 散装删除信件
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages/bulk-delete" bot auditReason mfa />
 
-Deletes up to 100 messages of any age in a guild channel and skips IDs that match nothing. You need `MANAGE_MESSAGES`. ReOverChat sends one [Message Delete Bulk](/gateway/events/#message-delete-bulk) and adds one `MESSAGE_BULK_DELETE` audit log entry.
+在盾形通道中删除最多100条任何年龄的信息，并跳过不匹配的ID. 你需要`MANAGE_MESSAGES`(英语：`MANAGE_MESSAGES`). ReOverChat发送了1个[信件删除批量](/gateway/events/#message-delete-bulk),并添加了1个`MESSAGE_BULK_DELETE`的审计日志条目。
 
-### JSON body
+<a id="json-body-7"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| message_ids? | array[snowflake] | The messages to delete (1-100) |
-| messages? | array[snowflake] | Another name for `message_ids` |
+| message_ids? | array [ snowflake ] | 要删除的信件( 1- 100) |
+| messages? | array [ snowflake ] | `message_ids` 的另一个名称 |
 
-### Response
+<a id="response-15"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The messages were deleted |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `MESSAGE_IDS_CANNOT_BE_EMPTY` when the list is empty |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_EXECUTE_ON_DM` in a private channel |
+| 204 | empty | 信件被删除 |
+| 400 | [错误回应](/http-api/#error-response) | 当列表为空时，`INVALID_FORM_BODY` 与 `MESSAGE_IDS_CANNOT_BE_EMPTY` |
+| 400 | [错误回应](/http-api/#error-response) | 在一个私人频道中的`CANNOT_EXECUTE_ON_DM` |
 
-The `channel:message:bulk_delete::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:message:bulk_delete::channel_id`桶允许每10秒有10个请求。
 
-## Purge personal notes
+<a id="purge-personal-notes"></a>
+
+## 清除个人笔记
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages/purge" bot />
 
-Deletes every message in your personal notes channel and can't be undone. ReOverChat sends [Message Delete Bulk](/gateway/events/#message-delete-bulk) for every 100 messages.
+删除您个人笔记频道中的每条消息，无法被撤销。ReOverChat每100个消息发送[信件删除批量](/gateway/events/#message-delete-bulk).
 
-### Response body
+<a id="response-body-5"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| deleted_count | integer | The number of messages deleted |
+| deleted_count | integer | 删除信件数 |
 
-### Response
+<a id="response-16"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The messages were deleted |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` for any other channel |
+| 200 | 回应机构 | 信件被删除 |
+| 400 | [错误回应](/http-api/#error-response) | 其它频道的`INVALID_CHANNEL_TYPE` |
 
-The rate limit is 2 requests per minute, on the `channel:message:purge::channel_id` bucket.
+速率限制为每分钟2个请求，在`channel:message:purge::channel_id`桶上。
 
-## Bulk delete own messages
+<a id="bulk-delete-own-messages"></a>
+
+## 散装删除自己的信件
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages/bulk-delete-mine" bot mfa />
 
-Deletes every message you sent in a channel and its threads, and can't be undone. For a thread, only that thread is cleared. You need [sudo mode](/http-api/users/mfa/#sudo-mode), from the `X-Fluxer-Sudo-Mode-JWT` header or the fields in the JSON body. ReOverChat sends [Message Delete Bulk](/gateway/events/#message-delete-bulk) for every 100 messages.
+删除您在频道中发送的每一个信件及其子区，无法被撤销。对于一条线，只有这条线被清除。您需要 [sudo 模式](/http-api/users/mfa/#sudo-mode) , 从 `X-Fluxer-Sudo-Mode-JWT` 头部或 JSON 体内的字段。ReOverChat每100个消息发送[信件删除批量](/gateway/events/#message-delete-bulk).
 
-### JSON body
+<a id="json-body-8"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| password? | string | Your password, when you have no MFA |
-| mfa_method? | string | `totp`, `webauthn` or `email_code` |
-| mfa_code? | string | The authenticator code (1-32 characters) |
-| webauthn_response? | [WebAuthn assertion](/http-api/authentication/#webauthn-assertion) object | The WebAuthn assertion |
-| webauthn_challenge? | string | The challenge for the assertion |
-| email_code_ticket? | string | The ticket from [send a sudo email code](/http-api/users/mfa/#send-a-sudo-email-code) (1-128 characters) |
-| email_code? | string | The 6-digit code from the email |
+| password? | string | 您的密码，当你没有MFA时 |
+| mfa_method? | string | `totp` , `webauthn` 或 `email_code` 的缩写 |
+| mfa_code? | string | 认证码 (1-32 个字符) |
+| webauthn_response? | [WebAuthn 主张](/http-api/authentication/#webauthn-assertion)   object | WebAuthn 主张 |
+| webauthn_challenge? | string | B. 断言的挑战 |
+| email_code_ticket? | string | [发送 sudo 电子邮件代码](/http-api/users/mfa/#send-a-sudo-email-code) (1-128个字符)的票价 |
+| email_code? | string | 邮件中的6位数代码 |
 
-### Response
+<a id="response-17"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 202 | empty | The messages were deleted |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` when you're not in sudo mode |
+| 202 | empty | 信件被删除 |
+| 403 | [错误回应](/http-api/#error-response) | 未处于sudo 模式时的`SUDO_MODE_REQUIRED` |
 
-The `channel:message:bulk_delete::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:message:bulk_delete::channel_id`桶允许每10秒有10个请求。
 
-## List pinned messages
+<a id="list-pinned-messages"></a>
+
+## 列出被绑定的信件
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/messages/pins" bot />
 
-Returns a page of pinned messages, newest pin first.
+返回一页被绑住的信件，首先是最新的被钉。
 
-### Query parameters
+<a id="query-parameters-2"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| limit? | integer | The number of pins to return (1-50, default 50) |
-| before? | ISO8601 timestamp | Get pins pinned before this time |
+| limit? | integer | 返回的针数( 1- 50, 默认为 50) |
+| before? | ISO8601 乘以时标 | 这次之前先把钉子钉上 |
 
-### Response
+<a id="response-18"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel pins page](#channel-pins-page-object) object | The pins were returned |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` for a forum or media channel |
+| 200 | [频道指针页面](#channel-pins-page-object)   object | 针被还了 |
+| 400 | [错误回应](/http-api/#error-response) | 用于论坛或媒体频道的`INVALID_CHANNEL_TYPE` |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:pins::channel_id` bucket.
+速率限制为每10秒有20个请求，在`channel:pins::channel_id`桶上。
 
-## Pin message
+<a id="pin-message"></a>
+
+## 平线消息
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/pins/{message_id}" bot auditReason />
 
-Pins a `DEFAULT` or `REPLY` message. In a guild you need `PIN_MESSAGES`, and ReOverChat adds a `MESSAGE_PIN` audit log entry. ReOverChat posts a `CHANNEL_PINNED_MESSAGE` message and sends [Message Update](/gateway/events/#message-update), [Channel Pins Update](/gateway/events/#channel-pins-update) and [Message Create](/gateway/events/#message-create).
+pins a `DEFAULT` 或 `REPLY` 消息。在一个行码中，您需要`PIN_MESSAGES` ,而ReOverChat 添加了`MESSAGE_PIN` 审计日志条目。ReOverChat 张贴了 `CHANNEL_PINNED_MESSAGE` 消息并发送 [信件更新](/gateway/events/#message-update) , [频道便因更新](/gateway/events/#channel-pins-update) 和 [信件创建](/gateway/events/#message-create) .
 
-### Response
+<a id="response-19"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The message is pinned |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_MODIFY_SYSTEM_WEBHOOK` for a system message |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SEND_MESSAGES_TO_USER` when the recipient's DM settings block you |
-| 400 | [error response](/http-api/#error-response) | `COMMUNITY_MEMBER_DMS_DISABLED` when the only guilds you share with the recipient have `MEMBER_DMS_DISABLED` |
+| 204 | empty | 留言被封住 |
+| 400 | [错误回应](/http-api/#error-response) | 一个系统消息的`CANNOT_MODIFY_SYSTEM_WEBHOOK` |
+| 400 | [错误回应](/http-api/#error-response) | 当收件人的 DM 设置阻挡您时 `CANNOT_SEND_MESSAGES_TO_USER` |
+| 400 | [错误回应](/http-api/#error-response) | `COMMUNITY_MEMBER_DMS_DISABLED` 当您与收件人共享的唯一的 guilds 有 `MEMBER_DMS_DISABLED` |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:pins::channel_id` bucket.
+速率限制为每10秒有20个请求，在`channel:pins::channel_id`桶上。
 
-## Unpin message
+<a id="unpin-message"></a>
+
+## 撤销信件
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/pins/{message_id}" bot auditReason />
 
-Unpins a message, with the same permissions as [Pin message](#pin-message). ReOverChat sends [Message Update](/gateway/events/#message-update) and [Channel Pins Update](/gateway/events/#channel-pins-update), and in a guild adds a `MESSAGE_UNPIN` audit log entry.
+取消消息，权限与 [平线消息](#pin-message) 相同。ReOverChat sends [信件更新](/gateway/events/#message-update) and [频道便因更新](/gateway/events/#channel-pins-update) 中，在行码中添加了`MESSAGE_UNPIN`审计日志条目。
 
-### Response
+<a id="response-20"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The message isn't pinned |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_MODIFY_SYSTEM_WEBHOOK` for a system message |
+| 204 | empty | 留言没有被封住 |
+| 400 | [错误回应](/http-api/#error-response) | 一个系统消息的`CANNOT_MODIFY_SYSTEM_WEBHOOK` |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:pins::channel_id` bucket.
+速率限制为每10秒有20个请求，在`channel:pins::channel_id`桶上。
 
-## Acknowledge pins
+<a id="acknowledge-pins"></a>
+
+## 识别针
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/pins/ack" bot />
 
-Marks the channel's pins as seen, and ReOverChat sends [Channel Pins ACK](/gateway/events/#channel-pins-ack) to your sessions.
+标出频道的标点，ReOverChat 发送 [频道平板电脑](/gateway/events/#channel-pins-ack) 到您的会话。
 
-### Response
+<a id="response-21"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The pins were acknowledged |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` for a forum or media channel |
+| 204 | empty | 钉子被认出来了 |
+| 400 | [错误回应](/http-api/#error-response) | 用于论坛或媒体频道的`INVALID_CHANNEL_TYPE` |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:pins::channel_id` bucket.
+速率限制为每10秒有20个请求，在`channel:pins::channel_id`桶上。
 
-## Reaction emoji path value
+<a id="reaction-emoji-path-value"></a>
 
-The `{emoji}` path value is URL-encoded and 1-64 characters long. Use `name:id` for a custom emoji and the emoji itself for a Unicode emoji.
+## 回应 emoji 路径值
 
-## List reaction users unpaged
+`{emoji}`路径值为URL - 被编码并有1-64个字符长。使用`name:id`进行自定义的emoji,而emoji本身则进行Unicode emoji.
+
+<a id="list-reaction-users-unpaged"></a>
+
+## 列出未页的回应用户
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}" bot />
 
-Returns the users who reacted with an emoji, as a plain array. The `X-Has-More` and `X-Next-After` headers have the paging values that [List reaction users](#list-reaction-users) puts in its body.
+返回以 emoji 回应的用户，作为 plain array。`X-Has-More`和`X-Next-After`头部有[列表回应用户](#list-reaction-users)所放入其体内的呼出值。
 
-### Query parameters
+<a id="query-parameters-3"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| limit? | integer | The number of users to return (1-100, default 25) |
-| after? | snowflake | Get users after this user ID |
+| limit? | integer | 返回的用户数( 1- 100, 默认 25) |
+| after? | snowflake | 在此用户 ID 后获取用户 |
 
-### Response
+<a id="response-22"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[partial user](/http-api/users/#partial-user-object) object] | The users were returned |
+| 200 | array  [[partial user](/http-api/users/#partial-user-object)   object ] | 用户被送回 |
 
-The rate limit is 30 requests per 10 seconds, on the `channel:reactions::channel_id` bucket.
+速率限制是每10秒30个请求，在`channel:reactions::channel_id`桶上。
 
-## List reaction users
+<a id="list-reaction-users"></a>
+
+## 列表回应用户
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/users" bot />
 
-Returns a page of the users who reacted with an emoji.
+返回用emoji回应的用户的一页。
 
-### Query parameters
+<a id="query-parameters-4"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| limit? | integer | The number of users to return (1-100, default 25) |
-| after? | snowflake | Get users after this user ID |
+| limit? | integer | 返回的用户数( 1- 100, 默认 25) |
+| after? | snowflake | 在此用户 ID 后获取用户 |
 
-### Response
+<a id="response-23"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [reaction users page](#reaction-users-page-object) object | The users were returned |
+| 200 | [回应用户页面](#reaction-users-page-object)   object | 用户被送回 |
 
-The rate limit is 30 requests per 10 seconds, on the `channel:reactions::channel_id` bucket.
+速率限制是每10秒30个请求，在`channel:reactions::channel_id`桶上。
 
-## Add own reaction
+<a id="add-own-reaction"></a>
+
+## 添加自己的回应
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me" bot />
 
-Adds your reaction, and ReOverChat sends [Message Reaction Add](/gateway/events/#message-reaction-add). In a guild, adding a new emoji needs `ADD_REACTIONS`, and a custom emoji also needs `USE_EXTERNAL_EMOJIS`. Using another guild's emoji needs the `feature_global_expressions` limit. Your account needs a verified email.
+添加您的回应，而ReOverChat 发送[信件回应添加](/gateway/events/#message-reaction-add)。在盾中，加入一个新的emoji需要`ADD_REACTIONS`,而自定义的emoji也需要`USE_EXTERNAL_EMOJIS`. 使用另一个盾的emoji需要`feature_global_expressions`的极限。您的账户需要经过核实的电子邮件。
 
-### Query parameters
+<a id="query-parameters-5"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| session_id? | string | Your Gateway session ID (1-64 characters) |
+| session_id? | string | 您的网关会话 ID (1- 64 个字符) |
 
-### Response
+<a id="response-24"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The reaction was added |
-| 400 | [error response](/http-api/#error-response) | `MAX_REACTIONS` when the message has too many reactions |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `NOT_A_VALID_UNICODE_EMOJI` or `CUSTOM_EMOJI_NOT_FOUND` for a bad emoji |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `CUSTOM_EMOJIS_REQUIRE_PREMIUM_OUTSIDE_SOURCE` for another guild's emoji |
-| 403 | [error response](/http-api/#error-response) | `REACTION_EMAIL_VERIFICATION_REQUIRED` when your email isn't verified |
-| 403 | [error response](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS` outside personal notes |
-| 403 | [error response](/http-api/#error-response) | `COMMUNICATION_DISABLED` when you're timed out |
+| 204 | empty | 回应被添加了 |
+| 400 | [错误回应](/http-api/#error-response) | 当消息有太多的回应时 `MAX_REACTIONS` |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_FORM_BODY` 与 `NOT_A_VALID_UNICODE_EMOJI` 或 `CUSTOM_EMOJI_NOT_FOUND` 对应一个糟糕的 emoji |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_FORM_BODY` 与 `CUSTOM_EMOJIS_REQUIRE_PREMIUM_OUTSIDE_SOURCE` 换作另一个 guild 的 emoji |
+| 403 | [错误回应](/http-api/#error-response) | 无法校验您的邮件时 `REACTION_EMAIL_VERIFICATION_REQUIRED` |
+| 403 | [错误回应](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS` 个人笔记 |
+| 403 | [错误回应](/http-api/#error-response) | `COMMUNICATION_DISABLED` 当你超时 |
 
-The rate limit is 30 requests per 10 seconds, on the `channel:reactions::channel_id` bucket.
+速率限制是每10秒30个请求，在`channel:reactions::channel_id`桶上。
 
-## Remove own reaction
+<a id="remove-own-reaction"></a>
+
+## 删除自己的回应
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/@me" bot />
 
-Removes your reaction, and ReOverChat sends [Message Reaction Remove](/gateway/events/#message-reaction-remove).
+删除您的回应，并发送 [信件回应删除](/gateway/events/#message-reaction-remove)。
 
-### Query parameters
+<a id="query-parameters-6"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| session_id? | string | Your Gateway session ID (1-64 characters) |
+| session_id? | string | 您的网关会话 ID (1- 64 个字符) |
 
-### Response
+<a id="response-25"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The reaction was removed |
+| 204 | empty | 回应被移除了 |
 
-The rate limit is 30 requests per 10 seconds, on the `channel:reactions::channel_id` bucket.
+速率限制是每10秒30个请求，在`channel:reactions::channel_id`桶上。
 
-## Remove another user's reaction
+<a id="remove-another-users-reaction"></a>
+
+## 删除另一个用户的回应
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}/{target_id}" bot />
 
-Removes the reaction of the user `target_id`, and ReOverChat sends [Message Reaction Remove](/gateway/events/#message-reaction-remove). Unless `target_id` is you, this only works in a guild channel and needs the `MANAGE_MESSAGES` permission.
+删除用户 `target_id` 的回应，ReOverChat 发送 [信件回应删除](/gateway/events/#message-reaction-remove)。除非`target_id`是您，否则这只可在一个盾形通道中工作，需要`MANAGE_MESSAGES`的许可。
 
-### Query parameters
+<a id="query-parameters-7"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| session_id? | string | Your Gateway session ID (1-64 characters) |
+| session_id? | string | 您的网关会话 ID (1- 64 个字符) |
 
-### Response
+<a id="response-26"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The reaction was removed |
+| 204 | empty | 回应被移除了 |
 
-The rate limit is 30 requests per 10 seconds, on the `channel:reactions::channel_id` bucket.
+速率限制是每10秒30个请求，在`channel:reactions::channel_id`桶上。
 
-## Remove all reactions for emoji
+<a id="remove-all-reactions-for-emoji"></a>
+
+## 删除所有emoji回应
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/messages/{message_id}/reactions/{emoji}" bot />
 
-Removes every reaction with one emoji, and ReOverChat sends [Message Reaction Remove Emoji](/gateway/events/#message-reaction-remove-emoji). This only works in a guild channel, where you need `MANAGE_MESSAGES`. A private channel returns 403 `MISSING_PERMISSIONS`.
+移除每个用一个emoji的回应，ReOverChat发送[信件回应删除 Emoji](/gateway/events/#message-reaction-remove-emoji) . 这只在一个盾形频道里工作，在那里你需要`MANAGE_MESSAGES`. 一个私有频道返回 403 `MISSING_PERMISSIONS`。
 
-### Response
+<a id="response-27"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The reactions were removed |
+| 204 | empty | 回应被删除了 |
 
-The rate limit is 30 requests per 10 seconds, on the `channel:reactions::channel_id` bucket.
+速率限制是每10秒30个请求，在`channel:reactions::channel_id`桶上。
 
-## Remove all reactions
+<a id="remove-all-reactions"></a>
+
+## 删除所有回应
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/messages/{message_id}/reactions" bot />
 
-Removes every reaction from a message, and ReOverChat sends [Message Reaction Remove All](/gateway/events/#message-reaction-remove-all). This only works in a guild channel, where you need `MANAGE_MESSAGES`. A private channel returns 403 `MISSING_PERMISSIONS`.
+从信件中去除每个回应，ReOverChat 发送 [信件回应全部删除](/gateway/events/#message-reaction-remove-all)。这只在一个盾形频道里工作，在那里你需要`MANAGE_MESSAGES`. 一个私有频道返回 403 `MISSING_PERMISSIONS`。
 
-### Response
+<a id="response-28"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The reactions were removed |
+| 204 | empty | 回应被删除了 |
 
-The rate limit is 30 requests per 10 seconds, on the `channel:reactions::channel_id` bucket.
+速率限制是每10秒30个请求，在`channel:reactions::channel_id`桶上。
 
-## Indicate typing
+<a id="indicate-typing"></a>
+
+## 显示打字
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/typing" bot />
 
-Shows that you're typing, and ReOverChat sends [Typing Start](/gateway/events/#typing-start). In a guild channel you need `SEND_MESSAGES`, or `SEND_MESSAGES_IN_THREADS` in a thread.
+显示您正在打字，而 ReOverChat 发送 [打入开始](/gateway/events/#typing-start)。在一个盾形通道中，您需要`SEND_MESSAGES` ,或者在线程中需要`SEND_MESSAGES_IN_THREADS`。
 
-### Response body
+<a id="response-body-6"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| message_send_cooldown_ms? | integer | Milliseconds until slowmode lets you send a message |
-| thread_create_cooldown_ms? | integer | Milliseconds until slowmode lets you create a thread |
+| message_send_cooldown_ms? | integer | 毫秒直到慢速模式让您发送消息 |
+| thread_create_cooldown_ms? | integer | 毫秒直到慢速模式让您创建线程 |
 
-ReOverChat only returns this body during a slowmode cooldown, and only to a session with the [`channel_threads` client capability](/http-api/threads/#client-capability).
+ReOverChat只在慢速冷却时返回此机身，并且只返回到与 [`channel_threads` client capability](/http-api/threads/#client-capability) 的会话中。
 
-### Response
+<a id="response-29"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | You're typing and slowmode is counting down |
-| 204 | empty | You're typing |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` for a forum or media channel |
+| 200 | 回应机构 | 你在打字，慢跑在倒计时 |
+| 204 | empty | 你在打字吗？ |
+| 400 | [错误回应](/http-api/#error-response) | 用于论坛或媒体频道的`INVALID_CHANNEL_TYPE` |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:typing::channel_id` bucket. A user account also has a limit of 10 requests per 10 seconds across all channels, on the `channel:typing` bucket. Bots only have the limit for each channel.
+速率限制是每10秒20个请求，在`channel:typing::channel_id`桶上。一个用户账户还限制所有频道的每10秒10个请求，在`channel:typing`桶上。博茨对每个频道都只有限制。
 
-## Acknowledge message
+<a id="acknowledge-message"></a>
+
+## 确认消息
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages/{message_id}/ack" />
 
-Marks a channel as read up to a message, and ReOverChat sends [Message ACK](/gateway/events/#message-ack) to your sessions. Bots can't use this route.
+将频道标记为读取到消息，ReOverChat 向您的会话发送 [信件 ACK](/gateway/events/#message-ack)。波茨不能使用这条路线。
 
-### JSON body
+<a id="json-body-9"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| mention_count? | integer | The number of unread mentions left (default `0`) |
-| manual? | boolean | Whether to move the read marker back to this message (default false) |
+| mention_count? | integer | 未读的左起数( 默认为`0` ) |
+| manual? | boolean | 是否将已读标记移回此信件( 默认为假) |
 
-Setting `manual` to true marks the messages after `message_id` unread.
+设置为 `manual` 为正数，在 `message_id` 未读后标记信件。
 
-### Response
+<a id="response-30"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The message was acknowledged |
+| 204 | empty | 信息得到了确认 |
 
-The rate limit is 100 requests per 10 seconds, on the `channel:message:ack::channel_id` bucket.
+速率限制是每10秒100个请求，在`channel:message:ack::channel_id`桶上。

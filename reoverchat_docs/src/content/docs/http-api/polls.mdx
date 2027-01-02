@@ -1,36 +1,46 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Polls
-description: Poll objects and the routes that vote on a poll, get its voters and end it.
+title: 投票
+description: 投票对象，以及为投票投票、获取投票者和结束投票的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A poll is a question with up to 10 answers, sent as part of a [message](/http-api/messages/). People vote until the poll expires or its author ends it, and ReOverChat then posts a [`POLL_RESULT`](#poll-result-messages) message with the outcome.
+民意调查是一个最多有10个答案的问题，民众投票直到民意调查结束，
 
-Polls are available to every account, bot and webhook. The `POLLS` guild feature is deprecated and has no effect. Anyone can vote on a poll, change or remove their vote, end their own poll and see who voted, with the usual permission and [anonymous poll](#anonymous-polls) checks. [Get experiment assignments](/http-api/experiments/#polls-assignment-object) still returns a `polls` assignment for older clients.
+每个账户、机器人和网络都备有选票。`POLLS` guild 特征被去化而无效果。任何人都可以投票进行民意测验，改变或去除他们的选票，结束自己的民意测验并看谁投票，只要得到通常的许可和[匿名民意调查](#anonymous-polls)的检查。[获得实验任务](/http-api/experiments/#polls-assignment-object)仍然为老年客户返回了`polls`任务。
 
-You send a poll with the `poll` field of [Create Message](/http-api/messages/#create-message) or [Execute Webhook](/http-api/webhooks/). In a guild you need `SEND_POLLS` as well as `SEND_MESSAGES`. Polls work in text, announcement and voice channels, in threads and in direct and group direct messages. You can't send one in personal notes, with a voice message, or in a forward, and you can't edit, forward or publish a message that has a poll.
+你向`poll` 的 [创建信件](/http-api/messages/#create-message) 或 [执行 Webhook](/http-api/webhooks/) 地区发送民调。需要`SEND_POLLS`和`SEND_MESSAGES`。民意调查在文本，公告和语音频道，线条以及直接和分组直接信息中发挥作用。个人笔记中不能发送一则，带有语音信息，或者在前方，不能编辑，转发或发布有民意调查的信息。
 
-## Poll object
+<a id="poll-object"></a>
 
-### Structure
+## Poll object (英语).
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| question | [poll question](#poll-question-object) object | The question |
-| answers | array[[poll answer](#poll-answer-object) object] | The answers, in the order they were sent |
-| expiry | ISO8601 timestamp | When voting ends |
-| allow_multiselect | boolean | Whether a voter can pick more than one answer |
-| anonymous_voting | boolean | Whether the poll is [anonymous](#anonymous-polls) |
-| moderators_see_votes | boolean | Whether members with `SEE_VOTES_ON_ANONYMOUS_POLLS` can see who voted on this anonymous poll |
-| results_visibility | integer | When the counts show, as a [results visibility](#results-visibility) value |
-| layout_type | integer | The [layout type](#layout-types) |
-| results? | [poll results](#poll-results-object) object | The vote counts |
+| question | [民意调查问题](#poll-question-object)   object | 问题 |
+| answers | array  [[poll answer](#poll-answer-object)   object ] | 答案，按照发送顺序 |
+| expiry | ISO8601 乘以时标 | 表决结束时 |
+| allow_multiselect | boolean | 选民能否选择不止一个答案 |
+| anonymous_voting | boolean | 民意调查是否为[匿名](#anonymous-polls) |
+| moderators_see_votes | boolean | 有`SEE_VOTES_ON_ANONYMOUS_POLLS`的议员们能否看到谁在这场匿名投票中投票？ |
+| results_visibility | integer | 当计数显示时，作为 [成果可见度](#results-visibility) 值 |
+| layout_type | integer | [布局类型](#layout-types) 时速 |
+| results? | [民意测验结果](#poll-results-object)   object | 计票 |
 
-You can't set `expiry` when you send a poll. Send `duration` in hours in the [poll create object](#poll-create-object) instead.
+发送民意调查时不能设置`expiry`. 在[民意调查创建对象](#poll-create-object)的数小时内发送`duration`代替。
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -53,194 +63,238 @@ You can't set `expiry` when you send a poll. Send `duration` in hours in the [po
 }
 ```
 
-## Poll question object
+<a id="poll-question-object"></a>
 
-| Field | Type | Description |
+## 投票问题object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text | string | The question (1-300 characters by default) |
+| text | string | 问题( 默认为 1- 300 个字符) |
 
-A question takes text only. A request that sets `emoji` on the question fails with `INVALID_FORM_BODY`.
+一个问题只需要文字。设置 `emoji` 的问题请求与 `INVALID_FORM_BODY` 失败。
 
-## Poll answer object
+<a id="poll-answer-object"></a>
 
-| Field | Type | Description |
+## 投票回答object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| answer_id | integer | The ID of the answer. ReOverChat numbers answers from 1 in the order they were sent |
-| poll_media | [poll media](#poll-media-object) object | The text and emoji of the answer |
+| answer_id | integer | 答案的ID(英语：ID (film)). 按发送顺序从 1 重新回答 OverChat 数字 |
+| poll_media | [民意调查媒体](#poll-media-object)   object | 答案的文字和情感 |
 
-## Poll media object
+<a id="poll-media-object"></a>
 
-| Field | Type | Description |
+## 民调媒体 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text | string | The answer (1-55 characters by default) |
-| emoji? | [poll emoji](#poll-emoji-object) object | An emoji shown with the answer |
+| text | string | 答案( 默认为 1-55 个字符) |
+| emoji? | [民意调查](#poll-emoji-object)   object | 有个爱莫吉的答案 |
 
-## Poll emoji object
+<a id="poll-emoji-object"></a>
 
-| Field | Type | Description |
+## (原始内容存档于2019-09-29) (英语). Poll emoji object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | ?snowflake | The ID of a custom emoji, or null for a Unicode emoji |
-| name | string | The Unicode emoji, or the name of the custom emoji |
-| animated? | boolean | Whether the custom emoji is animated |
+| id | ?snowflake | 定制的 emoji 的 ID, 或 Unicode emoji 的 null |
+| name | string | Unicode emoji, 或自定义的 emoji 名称 |
+| animated? | boolean | 定制的emoji是否为动画 |
 
-## Poll results object
+<a id="poll-results-object"></a>
 
-| Field | Type | Description |
+## 投票结果 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| is_finalized | boolean | Whether the counts are final because the poll has ended |
-| total_votes | integer | The votes for all answers together |
-| answer_counts? | array[[poll answer count](#poll-answer-count-object) object] | The counts of the answers that have votes |
-| me_answer_ids? | array[integer] | The answers you voted for, only while `answer_counts` is left out |
+| is_finalized | boolean | 因为民意调查已经结束计数是否是最终的 |
+| total_votes | integer | 所有答案的投票结果 |
+| answer_counts? | array  [[poll answer count](#poll-answer-count-object)   object ] | 有票数的答案 |
+| me_answer_ids? | array [ integer ] | 你投票的答案，只在`answer_counts`被排除在外的时候 |
 
-Answers without votes are left out of `answer_counts`. The whole field is left out while the [results visibility](#results-visibility) hides the counts from you. A response made for you then has `me_answer_ids`, empty when you haven't voted, and a [Message Create](/gateway/events/#message-create) or [Message Update](/gateway/events/#message-update) event has neither field. The counts in an expired poll can still change for a few seconds, until `is_finalized` is true.
+无投票权的回答被排除在外。整个字段被忽略了，而[成果可见度](#results-visibility)却隐藏了对你的计数。给您的回复是 `me_answer_ids` , 当你还没有投票时是空的，而 [信件创建](/gateway/events/#message-create) 或 [信件更新](/gateway/events/#message-update) 事件既没有字段。已过期的民意调查中的计数仍然可以改变几秒钟，直到`is_finalized`属实。
 
-## Poll answer count object
+<a id="poll-answer-count-object"></a>
 
-| Field | Type | Description |
+## 投票回答数 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer | The ID of the answer |
-| count | integer | The number of votes for the answer |
-| me_voted? | boolean | Whether you voted for the answer. Absent from [Message Create](/gateway/events/#message-create) and [Message Update](/gateway/events/#message-update) events, where the value you already have stays correct |
+| id | integer | 答案的 ID 是一个 |
+| count | integer | 答题的票数 |
+| me_voted? | boolean | 你是否投票支持答案。退出 [信件创建](/gateway/events/#message-create) 和 [信件更新](/gateway/events/#message-update) 事件，其中您已有的值仍然正确 |
 
-## Results visibility
+<a id="results-visibility"></a>
 
-| Value | Name | Description |
+## 成果可见度
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | ALWAYS | Everyone sees the counts at any time |
-| 1 | AFTER_VOTING | You see the counts once you have voted or the poll has ended |
-| 2 | AFTER_END | Everyone sees the counts once the poll has ended |
+| 0 | ALWAYS | 每个人随时都能看到罪魁祸首 |
+| 1 | AFTER_VOTING | 投票或民意调查结束后，你就会看到数 |
+| 2 | AFTER_END | 民意调查结束后，每个人都会看到这些点数 |
 
-The rule applies to the poll's author too, who can end the poll to see the results early. `total_votes` always shows. ReOverChat checks the rule on the server, and [Get Answer Voters](#get-answer-voters) follows it as well.
+该规则也适用于民意调查的作者，他们可以结束民意调查，提早看结果。`total_votes`总是显示。ReOverChat检查服务器上的规则，[获得回答选民](#get-answer-voters)也遵循。
 
-## Layout types
+<a id="layout-types"></a>
 
-| Value | Name | Description |
+## 布局类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 | DEFAULT | The only layout |
+| 1 | DEFAULT | 唯一的布局 |
 
-## Poll create object
+<a id="poll-create-object"></a>
 
-| Field | Type | Description |
+## Poll 创建 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| question | [poll question](#poll-question-object) object | The question |
-| answers | array[[poll answer create](#poll-answer-create-object) object] | The answers, 1 to 10 by default |
-| duration? | integer | How many hours the poll stays open, from 1 to 768 (32 days), 24 by default |
-| allow_multiselect? | boolean | Whether a voter can pick more than one answer, false by default |
-| anonymous_voting? | boolean | Whether the poll is [anonymous](#anonymous-polls), false by default |
-| results_visibility? | integer | When the counts show, as a [results visibility](#results-visibility) value. `2` by default on an anonymous poll and `0` otherwise |
-| layout_type? | integer | The [layout type](#layout-types), 1 by default |
+| question | [民意调查问题](#poll-question-object)   object | 问题 |
+| answers | array  [[poll answer create](#poll-answer-create-object)   object ] | 答案，默认为1至10 |
+| duration? | integer | 民意调查持续时间从1小时到768天(32天),24小时默认 |
+| allow_multiselect? | boolean | 选民能否选择一个以上答案，默认是虚假的 |
+| anonymous_voting? | boolean | 民调是否为[匿名](#anonymous-polls), 默认为虚假 |
+| results_visibility? | integer | 当计数显示时，作为[成果可见度](#results-visibility)值。`2`在匿名民意调查中默认，而`0`另作选择。 |
+| layout_type? | integer | [布局类型](#layout-types), 1 默认 |
 
-You can't change `anonymous_voting` or `results_visibility` after you send the poll.
+投出民意调查后不能改变`anonymous_voting`或`results_visibility`.
 
-ReOverChat trims the question and answer text. The [limits](/http-api/instance/#limit-keys) `max_poll_question_length`, `max_poll_answers`, `max_poll_answer_length` and `max_poll_duration_hours` can change the defaults above.
+重放 OverChat 剪接问答文本。[限制](/http-api/instance/#limit-keys) `max_poll_question_length` ,`max_poll_answers` ,`max_poll_answer_length`和`max_poll_duration_hours`可以改变上面的默认。
 
-### Poll answer create object
+<a id="poll-answer-create-object"></a>
 
-| Field | Type | Description |
+### 投出答案创建 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| poll_media | [poll media](#poll-media-object) object | The text and emoji of the answer. A custom emoji only needs `id` |
-| answer_id? | integer | Ignored, because ReOverChat assigns answer IDs |
+| poll_media | [民意调查媒体](#poll-media-object)   object | 答所发之文与以相相。自定义的emoji只需要`id` |
+| answer_id? | integer | 被忽略，因为 ReOverChat 指定回答 ID |
 
-A custom emoji follows the same rules as a reaction. It must exist, and an emoji from another guild needs `USE_EXTERNAL_EMOJIS` and the `feature_global_expressions` limit.
+习惯的emoji遵循与回应相同的规则。它必须存在，来自另一个盾的emoji需要`USE_EXTERNAL_EMOJIS`和`feature_global_expressions`的限制。
 
-## Anonymous polls
+<a id="anonymous-polls"></a>
 
-On an anonymous poll members see the vote counts, following the [results visibility](#results-visibility), but not who voted. The poll's author can't see who voted either.
+## 匿名投票
 
-A guild channel has `moderators_see_anonymous_votes` on the [channel object](/http-api/channels/#channel-object), off by default, which members with `MANAGE_CHANNELS` can change. A poll copies it into `moderators_see_votes` when it's sent, and later changes to the channel don't change polls already sent. A poll in a thread copies the setting of the thread's parent channel. When `moderators_see_votes` is true, members with `SEE_VOTES_ON_ANONYMOUS_POLLS` in the channel can use [Get Answer Voters](#get-answer-voters), and ReOverChat keeps the votes after the poll ends. In a direct or group direct message it's always false.
+在匿名投票中，民意调查的作者也看不出谁投票。
 
-When `moderators_see_votes` is false, members and moderators can't see who voted, and neither can the poll's author. When the poll ends, ReOverChat keeps the final counts and deletes the records of who voted for what, and you no longer see which answer you picked.
+一个行会频道在[频道对象](/http-api/channels/#channel-object)上拥有`moderators_see_anonymous_votes`,默认关闭，拥有`MANAGE_CHANNELS`的成员可以更改。一份民意调查在发送时将其复制为`moderators_see_votes`,之后频道的更改不会改变已经发送的民意调查。线程中的民意调查复制了线程母通道的设置。当`moderators_see_votes`属实时，在频道中拥有`SEE_VOTES_ON_ANONYMOUS_POLLS`的成员可以使用[获得回答选民](#get-answer-voters). ReOverChat在投票结束后保留投票。在直接或集体的直接信息中，总是不实。
 
-[Vote events](/gateway/events/#message-poll-vote-add) for an anonymous poll leave out `user_id` and `session_id` and only change the counts. The voter's own sessions also get a [Message Poll Own Votes Update](/gateway/events/#message-poll-own-votes-update) with the answers they voted for. The counts can still give a vote away in a small channel. A poll in a direct message with one other person can't be anonymous, and sending one fails with `ANONYMOUS_POLL_IN_DM_NOT_ALLOWED`.
+当`moderators_see_votes`是虚假的，成员和主持人无法看到谁投票，民意调查的作者也无法看到。当民意调查结束，ReOverChat保留最终的计数，并删除谁投什么票的记录，而你再也看不到你选择的答案了。
 
-## Removed votes
+[投票活动](/gateway/events/#message-poll-vote-add)用于匿名民意调查，省去`user_id`和`session_id`,只更改计数。选民自己的会议也得到了[消息投出者拥有的选票更新](/gateway/events/#message-poll-own-votes-update),并附有他们投票的答案。计票员仍然可以在小频道中投票。直接留言中的民意调查不能匿名，
 
-When a member is banned from a guild, ReOverChat removes their votes from every poll in that guild that is still open and sends a [Message Poll Vote Remove](/gateway/events/#message-poll-vote-remove) for each one, as for any removed vote. When instance staff flag an account as a spammer or close it for spam, ReOverChat removes its votes from every open poll. This runs in the background and can take a little while. Leaving or being kicked from a guild keeps the votes, and polls that have ended never change.
+<a id="removed-votes"></a>
 
-## Poll result messages
+## 删除的票数
 
-When a poll ends, ReOverChat posts a message with type `46` (`POLL_RESULT`) in the same channel. Its author is the poll's author, or the webhook that sent the poll, and it mentions the author. Its `message_reference` points to the poll, and its only embed has the type `poll_result` and these fields, each with a string `value`.
+当一个成员被禁用盾牌时，ReOverChat会从仍然开放的盾牌中的每张民意测验中移除他们的选票，并且向每个成员发送[信件投票删除](/gateway/events/#message-poll-vote-remove),与任何被移除的选票一样。当工作人员将账户标为垃圾邮件或关闭账户时，ReOverChat将选票从每次公开投票中删除。这在背景中运行，可以花点时间。离开或被踢出荷兰盾保留投票，投票结束从来没有改变。
 
-| Field name | Description |
+<a id="poll-result-messages"></a>
+
+## 投票结果信息
+
+当民意调查结束，ReOverChat在同一频道中发布一个有`46` (`POLL_RESULT`)类型的消息。其作者是民意调查的作者，或者发送民意调查的网友，并提及了作者。其`message_reference`指向民意调查，其唯一嵌入的有`poll_result`和这些字段，每个字段有string `value`.
+
+| 字段名称 | 说明 |
 | --- | --- |
-| poll_question_text | The question |
-| victor_answer_votes | The votes for the top answer, `0` when nobody voted |
-| total_votes | The votes for all answers |
-| victor_answer_id? | The ID of the winning answer |
-| victor_answer_text? | The text of the winning answer |
-| victor_answer_emoji_id? | The ID of the winning answer's custom emoji |
-| victor_answer_emoji_name? | The winning answer's Unicode emoji or custom emoji name |
-| victor_answer_emoji_animated? | `true` or `false`, for a custom emoji |
+| poll_question_text | 问题 |
+| victor_answer_votes | 最高的答案是 `0`,没有人投票 |
+| total_votes | 所有答案的票数 |
+| victor_answer_id? | 获胜的答案的ID |
+| victor_answer_text? | 中选答案的文本 |
+| victor_answer_emoji_id? | 胜者解答的ID 习惯的emoji |
+| victor_answer_emoji_name? | 获胜的答案是 Unicode emoji 或自定义的 emoji 名称 |
+| victor_answer_emoji_animated? | `true` 或 `false` 为自定义的emoji。 |
 
-The `victor_answer_*` fields are only there when one answer has more votes than every other.
+`victor_answer_*` 字段只有在一个答案拥有比其他每个答案更多的票数时才会存在。
 
-## Vote on poll
+<a id="vote-on-poll"></a>
+
+## 民意调查投票
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/polls/{message_id}/answers/@me" />
 
-Replaces your votes with `answer_ids` and returns 204. An empty list removes your votes, and sending the same answers again changes nothing. ReOverChat sends [Message Poll Vote Remove](/gateway/events/#message-poll-vote-remove) and then [Message Poll Vote Add](/gateway/events/#message-poll-vote-add) for each answer that changed. On an [anonymous poll](#anonymous-polls), or one whose [results visibility](#results-visibility) isn't `ALWAYS`, every session gets those events, and your sessions then get a [Message Poll Own Votes Update](/gateway/events/#message-poll-own-votes-update). Each changed answer counts once toward the vote rate limit for the channel. Bots can't vote. Outside personal notes, your account needs a verified email.
+用`answer_ids`替换您的选票，返回204。空列表删除您的选票，发送相同的答案再次改变什么。ReOverChat发送[信件投票删除](/gateway/events/#message-poll-vote-remove),然后对每个改变的答案发送[邮件投出票数添加](/gateway/events/#message-poll-vote-add). 在一个[匿名民意调查](#anonymous-polls)上，或者一个其[成果可见度](#results-visibility)不是`ALWAYS`上，每个会话都得到那些活动，然后你的会话得到[消息投出者拥有的选票更新](/gateway/events/#message-poll-own-votes-update). 每一个改变的答案都计算在频道的投票率限制上一次。波茨不能投票。除了私人笔记，你的账户需要经过核实的电子邮件。
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| session_id? | string | Your Gateway session ID. That session doesn't get the vote events back. Ignored on an anonymous poll and when the results visibility isn't `ALWAYS` |
+| session_id? | string | 您的网关会话 ID。那场比赛不能让投票活动恢复在匿名民意调查中被忽略， |
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| answer_ids | array[integer] | The answers to vote for, each at most once |
+| answer_ids | array [ integer ] | 投票的答案，最多一次 |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | Your votes were saved |
-| 400 | [error response](/http-api/#error-response) | `NOT_A_POLL_MESSAGE` when the message has no poll |
-| 400 | [error response](/http-api/#error-response) | `POLL_EXPIRED` when the poll has ended |
-| 400 | [error response](/http-api/#error-response) | `DUPLICATE_POLL_ANSWER_IDS_NOT_ALLOWED` when `answer_ids` repeats an answer |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SELECT_MULTIPLE_ANSWERS` when the poll allows one answer and you sent more |
-| 400 | [error response](/http-api/#error-response) | `MAX_POLL_VOTES` when an answer already has `max_poll_votes_per_answer` votes |
-| 403 | [error response](/http-api/#error-response) | `BOTS_CANNOT_VOTE` for a bot |
-| 403 | [error response](/http-api/#error-response) | `POLL_VOTE_EMAIL_VERIFICATION_REQUIRED` or `UNCLAIMED_ACCOUNT_CANNOT_VOTE` for an account that can't vote yet |
-| 403 | [error response](/http-api/#error-response) | `COMMUNICATION_DISABLED` when you're timed out |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MESSAGE` or `UNKNOWN_POLL_ANSWER` |
-| 429 | [rate limit response](/topics/rate-limits/#rate-limit-response-object) | You changed too many votes in this channel recently |
+| 204 | empty | 你的选票是省下来的 |
+| 400 | [错误回应](/http-api/#error-response) | 消息没有民意调查时`NOT_A_POLL_MESSAGE` |
+| 400 | [错误回应](/http-api/#error-response) | 当投票结束时 |
+| 400 | [错误回应](/http-api/#error-response) | `DUPLICATE_POLL_ANSWER_IDS_NOT_ALLOWED` 当`answer_ids`重复一个答案时 |
+| 400 | [错误回应](/http-api/#error-response) | `CANNOT_SELECT_MULTIPLE_ANSWERS` 当民意调查允许一个答案，你发送更多 |
+| 400 | [错误回应](/http-api/#error-response) | `MAX_POLL_VOTES` 当一个答案已经获得`max_poll_votes_per_answer`的选票时 |
+| 403 | [错误回应](/http-api/#error-response) | 一个机器人的`BOTS_CANNOT_VOTE` |
+| 403 | [错误回应](/http-api/#error-response) | `POLL_VOTE_EMAIL_VERIFICATION_REQUIRED` 或 `UNCLAIMED_ACCOUNT_CANNOT_VOTE` 用于尚未投票的账户 |
+| 403 | [错误回应](/http-api/#error-response) | `COMMUNICATION_DISABLED` 当你超时 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_MESSAGE` 或 `UNKNOWN_POLL_ANSWER` 键 |
+| 429 | [比率限制回复](/topics/rate-limits/#rate-limit-response-object) | 你最近在这个频道换了太多票 |
 
-## Get answer voters
+<a id="get-answer-voters"></a>
+
+## 得到答案的选民
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/polls/{message_id}/answers/{answer_id}" bot />
 
-Returns the users who voted for an answer, ordered by user ID.
+返回投票支持答案的用户，由用户ID 命令。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| limit? | integer | How many users to return, 1 to 100, 25 by default |
-| after? | snowflake | Return users with an ID after this one |
+| limit? | integer | 默认返回的用户数，1 到 100, 25 |
+| after? | snowflake | 返回在此之后使用 ID 的用户 |
 
-### Response
+<a id="response-1"></a>
 
-| Field | Type | Description |
+### 回应
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| users | array[[partial user](/http-api/users/#partial-user-object) object] | The voters |
+| users | array  [[partial user](/http-api/users/#partial-user-object)   object ] | 选民 |
 
-You get 403 `MISSING_PERMISSIONS` while the [results visibility](#results-visibility) hides the counts from you, and on an [anonymous poll](#anonymous-polls) unless its `moderators_see_votes` is true and you have `SEE_VOTES_ON_ANONYMOUS_POLLS` in the channel.
+在[成果可见度](#results-visibility)隐藏数的时候，您可以得到403 `MISSING_PERMISSIONS`,并且在一个[匿名民意调查](#anonymous-polls)上，除非它的`moderators_see_votes`是真的，并且您在频道里有`SEE_VOTES_ON_ANONYMOUS_POLLS`.
 
-## End poll
+<a id="end-poll"></a>
+
+## 结束投票
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/polls/{message_id}/expire" bot />
 
-Ends a poll you sent and returns the updated [message](/http-api/messages/#message-object). Voting stops at once, and the final counts and the [result message](#poll-result-messages) follow a few seconds later.
+结束您发送的民调，并返回更新的 [消息](/http-api/messages/#message-object)。投票立刻停止，最后的计数和[结果消息](#poll-result-messages)紧接着数秒后进行。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](/http-api/messages/#message-object) object | The poll was ended |
-| 400 | [error response](/http-api/#error-response) | `NOT_A_POLL_MESSAGE` when the message has no poll |
-| 400 | [error response](/http-api/#error-response) | `POLL_EXPIRED` when the poll has already ended |
-| 403 | [error response](/http-api/#error-response) | `CANNOT_END_OTHER_USERS_POLL` when someone else sent the poll |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MESSAGE` |
+| 200 | [消息](/http-api/messages/#message-object)   object | 民调结束 |
+| 400 | [错误回应](/http-api/#error-response) | 消息没有民意调查时`NOT_A_POLL_MESSAGE` |
+| 400 | [错误回应](/http-api/#error-response) | 当民意调查已经结束时 |
+| 403 | [错误回应](/http-api/#error-response) | `CANNOT_END_OTHER_USERS_POLL` 当别人发送的民意调查 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_MESSAGE` |

@@ -10,7 +10,10 @@
 		"preview": "astro preview",
 		"typecheck": "astro check --minimumFailingSeverity warning",
 		"docs:translate": "tsx scripts/TranslateWithUapis.ts",
-		"docs:check": "tsx scripts/CheckDocs.ts"
+		"docs:check": "tsx scripts/CheckDocs.ts",
+		"docs:postprocess": "tsx scripts/PostProcessZh.ts",
+		"docs:check-translation": "tsx scripts/CheckTranslation.ts",
+		"docs:titles": "tsx scripts/ApplyTitlesZh.ts"
 	},
 	"dependencies": {
 		"@astrojs/markdown-remark": "catalog:",

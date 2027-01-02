@@ -1,25 +1,33 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Code of conduct
-description: How people treat each other in the ReOverChat repository, and how to report someone who breaks the rules.
+title: 行为准则
+description: 在 ReOverChat 仓库中人们如何对待彼此，以及如何举报违反规则的行为。
 ---
 
-The [ReOverChat community guidelines](https://fluxer.com/guidelines) set the standard of conduct in the ReOverChat repository. They apply to issues, pull requests, reviews, discussions, commits, branch names and anything else you submit. They also apply to conduct outside the repository when it creates a safety risk for anyone taking part in it.
+[社区指南](https://fluxer.com/guidelines)在ReOverChat寄存器中设定了行为标准。它们适用于问题、拉取请求、审查、讨论、承诺、分支名称以及你提交的其他任何文件。这些规则也适用于在仓库之外的行为，如果这种行为给参与的人带来安全风险。
 
-feedback.fluxer.com has its own [code of conduct](https://feedback.fluxer.com/conduct).
+fluxer.com 拥有自己的[行为守则](https://feedback.fluxer.com/conduct).
 
-## Technical decisions
+<a id="technical-decisions"></a>
 
-Maintainers may reject contributions, decline feature requests, close threads and give direct technical criticism. When they do any of these things, it must be about the work itself and follow the ReOverChat community guidelines.
+## 技术决定
 
-## Reporting a violation
+维护者可能拒绝贡献，拒绝功能请求，关闭子区并直接给予技术批评。当他们做这些事情时，必须是关于工作本身，并遵循ReOverChat社区准则。
 
-Email [safety@fluxer.com](mailto:safety@fluxer.com) to report a violation of these rules. Tell us what happened, where it happened, who was involved and any links that might help us. Please don't post the report publicly in the thread where it happened.
+<a id="reporting-a-violation"></a>
 
-ReOverChat staff handle every report. We share details only with people who need them to investigate the report, enforce these rules, protect the safety of anyone at risk or meet a legal obligation. Even if we never give out your name, the circumstances of a report can still let others work out that you were the one who sent it.
+## 举报侵权行为
 
-If the report is about a maintainer, another member of staff handles it. If no staff member is independent of that maintainer, we'll tell you so. Whoever the report is about, you can also report the conduct to GitHub directly.
+电子邮件：[safety@fluxer.com](mailto:safety@fluxer.com) 举报违反本规则的行为。告诉我们发生了什么，在哪里发生，是谁参与和任何可能帮助我们的联系。请不要把报告公开公布在它发生的子区中。
 
-## What we can do
+监督办公室工作人员处理每份报告。我们只与需要他们调查报告、执行这些规则、保护任何面临危险者的安全或履行法律义务的人分享细节。即使我们不透露你的名字，报告的情况仍然可以让别人知道是你发的。
 
-We may edit or remove content, close or lock threads, restrict who can take part or block accounts. What we do depends on the conduct, the risk it poses and any earlier violations, and serious conduct can lead to an immediate block. Action in the repository is separate from any action on a ReOverChat account.
+如果报告涉及维护者，则由另一名工作人员处理。如果没有工作人员独立于维护者，我们会告诉你的。无论报告的内容是谁，你也可以直接向GitHub报告行为。
+
+<a id="what-we-can-do"></a>
+
+## 我们能做的
+
+我们可以编辑或删除内容，关闭或锁定子区，限制谁可以参与或屏蔽账户。我们所做的一切取决于行为、它构成的风险以及任何早先的违反行为，而严重的行为可导致立即的封锁。仓库中的动作与ReOverChat账户上的任何动作是分开的。

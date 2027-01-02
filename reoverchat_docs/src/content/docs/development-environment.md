@@ -1,121 +1,130 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Set up a development environment
-description: Open ReOverChat's dev container, run the whole stack from source, run the checks CI runs and find your way around the repository.
+title: 搭建开发环境
+description: 打开 ReOverChat 的开发容器、从源码运行整套服务、运行 CI 执行的检查，并熟悉仓库结构。
 ---
 
-The [repository](https://github.com/fluxerapp/fluxer) has a dev container with the tools and services you need to run ReOverChat from source. Read [Contributing](/contributing/) before you start on a change.
+[仓库](https://github.com/fluxerapp/fluxer)有一个dev容器，里面有您从源头运行ReOverChat所需的工具和服务。在开始更改前读取[贡献指南](/contributing/).
 
-## Before you start
+<a id="before-you-start"></a>
 
-- Docker Engine or Docker Desktop.
-- An editor that supports dev containers, such as Visual Studio Code.
-- At least 4 CPU cores, 8 GB of memory and 32 GB of disk for the container.
-- Go 1.27 if you work on `fluxer_native` or `fluxer_rexctl`, or want to run the docs link check. The dev container doesn't include Go.
+## 在你开始之前
 
-## Open the dev container
+-Docker Engine还是Docker Desktop - 一个支持dev容器的编辑器，例如Visual Studio代码。- 容器至少4个CPU核、8个GB内存和32个GB磁盘。- 1.27,如果您在 `fluxer_native` 或 `fluxer_rexctl` 上工作，或者想要运行 Docs 链接检查。Dev容器不包括去。
 
-1. Clone the repository.
+<a id="open-the-dev-container"></a>
+
+## 打开 Dev 容器
+
+1. 克隆仓库
 
    ```sh
    git clone https://github.com/fluxerapp/fluxer.git
    ```
 
-2. Open the folder in your editor. In Visual Studio Code, install the Dev Containers extension and run "Dev Containers: Reopen in Container" from the command palette.
+2. 国家打开编辑器中的文件夹。在Visual Studio代码中，安装了Dev容器扩展并运行从命令面板"Dev Contacters:再打开容器".
 
-The container has Node.js 26, pnpm, Rust, Erlang, Gleam and the libraries the media proxy needs. Next to it, Docker Compose starts PostgreSQL, Valkey, NATS, LiveKit, Meilisearch and Mailpit. The first build compiles FFmpeg and libheif from source and takes a while.
+该容器有Node.js 26, pnpm, Rust, Erlang, Gleam 和媒体代理需要的图书馆。旁边是Docker Compose(Docker Compose),开始PostgreSQL,Valkey,NATS,LiveKit,Meilisearch和Mailpit. 第一个构建从源头编译出FFmpeg和libheif,需要一段时间。
 
-When the container is created, it runs `cargo run -p fluxer-dev -- bootstrap`. This writes `.envrc` if it is missing, installs the JavaScript dependencies, downloads the spellcheck dictionaries, writes the gateway's development config, waits for the services and starts SeaweedFS for file storage. Run `pnpm dev:bootstrap` to do it again, for example after the first start failed.
+当容器被创建时，它运行`cargo run -p fluxer-dev -- bootstrap`. 此处写入 `.envrc` 如果缺失，安装 JavaScript 依赖性，下载拼写检查词典，写入网关的开发配置，等待服务并启动 SeaweedFS 以进行文件存储。运行 `pnpm dev:bootstrap` 来再次完成它，例如第一次启动失败后。
 
-When `.devcontainer/Dockerfile` changes on main, rebuild the container with "Dev Containers: Rebuild Container". A container keeps the image it was built from until you rebuild it, and the Rust build can then fail with C errors from `fluxer_media_proxy` because a library it needs is missing or too old.
+`.devcontainer/Dockerfile`在主机上更换后，用"Dev Containers:再建 Container"来重建容器。一个容器保存它从建造到重建的图像，而Rust建筑则会随着`fluxer_media_proxy`的C出错而失败，因为它需要的库缺失或太老。
 
-Open and rebuild the container from your editor. The Compose project is called `fluxer-dev`, and the `node_modules`, Cargo and database volumes belong to that project. If you start the stack by hand with `docker compose up`, your editor can't adopt the containers that command creates.
+从编辑器打开并重建容器。编译项目称为`fluxer-dev` ,而`node_modules`,货物和数据库卷属于该项目。如果您用 `docker compose up` 手动启动堆栈，您的编辑器无法采用命令创建的容器。
 
-## Run ReOverChat
+<a id="run-reoverchat"></a>
 
-Start every part of the stack from the repository root inside the container.
+## 运行重覆聊天
+
+从容器内的寄存器根开始堆栈的每个部分。
 
 ```sh
 pnpm dev
 ```
 
-The tasks start one after another, and the first start takes a while because it compiles the Rust services. Then open [http://localhost:8088](http://localhost:8088), the one port everything goes through.
+任务从一个接一个开始，第一个开始需要一段时间，因为它会编译Rust服务。然后打开[http://localhost:8088](http://localhost:8088), 一个端口，一切都通过。
 
-| Path | What it opens |
+| 路径 | 它打开的东西 |
 | --- | --- |
-| `/` | The web app |
-| `/api` | The API |
-| `/gateway` | The gateway |
-| `/media` | The media proxy |
-| `/admin` | The admin panel |
-| `/devmail` | Mailpit, which catches every email the stack sends, such as sign-up verification |
+| `/` | 网络应用 |
+| `/api` | API 时速 |
+| `/gateway` | 网关 |
+| `/media` | 媒体代理 |
+| `/admin` | 行政小组 |
+| `/devmail` | Mailpit, 它捕捉到堆栈发送的每一封邮件，如注册验证 |
 
-By default `pnpm dev` runs the `proxy`, `services`, `media`, `push`, `admin`, `api`, `gateway-single`, `worker`, `app` and `app-proxy` tasks. To run only some of these tasks, give their names after the command.
+默认为`pnpm dev`运行`proxy` ,`services` ,`media` ,`push` ,`admin` ,`api` ,`gateway-single` ,`worker` ,`app` 和 `app-proxy` 任务。只执行其中一些任务，请在命令后给出名字。
 
 ```sh
 pnpm dev proxy api worker gateway-single app app-proxy
 ```
 
-The `gateway` task runs a local gateway cluster and `gateway-single` runs one gateway. Pick one of the two, because `pnpm dev` won't start both.
+`gateway`任务运行一个本地网关集群，`gateway-single`运行一个网关。选择其中之一，因为`pnpm dev`不会同时开始。
 
-The development settings are in `config/env/development.env`, and your own overrides go in `config/env/local.env` or `.env.local`, which Git ignores.
+开发设置在 `config/env/development.env` 中，您自己的覆盖在 `config/env/local.env` 或 `.env.local` 中，Git 忽略了这些设置。
 
-The container loads these settings into your shell with direnv. Your `.envrc` holds one line, `source_env config/env/envrc`, so changes to `config/env/envrc` apply without a new `.envrc`. Git ignores `.envrc`, so you can add your own lines to it. Run `direnv allow` after you edit it.
+容器将这些设置装入你的外壳中。您的 `.envrc` 持有一行，`source_env config/env/envrc` , 因此对 `config/env/envrc` 的更改应用时没有新的 `.envrc`。Git忽略了`.envrc` ,所以可以将自己的行添加到其中。在您编辑后运行 `direnv allow`。
 
-These commands manage the services Docker Compose runs next to the container.
+这些命令管理着在容器旁边运行的Docker·康普斯服务。
 
-| Command | What it does |
+| 命令 | 它会做什么 |
 | --- | --- |
-| `pnpm dev:infra:status` | Lists the services and their state |
-| `pnpm dev:infra:stop` | Stops them |
-| `pnpm dev:infra:start` | Starts them again |
-| `pnpm dev:infra:restart` | Stops and starts them |
+| `pnpm dev:infra:status` | 列出服务及其状况 |
+| `pnpm dev:infra:stop` | 拦住他们 |
+| `pnpm dev:infra:start` | 再来一次 |
+| `pnpm dev:infra:restart` | 停止并启动 |
 
-If uploads fail because file storage is down, `cargo run -p fluxer-dev -- media-proxy doctor --repair` starts SeaweedFS again. Its log is `.fluxer/dev/logs/seaweedfs.log`.
+如果上传失败是因为文件存储量下降，`cargo run -p fluxer-dev -- media-proxy doctor --repair`再次启动SeaweedFS. 其日志为`.fluxer/dev/logs/seaweedfs.log`.
 
-## Run the checks
+<a id="run-the-checks"></a>
 
-Pull requests run these checks in CI, among others. Run them inside the container, from the repository root. Before you change anything, run them once on an unchanged checkout of main to see which failures were already there.
+## 运行检查
 
-| Check | Command |
+拉取请求以CI等操作这些检查。从寄存器根部在容器里运行。在你改变任何情况之前，先在主机的一次未变的检出中运行它们，看看哪些故障已经存在。
+
+| 检查 | 命令 |
 | --- | --- |
-| Formatting and lint for TypeScript | `pnpm lint` |
-| Type checks | `pnpm typecheck` |
-| TypeScript tests | `pnpm test` |
-| Unused files, exports and dependencies | `pnpm knip` |
-| Rust formatting | `cargo fmt --all -- --check` |
-| Rust lint | `cargo clippy --all-targets --all-features --locked -- -D warnings` |
-| Rust tests | `cargo test --all-features --locked` |
-| Gateway formatting, lint, build and tests | `tools/ci/run.sh gateway --step all_checks` |
+| 类型脚本的格式和插件 | `pnpm lint` |
+| 类型检查 | `pnpm typecheck` |
+| 类型脚本测试 | `pnpm test` |
+| 未使用的文件、导出和依赖 | `pnpm knip` |
+| 粗体格式化 | `cargo fmt --all -- --check` |
+| 红花花 | `cargo clippy --all-targets --all-features --locked -- -D warnings` |
+| 粗口测试 | `cargo test --all-features --locked` |
+| 网关格式化、油漆、构建和测试 | `tools/ci/run.sh gateway --step all_checks` |
 
-`pnpm typecheck` and `pnpm test` run the code generators they need first. `pnpm test` runs the tests of every workspace package and then the API tests, which need NATS. Inside the container they use `nats://nats:4222`, and you can point them elsewhere with `FLUXER_NATS_URL`. To run one package's tests, filter on it, as in `pnpm --filter fluxer_api test` for the API package.
+`pnpm typecheck`和`pnpm test`运行它们首先需要的代码生成器。`pnpm test`运行每个工作空间包的测试，再运行API测试，这需要NATS. 在他们使用`nats://nats:4222`的容器内，你可以用`FLUXER_NATS_URL`指向其他地方。要运行一个包的测试，在它上过滤，如`pnpm --filter fluxer_api test`中为API包。
 
-If you change text that gets translated, run `pnpm i18n:compile` and commit the catalog files it changes. CI fails when they are out of date.
+如果您更改了要翻译的文本，运行 `pnpm i18n:compile` 并输入目录文件，它会更改。CI 过时时失败。
 
-For changes to these docs, `pnpm docs:dev` starts a preview and `pnpm docs:build` builds the site the way CI does. CI also checks every docs link with `go run ./internal/lint/doclinks ..` from the `fluxer_rexctl` folder.
+对于这些docs的修改，`pnpm docs:dev`开始一个预览，并`pnpm docs:build`像CI那样构建站点。CI还从`fluxer_rexctl`文件夹检查了每个与`go run ./internal/lint/doclinks ..`的docs链接。
 
-## Repository layout
+<a id="repository-layout"></a>
 
-| Folder | What's in it |
+## 仓库布局
+
+| 文件夹 | 里面有什么东西 |
 | --- | --- |
-| `fluxer_api` | The API and its background worker, in TypeScript |
-| `fluxer_app` | The web app, which the desktop app also uses |
-| `fluxer_desktop` | The Electron desktop app and its native modules |
-| `fluxer_gateway` | The real-time gateway, in Gleam on the Erlang VM, with Rust native code |
-| `fluxer_media_proxy` | Serves and processes images and video, in Rust and C |
-| `fluxer_admin` | The admin panel, in Rust |
-| `fluxer_app_proxy` | Serves the web app's pages |
-| `fluxer_push` | Push notification delivery |
-| `fluxer_users`, `fluxer_messages`, `fluxer_snowflakes`, `fluxer_unfurl`, `fluxer_gifs` | Rust services for users, messages, IDs, link previews and GIF search |
-| `fluxer_server` | One binary that runs the Rust services together |
-| `fluxer_native` | `fluxerd`, the Go supervisor a self-hosted instance runs |
-| `fluxer_rexctl` | `rexctl`, the Go command for installing and running an instance |
-| `fluxer_static` | Static files such as emoji, avatars and email assets |
-| `fluxer_docs` | This site |
-| `fluxer_common` | Shared code: Rust crates in `fluxer_common/rs` and TypeScript packages in `fluxer_common/js` |
-| `tools` | `fluxer-dev` for local development, `fluxer-ci` for CI and the release build scripts |
-| `deploy`, `packaging` | The Docker Compose file, the Helm chart, the container image and the systemd service |
-| `config/env` | Development settings |
-| `.devcontainer` | The dev container |
+| `fluxer_api` | 以 TypeScript 为单位的 API 及其背景工作者 |
+| `fluxer_app` | 桌面应用程序也使用的网络应用程序 |
+| `fluxer_desktop` | Electron 桌面应用程序及其本地模块 |
+| `fluxer_gateway` | 实时网关，位于Erlang VM上的Gleam,有 Rust 本地代码 |
+| `fluxer_media_proxy` | 在Rust和C服务并处理图像和视频 |
+| `fluxer_admin` | 管理面板，在Rust |
+| `fluxer_app_proxy` | 服务于网络应用程序的页面 |
+| `fluxer_push` | 推动通知交付 |
+| `fluxer_users` ,  `fluxer_messages` ,  `fluxer_snowflakes` ,  `fluxer_unfurl` ,  `fluxer_gifs` | 用户的 Rust 服务、信件、ID、链接预览和 GIF 搜索 |
+| `fluxer_server` | 一个管理 Rust 服务的二进制 |
+| `fluxer_native` | `fluxerd`,Go主管一个自托管实例运行 |
+| `fluxer_rexctl` | ,用于安装和运行实例的 Go 命令 |
+| `fluxer_static` | 静态文件，如 emoji、vatars 和电子邮件资产 |
+| `fluxer_docs` | 这个网站 |
+| `fluxer_common` | 共享代码：`fluxer_common/rs`中的 Rust 箱子和 `fluxer_common/js`中的 TypeScript 包 |
+| `tools` | 用于本地开发的`fluxer-dev`,用于CI的`fluxer-ci`和发行的构建脚本 |
+| `deploy` ,  `packaging` | Docker 编译文件、Helm 图表、容器图像和系统化服务 |
+| `config/env` | 开发设置 |
+| `.devcontainer` | Dev 容器 |
 
-[Architecture](/operator/how-it-works/) shows how these parts run together on an instance, and [Building from source](/operator/build-from-source/) shows how to build a release tarball or image.
+[建筑](/operator/how-it-works/)显示这些部件在实例上如何运行，[从源头建楼](/operator/build-from-source/)显示如何构建释放出焦油球或图像。

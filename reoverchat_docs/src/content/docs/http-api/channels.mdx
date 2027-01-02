@@ -1,68 +1,78 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Channels
-description: Channel objects and the routes that read, change, delete and follow a channel.
+title: 频道
+description: 频道对象，以及读取、修改、删除和关注频道的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A channel is where people send messages, join a voice call or listen to a stage. Guild channels and threads belong to a [guild](/http-api/guilds/), and direct messages, group direct messages and personal notes don't.
+一个频道是人们发送消息，加入一个语音呼叫或听舞台的场所。Guild频道和线程属于[盾](/http-api/guilds/),直接消息，组直接消息和个人笔记则没有。
 
-## Channel object
+<a id="channel-object"></a>
 
-Every channel has `id` and `type`, and the other fields are present only on the [channel types](#channel-types) that use them.
+## 频道 object
 
-### Structure
+每个信道都有`id`和`type`,其他字段只在使用它们的[频道类型](#channel-types)上出现。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the channel |
-| type | integer | The [type of the channel](#channel-types) |
-| guild_id? | snowflake | The ID of the guild |
-| name? | string | The name of the channel (guild channels, and group direct messages that have one) |
-| topic? | ?string | The topic of the channel |
-| url? | ?string | The destination URL (link channels) |
-| icon? | ?string | The icon hash (group direct messages) |
-| owner_id? | ?snowflake | The ID of the owner (group direct messages and threads) |
-| position? | integer | The sort position (guild channels other than threads) |
-| parent_id? | ?snowflake | The ID of the parent category, or of the parent channel for a thread |
-| bitrate? | ?integer | The bitrate in bits per second (voice and stage channels) |
-| user_limit? | ?integer | The most members allowed in the channel at once, `0` for no limit, or for the instance limit in a stage channel (voice and stage channels) |
-| voice_connection_limit? | ?integer | The most voice connections one user can have at once (voice channels) |
-| rtc_region? | ?string | The ID of the [RTC region](#rtc-region-object), null for automatic (voice and stage channels) |
-| rtc_p2p? | boolean | Whether calls use [peer-to-peer voice](/gateway/events/#peer-to-peer-voice) (voice channels) |
-| moderators_see_anonymous_votes? | boolean | Whether members with `SEE_VOTES_ON_ANONYMOUS_POLLS` can see who voted on [anonymous polls](/http-api/polls/#anonymous-polls) sent here (text, announcement, voice, forum and media channels) |
-| last_message_id? | ?snowflake | The ID of the most recent message |
-| last_pin_timestamp? | ?ISO8601 timestamp | When a message was last pinned |
-| permission_overwrites? | array[[permission overwrite](#permission-overwrite-object) object] | The permission overwrites (guild channels other than threads) |
-| recipients? | array[[partial user](/http-api/users/#partial-user-object) object] | The other recipients of a direct message or group direct message |
-| nsfw? | boolean | Whether the channel is marked 18+, or a group direct message is marked for mature content |
-| nsfw_override? | ?boolean | Whether this channel overrides the inherited 18+ marking, null when it inherits |
-| content_warning_level? | integer | The [content warning level](#content-warning-levels) of this channel |
-| content_warning_text? | ?string | The content warning text of this channel |
-| rate_limit_per_user? | integer | The slowmode interval in seconds, `0` for none |
-| nicks? | map[snowflake, string] | The group direct message nicknames by user ID (1-32 characters each) |
-| flags? | integer | The [channel flags](/http-api/forums/#channel-flags) (forum and media channels and threads) |
-| thread_metadata? | [thread metadata](/http-api/threads/#thread-metadata-object) object | The archive and lock state (threads) |
-| message_count? | integer | The number of messages in the thread |
-| total_message_sent? | integer | The number of messages ever sent in the thread |
-| member_count? | integer | The number of thread members, counted up to 50 |
-| applied_tags? | array[snowflake] | The IDs of the [forum tags](/http-api/forums/#forum-tag-object) on a forum post (max 5) |
-| member_ids_preview? | array[snowflake] | The IDs of the latest members to join a forum post, newest first (max 8) |
-| member? | [thread member](/http-api/thread-members/#thread-member-object) object | Your thread member object, if you joined the thread |
-| default_auto_archive_duration? | ?integer | The default [auto archive duration](/http-api/threads/#auto-archive-durations), stored but not applied to new threads |
-| default_thread_rate_limit_per_user? | integer | The slowmode interval in seconds that new threads get |
-| available_tags? | array[[forum tag](/http-api/forums/#forum-tag-object) object] | The tags a post can use (max 20, forum and media channels) |
-| default_reaction_emoji? | ?[default reaction](/http-api/forums/#default-reaction-object) object | The reaction shown on each post (forum and media channels) |
-| default_sort_order? | ?integer | The default [sort order](/http-api/forums/#forum-sort-orders) of posts (forum and media channels) |
-| default_forum_layout? | integer | The default [layout](/http-api/forums/#forum-layouts) of posts (forum channels) |
-| default_tag_setting? | string | The default [tag matching](/http-api/forums/#forum-tag-settings) of a post search (forum and media channels) |
+| id | snowflake | 频道的 ID |
+| type | integer | [频道类型](#channel-types) 时速 |
+| guild_id? | snowflake | 吉德的ID 符号 |
+| name? | string | 频道名称( 盾形频道，和组有一条的直接消息) |
+| topic? | ?string | 频道主题 |
+| url? | ?string | 目的地 URL (链接频道) |
+| icon? | ?string | 图标散列( 组直接消息) |
+| owner_id? | ?snowflake | 所有者的 ID( 组直接消息和线程) |
+| position? | integer | 排序位置( 线程以外的盾形通道) |
+| parent_id? | ?snowflake | 父类的ID, 或用于线程的父通道 |
+| bitrate? | ?integer | 以位数为单位的比特速率每秒( 语音和舞台频道) |
+| user_limit? | ?integer | 最多允许在频道同时，`0`不受限制，或者在舞台频道(语音和舞台频道)中受限制 |
+| voice_connection_limit? | ?integer | 一个用户可以同时拥有的语音连接最多(语音频道) |
+| rtc_region? | ?string | [区域](#rtc-region-object)的ID, null用于自动(语音和舞台频道) |
+| rtc_p2p? | boolean | 是否使用 [对等声音](/gateway/events/#peer-to-peer-voice)( 语音频道) |
+| moderators_see_anonymous_votes? | boolean | 拥有`SEE_VOTES_ON_ANONYMOUS_POLLS`的成员能否看到谁对发送到这里的[匿名投票](/http-api/polls/#anonymous-polls)投票(文本，公告，语音，论坛和媒体频道) |
+| last_message_id? | ?snowflake | 最新消息的ID |
+| last_pin_timestamp? | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当一个消息被封住 |
+| permission_overwrites? | array  [[permission overwrite](#permission-overwrite-object)   object ] | 权限覆盖( 线程以外的盾形通道) |
+| recipients? | array  [[partial user](/http-api/users/#partial-user-object)   object ] | 直接电文或组直接电文的其他收件人 |
+| nsfw? | boolean | 频道是否标记为 18+, 或组合直接消息是否标记为成熟内容 |
+| nsfw_override? | ?boolean | 此频道是否覆盖了继承的 18+ 标记，null 当它继承时 |
+| content_warning_level? | integer | 此频道的[内容警告级别](#content-warning-levels) |
+| content_warning_text? | ?string | 此频道的内容警告文字 |
+| rate_limit_per_user? | integer | 以秒计的慢模式间隔，`0` for no |
+| nicks? | 地图 [snowflake., string] | 用户 ID 的组直接消息昵称( 每个字符为 1-32) |
+| flags? | integer | [频道标志](/http-api/forums/#channel-flags)(论坛和媒体频道和线程) |
+| thread_metadata? | [线程元数据](/http-api/threads/#thread-metadata-object)   object | 归档和锁定状态( 子区) |
+| message_count? | integer | 线程中的消息数量 |
+| total_message_sent? | integer | 子区中发送的信件数量 |
+| member_count? | integer | 线状成员数，最多50个 |
+| applied_tags? | array [ snowflake ] | 论坛站点上的[论坛标签](/http-api/forums/#forum-tag-object)的ID(最大5个) |
+| member_ids_preview? | array [ snowflake ] | 参加论坛的最近成员的身份，最新第一(最多8个) |
+| member? | [线程成员](/http-api/thread-members/#thread-member-object)   object | 您的线程成员 object, 如果您加入线程 |
+| default_auto_archive_duration? | ?integer | 默认 [自动归档持续时间](/http-api/threads/#auto-archive-durations) , 存储但不适用于新线程 |
+| default_thread_rate_limit_per_user? | integer | 新线程得到的分秒的慢模式间隔 |
+| available_tags? | array  [[forum tag](/http-api/forums/#forum-tag-object)   object ] | 一个帖子可以使用的标签(最多 20个，论坛和媒体频道) |
+| default_reaction_emoji? | ? [默认回应](/http-api/forums/#default-reaction-object)   object | 每个文章(论坛和媒体频道)上显示的回应 |
+| default_sort_order? | ?integer | 默认的 [排序顺序](/http-api/forums/#forum-sort-orders) (论坛和媒体频道) |
+| default_forum_layout? | integer | 默认的 [版式](/http-api/forums/#forum-layouts) 员额(论坛频道) |
+| default_tag_setting? | string | 邮件搜索的默认 [标签匹配](/http-api/forums/#forum-tag-settings)(论坛和媒体频道) |
 
-A [thread](/http-api/threads/#thread-object) or [forum channel](/http-api/forums/#forum-channel-fields) has extra fields on top of these.
+[线程](/http-api/threads/#thread-object)或[论坛频道](/http-api/forums/#forum-channel-fields)上方有额外的字段。
 
-`nsfw`, `nsfw_override` and the content warning fields describe only this channel. To find the setting that applies, use the first one that is set on the channel, then its parent category, then the guild.
+`nsfw` , `nsfw_override` 和内容警告字段只描述这个信道。要找到应用的设置，请使用频道上设置的第一个设置，然后是其母类，然后是盾。
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -84,461 +94,558 @@ A [thread](/http-api/threads/#thread-object) or [forum channel](/http-api/forums
 }
 ```
 
-## Channel types
+<a id="channel-types"></a>
 
-| Value | Name | Description |
+## 频道类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | GUILD_TEXT | Guild text channel |
-| 1 | DM | Direct message between two users |
-| 2 | GUILD_VOICE | Guild voice channel, which also has messages |
-| 13 | GUILD_STAGE_VOICE | [Stage channel](/voice/#stage-channels) with speakers and an audience, which also has messages |
-| 3 | GROUP_DM | Group direct message |
-| 4 | GUILD_CATEGORY | Guild category |
-| 5 | GUILD_ANNOUNCEMENT | Text channel that other channels can [follow](/topics/announcement-channels/) |
-| 10 | ANNOUNCEMENT_THREAD | Thread in an announcement channel |
-| 11 | PUBLIC_THREAD | Thread anyone who can view the parent can see |
-| 12 | PRIVATE_THREAD | Thread only its members and thread moderators can see |
-| 15 | GUILD_FORUM | Channel of posts, with no messages of its own |
-| 16 | GUILD_MEDIA | Forum channel that can [hide media download options](/http-api/forums/#channel-flags) |
-| 998 | GUILD_LINK | Channel with a destination URL and no messages |
-| 999 | DM_PERSONAL_NOTES | Your personal notes, whose ID is your user ID |
+| 0 | GUILD_TEXT | 关节文本通道 |
+| 1 | DM | 两个用户之间的直接消息 |
+| 2 | GUILD_VOICE | 也有留言的 Guild 语音频道 |
+| 13 | GUILD_STAGE_VOICE | [阶段频道](/voice/#stage-channels),有发言者和听众，也有信息 |
+| 3 | GROUP_DM | 分组直接消息 |
+| 4 | GUILD_CATEGORY | 普通类 |
+| 5 | GUILD_ANNOUNCEMENT | 其他频道可以 [跟着](/topics/announcement-channels/) 的文本通道 |
+| 10 | ANNOUNCEMENT_THREAD | 公告频道中的子区 |
+| 11 | PUBLIC_THREAD | 任何能看到父母的人都会看到 |
+| 12 | PRIVATE_THREAD | 只有其成员和线程主持人才能看到线程 |
+| 15 | GUILD_FORUM | 邮资频道，没有自己的信息 |
+| 16 | GUILD_MEDIA | 论坛频道可以 [隐藏媒体下载选项](/http-api/forums/#channel-flags) |
+| 998 | GUILD_LINK | 包含目标为 URL 且没有消息的频道 |
+| 999 | DM_PERSONAL_NOTES | 您的个人笔记，其 ID 是您的用户 ID |
 
-A bot always sees threads, forum channels and media channels. A user session sees them only when it declares the [`channel_threads` client capability](/http-api/threads/#client-capability), and an OAuth2 token never does. Other callers get 404 `UNKNOWN_CHANNEL` for them.
+机器人总是看到线条，论坛频道和媒体频道。一个用户会话只有在它宣布 [`channel_threads` client capability](/http-api/threads/#client-capability) 时才会看到它们，而一个 OAuth2 的符号从不会看到它们。其他的来电者为其获得404 `UNKNOWN_CHANNEL`.
 
-Stage channels don't follow this rule. Every caller gets them, and a client without [stage support](/voice/#client-support) should hide type 13.
+舞台频道不遵循这个规则。每个呼叫者都会收到，没有[阶段支持](/voice/#client-support)的客户端应该隐藏13型。
 
-## Permission overwrite object
+<a id="permission-overwrite-object"></a>
 
-A permission overwrite changes the permissions of one role or member in one channel. `allow` and `deny` are decimal strings of [permission flags](/http-api/permissions/).
+## 权限覆盖 object
 
-### Structure
+权限覆盖改变一个频道中一个角色或成员的权限。`allow`和`deny`是[权限标记](/http-api/permissions/)的十进制字符串。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the role or member |
-| type | integer | The [permission overwrite type](#permission-overwrite-types) |
-| allow | decimal string | The permissions this overwrite allows |
-| deny | decimal string | The permissions this overwrite denies |
+| id | snowflake | 角色或成员的ID |
+| type | integer | [权限覆盖类型](#permission-overwrite-types) 时速 |
+| allow | decimal string | 覆盖此权限 |
+| deny | decimal string | 此覆盖的权限被否认 |
 
-## Permission overwrite types
+<a id="permission-overwrite-types"></a>
 
-| Value | Name | Description |
+## 权限覆盖类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | ROLE | Overwrite for a role |
-| 1 | MEMBER | Overwrite for a member |
+| 0 | ROLE | 覆盖一个角色 |
+| 1 | MEMBER | 覆盖成员 |
 
-## Content warning levels
+<a id="content-warning-levels"></a>
 
-| Value | Name | Description |
+## 内容警告级别
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | INHERIT | Use the content warning of the parent category, then the guild |
-| 1 | CONTENT_WARNING | Use the content warning text of this channel |
+| 0 | INHERIT | 使用父类别的内容警告，然后是行 |
+| 1 | CONTENT_WARNING | 使用此频道的内容警告文本 |
 
-## Channel slowmode state object
+<a id="channel-slowmode-state-object"></a>
 
-Your slowmode state in one channel, with when you can send next.
+## 频道慢音状态 object
 
-### Structure
+您的慢速状态在一个频道，以及您何时可以发送下一个频道。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| rate_limit_per_user | integer | The slowmode interval in seconds, `0` for none |
-| retry_after_ms | integer | The milliseconds left before you can send |
-| next_send_allowed_at | ?ISO8601 timestamp | When you can send next, null when you can send now |
-| can_bypass | boolean | Whether you skip slowmode with [BYPASS_SLOWMODE](/http-api/permissions/) |
+| rate_limit_per_user | integer | 以秒计的慢模式间隔，`0` for no |
+| retry_after_ms | integer | 在您发送前的毫秒 |
+| next_send_allowed_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当你可以发送下一个，null 当你现在可以发送 |
+| can_bypass | boolean | 是否使用 [由 PASS_ slowmode 编辑。](/http-api/permissions/) 跳过慢速模式 |
 
-Bots never wait, and direct messages and group direct messages have no slowmode. In a forum or media channel, the state applies to creating posts.
+Bots从不等待，直接消息和组直接消息没有慢跑模式。在论坛或媒体频道中，国家适用于创建帖子。
 
-## RTC region object
+<a id="rtc-region-object"></a>
 
-An RTC region is a voice region on the instance. A voice channel stores the region's `id` in its `rtc_region` field.
+## RTC 区域 object
 
-### Structure
+RTC地区就是这个例子中的一个语音地区。一个语音频道在其`rtc_region`域中存储了该地区的`id`.
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The ID of the RTC region |
-| name | string | The display name of the region |
-| emoji | string | The emoji shown for the region |
+| id | string | RTC地区的ID |
+| name | string | 区域显示名 |
+| emoji | string | 给这个地区展示的情感 |
 
-## Followed channel object
+<a id="followed-channel-object"></a>
 
-Following an announcement channel returns this object.
+## 跟踪频道 object
 
-### Structure
+发布频道后返回此 object。
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | snowflake | The ID of the followed announcement channel |
-| webhook_id | snowflake | The ID of the [channel follower webhook](/http-api/webhooks/#webhook-types) in the target channel |
+| channel_id | snowflake | 以下的公告频道的 ID |
+| webhook_id | snowflake | 目标通道中[频道跟踪器 Webhook](/http-api/webhooks/#webhook-types)的ID |
 
-## Channel follower stats object
+<a id="channel-follower-stats-object"></a>
 
-This object counts the channels that follow an announcement channel.
+## 频道跟随者统计 object
 
-### Structure
+此 object 计算一个公告频道的频道。
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_count | integer | The number of channels that follow it |
-| guild_count | integer | The number of guilds those channels are in |
+| channel_count | integer | 接下来的频道数量 |
+| guild_count | integer | 这些频道的盾数在 |
 
-## Get channel
+<a id="get-channel"></a>
+
+## 获取频道
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}" bot />
 
-Returns a [channel object](#channel-object). You need `VIEW_CHANNEL` in a guild channel, and a private thread also needs you to be a member or a [thread moderator](/http-api/threads/#thread-moderators).
+返回一个[频道对象](#channel-object)。需要用 `VIEW_CHANNEL` 在 guild 通道中，而私人线程也需要您成为成员或 [线程调节器](/http-api/threads/#thread-moderators)。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel](#channel-object) object | The channel was returned |
-| 403 | [error response](/http-api/#error-response) | `NSFW_CONTENT_AGE_RESTRICTED` when the channel is marked 18+ and the account can't see mature content |
+| 200 | [频道](#channel-object)   object | 频道被退回了 |
+| 403 | [错误回应](/http-api/#error-response) | 频道标出 18+ 且账户无法看到成熟内容时的`NSFW_CONTENT_AGE_RESTRICTED` |
 
-The rate limit is 100 requests per 10 seconds, on the `channel:read::channel_id` bucket.
+速率限制是每10秒100个请求，在`channel:read::channel_id`桶上。
 
-## Get channel slowmode state
+<a id="get-channel-slowmode-state"></a>
+
+## 获取频道慢模式状态
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/slowmode" bot />
 
-Returns your [channel slowmode state object](#channel-slowmode-state-object). It needs the same access as [Get channel](#get-channel).
+返回您的 [频道慢化状态对象](#channel-slowmode-state-object)。它需要与[获取频道](#get-channel)相同的访问权限。
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel slowmode state](#channel-slowmode-state-object) object | The state was returned |
+| 200 | [频道慢模式状态](#channel-slowmode-state-object)   object | 国家被归还了 |
 
-The rate limit is 100 requests per 10 seconds, on the `channel:read::channel_id` bucket.
+速率限制是每10秒100个请求，在`channel:read::channel_id`桶上。
 
-## List RTC regions
+<a id="list-rtc-regions"></a>
+
+## 列表 RTC 区域
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/rtc-regions" />
 
-Returns the [RTC regions](#rtc-region-object) you can pick for a guild voice or stage channel, sorted by name. [Hidden regions](/admin-api/voice/#hidden-regions) are left out. You need the same access as for [Get channel](#get-channel), and bots can't call it.
+返回您可以选择的 [区域](#rtc-region-object) , 用于按名称排序的 guild 语音或舞台频道。[隐藏区域](/admin-api/voice/#hidden-regions)被排除在外。你需要与[获取频道](#get-channel)相同的访问权限，bots不能称它。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[RTC region](#rtc-region-object) object] | The regions were returned |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` when the channel is not a guild voice or stage channel |
+| 200 | array  [[RTC region](#rtc-region-object)   object ] | 地区已归还 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` 当频道不是荷兰语或舞台频道时 |
 
-The rate limit is 100 requests per 10 seconds, on the `channel:read::channel_id` bucket.
+速率限制是每10秒100个请求，在`channel:read::channel_id`桶上。
 
-## Modify channel
+<a id="modify-channel"></a>
+
+## 修改频道
 
 <RouteHeader method="PATCH" path="/v1/channels/{channel_id}" bot auditReason />
 
-Changes a guild channel or a group direct message and returns the [channel object](#channel-object). For threads, use [Modify thread](/http-api/threads/#modify-thread). A guild channel needs `VIEW_CHANNEL` and `MANAGE_CHANNELS`. Changing `permission_overwrites` also needs `MANAGE_ROLES`, and changing `rtc_region` also needs `UPDATE_RTC_REGION`. Unless you own the guild, you can only allow, or stop denying, permissions you have yourself.
+更改一个 guild 频道或组直接消息并返回 [频道对象](#channel-object)。对线程，使用[修改子区](/http-api/threads/#modify-thread) . 一个盾形频道需要`VIEW_CHANNEL`和`MANAGE_CHANNELS`. 正在改变的`permission_overwrites`也需要`MANAGE_ROLES`,而正在改变的`rtc_region`也需要`UPDATE_RTC_REGION`. 除非你拥有荷兰盾，你只能允许或停止拒绝你拥有的许可。
 
-:::caution
-`permission_overwrites` replaces every overwrite on the channel, and overwrites you leave out are deleted. Use [Set channel permission overwrite](#set-channel-permission-overwrite) to change one.
-:::
+:::caution 时间轴 `permission_overwrites` 替换频道上每个覆盖符，而将您删除的覆盖符被删除。使用[设置频道权限覆盖](#set-channel-permission-overwrite)来更改一个。q4zq 单数
 
-### Request headers
+<a id="request-headers"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Fluxer-Features? | string | The [feature-gated permission bits](/http-api/permissions/#feature-gated-permission-bits) you can set |
+| X-Fluxer-Features ? | string | 您可以设置的 [特性授权位](/http-api/permissions/#feature-gated-permission-bits) |
 
-### JSON body
+<a id="json-body"></a>
 
-The body depends on the channel type, and a thread accepts every field of the [Modify thread body](/http-api/threads/#thread-body). A body for a direct message or personal notes returns 400 `INVALID_FORM_BODY` instead.
+### JSON 体积
 
-#### Guild channel body
+机体取决于信道类型，一线程接受[修改子区正文](/http-api/threads/#thread-body)的每个字段。直接留言或个人笔记的机体返回400 `INVALID_FORM_BODY`取而代之。
 
-Every field is optional, and a field the channel type doesn't use is ignored.
+<a id="guild-channel-body"></a>
 
-| Field | Type | Description |
+#### 团体频道体
+
+每个字段都是可选的，频道类型不使用的字段会被忽略。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | ?string | The name of the channel (1-100 characters) |
-| topic? | ?string | The topic (1-1,024 characters, 4,096 in forum and media channels), null to clear it |
-| url? | ?string | The `http` or `https` destination of a link channel (1-2,048 characters), null to clear it |
-| parent_id? | ?snowflake | The ID of the parent category, null to move the channel to the top level |
-| bitrate?<sup>1</sup> | ?integer | The voice bitrate in bits per second (8,000-384,000) |
-| user_limit?<sup>3</sup> | ?integer | The most members allowed in a voice channel at once (0-99, `0` for no limit) |
-| voice_connection_limit? | ?integer | The most voice connections one user can have at once (1-100) |
-| permission_overwrites? | array[[permission overwrite](#permission-overwrite-object) object] | Every overwrite of the channel, replacing the current ones |
-| nsfw_override? | ?boolean | Whether this channel overrides the inherited 18+ marking, null to inherit |
-| nsfw? | ?boolean | Whether the channel is marked 18+, ignored when you send `nsfw_override` |
-| content_warning_level? | integer | The [content warning level](#content-warning-levels) |
-| content_warning_text? | ?string | The content warning text (max 200 characters), null to clear it |
-| rate_limit_per_user? | ?integer | The slowmode interval in seconds (0-21,600) |
-| rtc_region? | ?string | The ID of an [RTC region](#list-rtc-regions), null for automatic. A [hidden region](/admin-api/voice/#hidden-regions) is accepted only when the channel already uses it |
-| rtc_p2p?<sup>2</sup> | boolean | Whether calls in a voice channel use [peer-to-peer voice](/gateway/events/#peer-to-peer-voice) |
-| moderators_see_anonymous_votes? | boolean | Whether members with `SEE_VOTES_ON_ANONYMOUS_POLLS` can see who voted on [anonymous polls](/http-api/polls/#anonymous-polls) sent from now on, in text, announcement, voice, forum and media channels |
+| name? | ?string | 频道名称(1-100个字符) |
+| topic? | ?string | 主题(1至1,024个字符，论坛和媒体频道的4,096个字符),null以澄清 |
+| url? | ?string | 链接通道的`http`或`https`目的地(1-2,048个字符),null以清除它 |
+| parent_id? | ?snowflake | 父类的 ID, 将频道移动到顶级 |
+| 位速率吗？<sup> 1 个</sup> | ?integer | 语音比特率，以比特为单位每秒( 8 000-384 000) |
+| user_limit ? <sup> 3 </sup> | ?integer | 最多成员一次允许在语音频道播放(0-99,`0`无限制) |
+| voice_connection_limit? | ?integer | 一个用户可以同时拥有的语音连接最多(1-100) |
+| permission_overwrites? | array  [[permission overwrite](#permission-overwrite-object)   object ] | 每个频道覆盖，替换当前频道 |
+| nsfw_override? | ?boolean | 此通道是否覆盖了继承的 18+ 标记，null 来继承 |
+| nsfw? | ?boolean | 频道是否标记为 18+, 发送 `nsfw_override` 时忽略 |
+| content_warning_level? | integer | [内容警告级别](#content-warning-levels) 时速 |
+| content_warning_text? | ?string | 内容警告文本( 最大 200 个字符), null 以清除它 |
+| rate_limit_per_user? | ?integer | 以秒计的慢模式间隔( 0- 21 600) |
+| rtc_region? | ?string | 一个[区域](#list-rtc-regions)的ID,null为自动。[隐藏区域](/admin-api/voice/#hidden-regions)只有在频道已经使用时才被接受 |
+| rtc_p2p ? <sup> 2 </sup> | boolean | 语音频道的呼叫是否使用 [对等声音](/gateway/events/#peer-to-peer-voice) |
+| moderators_see_anonymous_votes? | boolean | 拥有`SEE_VOTES_ON_ANONYMOUS_POLLS`的成员能否看到从现在开始在文本、公告、语音、论坛和媒体频道上对发送的[匿名投票](/http-api/polls/#anonymous-polls)投出谁的票 |
 
-<sup>1</sup> Values over the guild's maximum are lowered to it. The maximum is 96,000 unless the guild has an [audio bitrate feature](/http-api/guilds/#guild-features).
+<sup> 1 </sup> 值超过盾的最大值被降低到它。最多是96,000,除非荷兰盾有[音频比特率特性](/http-api/guilds/#guild-features)。
 
-<sup>2</sup> Turning it on needs peer-to-peer voice enabled on the instance and [for you](/http-api/experiments/#peer-to-peer-voice-assignment-object), or returns 400 `GUILD_FEATURE_NOT_TOGGLEABLE`.
+<sup> 2 </sup> 在实例和[给你的](/http-api/experiments/#peer-to-peer-voice-assignment-object)上启用的对等对等语音转换它，或返回 400 `GUILD_FEATURE_NOT_TOGGLEABLE`。
 
-<sup>3</sup> A stage channel takes 0 to 10,000, and `0` means the instance limit.
+<sup> 3 </sup> A相位通道需要0到10000,`0`表示例限。
 
-A stage channel takes a `bitrate` of 8,000 to 64,000, which the audio bitrate features don't raise. It ignores `voice_connection_limit`, and `rtc_p2p: true` returns 400 `INVALID_FORM_BODY`.
+一个舞台频道需要8000到64,000的`bitrate`,音频比特率功能不会提高。它忽略了`voice_connection_limit`,而`rtc_p2p: true`返回了400`INVALID_FORM_BODY`.
 
-A text or announcement channel also accepts `type` to switch between the two.
+一个文本或公告频道也接受`type`在二者之间切换。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type? | integer | The [channel type](#channel-types) to convert to, `0` or `5` |
+| type? | integer | 要转换为[频道类型](#channel-types)的`0`或`5` |
 
-A text, announcement, forum or media channel also accepts these fields from a bot or a session with `channel_threads`.
+文本、公告、论坛或媒体频道也接受从bot或与`channel_threads`的会话中得出的这些字段。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| default_auto_archive_duration? | ?integer | The default [auto archive duration](/http-api/threads/#auto-archive-durations), null to clear it |
-| default_thread_rate_limit_per_user? | ?integer | The slowmode interval in seconds new threads get (0-21,600), null to clear it |
+| default_auto_archive_duration? | ?integer | 默认的 [自动归档持续时间](/http-api/threads/#auto-archive-durations) , null 来清除它 |
+| default_thread_rate_limit_per_user? | ?integer | 新线程得到( 0- 21 600) , null 以清除它 |
 
-A forum channel also accepts every field of the [forum field table](/http-api/forums/#creating-and-modifying-a-forum). A media channel accepts every field of the [same table](/http-api/forums/#creating-and-modifying-a-forum) except `default_forum_layout`.
+一个论坛频道也接受[论坛字段表](/http-api/forums/#creating-and-modifying-a-forum)的每个字段。一个媒体频道接受[同一张表格](/http-api/forums/#creating-and-modifying-a-forum)的每个字段，但`default_forum_layout`除外。
 
-#### Group direct message body
+<a id="group-direct-message-body"></a>
 
-Every field is optional. Only the owner can change `owner_id`, `nsfw` or another recipient's nickname.
+#### 分组直接信件正文
 
-| Field | Type | Description |
+每一个领域都是可选的。只有所有者才能更改`owner_id` ,`nsfw`或另一个收件人的昵称。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | ?string | The name of the group (1-100 characters), null to clear it |
-| icon? | ?base64 string | The icon image as base64 or a data URL, null to clear it |
-| owner_id? | ?snowflake | The ID of the recipient who becomes the owner |
-| nicks? | ?map[snowflake, ?string] | Nicknames by user ID (0-32 characters each), null to clear them all |
-| nsfw? | ?boolean | Whether the group is marked for mature content |
+| name? | ?string | 组名 (1- 100 个字符), null 来清除它 |
+| icon? | 基数64 string | 图标图像为 Base64 或数据 URL , null 以清除它 |
+| owner_id? | ?snowflake | 成为主人的收受者的ID |
+| nicks? | * Map [snowflake] [snowflake], [snowflake] [snowflake] [snowflake]] [snowflake] [snowflake] [snowflake] [snowflake]] [snowflake] [snowflake] [snowflake]] [snowflake] [snowflake]] [snowflake] [zq0]] [snowflake] [zq0]] [zq0]] [zq]]] [zqq]] [z0] [zqqq] [zq] [zq] [zq] [z] [z]] [z]]] [zq] [zqqqq] [zq] [zq] [zq] [z]] [z] [z] [z] [z]] [z] [z] [z]]] [z]] [zqqqq] [z] [z] [z] [ string] (英语). | 由用户 ID (每个字符为0-32) 取出昵称，null 以清除全部 |
+| nsfw? | ?boolean | 组是否标记了成熟的内容 |
 
-The decoded icon can't be larger than the [`avatar_max_size`](/http-api/instance/#limit-keys) limit.
+已解码的图标不能大于[`avatar_max_size`](/http-api/instance/#limit-keys)限制。
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel](#channel-object) object | The channel was changed |
-| 400 | [error response](/http-api/#error-response) | `CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED` when `type` is not `0` or `5` |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_CHANGE_CHANNEL_TYPE` when `type` would turn a voice channel into a stage channel or back |
-| 400 | [error response](/http-api/#error-response) | `CHANNEL_HAS_FOLLOWED_CHANNELS` when converting to announcement while the channel follows an announcement channel |
-| 400 | [error response](/http-api/#error-response) | `CHANNEL_HAS_THREADS` when converting to announcement while the channel has a private thread |
-| 400 | [error response](/http-api/#error-response) | `MAX_CATEGORY_CHANNELS` when the new parent category is full |
-| 400 | [error response](/http-api/#error-response) | `GROUP_DM_MATURE_CONTENT_INELIGIBLE` when a recipient can't see mature content |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_TRANSFER_OWNERSHIP_TO_BOT` when `owner_id` is a bot |
+| 200 | [频道](#channel-object)   object | 频道已经换了 |
+| 400 | [错误回应](/http-api/#error-response) | `CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED` 当`type`不是`0`或`5`时 |
+| 400 | [错误回应](/http-api/#error-response) | `CANNOT_CHANGE_CHANNEL_TYPE` 当 `type` 将语音频道变成舞台频道或返回时 |
+| 400 | [错误回应](/http-api/#error-response) | `CHANNEL_HAS_FOLLOWED_CHANNELS` 在频道跟随公告频道时转换为公告 |
+| 400 | [错误回应](/http-api/#error-response) | 在频道有私人线程时转换为公告时的`CHANNEL_HAS_THREADS` |
+| 400 | [错误回应](/http-api/#error-response) | 当新父类已满时 `MAX_CATEGORY_CHANNELS` |
+| 400 | [错误回应](/http-api/#error-response) | 收件人无法看到成熟内容时的`GROUP_DM_MATURE_CONTENT_INELIGIBLE` |
+| 400 | [错误回应](/http-api/#error-response) | `CANNOT_TRANSFER_OWNERSHIP_TO_BOT` 当 `owner_id` 是一个机器人 |
 
-Converting an announcement channel back to text removes every follow of it.
+将宣布频道转换为文本会删除它的每一个跟踪。
 
-ReOverChat sends [Channel Update](/gateway/events/#channel-update) to the guild or the group. When you change the overwrites of a category, every child whose overwrites matched the old ones gets the new ones too. Changing `rate_limit_per_user` resets everyone's slowmode delay in the channel.
+ReOverChat将[频道更新](/gateway/events/#channel-update)发送到行或组。当您更改一个类别中的覆盖时，每个与旧类别匹配的孩子们也会得到新的。更改`rate_limit_per_user` 重排频道中每个人的慢速延迟。
 
-The rate limit is 20 requests per 10 seconds, on the `channel:update::channel_id` bucket.
+速率限制是每10秒有20个请求，在`channel:update::channel_id`桶上。
 
-## Delete or leave channel
+<a id="delete-or-leave-channel"></a>
+
+## 删除或离开频道
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}" bot auditReason />
 
-Deletes a guild channel, closes a direct message or leaves a group direct message, and returns 204. Deleting a guild channel needs `VIEW_CHANNEL` and `MANAGE_CHANNELS`. [Deleting a thread](/http-api/threads/#delete-thread) uses the same route.
+删除一个盾形通道，关闭一个直接消息或留下一个组直接消息，并返回204. 删除一个盾形频道需要`VIEW_CHANNEL`和`MANAGE_CHANNELS` . [删除子区](/http-api/threads/#delete-thread)使用相同的路线。
 
-:::danger
-Deleting a guild channel deletes it right away with its messages, attachments, invites, webhooks and threads, and you can't restore it.
-:::
+zq1 ⁇ 删除一个盾形频道会立即删除它的信息，附件，邀请，webhooks和线程，无法恢复。：: 时间轴
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| silent? | boolean | Whether to skip the system message when leaving a group direct message (default false) |
-| delete_messages? | boolean | Whether to first delete your own messages in this channel and its threads (default false) |
+| silent? | boolean | 离开组直接信件时是否跳过系统消息( 默认为假) |
+| delete_messages? | boolean | 是否首先在此频道及其子区中删除您自己的信件( 默认错误) |
 
-### Request headers
+<a id="request-headers-1"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Fluxer-Sudo-Mode-JWT? | string | A [sudo mode](/http-api/users/mfa/#sudo-mode) token, used when `delete_messages` is set |
+| X-Fluxer-Sudo-Mode-JWT ? | string | [sudo 模式](/http-api/users/mfa/#sudo-mode) 令牌，设定为`delete_messages`时使用 |
 
-### JSON body
+<a id="json-body-1"></a>
 
-The body is optional. With `delete_messages` set, a user session needs [sudo mode](/http-api/users/mfa/#sudo-mode) and can prove it with these fields when it has no sudo token.
+### JSON 体积
 
-<a id="sudo-verification-fields"></a>
+身体可选。有了`delete_messages`的设置，用户会话需要[sudo 模式](/http-api/users/mfa/#sudo-mode),在没有sudo令牌时可以用这些字段证明。
 
-| Field | Type | Description |
+ <a id="sudo-verification-fields">  </a> 
+
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| password? | string | The account password, for an account with no TOTP or WebAuthn |
-| mfa_method? | string | The verification method, one of `totp`, `webauthn` or `email_code` |
-| mfa_code? | string | The authenticator code or a backup code (1-32 characters) |
-| webauthn_response? | [WebAuthn assertion](/http-api/authentication/#webauthn-assertion) object | The WebAuthn assertion |
-| webauthn_challenge? | string | The challenge the assertion signed (1-256 characters) |
-| email_code_ticket? | string | The ticket from [send a sudo email code](/http-api/users/mfa/#send-a-sudo-email-code) (1-128 characters) |
-| email_code? | string | The 6-digit code from that email |
+| password? | string | 账户密码，用于没有 TOTP 或 WebAuthn 的账户 |
+| mfa_method? | string | 校验方法，为`totp`.,`webauthn`或`email_code`的一种。 |
+| mfa_code? | string | 认证码或备份码(1-32个字符) |
+| webauthn_response? | [WebAuthn 主张](/http-api/authentication/#webauthn-assertion)   object | WebAuthn 主张 |
+| webauthn_challenge? | string | 签名的断言(1-256个字符) |
+| email_code_ticket? | string | [发送 sudo 电子邮件代码](/http-api/users/mfa/#send-a-sudo-email-code) (1-128个字符)的票价 |
+| email_code? | string | 那封邮件的六位数代码 |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The channel was deleted, closed or left |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_EXECUTE_ON_DM` for your personal notes channel |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` when `delete_messages` is set without sudo mode |
+| 204 | empty | 频道被删除、关闭或左侧 |
+| 400 | [错误回应](/http-api/#error-response) | `CANNOT_EXECUTE_ON_DM` 个人笔记频道 |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` 当 `delete_messages` 设置时没有 sudo 模式 |
 
-Deleting a guild channel sends [Channel Delete](/gateway/events/#channel-delete) to the guild. Deleting a live stage channel first ends the stage with [Stage Instance Delete](/gateway/events/#stage-instance-delete), writes no `STAGE_INSTANCE_DELETE` audit log entry and disconnects everyone in it. ReOverChat sends no [Thread Delete](/gateway/threads/#thread-delete) for its threads, and you should remove every thread whose `parent_id` is the channel. Deleting a category moves its channels to the top level, with a [Channel Update](/gateway/events/#channel-update) for each.
+正在删除一个盾形频道将 [频道删除](/gateway/events/#channel-delete) 发送到盾形。删除一个现场舞台频道首先以[阶段实例删除](/gateway/events/#stage-instance-delete)结束舞台，写作没有`STAGE_INSTANCE_DELETE`审核日志条目，并断开其中的每个人。ReOverChat为它的线程发送不为[删除子区](/gateway/threads/#thread-delete),你应该去掉每个以`parent_id`为信道的线程。删除一个类别将其频道移动到顶级，每个频道有一个[频道更新](/gateway/events/#channel-update).
 
-Closing a direct message only hides it for you.
+关闭一个直接的信息只隐藏它给你。
 
-Leaving a group direct message sends [Channel Recipient Remove](/gateway/events/#channel-recipient-remove) to the others. If you owned the group, another recipient becomes the owner. ReOverChat sends no Channel Update for the change. To see the new `owner_id`, fetch the channel again. When the last recipient leaves, the group and its messages are deleted.
+离开一个组直接消息会给其他的[频道收件人删除](/gateway/events/#channel-recipient-remove). 如果你拥有这个团体，另一个接受者就成为所有者。ReOverChat 没有为更改发送频道更新。要看到新的 `owner_id`, 请再次获取频道。最后一个收件人离开时，组及其消息被删除。
 
-The rate limit is 20 requests per 10 seconds, on the `channel:delete::channel_id` bucket.
+速率限制为每10秒有20个请求，在`channel:delete::channel_id`桶上。
 
-## Add group direct message recipient
+<a id="add-group-direct-message-recipient"></a>
+
+## 添加组直接信件收件人
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/recipients/{user_id}" bot />
 
-Adds a user to a group direct message and returns 204. You need to be in the group and friends with the user, and the user's privacy settings have to let you add them to group direct messages.
+将用户添加到组直接信件并返回204。您需要加入组和与用户的好友，用户的隐私设置必须允许您加入到组直接消息中。
 
-### Request headers
+<a id="request-headers-2"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Captcha-Token? | string | The [solved CAPTCHA](/topics/captcha/) |
+| X -Captcha -Token? -是的，是的，长官 | string | [已解决 CAPTCHA](/topics/captcha/) 时速 |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The user was added, or was already in the group |
-| 400 | [error response](/http-api/#error-response) | `CAPTCHA_REQUIRED` or `INVALID_CAPTCHA` when the CAPTCHA is missing or wrong |
-| 400 | [error response](/http-api/#error-response) | `NOT_FRIENDS_WITH_USER` when you aren't friends with the user |
-| 400 | [error response](/http-api/#error-response) | `MAX_GROUP_DM_RECIPIENTS` when the group is full, with the limit in `max_recipients` |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` when the channel is not a group direct message |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when the user's settings or age don't allow it |
-| 403 | [error response](/http-api/#error-response) | `ACCOUNT_LIMITED` when your account is [limited](/http-api/users/#account-limitation) |
+| 204 | empty | 用户已被添加，或已经加入组 |
+| 400 | [错误回应](/http-api/#error-response) | 当 CAPTCHA 丢失或错误时，`CAPTCHA_REQUIRED` 或 `INVALID_CAPTCHA` |
+| 400 | [错误回应](/http-api/#error-response) | `NOT_FRIENDS_WITH_USER` 当你不是用户的朋友时 |
+| 400 | [错误回应](/http-api/#error-response) | 组满后为`MAX_GROUP_DM_RECIPIENTS`,限制为`max_recipients` |
+| 400 | [错误回应](/http-api/#error-response) | 当频道不是组直接消息时 `INVALID_CHANNEL_TYPE` |
+| 403 | [错误回应](/http-api/#error-response) | 用户设置或年龄不允许时的`MISSING_ACCESS` |
+| 403 | [错误回应](/http-api/#error-response) | 当您的账户是 [有限](/http-api/users/#account-limitation) 时，`ACCOUNT_LIMITED` |
 
-A group can have at most [`max_group_dm_recipients`](/http-api/instance/#limit-keys) recipients. The added user gets [Channel Create](/gateway/events/#channel-create) and the others get [Channel Recipient Add](/gateway/events/#channel-recipient-add).
+一个组最多可以拥有[`max_group_dm_recipients`](/http-api/instance/#limit-keys)的收件人。添加的用户获得[频道创建](/gateway/events/#channel-create),其他用户获得[频道收件人添加](/gateway/events/#channel-recipient-add).
 
-The rate limit is 20 requests per 10 seconds, on the `channel:update::channel_id` bucket. Adding recipients also has a limit of 10 requests per hour, on the `user:group_dm:recipient:add` bucket.
+速率限制是每10秒有20个请求，在`channel:update::channel_id`桶上。添加接受者还限制在`user:group_dm:recipient:add`桶上，每小时有10个请求。
 
-## Remove group direct message recipient
+<a id="remove-group-direct-message-recipient"></a>
+
+## 删除组直接信件收件人
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/recipients/{user_id}" bot />
 
-Removes a user from a group direct message and returns 204. You can always remove yourself, and only the owner can remove someone else.
+从组直接信件中删除一个用户并返回204。你总是可以去除自己，只有主人可以去除别人。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| silent? | boolean | Whether to skip the removal system message (default false) |
-| delete_messages? | boolean | Whether to first delete your own messages in this channel, only when removing yourself (default false) |
+| silent? | boolean | 是否跳过删除系统消息( 默认错误) |
+| delete_messages? | boolean | 是否在此频道中首先删除您自己的信件，仅在删除您自己时( 默认为假)。 |
 
-### Request headers
+<a id="request-headers-3"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Fluxer-Sudo-Mode-JWT? | string | A [sudo mode](/http-api/users/mfa/#sudo-mode) token, used when `delete_messages` is set |
+| X-Fluxer-Sudo-Mode-JWT ? | string | [sudo 模式](/http-api/users/mfa/#sudo-mode) 令牌，设定为`delete_messages`时使用 |
 
-### JSON body
+<a id="json-body-2"></a>
 
-The optional body has the same [sudo verification fields](#sudo-verification-fields) as [Delete or leave channel](#delete-or-leave-channel).
+### JSON 体积
 
-### Response
+可选体有与[删除或离开频道](#delete-or-leave-channel)相同的[sudo 校验字段](#sudo-verification-fields).
 
-| Status | Body | Condition |
+<a id="response-6"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The user was removed |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` when the channel is not a group direct message |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `USER_NOT_IN_CHANNEL` when the user isn't in the group |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` when `delete_messages` is set without sudo mode |
+| 204 | empty | 用户被删除 |
+| 400 | [错误回应](/http-api/#error-response) | 当频道不是组直接消息时 `INVALID_CHANNEL_TYPE` |
+| 400 | [错误回应](/http-api/#error-response) | 用户不在组中时使用 `INVALID_FORM_BODY` 与 `USER_NOT_IN_CHANNEL` |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` 当 `delete_messages` 设置时没有 sudo 模式 |
 
-The removed user gets [Channel Delete](/gateway/events/#channel-delete) and the others get [Channel Recipient Remove](/gateway/events/#channel-recipient-remove). Ownership moves the same way as in [Delete or leave channel](#delete-or-leave-channel).
+被移除的用户获得[频道删除](/gateway/events/#channel-delete),其他人获得[频道收件人删除](/gateway/events/#channel-recipient-remove). 所有权移动方式与[删除或离开频道](#delete-or-leave-channel)相同。
 
-The rate limit is 20 requests per 10 seconds, on the `channel:update::channel_id` bucket.
+速率限制是每10秒有20个请求，在`channel:update::channel_id`桶上。
 
-## Set channel permission overwrite
+<a id="set-channel-permission-overwrite"></a>
+
+## 设置频道权限覆盖
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/permissions/{overwrite_id}" bot auditReason />
 
-Creates or replaces the overwrite for one role or member and returns 204. You need `MANAGE_ROLES` in the channel, and unless you have `ADMINISTRATOR` you can only allow, or stop denying, permissions you have yourself.
+创建或替换一个角色或成员的覆盖并返回204。在频道中您需要`MANAGE_ROLES`,除非您有`ADMINISTRATOR`, 您只能允许或停止拒绝您拥有的权限。
 
-### Request headers
+<a id="request-headers-4"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Fluxer-Features? | string | The [feature-gated permission bits](/http-api/permissions/#feature-gated-permission-bits) you can set |
+| X-Fluxer-Features ? | string | 您可以设置的 [特性授权位](/http-api/permissions/#feature-gated-permission-bits) |
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type | integer | The [permission overwrite type](#permission-overwrite-types) of `overwrite_id` |
-| allow? | ?decimal string | The permissions to allow (default `0`) |
-| deny? | ?decimal string | The permissions to deny (default `0`) |
+| type | integer | `overwrite_id` 的 [权限覆盖类型](#permission-overwrite-types) 数据 |
+| allow? | ? decimal string | 允许的权限( 默认 `0` ) |
+| deny? | ? decimal string | 拒绝权限( 默认 `0` ) |
 
-### Response
+<a id="response-7"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The overwrite was created or replaced |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` when the channel is a thread |
+| 204 | empty | 覆盖已创建或替换 |
+| 400 | [错误回应](/http-api/#error-response) | 当频道为线程时 `INVALID_CHANNEL_TYPE` |
 
-ReOverChat sends [Channel Update](/gateway/events/#channel-update) to the guild. On a category, children whose overwrites matched the old ones get the new ones too.
+ReOverChat将[频道更新](/gateway/events/#channel-update)发送到盾。在一个类别中，其覆盖与老相匹配的儿童也得到新的。
 
-The rate limit is 20 requests per 10 seconds, on the `channel:update::channel_id` bucket.
+速率限制为每10秒有20个请求，在`channel:update::channel_id`桶上。
 
-## Delete channel permission overwrite
+<a id="delete-channel-permission-overwrite"></a>
+
+## 删除频道权限覆盖
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/permissions/{overwrite_id}" bot auditReason />
 
-Deletes the overwrite for one role or member and returns 204, even if there was none. You need `MANAGE_ROLES` in the channel, and unless you have `ADMINISTRATOR` you need every permission the overwrite denied.
+删除一个角色或成员的覆盖并返回204,即使没有。在频道中需要`MANAGE_ROLES`,除非您有`ADMINISTRATOR`,否则您需要所有被拒绝的覆盖权限。
 
-### Request headers
+<a id="request-headers-5"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Fluxer-Features? | string | The [feature-gated permission bits](/http-api/permissions/#feature-gated-permission-bits) you can clear. Gated bits you don't declare stay on the overwrite |
+| X-Fluxer-Features ? | string | [特性授权位](/http-api/permissions/#feature-gated-permission-bits),你可以清除。拼接字段，你不会声明留在上面 |
 
-### Response
+<a id="response-8"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The overwrite was deleted, or didn't exist |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` when the channel is a thread |
+| 204 | empty | 覆盖被删除或不存在 |
+| 400 | [错误回应](/http-api/#error-response) | 当频道为线程时 `INVALID_CHANNEL_TYPE` |
 
-ReOverChat sends [Channel Update](/gateway/events/#channel-update) to the guild, and a category updates matching children as in [Set channel permission overwrite](#set-channel-permission-overwrite).
+ReOverChat将 [频道更新](/gateway/events/#channel-update) 发送到 guild , 以及一个匹配 [设置频道权限覆盖](#set-channel-permission-overwrite) 中的儿童的类别更新。
 
-The rate limit is 20 requests per 10 seconds, on the `channel:update::channel_id` bucket.
+速率限制是每10秒有20个请求，在`channel:update::channel_id`桶上。
 
-## Follow announcement channel
+<a id="follow-announcement-channel"></a>
+
+## 跟随公告频道
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/followers" bot auditReason />
 
-Follows an announcement channel into a guild text channel and returns a [followed channel object](#followed-channel-object). ReOverChat creates a [channel follower webhook](/http-api/webhooks/#webhook-types) in the target channel, and [published](/http-api/messages/#crosspost-message) messages are [copied into it](/topics/announcement-channels/) from then on. You need `VIEW_CHANNEL` on the announcement channel and `VIEW_CHANNEL` and `MANAGE_WEBHOOKS` on the target channel.
+跟踪一个公告频道进入一个行字频道并返回一个[跟踪频道对象](#followed-channel-object)。ReOverChat在目标通道中创建了[频道跟踪器 Webhook](/http-api/webhooks/#webhook-types),从此[已出版](/http-api/messages/#crosspost-message)消息为[复制到里面](/topics/announcement-channels/). 您需要发布频道的`VIEW_CHANNEL`,以及目标频道的`VIEW_CHANNEL`和`MANAGE_WEBHOOKS`.
 
-### JSON body
+<a id="json-body-4"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| webhook_channel_id | snowflake | The ID of the guild text channel that gets the published messages |
+| webhook_channel_id | snowflake | 获取已发布消息的 guild 文本通道的 ID |
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [followed channel](#followed-channel-object) object | The follow was created |
-| 400 | [error response](/http-api/#error-response) | `ANNOUNCEMENT_CHANNEL_REQUIRED` when the channel is not an announcement channel |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FOLLOW_TARGET_CHANNEL` when the target is not a guild text channel |
-| 400 | [error response](/http-api/#error-response) | `CHANNEL_ALREADY_FOLLOWED` when the target already follows this channel |
-| 400 | [error response](/http-api/#error-response) | `FOLLOW_TARGET_NOT_AGE_RESTRICTED` when the channel is marked 18+ and the target isn't |
-| 400 | [error response](/http-api/#error-response) | `FOLLOW_TARGET_CONTENT_WARNING_REQUIRED` when the channel has a content warning and the target doesn't |
-| 400 | [error response](/http-api/#error-response) | `MAX_WEBHOOKS_PER_CHANNEL` or `MAX_WEBHOOKS_PER_GUILD` when the target has no room for the webhook |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when the guild has `ANNOUNCEMENT_CHANNELS_DISABLED` |
+| 200 | [跟踪频道](#followed-channel-object)   object | 创建了以下 |
+| 400 | [错误回应](/http-api/#error-response) | 频道不是宣布频道时的`ANNOUNCEMENT_CHANNEL_REQUIRED` |
+| 400 | [错误回应](/http-api/#error-response) | 当目标不是盾形文本通道时 `INVALID_FOLLOW_TARGET_CHANNEL` |
+| 400 | [错误回应](/http-api/#error-response) | 当目标已经跟随此通道时 `CHANNEL_ALREADY_FOLLOWED` |
+| 400 | [错误回应](/http-api/#error-response) | `FOLLOW_TARGET_NOT_AGE_RESTRICTED` 当频道标出 18+ 而目标不是 |
+| 400 | [错误回应](/http-api/#error-response) | `FOLLOW_TARGET_CONTENT_WARNING_REQUIRED` 当频道有内容警告而目标没有 |
+| 400 | [错误回应](/http-api/#error-response) | 当目标没有网钩空间时的`MAX_WEBHOOKS_PER_CHANNEL`或`MAX_WEBHOOKS_PER_GUILD` |
+| 403 | [错误回应](/http-api/#error-response) | 当盾有`ANNOUNCEMENT_CHANNELS_DISABLED`时的`FEATURE_TEMPORARILY_DISABLED` |
 
-A target marked 18+ doesn't need its own content warning. ReOverChat sends [Webhooks Update](/gateway/events/#webhooks-update) for the target channel and posts a `CHANNEL_FOLLOW_ADD` system message in it. [Delete webhook](/http-api/webhooks/#delete-webhook) on the follower webhook stops the follow.
+标有"18+"的目标不需要自己的内容警告。ReOverChat为目标频道发送[Webhooks 更新](/gateway/events/#webhooks-update),并在其中发布`CHANNEL_FOLLOW_ADD`系统消息。后继者网络hook上的[删除网点](/http-api/webhooks/#delete-webhook)停止了后继。
 
-The rate limit is 5 requests per 10 seconds, on the `channel:follow::channel_id` bucket.
+速率限制是每10秒有5个请求，在`channel:follow::channel_id`桶上。
 
-## Get channel follower stats
+<a id="get-channel-follower-stats"></a>
+
+## 获取频道跟踪数据
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/follower-stats" bot />
 
-Returns the [channel follower stats object](#channel-follower-stats-object) of an announcement channel. You need the same access as for [Get channel](#get-channel), and the counts can be up to 60 seconds old.
+返回公告频道的[频道跟踪器数据对象](#channel-follower-stats-object)。您需要与 [获取频道](#get-channel) 相同的访问权限，计数最多可达60秒。
 
-### Response
+<a id="response-10"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel follower stats](#channel-follower-stats-object) object | The counts were returned |
-| 400 | [error response](/http-api/#error-response) | `ANNOUNCEMENT_CHANNEL_REQUIRED` when the channel is not an announcement channel |
+| 200 | [频道跟踪数据](#channel-follower-stats-object)   object | 计数已还 |
+| 400 | [错误回应](/http-api/#error-response) | 频道不是宣布频道时的`ANNOUNCEMENT_CHANNEL_REQUIRED` |
 
-The `channel:follower_stats::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:follower_stats::channel_id`桶允许每10秒有10个请求。

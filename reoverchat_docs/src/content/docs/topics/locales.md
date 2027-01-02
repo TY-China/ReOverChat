@@ -1,76 +1,83 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Locales
-description: The supported locales and how the API picks one for a request.
+title: 语言区域
+description: 支持的语言区域，以及 API 如何为请求选择语言。
 ---
 
-A locale is a BCP 47 tag that sets the language of text meant for people, such as the message in an [error response](/http-api/#error-response), and changes nothing else.
+一个地语是BCP 47标记，它设置了为人们准备的文字语言，如以[错误回应](/http-api/#error-response)为单位的信息，而不会改变其他任何内容。
 
-## Supported locales
+<a id="supported-locales"></a>
 
-A `locale` field in a request, such as the one in [user settings](/http-api/users/settings/), has to be one of these values exactly, with the same upper and lower case.
+## 支持的本地语言
 
-| Value | Description |
+请求中的`locale`字段，如[用户设置](/http-api/users/settings/)中的字段，必须是这些值之一，上下相差同。
+
+| 数值 | 说明 |
 | --- | --- |
-| ar | Arabic |
-| be | Belarusian |
-| bg | Bulgarian |
-| bn | Bangla |
-| ca | Catalan |
-| cs | Czech |
-| da | Danish |
-| de | German |
-| el | Greek |
-| en-GB | English (United Kingdom) |
-| en-US | English (United States) |
-| es-ES | Spanish (Spain) |
-| es-419 | Spanish (Latin America) |
-| fi | Finnish |
-| fil | Filipino |
-| fr | French |
-| he | Hebrew |
-| hi | Hindi |
-| hr | Croatian |
-| hu | Hungarian |
-| id | Indonesian |
-| it | Italian |
-| ja | Japanese |
-| ko | Korean |
-| lt | Lithuanian |
-| lv | Latvian |
-| nl | Dutch |
-| no | Norwegian |
-| pl | Polish |
-| pt-BR | Portuguese (Brazil) |
-| pt-PT | Portuguese (Portugal) |
-| ro | Romanian |
-| ru | Russian |
-| sk | Slovak |
-| sl | Slovenian |
-| sq | Albanian |
-| sv-SE | Swedish |
-| th | Thai |
-| tok | Toki Pona |
-| tr | Turkish |
-| uk | Ukrainian |
-| vi | Vietnamese |
-| zh-CN | Chinese (Simplified) |
-| zh-TW | Chinese (Traditional) |
+| ar | 阿拉伯语 |
+| be | 白俄罗斯语 |
+| bg | 保加利亚语Name |
+| bn | 孟加拉语 |
+| ca | 加泰罗尼亚语Name |
+| cs | 捷克 |
+| da | 丹麦语Name |
+| de | 德语 |
+| el | 希腊语Name |
+| en- GB 数据 | 英语( 联合王国) |
+| en- US 数据 | 英语( 美国) |
+| e- ES (韩语) | 西班牙语( 西班牙) |
+| 编号-419 | 西班牙语( 拉丁美洲) |
+| fi | 芬兰语 |
+| fil | 菲律宾语Name |
+| fr | 法语 |
+| he | 希伯来语Name |
+| hi | 印地语 |
+| hr | 克罗地亚 |
+| hu | 匈牙利语Name |
+| id | 印度尼西亚语 |
+| it | 意大利语 |
+| ja | 日本语 |
+| ko | 韩文 |
+| lt | 立陶宛语Name |
+| lv | 拉脱维亚语Name |
+| nl | 荷兰语Name |
+| no | 挪威语 |
+| pl | 波兰语Name |
+| pt- BR 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球 | 葡萄牙语( 巴西) |
+| pt- PT 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球在线解说- 维基月球 | 葡萄牙语( 葡萄牙) |
+| ro | 罗马尼亚语 |
+| ru | 俄语 |
+| sk | 斯洛伐克语 |
+| sl | 斯洛文尼亚语Name |
+| sq | 阿尔巴尼亚语Name |
+| sv - SE (英语). | 瑞典语 |
+| th | 泰国语Name |
+| tok | 托基波纳 |
+| tr | 土耳其语Name |
+| uk | 乌克兰语Name |
+| vi | 越南语Name |
+| zh - CN 时间 | 中文( 简化) |
+| zh - TW 时间 | 中文( 传统) |
 
-## Negotiation
+<a id="negotiation"></a>
 
-When you're signed in and your account has a saved locale, the API uses it.
+## 谈判
 
-Otherwise the API picks a locale from the `Accept-Language` header and uses `en-US` when the header is missing or nothing in it matches.
+签入时，您的账户有保存的地块，API使用。
 
-The API sorts the `Accept-Language` tags by `q` weight. Matching ignores case and takes `_` for `-`, and the API makes two passes over the tags:
+否则，API从`Accept-Language`头部取出一个地块，当头部缺失或者里面没有匹配时使用`en-US`.
 
-1. The first tag that is a supported locale wins. A few other tags count as one in this pass.
-2. If no tag matched, the first tag whose language subtag has a locale wins, so `fr-CA` picks `fr`. Some language subtags pick a set locale.
+API用`q`的重量来排序`Accept-Language`标记。匹配忽略了大小写，取`_`为`-`. API使两个通过标记：被标记为：被标记为：被标记为：被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为：被标记为被标记为被标记为被标记为被标记为被标记为被标记为：被标记为被标记为被标记为：被标记为被标记为被标记为被标记为被标记为被标记为被标记为被标记为
 
-### Tags that count as a locale
+1. 国家第一个被支持的地盘标记获胜。另有几道牌子在此道中算作一。2. 国家如果没有匹配的标记，第一个语言子tag具有地语功能的标记会取胜，所以`fr-CA` picks `fr`. 某些语言子tags选择一个设定的地盘。
 
-| Tag | Counts as |
+<a id="tags-that-count-as-a-locale"></a>
+
+### 计数为地块的标记
+
+| 标记 | 计数为 |
 | --- | --- |
 | `en` | `en-US` |
 | `sv` | `sv-SE` |
@@ -78,16 +85,17 @@ The API sorts the `Accept-Language` tags by `q` weight. Matching ignores case an
 | `nb` | `no` |
 | `nn` | `no` |
 
-### Language subtags with a set locale
+<a id="language-subtags-with-a-set-locale"></a>
 
-Two rules come first:
+### 语言下方格，包含一个设定的地语
 
-- A `zh` tag with `Hant`, `TW`, `HK` or `MO` picks `zh-TW`, the traditional script.
-- A Portuguese tag with a region other than `BR`, such as `pt-AO`, picks `pt-PT`.
+两项规则是：
 
-Other tags with these language subtags pick the locale the table gives.
+- `zh`标签有`Hant`,`TW`,`HK`或`MO` picks `zh-TW`等传统脚本。- 葡萄牙标签，除`BR`之外，
 
-| Language subtag | Locale |
+其他带有这些语言子塔克的标记选择表给出的地块。
+
+| 语言子标签 | 语言 |
 | --- | --- |
 | `en` | `en-US` |
 | `es` | `es-ES` |

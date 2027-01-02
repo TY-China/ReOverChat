@@ -1,324 +1,393 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Instance
-description: How a client discovers an instance's URLs, features and limits, and how a new instance sets its sign-in method.
+title: 实例
+description: 客户端如何发现实例的 URL、特性与限制，以及新实例如何设置登录方式。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A client that knows only an instance's origin starts with [get instance discovery](#get-instance-discovery), which returns the API, Gateway and media URLs, the enabled features and the limits. Every route on this page works without a token.
+一个只知道实例起源的客户端从[获得实例发现](#get-instance-discovery)开始，它返回了API,Gateway和媒体URL,启用的特性和限制。本页面的每一个路线都无任何标志可言。
 
-## Instance discovery object
+<a id="instance-discovery-object"></a>
 
-The public description of one instance.
+## 实例发现 object
 
-### Structure
+一例的公开描述。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| codename? | string | The protocol generation the instance speaks |
-| api_code_version | integer | The API code version, which goes up when clients need to change their behaviour |
-| version? | string | The release version of the server, such as `2026.1201.31153`, or `dev` for a local build |
-| endpoints | [instance endpoints](#instance-endpoints-object) object | Public service URLs |
-| captcha | [captcha configuration](#captcha-configuration-object) object | CAPTCHA configuration |
-| features | [instance features](#instance-features-object) object | Instance-wide feature switches |
-| gif | [GIF provider](#gif-provider-object) object | The GIF provider and its attribution rule |
-| sso | [SSO status](/http-api/authentication/#sso-status-object) object | Single sign-on state |
-| registration | [registration policy](#registration-policy-object) object | Who can register |
-| community | [community policy](#community-policy-object) object | Community and direct message policy |
-| services | [service availability](#service-availability-object) object | Optional integrations that are available |
-| limits | [limit configuration](#limit-configuration-object) object | Limit rules and trait names |
-| push | [push configuration](#push-configuration-object) object | Web Push identity |
-| app_public | [public application configuration](#public-application-configuration-object) object | Branding, setup state and legal links |
-| age_policy | [age policy](#age-policy-object) object | Regional age policy |
-| notice? | ?[instance notice](#instance-notice-object) object | The current notice from the instance admins, or null |
-| guild_badges?<sup>1</sup> | array[[guild badge](#guild-badge-object) object] | The first custom badges that guilds can show next to their name, in display order (at most 100) |
-| guild_badges_partial? | boolean | True when the instance has more guild badges than `guild_badges` lists |
-| custom_badges_version? | string | The badge catalogue version. It changes whenever a badge is created, edited, deleted or moved |
-| built_in_guild_badge_images? | [built-in guild badge images](#built-in-guild-badge-images-object) object | The images the instance shows in place of the built-in guild badges |
-| hidden_built_in_guild_badges?<sup>2</sup> | array[string] | The built-in guild badges the instance doesn't show, from `verified`, `partnered` and `discoverable` |
-| voice_origins? | array[string] | The origin of every voice server endpoint, such as `wss://voice.example.com`, for content security policies. Voice servers that share a domain are listed once as a wildcard, such as `wss://*.example.com` (at most 1000) |
+| codename? | string | 生成实例的协议 |
+| api_code_version | integer | API 代码版本，当客户端需要改变其行为时，它会上升 |
+| version? | string | 服务器的发布版本，如 `2026.1201.31153` , 或 `dev` , 用于本地架构 |
+| endpoints | [实例端点](#instance-endpoints-object)   object | 公共服务 URL |
+| captcha | [抓取配置](#captcha-configuration-object)   object | CAPTCHA 配置 |
+| features | [实例特性](#instance-features-object)   object | 全例特性开关 |
+| gif | [GIF 供应商](#gif-provider-object)   object | GIF 提供者及其归属规则 |
+| sso | [SSO 状态](/http-api/authentication/#sso-status-object)   object | 单签状态 |
+| registration | [登记政策](#registration-policy-object)   object | 谁可以注册 |
+| community | [社区政策](#community-policy-object)   object | 社区和直接信息政策 |
+| services | [服务提供情况](#service-availability-object)   object | 可选择的融合 |
+| limits | [限制配置](#limit-configuration-object)   object | 限制规则和特征名称 |
+| push | [驱动配置](#push-configuration-object)   object | 网络推车身份 |
+| app_public | [公共应用程序配置](#public-application-configuration-object)   object | 品牌、建立状态和法律联系 |
+| age_policy | [年龄政策](#age-policy-object)   object | 区域年龄政策 |
+| notice? | ? [实例通知](#instance-notice-object)   object | 实例管理员的当前通知，或 null |
+| guild_badges ? <sup> 1 </sup> | array  [[guild badge](#guild-badge-object)   object ] | 首个自定义徽章，盾可以显示在名字旁边，按显示顺序( 最多100个) |
+| guild_badges_partial? | boolean | 当实例比 `guild_badges` 列表有更多的 guild 徽章时，则为真。 |
+| custom_badges_version? | string | 徽章目录版本。创建、编辑、删除或移动徽章时都会更改 |
+| built_in_guild_badge_images? | [内置的徽章图像](#built-in-guild-badge-images-object)   object | 实例显示的图像代替了内置的盾徽 |
+| hidden_built_in_guild_badges ? <sup> 2 </sup> | array [ string ] | 内置的盾徽章显示实例没有，从`verified`,`partnered`和`discoverable`. |
+| voice_origins? | array [ string ] | 每个语音服务器端点的出处，如`wss://voice.example.com` ,用于内容安全政策。共享域名的语音服务器一度被列出为通配符，例如`wss://*.example.com`(最多为1000个) |
 
-<sup>1</sup> An instance can have any number of guild badges. Discovery lists the first 100 in display order, and [List guild badges](#list-guild-badges) serves every one. A client that knows only `guild_badges` can't show a badge past the first 100
+<sup> 1 </sup> An实例可以拥有任意数量的盾徽。"发现"列出了前100个显示顺序，而[列出盾牌](#list-guild-badges)服务于每一个。只有`guild_badges`的客户无法显示超过前100个的徽章
 
-<sup>2</sup> Guilds keep the feature behind a hidden badge, so a discoverable guild is still listed in discovery. When a guild has more than one of these badges, clients show the next badge that isn't hidden
+<sup> 2 </sup> Guilds 将特征保存在隐藏的徽章后，因此在发现中仍然列出可发现的盾。当一个盾牌有不止一个这些徽章时，客户会显示下个没有被隐藏的徽章
 
-`voice_origins` also lists the origins of every [ReOverChat voice server](/voice/#fluxer-voice): its `wss://` endpoint and its `https://` media origin.
+`voice_origins`还列出了每个[ReOverChat 语音服务器](/voice/#fluxer-voice)的起源：它的`wss://`端点和它的`https://`介质起源。
 
-## Guild badge object
+<a id="guild-badge-object"></a>
 
-A custom badge that instance admins give to guilds. A guild lists the badges it has in `badge_ids`. Clients look up the IDs they don't know with [List guild badges](#list-guild-badges), skip the IDs it leaves out, and show the badges in ascending `position` order.
+## 团体徽章 object
 
-### Structure
+给荷兰盾的定制徽章一个盾列出了它在`badge_ids`的徽章。客户端查询他们不知道的[列出盾牌](#list-guild-badges)的ID,跳过它遗漏的ID,并以上升的`position`顺序显示徽章。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the badge |
-| name | string | The name of the badge |
-| description | ?string | The tooltip text under the name, or null |
-| asset_url | string | The badge image as WebP from the media proxy. Add a `size` query parameter to get it at the size you draw it |
-| href | ?string | The `https` URL a click opens, or null |
-| position? | string | The display position as a 64-bit integer string. Older instances leave it out, and clients keep the `guild_badges` order |
+| id | snowflake | 徽章的ID 符号 |
+| name | string | 警徽名称 |
+| description | ?string | 名称下的工具提示文本，或 null |
+| asset_url | string | 来自媒体代理的徽章图像为WebP. 添加一个 `size` 查询参数以按您绘制的大小得到 |
+| href | ?string | 点击打开的 `https` URL , 或 null |
+| position? | string | 显示位置为64位的integer string. 年长者不写，客户保留`guild_badges`订单 |
 
-### Loading badges
+<a id="loading-badges"></a>
 
-To show guild badges without holding the whole catalogue, a client can follow these steps:
+### 正在装入徽章
 
-1. Keep the badges from `guild_badges` and the `custom_badges_version` of the discovery document.
-2. For each guild, look up the IDs in `badge_ids` that you don't know, in batches of up to 100, with `ids` and `version` set.
-3. Remember the IDs the response leaves out, and don't ask for them again while the version stays the same.
-4. When discovery or a lookup returns a newer version, forget the badges you looked up and ask again when you need them.
+为了显示盾牌而不持有整个目录，客户端可以遵循这些步骤：
 
-An instance without `custom_badges_version` doesn't have [List guild badges](#list-guild-badges). Use `guild_badges` alone and fetch discovery again for an unknown ID.
+1. 国家将徽章从`guild_badges`和发现文件的`custom_badges_version`上保留。2. 国家对于每个行会，请查询你不知道的`badge_ids`中的ID,分批最多为100个行会，并设置`ids`和`version`. 3个记住ID 回应漏出，不要再次要求他们而版本保持不变。4,第4条。当发现或找寻回更新的版本时，忘记你所抬头的徽章，再问什么时候需要这些徽章。
 
-## Built-in guild badge images object
+没有`custom_badges_version`的事例没有[列出盾牌](#list-guild-badges). 单独使用`guild_badges`,再次获取未知的ID的发现。
 
-Instance admins can replace the artwork of the built-in guild badges. When a field has a URL, draw that image wherever the badge appears and keep the badge's usual tooltip. When it's null, draw the built-in artwork.
+<a id="built-in-guild-badge-images-object"></a>
 
-### Structure
+## 内建的盾徽图像 object
 
-| Field | Type | Description |
+实例管理员可以取代内置的盾徽的艺术品。当一个字段有一个URL 时，在徽章出现的地方绘制出那个图像，并保留徽章通常的工具提示。当它是null, 画内置的艺术品。
+
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| verified | ?string | The image for the verified badge, as WebP from the media proxy, or null |
-| partnered | ?string | The image for the partnered badge, or null |
-| discoverable | ?string | The image for the discoverable badge, or null |
+| verified | ?string | 已校验的徽章的图像，作为来自媒体代理的 WebP, 或 null |
+| partnered | ?string | 搭档徽章的图像，或 null |
+| discoverable | ?string | 可发现徽章的图像，或 null |
 
-## Instance notice object
+<a id="instance-notice-object"></a>
 
-A short message from the instance admins, such as a note about planned maintenance, that people can dismiss.
+## 案件通知 object
 
-### Structure
+案例管理员的简短信息，例如关于计划维护的说明，人们可以解雇。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The ID of this version of the notice, which changes when any other field changes |
-| message | string | The notice text (1-1000 characters) |
-| url | ?string | An `http` or `https` link shown with the notice, or null |
-| starts_at | ?ISO8601 timestamp | When to start showing the notice, or null to show it at once |
-| ends_at | ?ISO8601 timestamp | When to stop showing the notice, or null for no end |
+| id | string | 此版本通知的ID, 当其他字段更改时更改 |
+| message | string | 通知文本(1至1000个字符) |
+| url | ?string | 与通知显示的`http`或`https`链接，或null |
+| starts_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 何时开始显示通知，或 null 立即显示 |
+| ends_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 何时停止显示通知，或 null 为无端 |
 
-## Instance endpoints object
+<a id="instance-endpoints-object"></a>
 
-Each value is an absolute URL. Use it exactly as published, including its scheme and port.
+## 实例端点object
 
-### Structure
+每个值都是绝对的URL. 准确使用它，包括其计划和港口。
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| api | string | Base URL of the client API, the same as `api_client` |
-| api_client | string | Base URL of the client API, used by the ReOverChat apps |
-| api_public | string | Base URL of the public API, used by bots and other clients |
-| api_transport? | string | Base URL the official desktop app sends API requests to instead of `api_client`. Only fluxer.com lists it, and the app ignores any address other than the matching fluxer.com one |
-| gateway | string | The [Gateway](/gateway/overview/) WebSocket URL, with a `ws` or `wss` scheme |
-| media | string | [Media Proxy](/media-proxy/overview/) base URL |
-| upload_relay? | string | Attachment [upload relay](/media-proxy/upload-relay/) base URL |
-| static_cdn | string | Static asset base URL |
-| marketing | string | Marketing site base URL |
-| admin | string | Admin app base URL |
-| invite | string | Invite link base URL |
-| gift | string | Gift link base URL |
-| webapp | string | Web app base URL |
-| docs? | string | Documentation site base URL |
+| api | string | 客户端API的基数为URL,与`api_client`相同。 |
+| api_client | string | 客户端 API 的基 URL , 由 ReOverChat apps 使用 |
+| api_public | string | bots和其他客户使用的公众API的基数 URL |
+| api_transport? | string | 以 URL 为基础，官方桌面应用程序发送 API 请求，而不是 `api_client` . 只有通量器。com列出它，除了匹配通量器。com one之外，应用程序忽略了其他地址。 |
+| gateway | string | [网关](/gateway/overview/) WebSocket URL 使用`ws`或`wss`方案 |
+| media | string | [媒体代理](/media-proxy/overview/) 碱基 URL |
+| upload_relay? | string | 附件 [上传中继](/media-proxy/upload-relay/) 碱基 URL |
+| static_cdn | string | 静态资产基数 URL |
+| marketing | string | 销售地点基地 URL |
+| admin | string | 管理应用程序基础 URL |
+| invite | string | 邀请链接基础 URL |
+| gift | string | 礼品链接基础 URL |
+| webapp | string | 网络应用基础 URL |
+| docs? | string | 文件站点基数 URL |
 
-## CAPTCHA configuration object
+<a id="captcha-configuration-object"></a>
 
-### Structure
+## CAPTCHA 配置 object
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| provider | string | The [CAPTCHA provider](#captcha-providers) in use |
+| provider | string | 正在使用的[CAPTCHA 供应商](#captcha-providers) |
 
-### CAPTCHA providers
+<a id="captcha-providers"></a>
 
-| Value | Description |
+### CAPTCHA 供应商
+
+| 数值 | 说明 |
 | --- | --- |
-| altcha | Gated operations need an ALTCHA proof-of-work challenge |
-| none | The instance needs no CAPTCHA |
+| altcha | Gated 操作需要 ALTCHA 工作证明挑战 |
+| none | 实例不需要CAPTCHA |
 
-Send the [solved challenge](/topics/captcha/) in the `X-Captcha-Token` header.
+将 [已解决的挑战](/topics/captcha/) 发送到 `X-Captcha-Token` 头部。
 
-## Instance features object
+<a id="instance-features-object"></a>
 
-Instance-wide switches to check before you offer a feature.
+## 实例特征 object
 
-### Structure
+在提供特性之前，需要查看全例开关。
 
-| Field | Type | Description |
+<a id="structure-6"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| voice_enabled | boolean | Whether voice and video calls are enabled |
-| stripe_enabled | boolean | Whether premium purchases through Stripe [billing](/http-api/billing/) are available |
-| premium_enabled | boolean | Whether the instance has a premium tier |
-| stripe_serviceable | boolean | Whether existing Stripe subscriptions can be managed and billed |
-| self_hosted | boolean | Whether the instance is self-hosted |
-| presigned_attachment_uploads | boolean | Whether you can request presigned attachment upload URLs |
-| proxy_attachments_through_api? | boolean | Whether [attachment URLs point at the API](/http-api/messages/#attachment-urls-on-the-api), false when missing |
-| soundboard? | boolean | Whether the [soundboard](/http-api/soundboard/) is on, false when missing. While it's off, guilds use the older entrance sounds |
-| fluxer_voice? | boolean | Whether the instance has `enabled` on in its ReOverChat voice configuration, false when missing |
-| emails_enabled | boolean | Whether the instance sends email |
-| phone_verification_enabled | boolean | Deprecated. Always false |
-| discovery_enabled? | boolean | Whether the Explore community directory is available, true when missing |
-| account_identity | string | How people sign in, one of the [account identity modes](#account-identity-modes) |
-| tag_style | string | How usernames are tagged, one of the [tag styles](#tag-styles) |
-| desktop_modules_enabled? | boolean | Whether the desktop app can load downloadable modules |
-| account_deletion_grace_period_hours? | integer | Hours between a deletion request and permanent deletion (1-8,760) |
-| identifier_first? | boolean | Whether sign-in starts with [identify an account](/http-api/authentication/#identify-an-account) |
-| instant_accounts? | boolean | Whether [register an account](/http-api/authentication/#register-an-account) accepts an account with only a display name |
-| email_codes? | boolean | Whether [send an email code](/http-api/authentication/#send-an-email-code) works |
-| date_of_birth_step? | boolean | Whether accounts [set their date of birth](/http-api/users/current-user/#set-date-of-birth) after sign-up |
-| instant_account_availability? | string | Whether sign-up can create an instant account, one of the [instant account availability](#instant-account-availability) values |
-| interaction_tier? | string | How the [account tiers](/http-api/users/#account-tiers) apply, `legacy` or `enforced` |
-| guild_join_gate? | string | When joining a guild needs a verified account, `off`, `visits_capable` (only for clients that can visit guilds) or `always` |
-| email_delivery_state? | string | Whether the instance sends email and why not, one of the [email delivery states](#email-delivery-states) |
-| verification_basis? | string | What an account needs to be verified, `confirmed_email` or `local_credential` |
+| voice_enabled | boolean | 是否启用语音和视频通话 |
+| stripe_enabled | boolean | 是否可通过 Strepe [计费](/http-api/billing/) 购买溢价 |
+| premium_enabled | boolean | 实例是否具有付费级 |
+| stripe_serviceable | boolean | 现有的Stripe订阅是否可以管理和开具账单 |
+| self_hosted | boolean | 实例是否是自行托管 |
+| presigned_attachment_uploads | boolean | 您是否可以请求预先签名的附件上传 URL |
+| proxy_attachments_through_api? | boolean | 缺少时是否为[API 点的附件 URL](/http-api/messages/#attachment-urls-on-the-api), 错误 |
+| soundboard? | boolean | [声音板](/http-api/soundboard/)是否打开，丢失时为假。关机的时候，荷兰盾会用老式入口的声音 |
+| fluxer_voice? | boolean | 实例是否在其 ReOverChat 语音配置中存在 `enabled`, 丢失时为假 |
+| emails_enabled | boolean | 实例是否发送电子邮件 |
+| phone_verification_enabled | boolean | 堕地。总是虚假 |
+| discovery_enabled? | boolean | Explore 社区目录是否可用，丢失时为真 |
+| account_identity | string | 人们怎么签名的，一个[账户身份模式](#account-identity-modes) |
+| tag_style | string | 用户名如何被标记，[标签样式](#tag-styles)之一 |
+| desktop_modules_enabled? | boolean | 桌面应用程序是否可以装入可下载模块 |
+| account_deletion_grace_period_hours? | integer | 删除请求与永久删除之间的小时(1-8 760) |
+| identifier_first? | boolean | 是否从 [识别账户](/http-api/authentication/#identify-an-account) 开始签名 |
+| instant_accounts? | boolean | [注册账户](/http-api/authentication/#register-an-account) 是否接受只显示名的账户 |
+| email_codes? | boolean | [发送电子邮件代码](/http-api/authentication/#send-an-email-code) 是否工作 |
+| date_of_birth_step? | boolean | 注册后账户 [确定出生日期；](/http-api/users/current-user/#set-date-of-birth) 是否 |
+| instant_account_availability? | string | 注册是否能够创建即时账户，[即时账户可用性](#instant-account-availability) 值之一 |
+| interaction_tier? | string | [账户等级](/http-api/users/#account-tiers)如何应用，`legacy` 或 `enforced` |
+| guild_join_gate? | string | 当加入一个盾时，需要验证的账户，`off` ,`visits_capable`(只针对可以访问盾的客户)或`always` |
+| email_delivery_state? | string | 事件是否发送电子邮件，原因为何，[电子邮件发送状态](#email-delivery-states)之一 |
+| verification_basis? | string | 需要验证的账户，`confirmed_email` 或 `local_credential` |
 
-When `emails_enabled` is false, email verification, password recovery and IP authorisation don't work.
+当`emails_enabled`是虚假的时，电子邮件验证，密码恢复和IP的授权都行不通。
 
-While [applications to Explore](/http-api/discovery/) are paused, the object also has `discovery_applications_paused` set to true. It's missing otherwise.
+[用于探索的应用程序](/http-api/discovery/)被暂停时，object也设置了`discovery_applications_paused`的正。否则就不见了
 
-### Instant account availability
+<a id="instant-account-availability"></a>
 
-| Value | Description |
+### 即时账户可用性
+
+| 数值 | 说明 |
 | --- | --- |
-| available | Sign-up can create an instant account |
-| disabled | An admin turned instant accounts off |
-| captcha_off | Instant accounts are on, but the CAPTCHA they need is off |
-| registration_closed | Public registration is closed |
-| approval_required | New accounts wait for admin approval |
-| email_domains_restricted | Public sign-ups must use an email address on an allowed domain |
+| available | 注册可以创建即时账户 |
+| disabled | 一个管理员关闭了即时账户 |
+| captcha_off | 即时账户开通了，但他们需要的CAPTCHA已经关闭了 |
+| registration_closed | 公共登记已关闭 |
+| approval_required | 新账户等待管理员批准 |
+| email_domains_restricted | 公共注册必须在允许的域上使用电子邮件地址 |
 
-### Email delivery states
+<a id="email-delivery-states"></a>
 
-| Value | Description |
+### 电子邮件发送状态
+
+| 数值 | 说明 |
 | --- | --- |
-| on | The instance sends email |
-| off_username_mode | The instance uses usernames and never sends email |
-| off_disabled | An admin or the configuration turned email off |
-| off_incomplete | Email is on, but the SMTP settings or sender address are incomplete |
+| on | 实例发送电子邮件 |
+| off_username_mode | 此实例使用用户名，并且从未发送电子邮件 |
+| off_disabled | 管理员或配置关闭电子邮件 |
+| off_incomplete | 电子邮件已打开，但是 SMTP 设置或发送地址不完整 |
 
-### Account identity modes
+<a id="account-identity-modes"></a>
 
-| Value | Description |
+### 账户身份模式
+
+| 数值 | 说明 |
 | --- | --- |
-| email | People register and sign in with an email address |
-| username | People register and sign in with a username, and the instance collects no email address |
+| email | 人们注册并用电子邮件地址签名 |
+| username | 人们用用户名注册和签名，实例不收集电子邮件地址 |
 
-On a `username` instance, email routes return 400 `EMAIL_UNAVAILABLE_ON_INSTANCE`. On an `email` instance, username-only routes such as [recover an account](/http-api/authentication/#recover-an-account) return 400 with `USERNAME_SIGN_IN_ONLY` instead.
+在`username`实例中，在`email`实例中，[收回账户](/http-api/authentication/#recover-an-account)等仅取用户名的路由会以`USERNAME_SIGN_IN_ONLY`返回400.
 
-### Tag styles
+<a id="tag-styles"></a>
 
-| Value | Description |
+### 标签样式
+
+| 数值 | 说明 |
 | --- | --- |
-| none | Usernames are unique and have no tag, and every account that isn't a bot has the discriminator `0000` |
-| random | Every account gets a random tag that can be changed |
+| none | 用户名是独一无二的，没有标签，每个不是机器人的账户都有歧视者`0000` |
+| random | 每个账户都有一个可以更改的随机标记 |
 
-## <span id="response-gif"></span>GIF provider object
+<a id="gif-provider-object"></a>
 
-### Structure
+## <span id="response-gif"> </span> GIF 供应商 object
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| provider | string | The machine name of the GIF provider |
-| display_name | string | The provider name to show |
-| attribution_required | boolean | Whether you must show the provider's attribution next to GIF results |
+| provider | string | GIF 供应商的机器名称 |
+| display_name | string | 要显示的提供者名称 |
+| attribution_required | boolean | 您是否必须在 GIF 结果旁边显示提供者的属性 |
 
-Check `services.gif_enabled` before you show a GIF picker.
+在显示一个 GIF 采取器前检查 `services.gif_enabled`。
 
-## Registration policy object
+<a id="registration-policy-object"></a>
 
-### Structure
+## 登记政策
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| mode | string | The [registration mode](#registration-modes) |
-| admin_registration_urls_enabled | boolean | Whether [register an account](/http-api/authentication/#register-an-account) accepts an admin-issued `registration_url_code`, which works even while `mode` is `closed` |
-| pending_approval_message | ?string | Plain text to show while a new account waits for approval, or null for the default text |
+| mode | string | [注册模式](#registration-modes) 时速 |
+| admin_registration_urls_enabled | boolean | [注册账户](/http-api/authentication/#register-an-account)是否接受一个admind发售的`registration_url_code`,这在`mode`为`closed`时依然有效。 |
+| pending_approval_message | ?string | 当新账户等待批准时显示纯文本，或者默认文本的null |
 
-### Registration modes
+<a id="registration-modes"></a>
 
-| Value | Description |
+### 登记模式
+
+| 数值 | 说明 |
 | --- | --- |
-| open | Anyone can register and gets a session at once |
-| approval | New accounts wait for admin approval before they can sign in |
-| closed | Public registration is refused |
+| open | 任何人都可以注册和得到一次会话 |
+| approval | 新建账户等待管理员批准后，才能登录 |
+| closed | 拒绝公开登记 |
 
-## Community policy object
+<a id="community-policy-object"></a>
 
-### Structure
+## 社区政策object
 
-| Field | Type | Description |
+<a id="structure-9"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| single_community | boolean | Whether the instance runs as one community that every account joins |
-| single_community_guild_id | ?snowflake | The ID of the single community's guild, or null when `single_community` is false |
-| direct_messages_disabled | boolean | Whether direct messages are off for the whole instance |
-| friends_disabled? | boolean | Whether friend requests are off for the whole instance |
-| personal_notes_enabled? | boolean | Whether people can use personal notes. Missing means they can |
-| guild_create_access | boolean | Whether every account can create communities. When false, only admins and accounts with `feature_guild_create` can |
+| single_community | boolean | 实例是否作为每个账户加入的一个社区运行 |
+| single_community_guild_id | ?snowflake | 单社区行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行。 |
+| direct_messages_disabled | boolean | 是否关闭整个实例的直接信件 |
+| friends_disabled? | boolean | 朋友请求是否全部取消 |
+| personal_notes_enabled? | boolean | 人们是否可以使用个人笔记。失踪意味着他们可以 |
+| guild_create_access | boolean | 是否每个账户都能创建社区。当错误时，只有管理者和账户可以使用`feature_guild_create` |
 
-## Service availability object
+<a id="service-availability-object"></a>
 
-### Structure
+## 服务可用性object
 
-| Field | Type | Description |
+<a id="structure-10"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| gif_enabled | boolean | Whether the GIF picker is available |
-| youtube_enabled | boolean | Whether YouTube link previews are available |
-| bluesky_enabled | boolean | Whether Bluesky [connections](/http-api/connections/) are available |
-| connection_providers | array[object] | Providers people can [connect](/http-api/connections/#start-provider-authorization), each with `id`, `name` and a nullable media proxy `icon_url` |
+| gif_enabled | boolean | 是否可用的 GIF 拾取器 |
+| youtube_enabled | boolean | YouTube 链接预览是否可用 |
+| bluesky_enabled | boolean | 是否有 Bluesky [连接](/http-api/connections/) 可用 |
+| connection_providers | array [ object ] | 提供商可以[连接](/http-api/connections/#start-provider-authorization) ,每个提供商都有`id` ,`name` 和一个无效的媒体代理 `icon_url` . |
 
-## Push configuration object
+<a id="push-configuration-object"></a>
 
-### Structure
+## 推动配置 object
 
-| Field | Type | Description |
+<a id="structure-11"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| public_vapid_key | ?string | The Web Push VAPID public key, or null when Web Push isn't set up |
-| delivery_mode? | string | How push notifications get to devices, `direct`, `external_relay` or `hybrid` |
-| event_resolution_path? | string | The API path to call to get the payload of a push event |
-| external_relay_url? | ?string | The URL of the external push relay, or null |
-| relay_signing_key_hashes? | ?array[string] | Hashes of the keys the external push relay signs with, or null |
+| public_vapid_key | ?string | 网络推出 VAPID 公用密钥，或者在网络推出没有设置时 null |
+| delivery_mode? | string | 驱动通知如何到达设备，`direct` , `external_relay` 或 `hybrid` |
+| event_resolution_path? | string | API 呼叫以获取推车事件的负载的路径 |
+| external_relay_url? | ?string | 外推中继器的 URL, 或 null |
+| relay_signing_key_hashes? | ? array [ string ] | 外推中继标志的键的上下键。 |
 
-## Limit configuration object
+<a id="limit-configuration-object"></a>
 
-The rules you evaluate to work out the limits for an account or a guild.
+## 限制配置 object
 
-### Structure
+你评估的规则来制定一个账户或盾的限度。
 
-| Field | Type | Description |
+<a id="structure-12"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| version | integer | The format version, always `2` |
-| traitDefinitions | array[string] | The trait names the instance declares |
-| rules | array[[limit rule](#limit-rule-object) object] | The rules to evaluate |
-| defaultsHash | string | A hash of the release's default limit values, which changes when a release changes them |
+| version | integer | 格式版本，总是`2` |
+| 特征定义 | array [ string ] | 实例的特征名称声明 |
+| rules | array  [[limit rule](#limit-rule-object)   object ] | 评估规则 |
+| 默认 | string | 发行的默认限制值的散列，当发行时更改它们时会改变 |
 
-Each rule lists the keys that differ from the release defaults, plus `max_guild_emojis`, `max_guild_stickers` and their aliases whenever the rule sets them. The document doesn't include the defaults, and your client needs its own copy of them. To resolve limits, follow these steps:
+每条规则列出了与发布默认值不同的密钥，加上`max_guild_emojis` ,`max_guild_stickers`及其在规则设定时的别名。文档不包括默认内容，您的客户端需要自己的副本。为解决限制，遵循这些步骤：
 
-1. Start with the default value of every [limit key](#limit-keys).
-2. Sort the rules by the number of traits and guild features in their filters, fewest first, keeping the published order for ties.
-3. Skip a rule unless every trait and guild feature it lists is present. You supply the account's traits and the guild's features yourself.
-4. Expand the rule by giving every key it doesn't list the default value.
-5. A rule with no filters sets each key to its value. A rule with filters raises each key to its value when that is higher.
+1. 国家从每个[限制密钥](#limit-keys)的默认值开始。2. 国家将规则按其过滤器中的特质和盾状特征数量排序，最少，保持已公布的链接顺序。3个跳过一条规则，除非它列出的每个特性和盾都存在。你提供账户的特征和盾的特征你自己。4,第4条。扩展规则的方式是给出每一个不列出默认值的密钥。5 (韩语). 没有过滤器的规则设置每个键值。带有过滤器的规则在更高时会提高每个键的值。
 
-Each key's scope decides whether a rule applies it.
+每个键的范围决定规则是否适用。
 
-| Scope | User evaluation | Guild evaluation |
+| 范围 | 用户评价 | 团体评价 |
 | --- | --- | --- |
-| user | Applied | Applied only when the rule has no guild feature filter |
-| guild | Not applied | Applied when the rule has a guild feature filter or no trait filter |
-| both | Applied | Applied |
+| user | 应用 | 仅在规则没有盾特性过滤器时才应用 |
+| guild | 不适用 | 当规则有盾特性过滤器或没有特性过滤器时应用 |
+| both | 应用 | 应用 |
 
-Use the resolved values to show limits in your UI. The API still checks every limit and returns the endpoint's own error when a request goes over one.
+使用解析值在您的 UI 中显示限制。API仍然检查每个限制，当请求超过一个时返回端点自己的错误。
 
-## Limit rule object
+<a id="limit-rule-object"></a>
 
-### Structure
+## 限制规则 object
 
-| Field | Type | Description |
+<a id="structure-13"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The rule ID |
-| filters? | [limit filters](#limit-filters-object) object | What selects the rule, omitted when it always matches |
-| overrides | map[string, integer] | Values keyed by [limit key](#limit-keys). Negative values are ignored. Every rule also has `max_bookmarks` and `max_favorite_memes` set to 1000000 for older clients. Neither is a limit any more |
+| id | string | 规则 ID |
+| filters? | [限制过滤器](#limit-filters-object)   object | 选择规则的是什么，当规则总是匹配时省略 |
+| overrides | 地图 [string., integer] | 由 [限制密钥](#limit-keys) 键入的值。负值被忽略。每个规则也都有`max_bookmarks`和`max_favorite_memes`设定为100000为老年客户。也不再是限制 |
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -331,354 +400,436 @@ Use the resolved values to show limits in your UI. The API still checks every li
 }
 ```
 
-## Limit filters object
+<a id="limit-filters-object"></a>
 
-An empty or missing list adds no condition.
+## 限制过滤器 object
 
-### Structure
+空的或缺失的列表没有附加条件。
 
-| Field | Type | Description |
+<a id="structure-14"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| traits? | array[string] | Trait names that must all be present |
-| guildFeatures? | array[string] | Guild feature names that must all be present |
+| traits? | array [ string ] | 必须有所有标记的托盘名称 |
+| 盾？盾？ | array [ string ] | 必须全部存在的普通地物名称 |
 
-## Limit keys
+<a id="limit-keys"></a>
 
-A `feature_` key is `1` when the feature is available and `0` when it isn't. The scope of each key is in parentheses.
+## 限制密钥
 
-| Value | Description |
+一个`feature_`键在特性可用时为`1`,而`0`在非特性时为`1`. 括号内为每个键的范围。
+
+| 数值 | 说明 |
 | --- | --- |
-| avatar_max_size | Maximum avatar upload size in bytes, up to 104857600 (user) |
-| emoji_max_size | Maximum emoji upload size in bytes, up to 104857600 (guild) |
-| feature_animated_avatar | Animated avatar uploads, globally and per guild (user) |
-| feature_animated_banner | Animated banner uploads (user) |
-| feature_custom_discriminator | Choosing a custom discriminator, ignored with the `none` tag style (user) |
-| feature_custom_notification_sounds | Custom notification sounds (user) |
-| feature_early_access | Beta features (user) |
-| feature_global_expressions | Using expressions in every guild (user) |
-| feature_guild_create | Creating communities while the instance restricts it (user) |
-| feature_higher_video_quality | Screen shares up to 2160p at 120 FPS and 50 Mbps, and cameras up to 1080p at 60 FPS and 8 Mbps, even when the `max_screen_share_resolution`, `max_screen_share_frame_rate`, `max_screen_share_bitrate`, `max_camera_resolution`, `max_camera_frame_rate` and `max_camera_bitrate` limits are lower. It doesn't change `max_screen_share_audio_bitrate` (user) |
-| feature_per_guild_profiles | A different banner, bio and accent colour in each guild (user) |
-| feature_voice_entrance_sounds | A sound when joining voice (user) |
-| guild_visit_history_days_unverified | Days of history an unverified account sees while [visiting](/http-api/guilds/#visiting-guilds) a guild (user) |
-| max_attachment_file_size | Maximum size of each attachment in bytes (user and guild) |
-| max_attachments_per_message | Maximum attachments per message (user and guild) |
-| max_bio_length | Maximum characters in a bio, 320 by default and at most 1000 (user) |
-| max_bot_attachment_file_size | Maximum size of each attachment a bot uploads in bytes, 52428800 by default. A bot gets the lower of this and `max_attachment_file_size` (user and guild) |
-| max_camera_bitrate | Highest camera video bitrate in bits per second, 4000000 by default, 150000 to 8000000 (user) |
-| max_camera_frame_rate | Highest camera frame rate, 60 by default, 15 to 60 (user) |
-| max_camera_resolution | Tallest camera video in pixels, 720 or 1080 (user) |
-| max_channels_per_category | Maximum channels per category (guild) |
-| max_custom_backgrounds | Maximum custom profile backgrounds (user) |
-| max_embeds_per_message | Maximum embeds per message (user and guild) |
-| max_favorite_meme_tags | Maximum meme tags to track (user) |
-| max_group_dm_recipients | Maximum members per group direct message, 100 by default (user) |
-| max_group_dms_per_user | Maximum group direct messages a user can own (user) |
-| max_guild_channels | Maximum channels per guild, counting forum and media channels but not threads (guild) |
-| max_guild_emojis | Maximum emojis per guild (guild) |
-| max_guild_emojis_animated | Alias of `max_guild_emojis` for older clients (guild) |
-| max_guild_emojis_animated_more | Alias of `max_guild_emojis` for older clients (guild) |
-| max_guild_emojis_static | Alias of `max_guild_emojis` for older clients (guild) |
-| max_guild_emojis_static_more | Alias of `max_guild_emojis` for older clients (guild) |
-| max_guild_invites | Maximum active invites per guild (guild) |
-| max_guild_members | Maximum members per guild (guild) |
-| max_guild_roles | Maximum roles per guild (guild) |
-| max_guild_soundboard_sounds | Maximum soundboard sounds per guild (guild) |
-| max_guild_soundboard_sounds_more | Maximum soundboard sounds per guild with `MORE_SOUNDBOARD` (guild) |
-| max_guild_stickers | Maximum stickers per guild (guild) |
-| max_guild_stickers_more | Alias of `max_guild_stickers` for older clients (guild) |
-| max_guild_visits | Maximum guilds a user can [visit](/http-api/guilds/#visiting-guilds) at once, halved for unverified accounts (user) |
-| max_guilds | Maximum guilds a user can join (user) |
-| max_message_length | Maximum characters per message (user and guild) |
-| max_poll_answer_length | Maximum characters per poll answer (user and guild) |
-| max_poll_answers | Maximum answers per poll (user and guild) |
-| max_poll_duration_hours | Longest poll duration in hours (user and guild) |
-| max_poll_question_length | Maximum characters per poll question (user and guild) |
-| max_poll_votes_per_answer | Maximum votes per poll answer (guild) |
-| max_private_channels_per_user | Maximum direct message channels per user (user) |
-| max_reactions_per_message | Maximum distinct reactions per message (guild) |
-| max_relationships | Maximum friends and blocked users (user) |
-| max_screen_share_audio_bitrate | Highest screen share audio bitrate in bits per second, 128000 by default, 8000 to 512000 (user) |
-| max_screen_share_bitrate | Highest screen share bitrate in bits per second, 1000000 to 50000000 (user) |
-| max_screen_share_frame_rate | Highest screen share frame rate, 30 to 120, rounded down to 30, 60 or 120 (user) |
-| max_screen_share_resolution | Tallest screen share in pixels, 720 to 2160, rounded down to 720, 1080, 1440 or 2160, where 2160 also allows the source resolution (user) |
-| max_favorite_tags | Maximum tags on one [favorites](/http-api/favorites/) item (user) |
-| max_users_per_message_reaction | Maximum users per reaction on a message (guild) |
-| max_voice_message_duration | Maximum voice message length in seconds (user and guild) |
-| max_webhooks_per_channel | Maximum webhooks per channel (guild) |
-| max_webhooks_per_guild | Maximum webhooks per guild (guild) |
-| sticker_max_size | Maximum sticker upload size in bytes, up to 104857600 (guild) |
-| voice_qos_class | Priority on shared voice resources, from 0 for background to 4 for critical, 1 by default. Higher classes keep their quality first when a voice server runs short of bandwidth or session slots. A voice quality profile can also give a trait a class, and the higher of the two applies (user) |
+| avatar_max_size | 最大字节上传大小，最多104857600( 用户) |
+| emoji_max_size | 最大emoji上传大小以字节为单位，最高可达104857600 (盾) |
+| feature_animated_avatar | 动画动画上传，全球和每个盾(用户) |
+| feature_animated_banner | 动画横幅上传( 用户) |
+| feature_custom_discriminator | 选择一个习惯歧视者，忽略了 `none` 标签样式( 用户) |
+| feature_custom_notification_sounds | 自定义通知声音( 用户) |
+| feature_early_access | Beta 特性( 用户) |
+| feature_global_expressions | 使用每个盾( 用户) 中的表达式 |
+| feature_guild_create | 创建社区，而实例加以限制(用户) |
+| feature_higher_video_quality | 屏幕以120 FPS和50 Mbps分取最高为2160p,相机以60 FPS和8 Mbps分取最高为1080p,即使`max_screen_share_resolution`,`max_screen_share_frame_rate`,`max_screen_share_bitrate`,`max_camera_resolution`,`max_camera_frame_rate`和`max_camera_bitrate`的限值较低。它不会改变`max_screen_share_audio_bitrate`(用户) |
+| feature_per_guild_profiles | 每个盾(用户)的横幅、生物和口音颜色不同 |
+| feature_voice_entrance_sounds | 加入语音时的声音( 用户) |
+| guild_visit_history_days_unverified | 未经核实的历史日数 |
+| max_attachment_file_size | 每个附件的最大大小以字节( 用户和盾) 表示 |
+| max_attachments_per_message | 每个信件的最大附件( 用户和盾) |
+| max_bio_length | 生物中最大字符，默认为320个，最多为1000个(用户) |
+| max_bot_attachment_file_size | 每个附件的最大大小一个bot上传到字节，默认为52428800. 一个机器人得到这个和`max_attachment_file_size`(用户和盾)的下方 |
+| max_camera_bitrate | 最高相机视频比特率，以比特每秒为单位，默认为400000,1500000至800000(用户) |
+| max_camera_frame_rate | 相机相机帧率最高，默认为60,15至60(用户) |
+| max_camera_resolution | 最高相机视频，以像素显示，720或1080(用户) |
+| max_channels_per_category | 每类最大频道(盾) |
+| max_custom_backgrounds | 最大自定义配置背景( 用户) |
+| max_embeds_per_message | 每个信件的最大嵌入( 用户和盾) |
+| max_favorite_meme_tags | 要跟踪的最大 meme 标签( 用户) |
+| max_group_dm_recipients | 每组直接信件最多成员，默认为100人( 用户) |
+| max_group_dms_per_user | 用户可以拥有的最大组直接信件( 用户) |
+| max_guild_channels | 每个盾的最大频道，计数论坛和媒体频道，但不计线程(盾) |
+| max_guild_emojis | 每盾最大爱莫吉(盾) |
+| max_guild_emojis_animated | 对老年客户的例外(盾) |
+| max_guild_emojis_animated_more | 对老年客户的例外(盾) |
+| max_guild_emojis_static | 对老年客户的例外(盾) |
+| max_guild_emojis_static_more | 对老年客户的例外(盾) |
+| max_guild_invites | 每盾最大活动邀请( 盾) |
+| max_guild_members | 每盾最高成员数(盾) |
+| max_guild_roles | 每盾最大角色(盾) |
+| max_guild_soundboard_sounds | 每盾最大音板声音( 盾) |
+| max_guild_soundboard_sounds_more | 以 `MORE_SOUNDBOARD` (盾) 为单位每盾最大音板声音 |
+| max_guild_stickers | 每盾最大贴纸(盾) |
+| max_guild_stickers_more | 对老年客户的例外(盾) |
+| max_guild_visits | 一个用户可以同时得到[访问](/http-api/guilds/#visiting-guilds)的最大盾，对于未经验证的账户( 用户) 可以减半。 |
+| max_guilds | 用户可以加入的最大盾( 用户) |
+| max_message_length | 每个信件的最大字符( 用户和盾) |
+| max_poll_answer_length | 每个民意测验答案的最大字符(用户和盾) |
+| max_poll_answers | 每项民意测验的最大答案(用户和盾) |
+| max_poll_duration_hours | 投票时间最长，以小时计(用户和盾) |
+| max_poll_question_length | 每个民调问题的最大字符(用户和盾) |
+| max_poll_votes_per_answer | 每项民意测验答复的最高票数(荷兰盾) |
+| max_private_channels_per_user | 每个用户( 用户) 最大直接消息通道 |
+| max_reactions_per_message | 每个消息的最大区分回应( 盾) |
+| max_relationships | 最大朋友和被屏蔽的用户( 用户) |
+| max_screen_share_audio_bitrate | 最高屏幕共享音频比特率每秒，默认为 128000, 8000 到 512000 (用户) |
+| max_screen_share_bitrate | 最高屏幕共享比特率每秒，1000000到500000000( 用户) |
+| max_screen_share_frame_rate | 最高屏幕共享帧率，30至120,四舍五入为30、60或120(用户) |
+| max_screen_share_resolution | 最高的屏幕共享像素，720到2160,四舍五入到720,1080,1440或2160,其中2160也允许源分辨率(用户) |
+| max_favorite_tags | 在一个 [最爱](/http-api/favorites/) 项上的最大标记( 用户) |
+| max_users_per_message_reaction | 信件上每个响应的最大用户( 盾) |
+| max_voice_message_duration | 最大语音消息长度以秒( 用户和盾) |
+| max_webhooks_per_channel | 每个频道的最大网点( 盾) |
+| max_webhooks_per_guild | 每盾最大网点( 盾) |
+| sticker_max_size | 最大粘贴上传大小，以字节计，最多可达 104857600 (盾) |
+| voice_qos_class | 共享语音资源优先，背景从0到4为关键，默认为1. 当一个语音服务器运行的带宽或会话槽不足时，更高等的班级首先保留质量。语音质量剖面也可以给出一个特性类，两者中越高的应用(用户) |
 
-Threads and forums have fixed [thread](/http-api/threads/#thread-lifecycle), [thread member](/http-api/thread-members/) and [forum](/http-api/forums/#forum-channel-fields) limits.
+线条和论坛已经固定了[线程](/http-api/threads/#thread-lifecycle) ,[线程成员](/http-api/thread-members/) 和[论坛](/http-api/forums/#forum-channel-fields) 的限制。
 
-## Public application configuration object
+<a id="public-application-configuration-object"></a>
 
-What a client needs before anyone signs in.
+## 公共应用程序配置 object
 
-### Structure
+客户需要什么才能签字
 
-| Field | Type | Description |
+<a id="structure-15"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| branding | [public branding](#public-branding-object) object | Instance name and images |
-| setup | [public setup state](#public-setup-state-object) object | Setup state |
-| legal | [public legal configuration](#public-legal-configuration-object) object | Legal document URLs |
-| registration | [public registration fields](#public-registration-fields-object) object | Extra sign-up fields |
+| branding | [公共品牌](#public-branding-object)   object | 实例名称和图像 |
+| setup | [公共设置状态](#public-setup-state-object)   object | 设置状态 |
+| legal | [公共法律配置](#public-legal-configuration-object)   object | 法律文档 URL |
+| registration | [公共登记区](#public-registration-fields-object)   object | 额外的注册字段 |
 
-## Public branding object
+<a id="public-branding-object"></a>
 
-### Structure
+## 公共品牌object
 
-| Field | Type | Description |
+<a id="structure-16"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| product_name | string | The instance name |
-| icon_url | ?string | App icon URL, or null |
-| symbol_url | ?string | Compact app symbol URL, or null |
-| logo_url | ?string | App logo URL, or null |
-| wordmark_url | ?string | App wordmark URL, or null |
-| favicon_url | ?string | Favicon URL, or null |
-| favicon_dark_url | ?string | Favicon URL for a dark colour scheme, or null to use `favicon_url` |
-| theme_color | ?string | Brand colour as lowercase `#rrggbb`, or null |
-| status_page_url | ?string | Status page URL, or null |
-| status_page_instatus | boolean | Whether the status page serves an Instatus style `/summary.json` browsers can read. Older clients show its incidents only when this is true |
-| status_page_format | ?string | `fluxer` when the status page serves `/api/summary.json`, `instatus` when it only serves an Instatus style `/summary.json`, or null when clients only link to it |
-| status_page_incident_history_url | ?string | Status page incident history URL, or null |
-| premium_product_name | string | The name of the premium tier, `Premium` unless an admin sets one |
-| premium_info_url | ?string | URL of a page about the premium tier, or null |
-| sign_in_backdrop_url | ?string | Image shown behind the sign-in screens, or null for the default |
-| premium_page_color | ?string | Premium page colour of a self-hosted instance as lowercase `#rrggbb`, or null |
-| premium_showcase_expressions_url | ?string | Image next to the emoji card on the premium page of a self-hosted instance, or null |
-| premium_showcase_profile_url | ?string | Image next to the profile card on the premium page of a self-hosted instance, or null |
-| premium_showcase_stream_url | ?string | Image next to the stream card on the premium page of a self-hosted instance, or null |
-| premium_showcase_upload_url | ?string | Image next to the upload card on the premium page of a self-hosted instance, or null |
-| custom_css | ?string | CSS the web and desktop app apply, including on sign-in pages, before the person's own theme, or null |
-| upload_limit_message | ?string | Markdown shown when a file is over the upload limit, or null for the default text |
-| trusted_domains | string[] | Extra domains whose links open without a warning. Entries are hostnames, and a `*.` prefix also covers subdomains |
+| product_name | string | 实例名称 |
+| icon_url | ?string | 应用图标 URL, 或 null |
+| symbol_url | ?string | 压缩应用符号 URL, 或 null |
+| logo_url | ?string | 应用标志 URL, 或 null |
+| wordmark_url | ?string | app wordmark URL , 或 null , (中文). |
+| favicon_url | ?string | 法维康 URL , 或 null ; |
+| favicon_dark_url | ?string | 用于深色图案的 Favicon URL, 或用于使用 null 的 `favicon_url` |
+| theme_color | ?string | 颜色为小写 `#rrggbb` , 或 null |
+| status_page_url | ?string | 状态页 URL, 或 null |
+| status_page_instatus | boolean | 状态页面是否服务于一个 Instatus 样式 `/summary.json` 浏览器可以读取。年长的客户只有在情况属实时才会显示事件 |
+| status_page_format | ?string | `fluxer` 当状态页面服务于`/api/summary.json` 时，`instatus` 当它只服务于状态样式 `/summary.json` 时，或者当客户端仅链接到时，null时，`fluxer` |
+| status_page_incident_history_url | ?string | 状态页面事件历史 URL, 或null |
+| premium_product_name | string | 溢价等级的名称，`Premium`, 除非管理员设置。 |
+| premium_info_url | ?string | 有关溢价等级的一页的URL,或null |
+| sign_in_backdrop_url | ?string | 显示在默认的 null 屏幕后 |
+| premium_page_color | ?string | 自托管实例的付费页面颜色为小写 `#rrggbb` , 或 null |
+| premium_showcase_expressions_url | ?string | 图片在自主机实例的溢价页面上的 emoji 卡相邻，或 null |
+| premium_showcase_profile_url | ?string | 图片在自主机实例的溢价页面上，或 null 上的配置卡旁边 |
+| premium_showcase_stream_url | ?string | 自主机实例的溢价页面上的相片相邻，或null |
+| premium_showcase_upload_url | ?string | 自托管实例的溢价页面上上传卡相邻的图像，或 null |
+| custom_css | ?string | 网络和桌面应用，包括在签名页面上，在个人自己的主题之前，或 null 应用 |
+| upload_limit_message | ?string | 当文件超过上传限制时显示下移，或者默认文本显示为 null |
+| trusted_domains | string [] | 附加域，其链接在不预告的情况下打开。条目为主机名，一个`*.`前缀也覆盖了子域名 |
 
-## Public setup state object
+<a id="public-setup-state-object"></a>
 
-### Structure
+## 公共设置状态 object
 
-| Field | Type | Description |
+<a id="structure-17"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| configured | boolean | Whether setup is finished |
-| admin_url | ?string | The admin app URL to finish setup in, or null |
-| account_identity_locked? | boolean | Whether the sign-in method can no longer change |
-| account_identity_lock_reason? | ?string | One of the [account identity lock reasons](#account-identity-lock-reasons), or null while the method can change |
-| setup_token_required? | boolean | Whether [register an account](/http-api/authentication/#register-an-account) needs `setup_token` |
+| configured | boolean | 设置是否完成 |
+| admin_url | ?string | 完成设置的 admin app URL 或 null |
+| account_identity_locked? | boolean | 登录方法是否不能再更改 |
+| account_identity_lock_reason? | ?string | 在方法可以改变时，[账户身份锁原因](#account-identity-lock-reasons) 或 null 中的一个 |
+| setup_token_required? | boolean | [注册账户](/http-api/authentication/#register-an-account) 是否需要`setup_token` |
 
-`account_identity_locked`, `account_identity_lock_reason` and `setup_token_required` are sent only while a self-hosted instance isn't configured.
+`account_identity_locked` , `account_identity_lock_reason` 和 `setup_token_required` 仅当一个自主机实例没有配置时发送。
 
-### Account identity lock reasons
+<a id="account-identity-lock-reasons"></a>
 
-| Value | Description |
+### 账户身份锁原因
+
+| 数值 | 说明 |
 | --- | --- |
-| setup_configured | Setup is finished |
-| existing_instance | The instance had an admin, accounts or finished setup when its sign-in method was first set, so it stays on `email` |
-| admin_exists | The instance has an admin account |
-| accounts_exist | The instance has accounts, none of them an admin |
+| setup_configured | 设置完成 |
+| existing_instance | 该实例在首次设定登录方法时有管理者、账户或完成设置，所以它停留在`email`上 |
+| admin_exists | 这个案子有个管理者账户 |
+| accounts_exist | 这个案子有记录，没有一个是管理员 |
 
-## Public legal configuration object
+<a id="public-legal-configuration-object"></a>
 
-### Structure
+## 公共法律配置object
 
-| Field | Type | Description |
+<a id="structure-18"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| terms_url | ?string | Terms of service URL, or null |
-| privacy_url | ?string | Privacy policy URL, or null |
-| guidelines_url | ?string | Community guidelines URL, used by [report flows](/http-api/reports/#report-flows), or null to hide guidelines links |
+| terms_url | ?string | 服务期限 URL,或null |
+| privacy_url | ?string | 隐私政策 URL, 或 null |
+| guidelines_url | ?string | 社区准则 URL , 被 [报告流量](/http-api/reports/#report-flows) , 或 null 用于隐藏准则链接 |
 
-## Public registration fields object
+<a id="public-registration-fields-object"></a>
 
-### Structure
+## 公共登记区object
 
-| Field | Type | Description |
+<a id="structure-19"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| collect_date_of_birth | boolean | Whether sign-up asks for a date of birth, set in the admin [accounts configuration](/admin-api/instance/#accounts-configuration-object) |
+| collect_date_of_birth | boolean | 报名是否要求出生日期，设置在 admin [账户配置](/admin-api/instance/#accounts-configuration-object) 中 |
 
-## Age policy object
+<a id="age-policy-object"></a>
 
-### Structure
+## 年龄政策object
 
-| Field | Type | Description |
+<a id="structure-20"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| geos | array[[age policy region](#age-policy-region-object) object] | Regions with an age policy |
+| geos | array  [[age policy region](#age-policy-region-object)   object ] | 有年龄政策的地区 |
 
-## Age policy region object
+<a id="age-policy-region-object"></a>
 
-### Structure
+## 年龄政策区
 
-| Field | Type | Description |
+<a id="structure-21"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| country_code | string | The ISO 3166-1 alpha-2 country code |
-| region_code | ?string | The ISO 3166-2 subdivision code, or null for the whole country |
-| action | string | `restrict` when media in 18+ channels is blurred by default there. `block` is never sent and is kept for older apps |
+| country_code | string | ISO 3166-1 α-2 国家代码 |
+| region_code | ?string | ISO 3166-2 子区划代码，或全国的null |
+| action | string | `restrict` 当18+频道中的介质默认在那里模糊。`block` 从未发送过，并保存在更老的应用程序上 |
 
-## Geolocation object
+<a id="geolocation-object"></a>
 
-The approximate location of the request and the places where 18+ media is blurred by default.
+## 地理位置 object
 
-### Structure
+请求的大致位置和默认18+介质模糊的地方。
 
-| Field | Type | Description |
+<a id="structure-22"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| countryCode | ?string | The upper-case ISO 3166-1 alpha-2 country code, or null |
-| regionCode | ?string | The upper-case ISO 3166-2 subdivision code, or null |
-| latitude | ?string | The approximate latitude as a decimal string, or null |
-| longitude | ?string | The approximate longitude as a decimal string, or null |
-| ageRestrictedGeos | array[[geo entry](#geo-entry-object) object] | Always empty. Kept for older apps |
-| ageBlockedGeos | array[[geo entry](#geo-entry-object) object] | Always empty. Kept for older apps |
-| ageBlurGeos | array[[geo entry](#geo-entry-object) object] | Places where 18+ media is blurred by default for people who have not confirmed their age |
+| 国家代码 | ?string | 大写 ISO 3166-1 alpha-2 国家代码，或 null |
+| 区域代码 | ?string | 大写 ISO 3166-2 子分区代码，即 null |
+| latitude | ?string | 大致纬度为 decimal string , 或 null |
+| longitude | ?string | 大致经度为 decimal string 或 null |
+| 年龄限制 | array  [[geo entry](#geo-entry-object)   object ] | 总是空相。适合旧的应用程序 |
+| 年龄： | array  [[geo entry](#geo-entry-object)   object ] | 总是空相。适合旧的应用程序 |
+| 年龄 | array  [[geo entry](#geo-entry-object)   object ] | 对于未确认年龄的人来说，18+媒体默认模糊的地方 |
 
-When the location is unknown, all four location fields are null. Match `countryCode` and `regionCode` against the geo lists yourself.
+当位置不明时，所有四个位置域都是null. 与地理列表相对应的`countryCode`和`regionCode`.
 
-## Geo entry object
+<a id="geo-entry-object"></a>
 
-### Structure
+## 地理条目 object
 
-| Field | Type | Description |
+<a id="structure-23"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| countryCode | string | The ISO 3166-1 alpha-2 country code |
-| regionCode | ?string | The ISO 3166-2 subdivision code, or null for the whole country |
+| 国家代码 | string | ISO 3166-1 α-2 国家代码 |
+| 区域代码 | ?string | ISO 3166-2 子区划代码，或全国的null |
 
-## Account identity object
+<a id="account-identity-object"></a>
 
-### Structure
+## 账户身份 object
 
-| Field | Type | Description |
+<a id="structure-24"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| mode | string | The [account identity mode](#account-identity-modes) in effect |
-| tag_style | string | One of the [tag styles](#tag-styles) |
+| mode | string | 实际的[账户身份模式](#account-identity-modes) |
+| tag_style | string | 一个[标签样式](#tag-styles) |
 
-## Get instance discovery
+<a id="get-instance-discovery"></a>
+
+## 获取实例发现
 
 <RouteHeader method="GET" path="/.well-known/fluxer" unauthenticated />
 
-Returns the [instance discovery object](#instance-discovery-object). The response has `ETag` and `Last-Modified` headers, and a request with a matching `If-None-Match` or `If-Modified-Since` gets 304 with no body.
+返回 [实例发现对象](#instance-discovery-object)。回应有`ETag`和`Last-Modified`头，一个请求与匹配的`If-None-Match`或`If-Modified-Since`得到304没有身体。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [instance discovery](#instance-discovery-object) object | The discovery document was returned |
-| 304 | None | The document hasn't changed |
+| 200 | [实例发现](#instance-discovery-object)   object | 发现文件被退回 |
+| 304 | 无 | 文档没有改变 |
 
-The rate limit is 60 requests per minute, on the `instance:info` bucket.
+速率限制为每分钟60个请求，在`instance:info`桶上。
 
-## List guild badges
+<a id="list-guild-badges"></a>
+
+## 列出盾牌
 
 <RouteHeader method="GET" path="/v1/instance/badges" unauthenticated />
 
-Returns custom guild badges in display order. Send `ids` to look up the badges of some guilds, or page through every badge with `after` and `limit`. User badges aren't listed here. They come back in each [profile](/http-api/users/#profile-badge-object) instead.
+按显示顺序返回自定义盾徽。发送`ids`查询一些盾牌的徽章，或用`after`和`limit`通过每个徽章的页面。用户徽章不在此列。他们每[配置文件](/http-api/users/#profile-badge-object)就回来
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ids? | string | Up to 100 badge IDs separated by commas. Can't be sent with `after` |
-| after? | string | The `next` value of the previous page |
-| limit? | integer | How many badges to return when paging (1-200, default 100) |
-| version? | string | The client's current `custom_badges_version` |
+| ids? | string | 由逗号分隔出多达100个警徽ID. 无法用 `after` 发送 |
+| after? | string | 前页的 `next` 值 |
+| limit? | integer | 拨号时返回的徽章( 1- 200, 默认为 100)。 |
+| version? | string | 客户端当前 `custom_badges_version` |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| version | string | The current badge catalogue version |
-| badges | array[[guild badge](#guild-badge-object) object] | The badges in display order. IDs that are unknown, deleted or user badges are left out |
-| next | ?string | Send this as `after` to get the next page, or null on the last page and for a lookup by `ids` |
+| version | string | 当前徽章目录版本 |
+| badges | array  [[guild badge](#guild-badge-object)   object ] | 徽章按显示顺序排列。未知、已删除或用户徽章被忽略 |
+| next | ?string | 将此作为 `after` 发送以获取下页，或 null 发送到最后一页，并由 `ids` 查看 |
 
-### Caching
+<a id="caching"></a>
 
-| Request | `Cache-Control` |
+### 缓存
+
+| 请求 | `Cache-Control` |
 | --- | --- |
-| `version` is the current version | `public, max-age=86400, immutable` |
-| no `version`, or an older one | `public, max-age=60, must-revalidate` |
+| `version` 是当前版本 | `public, max-age=86400, immutable` |
+| 无`version`, 或更老的 | `public, max-age=60, must-revalidate` |
 
-The response has an `ETag` header, and a request with a matching `If-None-Match` gets 304 with no body. A response read while the catalogue changes gets the short lifetime and no `ETag`. The version also changes when the instance moves to a new media URL, because every `asset_url` changes with it.
+响应有`ETag`头，请求有匹配的`If-None-Match`得到304没有躯体。在目录更改获得短寿命和`ETag`时读取的回复。该版本在实例移动到新媒体URL时也会有变化，因为每个`asset_url`都会随它而变化。
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The badges were returned |
-| 304 | None | The badges haven't changed |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` for a bad parameter, a cursor from another list, or `ids` sent with `after` |
+| 200 | 回应机构 | 警徽还了 |
+| 304 | 无 | 警徽没变 |
+| 400 | [错误回应](/http-api/#error-response) | 差参数的`INVALID_FORM_BODY`, 其它列表的游标，或用`after`发送的`ids` |
 
-The rate limit is 60 requests per minute, on the `instance:badges` bucket. A request with a valid token counts against the account, and a request without one counts against the IP address.
+速率限制是每分钟60个请求，在`instance:badges`桶上。带有效令牌的请求对账户进行计数，没有一项请求对IP地址进行计数。
 
-## Get client geolocation
+<a id="get-client-geolocation"></a>
+
+## 获取客户端的地理位置
 
 <RouteHeader method="GET" path="/v1/ip" unauthenticated />
 
-Returns the [geolocation object](#geolocation-object) for your IP address.
+返回您的 [地理定位对象](#geolocation-object) 地址。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [geolocation](#geolocation-object) object | The lookup ran, even if it found no location |
+| 200 | [地理位置](#geolocation-object)   object | 查过了，即使找不到位置 |
 
-The rate limit is 30 requests per minute, on the `ip:geo_lookup` bucket.
+速率限制为每分钟30个请求，在`ip:geo_lookup`桶上。
 
-## Check the setup token
+<a id="check-the-setup-token"></a>
+
+## 检查设置符号
 
 <RouteHeader method="POST" path="/v1/instance/setup/token-checks" unauthenticated />
 
-Checks a setup token without using it up.
+检查一个设置的代号而不使用它。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| setup_token | string | The setup token (1-256 characters) |
+| setup_token | string | 设置符 (1-256 个字符) |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | None | The token is correct, or the instance needs no setup token |
-| 400 | [error response](/http-api/#error-response) | The setup token is missing or wrong |
-| 429 | [rate limit response](/topics/rate-limits/#rate-limit-response-object) | Too many requests, or too many wrong tokens from your IP address |
+| 204 | 无 | 符号正确，或者实例不需要设置符号 |
+| 400 | [错误回应](/http-api/#error-response) | 设置符号丢失或错误 |
+| 429 | [比率限制回复](/topics/rate-limits/#rate-limit-response-object) | 请求太多，或您 IP 地址上错误的字号太多 |
 
-The rate limit is 10 requests per minute, on the `instance:setup:token_check` bucket.
+速率限制是每分钟10个请求，在`instance:setup:token_check`桶上。
 
-## Set the setup sign-in method
+<a id="set-the-setup-sign-in-method"></a>
+
+## 设置登录方法
 
 <RouteHeader method="PUT" path="/v1/instance/setup/account-identity" unauthenticated />
 
-Sets how people sign in on a new self-hosted instance and, for `email`, whether usernames have tags. Returns an [account identity](#account-identity-object) object. It works until one of the [account identity lock reasons](#account-identity-lock-reasons) applies, such as setup being finished or the first account existing. Send `setup_token` while `setup_token_required` is true in the [public setup state](#public-setup-state-object).
+设定人们如何在新的自托管实例上签名，对于 `email`, 用户名是否有标记。返回一个 [账户身份](#account-identity-object) object。它在[账户身份锁原因](#account-identity-lock-reasons)之一应用之前有效，例如设置正在完成或第一个账户存在。发送`setup_token` 而`setup_token_required`在[公共设置状态](#public-setup-state-object)中为真。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| mode | string | The [account identity mode](#account-identity-modes) |
-| tag_style? | string | One of the [tag styles](#tag-styles), `none` by default |
-| setup_token? | ?string | The setup token (1-256 characters) |
+| mode | string | [账户身份模式](#account-identity-modes) 时速 |
+| tag_style? | string | 默认为 [标签样式](#tag-styles) 的其中之一 `none` |
+| setup_token? | ?string | 设置符 (1-256 个字符) |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [account identity](#account-identity-object) object | The sign-in method was saved |
-| 400 | [error response](/http-api/#error-response) | The setup token is missing or wrong |
-| 409 | [error response](/http-api/#error-response) | `ACCOUNT_IDENTITY_LOCKED` when the sign-in method can no longer change |
-| 423 | [error response](/http-api/#error-response) | `GENERAL_ERROR` when another registration or setup call held the setup lock for 15 seconds. Retry after `Retry-After` |
-| 429 | [rate limit response](/topics/rate-limits/#rate-limit-response-object) | Too many requests, or too many wrong tokens from your IP address |
+| 200 | [账户身份](#account-identity-object)   object | 登录方法已保存 |
+| 400 | [错误回应](/http-api/#error-response) | 设置符号丢失或错误 |
+| 409 | [错误回应](/http-api/#error-response) | 当登录方法不能再更改时`ACCOUNT_IDENTITY_LOCKED` |
+| 423 | [错误回应](/http-api/#error-response) | `GENERAL_ERROR` 当另一个注册或设置呼叫在设置锁上维持了15秒。在 `Retry-After` 后重试 |
+| 429 | [比率限制回复](/topics/rate-limits/#rate-limit-response-object) | 请求太多，或您 IP 地址上错误的字号太多 |
 
-The rate limit is 10 requests per minute, on the `instance:setup:account_identity` bucket.
+速率限制是每分钟10个请求，在`instance:setup:account_identity`桶上。
 
-## Get OpenAPI document
+<a id="get-openapi-document"></a>
+
+## 获取 OpenAPI 文档
 
 <RouteHeader method="GET" path="/v1/openapi.json" unauthenticated />
 
-Returns the instance's OpenAPI 3.1 document as JSON. Its server URL is the `api_client` [endpoint](#instance-endpoints-object) followed by `/v1`.
+返回实例的 OpenAPI 3.1 文档为 JSON。它的服务器 URL 是 `api_client` [结束点](#instance-endpoints-object) , 后面是 `/v1` .
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | OpenAPI 3.1 document | The document was returned |
+| 200 | OpenAPI 3.1 文档 | 该文件被退回 |
 
-The rate limit is 60 requests per minute, on the `instance:info` bucket.
+速率限制为每分钟60个请求，在`instance:info`桶上。

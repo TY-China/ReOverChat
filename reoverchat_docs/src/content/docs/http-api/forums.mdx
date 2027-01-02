@@ -1,49 +1,59 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Forums
-description: Forum and media channels, forum tags, post data, and webhooks that post into a forum.
+title: 论坛频道
+description: 论坛与媒体频道、论坛标签、帖子数据，以及向论坛发帖的 Webhook。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A forum channel has posts, and every post is a public [thread](/http-api/threads/) with its own first message. A media channel is a forum channel that can hide media download options.
+论坛频道有帖子，每个帖子都是带有自己第一个消息的公用[线程](/http-api/threads/). 一个媒体频道是一个可以隐藏媒体下载选项的论坛频道。
 
-Neither channel type has messages of its own. Creating a message, adding a reaction or pinning a message in the channel itself returns 400 `CANNOT_SEND_MESSAGES_IN_NON_TEXT_CHANNEL`. Listing messages or pins and sending the typing indicator return 400 `INVALID_CHANNEL_TYPE` instead.
+两个频道类型都没有自己的消息。创建消息，在信道本身中添加回应或固定消息返回 400 `CANNOT_SEND_MESSAGES_IN_NON_TEXT_CHANNEL`。列出信件或指针并发送打字指示器返回400 `INVALID_CHANNEL_TYPE`。
 
-A user request to a route below without the [`channel_threads` client capability](/http-api/threads/#client-capability) gets 404 `NOT_FOUND`. A `channel_id` that does not exist or is outside a guild gets the same 404.
+用户请求在下面一个没有[`channel_threads` client capability](/http-api/threads/#client-capability)的路由可以得到404 `NOT_FOUND`. 不存在或位于盾外的`channel_id`得到相同的404.
 
-## Forum channel fields
+<a id="forum-channel-fields"></a>
 
-A forum or media channel is a [channel object](/http-api/channels/#channel-object) of type `15` or `16` with these fields.
+## 论坛频道字段
 
-### Structure
+论坛或媒体频道是`15`或`16`类型有这些字段的[频道对象](/http-api/channels/#channel-object).
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| topic | ?string | The guidelines of the channel (1-4,096 characters) |
-| last_message_id<sup>1</sup> | ?snowflake | The ID of the newest post |
-| flags | integer | The [channel flags](#channel-flags) of the channel |
-| available_tags | array[[forum tag](#forum-tag-object) object] | The tags a post can apply (max 20) |
-| default_reaction_emoji | ?[default reaction](#default-reaction-object) object | The reaction clients show on each post |
-| default_sort_order | ?integer | The default [sort order](#forum-sort-orders) of posts |
-| default_forum_layout?<sup>2</sup> | integer | The default [layout](#forum-layouts) of posts |
-| default_tag_setting<sup>3</sup> | string | The default [tag matching](#forum-tag-settings) of a post search |
-| default_auto_archive_duration<sup>4</sup> | ?integer | The default [auto archive duration](/http-api/threads/#auto-archive-durations), which new posts don't use |
-| default_thread_rate_limit_per_user<sup>5</sup> | integer | The slowmode interval in seconds new threads inherit |
+| topic | ?string | 频道指南(1-4,096个字符) |
+| last_message_id  <sup> 1 </sup> | ?snowflake | 最新职位的ID |
+| flags | integer | 频道的 [频道标志](#channel-flags) |
+| available_tags | array  [[forum tag](#forum-tag-object)   object ] | 一个帖子可以应用的标签( 最多 20个) |
+| default_reaction_emoji | ? [默认回应](#default-reaction-object)   object | 每个帖子上都有回应客户 |
+| default_sort_order | ?integer | 默认的 [排序顺序](#forum-sort-orders) 员额 |
+| default_forum_layout ? <sup> 2 </sup> | integer | 默认的 [版式](#forum-layouts) 员额 |
+| default_tag_setting  <sup> 3 </sup> | string | 邮件搜索的默认 [标签匹配](#forum-tag-settings) |
+| default_auto_archive_duration  <sup> 4 </sup> | ?integer | 默认的 [自动归档持续时间](/http-api/threads/#auto-archive-durations) , 新建的邮件不使用 |
+| default_thread_rate_limit_per_user  <sup> 5 </sup> | integer | 以秒计的慢模式间隔新线程继承 |
 
-<sup>1</sup> Creating a post updates it without sending a [Channel Update](/gateway/events/#channel-update) event
+<sup> 1 </sup> 在不发送[频道更新](/gateway/events/#channel-update)事件的情况下创建更新它
 
-<sup>2</sup> Only on a forum channel, and `0` when none is stored
+<sup> 2 </sup> 仅在论坛频道上，当没有被存储时则使用`0`
 
-<sup>3</sup> `match_some` when none is stored
+<sup> 3 </sup> `match_some` 当没有存储时
 
-<sup>4</sup> A post created with no `auto_archive_duration` archives after 4320 minutes
+<sup> 4 </sup> 4 在4320分钟后创建，无`auto_archive_duration`档案的帖子
 
-<sup>5</sup> A new post gets it when [Start thread](/http-api/threads/#start-thread) sets no `rate_limit_per_user`, and it is `0` when no value is set
+<sup> 5 </sup> A新帖子在[开始线程](/http-api/threads/#start-thread)设置为无`rate_limit_per_user`时获得，没有设置值时为`0`.
 
-In a forum, `rate_limit_per_user` limits how often one member creates a post. Bots and members with `BYPASS_SLOWMODE` are exempt.
+在论坛中，`rate_limit_per_user`限制一个成员创建职位的频率。带`BYPASS_SLOWMODE`的Bots和成员免上。
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -75,235 +85,283 @@ In a forum, `rate_limit_per_user` limits how often one member creates a post. Bo
 }
 ```
 
-## Forum post object
+<a id="forum-post-object"></a>
 
-[Start thread](/http-api/threads/#start-thread) returns a forum post, which is a [thread object](/http-api/threads/#thread-object) with its first message.
+## 论坛帖子 object
 
-### Structure
+[开始线程](/http-api/threads/#start-thread)返回一个论坛帖子，这是一个[线程对象](/http-api/threads/#thread-object),它的第一个消息。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| message | [message](/http-api/messages/#message-object) object | The first message of the post, with the same ID as the post |
+| message | [消息](/http-api/messages/#message-object)   object | 该帖首条消息，与该帖同为ID. |
 
-## Channel types
+<a id="channel-types"></a>
 
-| Value | Name | Description |
+## 频道类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 15 | GUILD_FORUM | Guild channel that has posts |
-| 16 | GUILD_MEDIA | Forum channel that can [hide media download options](#channel-flags) |
+| 15 | GUILD_FORUM | 有帖子的GUD频道 |
+| 16 | GUILD_MEDIA | 论坛频道可以 [隐藏媒体下载选项](#channel-flags) |
 
-## Channel flags
+<a id="channel-flags"></a>
 
-| Value | Name | Description |
+## 频道标志
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 1 | PINNED | The post is the pinned post of its channel |
-| 1 &lt;&lt; 4 | REQUIRE_TAG | A new post, or a change to the tags of a post, needs at least one tag |
-| 1 &lt;&lt; 15 | HIDE_MEDIA_DOWNLOAD_OPTIONS | Clients hide the media download options of the channel |
+| 1(lt;) &lt; 1 | PINNED | 这个帖子是其频道的封口 |
+| 1(lt;) &lt; 4 | REQUIRE_TAG | 新建的标签或更改标签需要至少一个标签 |
+| 1(lt;) &lt; 15 | HIDE_MEDIA_DOWNLOAD_OPTIONS | 客户端隐藏频道的媒体下载选项 |
 
-Pinning a second post in a channel returns 400 `MAX_PINNED_THREADS_IN_FORUM`, and archiving a post unpins it. A post with no tag in a `REQUIRE_TAG` channel returns 400 `FORUM_TAG_REQUIRED`. Setting `HIDE_MEDIA_DOWNLOAD_OPTIONS` on a forum channel returns 400 `HIDE_MEDIA_DOWNLOAD_OPTION_MEDIA_ONLY`, and setting any other bit outside this table on a channel or post returns 400 `INVALID_FORM_BODY`.
+在频道中固定第二个帖子返回400 `MAX_PINNED_THREADS_IN_FORUM`,并将一个帖子归档解开。一个在`REQUIRE_TAG`频道中没有标记的帖子返回了400 `FORUM_TAG_REQUIRED` . 在论坛频道上设置 `HIDE_MEDIA_DOWNLOAD_OPTIONS` 返回 400 `HIDE_MEDIA_DOWNLOAD_OPTION_MEDIA_ONLY` ,并在频道或后台上设置此表外的任何其他位数返回 400 `INVALID_FORM_BODY`。
 
-## Forum tag object
+<a id="forum-tag-object"></a>
 
-A post lists the IDs of its tags in `applied_tags`.
+## 论坛标签 object
 
-### Structure
+一个帖子列出其标记在`applied_tags`的ID.
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the tag |
-| name | string | The name of the tag (1-50 characters) |
-| moderated | boolean | Whether only thread moderators can apply or remove the tag |
-| emoji_id | ?snowflake | The ID of a custom emoji of this guild |
-| emoji_name | ?string | A single Unicode emoji |
+| id | snowflake | 标签的 ID |
+| name | string | 标签的名称( 1- 50 个字符) |
+| moderated | boolean | 是否只有线程介面可以应用或删除标签 |
+| emoji_id | ?snowflake | 这首歌的自定义emoji的ID |
+| emoji_name | ?string | 单个Unicode emoji |
 
-At most one of `emoji_id` and `emoji_name` is set. Tag names are unique within a channel, and the check is case-sensitive. Only a [thread moderator](/http-api/threads/#thread-moderators) can apply or remove a moderated tag.
+最多`emoji_id`和`emoji_name`中有一个被设定。标记名称在频道内是独一无二的，且检查对大小写敏感。只有[线程调节器](/http-api/threads/#thread-moderators)可以应用或去除被调节的标签。
 
-## Default reaction object
+<a id="default-reaction-object"></a>
 
-The reaction clients show on each post.
+## 默认回应object
 
-### Structure
+回应客户在每一篇文章上都显示。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| emoji_id | ?snowflake | The ID of a custom emoji of this guild, or null for a Unicode emoji |
-| emoji_name | ?string | A single Unicode emoji, or null for a custom emoji |
+| emoji_id | ?snowflake | 此行的自定义 emoji 的 ID, 或 Unicode emoji 的 null |
+| emoji_name | ?string | 一个自定义 emoji 的单个 Unicode emoji, 或 null |
 
-## Forum sort orders
+<a id="forum-sort-orders"></a>
 
-| Value | Name | Description |
+## 论坛排序命令
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | LATEST_ACTIVITY | Sort posts by latest activity |
-| 1 | CREATION_TIME | Sort posts by creation time |
+| 0 | LATEST_ACTIVITY | 按最新活动排序 |
+| 1 | CREATION_TIME | 按创建时间排序文章 |
 
-## Forum layouts
+<a id="forum-layouts"></a>
 
-| Value | Name | Description |
+## 论坛布局
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | DEFAULT | No layout is set |
-| 1 | LIST | Show posts as a list |
-| 2 | GRID | Show posts as a grid of tiles |
+| 0 | DEFAULT | 没有设置布局 |
+| 1 | LIST | 将文章显示为列表 |
+| 2 | GRID | 将工作表显示为牌网格 |
 
-## Forum tag settings
+<a id="forum-tag-settings"></a>
 
-| Value | Description |
+## 论坛标签设置
+
+| 数值 | 说明 |
 | --- | --- |
-| match_some | A post matches when it applies any of the searched tags |
-| match_all | A post matches when it applies every searched tag |
+| match_some | 应用被搜索标记时的邮件匹配 |
+| match_all | 应用每个被搜索的标签时的邮戳匹配 |
 
-## Creating and modifying a forum
+<a id="creating-and-modifying-a-forum"></a>
 
-[Create guild channel](/http-api/guild-channels/#create-guild-channel) with `type` `15` or `16` and [Modify channel](/http-api/channels/#modify-channel) on a forum or media channel accept these fields in addition to the common guild channel fields.
+## 创建和修改论坛
 
-| Field | Type | Description |
+[创建盾形频道](/http-api/guild-channels/#create-guild-channel)与`type` `15`或`16` 和[修改频道](/http-api/channels/#modify-channel)在论坛或媒体频道上除了普通的"盾"频道字段外，还接受这些字段。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| topic? | ?string | The guidelines of the channel (1-4,096 characters) |
-| available_tags?<sup>1</sup> | array[[forum tag](#forum-tag-object) object] | The complete tag set (max 20) |
-| default_reaction_emoji? | ?[default reaction](#default-reaction-object) object | The default reaction |
-| default_sort_order? | ?integer | The [sort order](#forum-sort-orders) |
-| default_forum_layout?<sup>2</sup> | ?integer | The [layout](#forum-layouts), where null resets it to `0` |
-| default_tag_setting? | ?string | The [tag matching](#forum-tag-settings) default, where null resets it to `match_some` |
-| default_auto_archive_duration? | ?integer | The default [auto archive duration](/http-api/threads/#auto-archive-durations), which new posts don't use |
-| default_thread_rate_limit_per_user? | ?integer | The slowmode interval in seconds new threads inherit (0-21,600) |
-| flags? | integer | The [channel flags](#channel-flags) of the channel |
+| topic? | ?string | 频道指南(1-4,096个字符) |
+| available_tags ? <sup> 1 </sup> | array  [[forum tag](#forum-tag-object)   object ] | 完整的标记集( 最大 20) |
+| default_reaction_emoji? | ? [默认回应](#default-reaction-object)   object | 默认回应 |
+| default_sort_order? | ?integer | [排序顺序](#forum-sort-orders) 时速 |
+| default_forum_layout ? <sup> 2 </sup> | ?integer | [版式](#forum-layouts),其中null将其重置为`0` |
+| default_tag_setting? | ?string | [标签匹配](#forum-tag-settings) 默认值，其中 null 将其重排为 `match_some` |
+| default_auto_archive_duration? | ?integer | 默认的 [自动归档持续时间](/http-api/threads/#auto-archive-durations) , 新建的邮件不使用 |
+| default_thread_rate_limit_per_user? | ?integer | 新线程继承的慢模式间隔( 0- 21 600) |
+| flags? | integer | 频道的 [频道标志](#channel-flags) |
 
-<sup>1</sup> An entry with `id` keeps that tag, an entry without one creates a tag, and a stored tag missing from the array is deleted
+<sup> 1 </sup> 带有`id`的条目保留了该标签，一个没有一个条目创建了标签，并删除了array中缺失的存储标签。
 
-<sup>2</sup> A media channel ignores it
+<sup> 2 </sup> A媒体频道忽略它
 
-Null clears a field unless its description says otherwise. A request that sets these fields can fail with these errors:
+除非其描述另有说明，否则无核清除一个字段。设置这些字段的请求会因这些错误而失败：
 
-- 400 `MAX_FORUM_TAGS` when `available_tags` has more than 20 tags.
-- 400 `FORUM_TAG_NAMES_MUST_BE_UNIQUE` when two tags have the same name.
-- 400 `INVALID_FORM_BODY` when a tag or the default reaction sets both emoji fields, or an `emoji_name` that isn't one Unicode emoji.
-- 400 `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` when `REQUIRE_TAG` is set and no unmoderated tag is left.
-- 404 `UNKNOWN_FORUM_TAG` when a tag has an `id` the channel doesn't have.
-- 404 `UNKNOWN_EMOJI` when an `emoji_id` is not an emoji of this guild.
-- 429 `RESOURCE_LOCKED` when another tag change is running.
+- 400 `MAX_FORUM_TAGS` 当`available_tags`有20多个标记时。- 400 `FORUM_TAG_NAMES_MUST_BE_UNIQUE`,当两个标记有同名名称时。- 400 `INVALID_FORM_BODY`,当标记或默认回应同时设置了emoji字段，或者`emoji_name`不是Unicode emoji时。- 400 `NO_TAGS_AVAILABLE_TO_NON_MODERATORS`,当 `REQUIRE_TAG` 被设定时，没有未调节标记。- 404 `UNKNOWN_FORUM_TAG`,当一个标记有一个`id`,频道没有。- 404 `UNKNOWN_EMOJI` 当一个`emoji_id`不是这个盾的emoji时。- 429 `RESOURCE_LOCKED` 当另一个标记更改运行时。
 
-## Create forum tag
+<a id="create-forum-tag"></a>
+
+## 创建论坛标签
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/tags" bot auditReason />
 
-Adds a tag to a forum or media channel and sends a [Channel Update](/gateway/events/#channel-update) event. You need the `MANAGE_CHANNELS` permission.
+向论坛或媒体频道添加标签并发送[频道更新](/gateway/events/#channel-update)事件。你需要`MANAGE_CHANNELS`许可。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the tag (1-50 characters) |
-| moderated? | boolean | Whether only thread moderators can apply or remove the tag (default false) |
-| emoji_id? | ?snowflake | The ID of a custom emoji of this guild, or null for none |
-| emoji_name? | ?string | A single Unicode emoji (max 64 characters), or null for none |
+| name | string | 标签的名称( 1- 50 个字符) |
+| moderated? | boolean | 是否只有线程管理器可以应用或删除标签( 默认假) |
+| emoji_id? | ?snowflake | 这个盾的自定义的 emoji 的 ID , 或 null 表示无 |
+| emoji_name? | ?string | 单个 Unicode emoji(最大 64 个字符),或 null for no |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel](/http-api/channels/#channel-object) object | The tag was added |
-| 400 | [error response](/http-api/#error-response) | The channel has 20 tags, with `MAX_FORUM_TAGS` |
-| 400 | [error response](/http-api/#error-response) | The name is taken, with `FORUM_TAG_NAMES_MUST_BE_UNIQUE` |
-| 400 | [error response](/http-api/#error-response) | No unmoderated tag would be left, with `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` |
-| 404 | [error response](/http-api/#error-response) | The emoji is not an emoji of this guild, with `UNKNOWN_EMOJI` |
-| 429 | [error response](/http-api/#error-response) | Another tag change is running, with `RESOURCE_LOCKED` |
+| 200 | [频道](/http-api/channels/#channel-object)   object | 标签已经添加 |
+| 400 | [错误回应](/http-api/#error-response) | 频道有20个标签，有`MAX_FORUM_TAGS` |
+| 400 | [错误回应](/http-api/#error-response) | 名字是用`FORUM_TAG_NAMES_MUST_BE_UNIQUE`来取的 |
+| 400 | [错误回应](/http-api/#error-response) | 将不留下未调制的标签，并带有 `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` |
+| 404 | [错误回应](/http-api/#error-response) | emoji不是这支盾的emoji 有`UNKNOWN_EMOJI` |
+| 429 | [错误回应](/http-api/#error-response) | 另一个标签更改正在运行，使用 `RESOURCE_LOCKED` |
 
-The rate limit is 10 requests per 10 seconds, on the `channel:forum_tags::channel_id` bucket.
+速率限制为每10秒10个请求，在`channel:forum_tags::channel_id`桶上。
 
-## Modify forum tag
+<a id="modify-forum-tag"></a>
+
+## 修改论坛标签
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/tags/{tag_id}" bot auditReason />
 
-Replaces a tag and sends a [Channel Update](/gateway/events/#channel-update) event, and any field you omit resets to its default. You need `MANAGE_CHANNELS`.
+替换标签并发送[频道更新](/gateway/events/#channel-update)事件，以及任何您省略重排其默认内容的字段。你需要`MANAGE_CHANNELS`(英语：`MANAGE_CHANNELS`).
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the tag (1-50 characters) |
-| moderated? | boolean | Whether only thread moderators can apply or remove the tag (default false) |
-| emoji_id? | ?snowflake | The ID of a custom emoji of this guild, or null for none |
-| emoji_name? | ?string | A single Unicode emoji (max 64 characters), or null for none |
+| name | string | 标签的名称( 1- 50 个字符) |
+| moderated? | boolean | 是否只有线程管理器可以应用或删除标签( 默认假) |
+| emoji_id? | ?snowflake | 这个盾的自定义的 emoji 的 ID , 或 null 表示无 |
+| emoji_name? | ?string | 单个 Unicode emoji(最大 64 个字符),或 null for no |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel](/http-api/channels/#channel-object) object | The tag was replaced |
-| 400 | [error response](/http-api/#error-response) | The name is taken, with `FORUM_TAG_NAMES_MUST_BE_UNIQUE` |
-| 400 | [error response](/http-api/#error-response) | No unmoderated tag would be left, with `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` |
-| 404 | [error response](/http-api/#error-response) | The tag or emoji is unknown, with `UNKNOWN_FORUM_TAG` or `UNKNOWN_EMOJI` |
-| 429 | [error response](/http-api/#error-response) | Another tag change is running, with `RESOURCE_LOCKED` |
+| 200 | [频道](/http-api/channels/#channel-object)   object | 标签被替换了 |
+| 400 | [错误回应](/http-api/#error-response) | 名字是用`FORUM_TAG_NAMES_MUST_BE_UNIQUE`来取的 |
+| 400 | [错误回应](/http-api/#error-response) | 将不留下未调制的标签，并带有 `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` |
+| 404 | [错误回应](/http-api/#error-response) | 标记或emoji未知，有`UNKNOWN_FORUM_TAG`或`UNKNOWN_EMOJI` |
+| 429 | [错误回应](/http-api/#error-response) | 另一个标签更改正在运行，使用 `RESOURCE_LOCKED` |
 
-The rate limit is 10 requests per 10 seconds, on the `channel:forum_tags::channel_id` bucket.
+速率限制为每10秒10个请求，在`channel:forum_tags::channel_id`桶上。
 
-## Delete forum tag
+<a id="delete-forum-tag"></a>
+
+## 删除论坛标签
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/tags/{tag_id}" bot auditReason />
 
-Removes a tag and sends a [Channel Update](/gateway/events/#channel-update) event, and HTTP responses leave it out of each post's `applied_tags`. You need `MANAGE_CHANNELS`.
+移除标签并发送[频道更新](/gateway/events/#channel-update)事件，HTTP的回复将其从每个帖子的`applied_tags`中省出。你需要`MANAGE_CHANNELS` 时间
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel](/http-api/channels/#channel-object) object | The tag was removed |
-| 400 | [error response](/http-api/#error-response) | The removal leaves `REQUIRE_TAG` with no unmoderated tag, with `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` |
-| 404 | [error response](/http-api/#error-response) | The channel has no such tag, with `UNKNOWN_FORUM_TAG` |
-| 429 | [error response](/http-api/#error-response) | Another tag change is running, with `RESOURCE_LOCKED` |
+| 200 | [频道](/http-api/channels/#channel-object)   object | 标签被移除 |
+| 400 | [错误回应](/http-api/#error-response) | 删除时留下了`REQUIRE_TAG`,没有未调节标记，带有`NO_TAGS_AVAILABLE_TO_NON_MODERATORS` |
+| 404 | [错误回应](/http-api/#error-response) | 频道没有这样的标记，有 `UNKNOWN_FORUM_TAG` |
+| 429 | [错误回应](/http-api/#error-response) | 另一个标签更改正在运行，使用 `RESOURCE_LOCKED` |
 
-The rate limit is 10 requests per 10 seconds, on the `channel:forum_tags::channel_id` bucket.
+速率限制为每10秒10个请求，在`channel:forum_tags::channel_id`桶上。
 
-## Get forum post data
+<a id="get-forum-post-data"></a>
+
+## 获取论坛帖数据
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/post-data" bot />
 
-Returns the owner and first message of each requested post. You need the `READ_MESSAGE_HISTORY` permission.
+返回每个请求的邮件的所有者和第一个消息。你需要`READ_MESSAGE_HISTORY`许可。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| thread_ids | array[snowflake] | The IDs of the posts (1-100) |
+| thread_ids | array [ snowflake ] | 员额的雪花 ID(1-100) |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| threads<sup>1</sup> | map[snowflake, [post data](#post-data-object) object] | The post data keyed by post ID |
+| 线程 <sup> 1 </sup> | 地图 [snowflake, [post data](#post-data-object) object ] | 以 ID 键入的帖子数据 |
 
-<sup>1</sup> An ID that isn't a post in this channel maps to an object whose `owner` and `first_message` are null
+<sup> 1 </sup> An ID 不属于本频道的帖子映射到一个object,其`owner`和`first_message`为null.
 
-#### Post data object
+<a id="post-data-object"></a>
 
-| Field | Type | Description |
+#### 邮政数据object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| owner<sup>2</sup> | ?[guild member](/http-api/guild-members/#guild-member-object) object | The guild member who created the post |
-| first_message<sup>3</sup> | ?[message](/http-api/messages/#message-object) object | The first message of the post |
+| 拥有者 <sup> 2 </sup> | ? [盾成员](/http-api/guild-members/#guild-member-object)   object | 创建该职位的盾牌成员 |
+| first_message  <sup> 3 </sup> | ? [消息](/http-api/messages/#message-object)   object | 帖子的第一条信息 |
 
-<sup>2</sup> Null for a post a webhook created, or when the creator left the guild
+<sup> 2 </sup> Null 用于一个创建的网点，或当创建者离开盾时
 
-<sup>3</sup> Null when the first message was deleted
+在删除第一个信件时 <sup> 3 </sup> Null
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [post data](#response-body) map | Post data was returned |
-| 403 | [error response](/http-api/#error-response) | The account can't see mature content, with `NSFW_CONTENT_AGE_RESTRICTED` |
+| 200 | [员额数据](#response-body) 地图 | 邮政数据已返回 |
+| 403 | [错误回应](/http-api/#error-response) | 账户无法看到成熟的内容，带有 `NSFW_CONTENT_AGE_RESTRICTED` |
 
-The rate limit is 20 requests per 10 seconds, on the `channel:post_data::channel_id` bucket.
+速率限制为每10秒有20个请求，在`channel:post_data::channel_id`桶上。
 
-## Webhooks in forums
+<a id="webhooks-in-forums"></a>
 
-A webhook in a forum or media channel creates a post with `thread_name` and `applied_tags`, or posts in an existing one with `thread_id`, through [Execute webhook](/http-api/webhooks/#execute-webhook). Posting in an archived post that isn't locked unarchives it and sends a [Thread Update](/gateway/threads/#thread-update) event.
+## 论坛中的 Webhoks
 
-## New post notifications
+在论坛或媒体频道的网络呼声通过[执行网点](/http-api/webhooks/#execute-webhook)创建了`thread_name`和`applied_tags`的帖子，或者在已存在的有`thread_id`的帖子上发布。在存档的帖子上张贴，
 
-A [channel notification override](/http-api/users/settings/#channel-notification-override-object) stores these two `flags` bits.
+<a id="new-post-notifications"></a>
 
-| Value | Name | Description |
+## 新的员额通知
+
+一个[频道通知覆盖](/http-api/users/settings/#channel-notification-override-object)存储这两个`flags`位。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 13 | NEW_FORUM_THREADS_OFF | No push notification for a new post in the channel |
-| 1 &lt;&lt; 14 | NEW_FORUM_THREADS_ON | ReOverChat stores it but doesn't use it |
+| 1(lt;) &lt; 13 | NEW_FORUM_THREADS_OFF | 频道里没有新帖子的推动通知 |
+| 1(lt;) &lt; 14 | NEW_FORUM_THREADS_ON | 重覆的聊天存储它，但不用它 |
 
-A new post sends a push notification when the channel's notification level is all messages. A mute on the guild, category or channel stops it, and so does `NEW_FORUM_THREADS_OFF`.
+当频道的通知级别为全部消息时，新帖子会发出推取通知。一个在盾牌，分类或通道上的哑弹阻止了它，而`NEW_FORUM_THREADS_OFF`也阻止了它。

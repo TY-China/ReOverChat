@@ -1,187 +1,241 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Private channels
-description: List, create, preload and pin direct messages and group direct messages.
+title: 私密频道
+description: 列出、创建、预加载和置顶私信与群组私信。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A private channel is a direct message between two accounts or a group direct message. Its fields are in the [channel object](/http-api/channels/#channel-object). These routes take a user session or a bot token, not an OAuth2 token.
+私人频道是两个账户之间的直接信息，或者一个团体直接信息。它的田地位于[频道对象](/http-api/channels/#channel-object). 这些路由需要一个用户会话或一个bot符号，而不是OAuth2符号。
 
-## Preloaded messages object
+<a id="preloaded-messages-object"></a>
 
-Each property name is the [snowflake](/snowflakes/) of one requested channel.
+## 预装信件 object
 
-### Structure
+每个属性名称为一个请求频道的[雪花雪花雪花雪花](/snowflakes/).
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| &#123;channel_id&#125;<sup>1</sup> | ?[message](/http-api/messages/#message-object) object | The latest message you can read, or null when there is none |
+| &#123; channel_id &#125; <sup> 1 </sup> | ? [消息](/http-api/messages/#message-object)   object | 您可读取的最新消息，或者在无消息时 null |
 
-<sup>1</sup> Channels that aren't direct messages or group direct messages are left out
+<sup> 1 </sup> 频道中没有直接信件或组直接信件的被忽略
 
-## Group DM unaddable recipient object
+<a id="group-dm-unaddable-recipient-object"></a>
 
-In a `GROUP_DM_RECIPIENTS_NOT_ADDABLE` [error response](/http-api/#error-response), [Create private channel](#create-private-channel) returns an array of these as `unaddable_recipients`.
+## 组 DM 无法添加的收件人 object
 
-### Structure
+在`GROUP_DM_RECIPIENTS_NOT_ADDABLE` [错误回应](/http-api/#error-response)中，[创建私有频道](#create-private-channel)返回其中的array为`unaddable_recipients`.
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user_id | snowflake | The recipient that could not be added |
-| reason | string | The [unaddable reason](#group-dm-unaddable-reasons) |
+| user_id | snowflake | 无法添加的收件人 |
+| reason | string | [不可补充的理由](#group-dm-unaddable-reasons) 时速 |
 
-## Group DM unaddable reasons
+<a id="group-dm-unaddable-reasons"></a>
 
-| Value | Name | Description |
+## 组 DM 不可补充的理由
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| unknown_user | Unknown user | The recipient does not exist |
-| not_friends | Not friends | You are not friends with the recipient |
-| blocked | Blocked | You are a bot and share no guild with the recipient |
-| group_dm_add_disabled | Group DM add disabled | The recipient's [group DM add permission flags](/http-api/users/#group-dm-add-permission-flags) don't let you add them |
+| unknown_user | 未知用户 | 收件人不存在 |
+| not_friends | 不是朋友，不是朋友，不是朋友，不是朋友，不是朋友，不是朋友 | 你不是收受者的朋友 |
+| blocked | 已封锁 | 你是一个机器人，没有与接受者分享盾牌 |
+| group_dm_add_disabled | 组 DM 添加已禁用 | 收受者的[组 DM 添加权限旗](/http-api/users/#group-dm-add-permission-flags) 不要让你加入它们 |
 
-## List private channels
+<a id="list-private-channels"></a>
+
+## 列出私有频道
 
 <RouteHeader method="GET" path="/v1/users/@me/channels" bot />
 
-Returns your open direct message and group direct message [channel](/http-api/channels/#channel-object) objects, unordered and unpaginated. Each channel's `recipients` leaves out the caller.
+返回您打开的直接信件和组直接信件 [频道](/http-api/channels/#channel-object) 对象，未排序和未加标签。每个频道的`recipients`都把呼叫者排除在外。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[channel](/http-api/channels/#channel-object) object] | Open private channels were returned |
+| 200 | array  [[channel](/http-api/channels/#channel-object)   object ] | 打开的私人频道已返回 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:channels` bucket.
+速率限制为每10秒40个请求，在`user:channels`桶上。
 
-## Create private channel
+<a id="create-private-channel"></a>
+
+## 创建私有频道
 
 <RouteHeader method="POST" path="/v1/users/@me/channels" bot />
 
-Opens a direct message with one account, or creates a group direct message.
+打开一个账户的直接消息，或创建组直接消息。
 
-Send `recipient_id` to open a direct message or `recipients` to create a group direct message. Opening a direct message you already have returns the same channel.
+发送`recipient_id`打开直接消息或`recipients`创建组直接消息。打开您已经返回同一频道的直接消息。
 
-An account that is not [verified](/http-api/users/#account-tiers) gets 403 `UNCLAIMED_ACCOUNT_CANNOT_JOIN_GROUP_DMS`, `UNCLAIMED_ACCOUNT_CANNOT_SEND_DIRECT_MESSAGES`, `DIRECT_MESSAGE_EMAIL_VERIFICATION_REQUIRED` or `ACCOUNT_VERIFICATION_REQUIRED`.
+一个不是[已核实](/http-api/users/#account-tiers)的账户得到403个`UNCLAIMED_ACCOUNT_CANNOT_JOIN_GROUP_DMS` ,`UNCLAIMED_ACCOUNT_CANNOT_SEND_DIRECT_MESSAGES` ,`DIRECT_MESSAGE_EMAIL_VERIFICATION_REQUIRED`或`ACCOUNT_VERIFICATION_REQUIRED`.
 
-When the instance [community policy](/http-api/instance/#community-policy-object) sets `direct_messages_disabled`, every request gets 400 `DIRECT_MESSAGES_DISABLED`.
+当例为[社区政策](/http-api/instance/#community-policy-object)设置`direct_messages_disabled`时，每个请求都得到400`DIRECT_MESSAGES_DISABLED`.
 
-### New conversation limit
+<a id="new-conversation-limit"></a>
 
-When your account is limited from starting new conversations, opening a direct message with someone who is not your friend returns 403 `NEW_CONVERSATIONS_LIMITED`, unless they have already sent a message there. This limit never applies to bots, staff or trusted accounts.
+### 新建对话限制
 
-### Direct messages
+当您的账户被限制开始新的对话时，打开一个直接的信息与不是您朋友的人返回 403 `NEW_CONVERSATIONS_LIMITED` , 除非他们已经在那里发送了信息。这一限制绝不适用于资产、工作人员或信任的账户。
 
-Your own ID returns 400 `CANNOT_DM_YOURSELF` on `recipient_id`, and an unknown user returns 404 `UNKNOWN_USER`. Blocks don't stop you from opening a direct message, but [Create message](/http-api/messages/#create-message) returns 400 `CANNOT_SEND_MESSAGES_TO_USER` when either of you has blocked the other.
+<a id="direct-messages"></a>
 
-A guild with the `MEMBER_DMS_DISABLED` [guild feature](/http-api/guilds/#guild-features) doesn't count as a shared guild between two people who aren't friends, unless one of them is a bot. When the only guilds you share have it, [Create message](/http-api/messages/#create-message) returns 400 `COMMUNITY_MEMBER_DMS_DISABLED`. This also applies to direct messages opened before the guild turned it on.
+### 直接消息
 
-### Group direct messages
+您自己的 ID 在 `recipient_id` 上返回 400 `CANNOT_DM_YOURSELF`, 一个未知用户返回 404 `UNKNOWN_USER`。Blocks并不妨碍您打开直接消息，但是[创建信件](/http-api/messages/#create-message)返回了400`CANNOT_SEND_MESSAGES_TO_USER`时，你们两个中谁已经封锁了另一个。
 
-A [limited](/http-api/users/#account-limitation) account gets 403 `ACCOUNT_LIMITED`.
+与`MEMBER_DMS_DISABLED` [盾形特性](/http-api/guilds/#guild-features)相接的一盾不算作是两个不是朋友的人之间的共同一盾，除非其中一人是一瓶。当您唯一共享的盾拥有时，[创建信件](/http-api/messages/#create-message) 返回 400 `COMMUNITY_MEMBER_DMS_DISABLED`。这也适用于在盾打开前打开的直接电文。
 
-A group direct message has at most `max_group_dm_recipients` participants including you (default 100), or the request returns 400 `MAX_GROUP_DM_RECIPIENTS` with `max_recipients`. Each participant must be in fewer than `max_group_dms_per_user` group direct messages (default 150), or it returns 400 `MAX_GROUP_DMS` with `max_group_dms`.
+<a id="group-direct-messages"></a>
 
-A repeated ID returns 400 `DUPLICATE_RECIPIENTS_NOT_ALLOWED` and your own ID returns 400 `CANNOT_ADD_YOURSELF_TO_GROUP_DM`, both as field errors on `recipients`. If any recipient can't be added, the request returns 400 `GROUP_DM_RECIPIENTS_NOT_ADDABLE` with [`unaddable_recipients`](#group-dm-unaddable-recipient-object) and the IDs that could be added in `addable_recipients`.
+### 分组直接消息
 
-### Request headers
+一个[有限](/http-api/users/#account-limitation)账户得到403个`ACCOUNT_LIMITED`.
 
-| Field | Type | Description |
+一个组直接消息最多有`max_group_dm_recipients`参与者，包括您(默认为100),或者请求返回400 `MAX_GROUP_DM_RECIPIENTS` 与 `max_recipients` . 每个参与者必须在少于`max_group_dms_per_user`的组直接消息(默认为150)中，或者它会以`max_group_dms`返回400`MAX_GROUP_DMS`.
+
+重复的 ID 返回 400 `DUPLICATE_RECIPIENTS_NOT_ALLOWED` , 您自己的 ID 返回 400 `CANNOT_ADD_YOURSELF_TO_GROUP_DM` , 两者都是 `recipients` 上的字段错误。如果任何收件人无法被添加，则请求会以[`unaddable_recipients`](#group-dm-unaddable-recipient-object)返回400 `GROUP_DM_RECIPIENTS_NOT_ADDABLE`和可以以`addable_recipients`添加的ID.
+
+<a id="request-headers"></a>
+
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Captcha-Token?<sup>1</sup> | string | The [solved ALTCHA challenge](/topics/captcha/) |
+| X -Captcha -Token? -是的，是的，长官 <sup> 1 个</sup> | string | [解决ALTCHA 挑战](/topics/captcha/) 时速 |
 
-<sup>1</sup> Needed with `recipients` when the instance has CAPTCHA turned on, otherwise 400 `CAPTCHA_REQUIRED` or `INVALID_CAPTCHA`
+<sup> 1 </sup> 当案件启动时需要与 `recipients` , 否则需要400 `CAPTCHA_REQUIRED` 或 `INVALID_CAPTCHA`。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| recipient_id?<sup>1</sup> | snowflake | The only recipient of a direct message |
-| recipients?<sup>1</sup> | array[snowflake] | The other participants of a group direct message, excluding the caller (max 99) |
+| recipient_id ? <sup> 1 </sup> | snowflake | 直接消息的唯一收件人 |
+| 收件人吗？<sup> 1 个</sup> | array [ snowflake ] | 团体直接信息的其他参与者，不包括打电话者(最多99人) |
 
-<sup>1</sup> Send exactly one of the two
+<sup> 1 </sup> 准确发送两个中的一个
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [channel](/http-api/channels/#channel-object) object | The direct message was opened or the group direct message was created |
-| 400 | [error response](/http-api/#error-response) | The request failed a check described above |
-| 403 | [error response](/http-api/#error-response) | The account is not verified, is limited, or may not start a new conversation |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when `recipient_id` does not exist |
+| 200 | [频道](/http-api/channels/#channel-object)   object | 打开了直接消息或创建了组直接消息 |
+| 400 | [错误回应](/http-api/#error-response) | 请求未进行上述检查 |
+| 403 | [错误回应](/http-api/#error-response) | 账户未经核实，有限，或可能无法启动新对话 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_USER` 当`recipient_id`不存在时 |
 
-### Side effects
+<a id="side-effects"></a>
 
-A new direct message opens only for you. The other side opens when a message is sent or a call rings in it, when they open it, or when you become friends. A new group direct message makes you the owner, sends [Channel Create](/gateway/events/#channel-create) to every participant and posts a [RECIPIENT_ADD](/http-api/messages/#message-types) message, with its [Message Create](/gateway/events/#message-create) event, for each other recipient.
+### 副作用
 
-The rate limit is 40 requests per 10 seconds, on the `user:channels` bucket. A request with `recipients` also uses the `user:group_dm:create` bucket, at 10 requests per hour.
+一个新的直接消息只为你打开。另一边是发送信息或传来电话响起时，他们打开信息，或者当你成为朋友时，打开信息。一个新的组直接消息使您成为主人，向每个参与者发送[频道创建](/gateway/events/#channel-create),并张贴一个[(原始内容存档于2018-06-21) (中文(简体) ). RecIPIENT_ADD](/http-api/messages/#message-types)消息，带有其[信件创建](/gateway/events/#message-create)事件，供对方接收。
 
-## Preload private channel messages
+速率限制为每10秒40个请求，在`user:channels`桶上。与`recipients`一起的请求也使用`user:group_dm:create`桶，按每小时10个请求。
+
+<a id="preload-private-channel-messages"></a>
+
+## 预装私有频道消息
 
 <RouteHeader method="POST" path="/v1/users/@me/preload-messages" bot />
 
-Returns the latest message you can read in each requested channel as a [preloaded messages](#preloaded-messages-object) object.
+返回您在每个请求的频道中可以读取的最新消息为 [预装信件](#preloaded-messages-object) object。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channels | array[snowflake] | The private channels to preload (max 100) |
+| channels | array [ snowflake ] | 预装的私人频道(最多100个) |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [preloaded messages](#preloaded-messages-object) object | The requested channels were resolved |
+| 200 | [预装信件](#preloaded-messages-object)   object | 要求的频道已经解决 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:preload_messages` bucket.
+速率限制为每10秒40个请求，在`user:preload_messages`桶上。
 
-## Preload private channel messages by alias
+<a id="preload-private-channel-messages-by-alias"></a>
+
+## 用别名预装私有频道消息
 
 <RouteHeader method="POST" path="/v1/users/@me/channels/messages/preload" bot />
 
-Works the same as [Preload private channel messages](#preload-private-channel-messages).
+工作原理与[预装私有频道消息](#preload-private-channel-messages)相同。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channels | array[snowflake] | The private channels to preload (max 100) |
+| channels | array [ snowflake ] | 预装的私人频道(最多100个) |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [preloaded messages](#preloaded-messages-object) object | The requested channels were resolved |
+| 200 | [预装信件](#preloaded-messages-object)   object | 要求的频道已经解决 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:preload_messages` bucket.
+速率限制为每10秒40个请求，在`user:preload_messages`桶上。
 
-## Pin private channel
+<a id="pin-private-channel"></a>
+
+## Pin 私人频道
 
 <RouteHeader method="PUT" path="/v1/users/@me/channels/{channel_id}/pin" bot />
 
-Adds a direct message or group direct message to the end of your pinned list and sends you a [User Pinned DMs Update](/gateway/events/#user-pinned-dms-update) Gateway event.
+将直接信件或组直接信件添加到被封存列表的末尾，并发送一个 [用户 Pinned DMs 更新](/gateway/events/#user-pinned-dms-update) 网关事件。
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The channel is pinned |
-| 400 | [error response](/http-api/#error-response) | `CHANNEL_MUST_BE_DM_OR_GROUP_DM` when the channel is another type |
+| 204 | empty | 频道被封住 |
+| 400 | [错误回应](/http-api/#error-response) | 当频道是另一个类型时 `CHANNEL_MUST_BE_DM_OR_GROUP_DM` |
 
-The rate limit is 40 requests per 10 seconds, on the `user:channels` bucket.
+速率限制为每10秒40个请求，在`user:channels`桶上。
 
-## Unpin private channel
+<a id="unpin-private-channel"></a>
+
+## 取消私有频道
 
 <RouteHeader method="DELETE" path="/v1/users/@me/channels/{channel_id}/pin" bot />
 
-Removes a direct message or group direct message from your pinned list and sends you a [User Pinned DMs Update](/gateway/events/#user-pinned-dms-update) Gateway event.
+从被绑定的列表中删除直接信件或组直接信件，并向您发送[用户 Pinned DMs 更新](/gateway/events/#user-pinned-dms-update) Gateway事件。
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The channel is not pinned |
-| 400 | [error response](/http-api/#error-response) | `CHANNEL_MUST_BE_DM_OR_GROUP_DM` when the channel is another type |
+| 204 | empty | 频道没有被固定 |
+| 400 | [错误回应](/http-api/#error-response) | 当频道是另一个类型时 `CHANNEL_MUST_BE_DM_OR_GROUP_DM` |
 
-The rate limit is 40 requests per 10 seconds, on the `user:channels` bucket.
+速率限制为每10秒40个请求，在`user:channels`桶上。

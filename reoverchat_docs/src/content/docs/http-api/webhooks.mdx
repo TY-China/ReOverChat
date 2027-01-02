@@ -1,47 +1,61 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Webhooks
-description: Webhook objects, management routes, token-authenticated execution and the GitHub, Slack, Instatus and Libredesk callbacks.
+title: Webhook
+description: Webhook 对象、管理接口、以令牌认证的执行方式，以及 GitHub、Slack、Instatus 与 Libredesk 回调。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A webhook posts messages into one guild channel under its own name and avatar. You manage webhooks with a user or bot token. To execute one, put the webhook ID and token in the path and send no `Authorization` header.
+一个网路浏览器将消息以自己的名字和外形发布到一个行走道上。你用一个用户或机器人代号来管理网络游戏。要执行一个，请将 webhook ID 和符号放入路径并发送无 `Authorization` 头条。
 
-## Permissions
+<a id="permissions"></a>
 
-Management routes need [MANAGE_WEBHOOKS](/http-api/permissions/) at guild level, and `VIEW_CHANNEL` and `MANAGE_WEBHOOKS` in the webhook's channel. In a guild with an elevated [MFA level](/http-api/guilds/#mfa-levels), a caller without multi-factor authentication gets 400 `TWO_FACTOR_REQUIRED`, because `MANAGE_WEBHOOKS` is an [elevated permission](/http-api/permissions/#elevated-permissions).
+## 权限
 
-A user session that doesn't declare the [`channel_threads` client capability](/http-api/threads/#client-capability) can't see webhooks of forum or media channels and gets 404 for them.
+管理路线需要[管理权的威布克](/http-api/permissions/)在行走行走行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶道。在一个有高分[外交部一级](/http-api/guilds/#mfa-levels)的行会中，一个没有多要素认证的调用器得到400 `TWO_FACTOR_REQUIRED` ,因为`MANAGE_WEBHOOKS`是一个[提升权限](/http-api/permissions/#elevated-permissions) .
 
-## Origin refusal
+一个不声明[`channel_threads` client capability](/http-api/threads/#client-capability)的用户会话无法看到论坛或媒体频道的网络呼声，并且为其获得404个。
 
-[Execute webhook](#execute-webhook), the [GitHub](#execute-github-webhook), [Slack](#execute-slack-webhook), [Instatus](#execute-instatus-webhook) and [Libredesk](#execute-libredesk-webhook) callbacks, [Get webhook message](#get-webhook-message), [Edit webhook message](#edit-webhook-message) and [Delete webhook message](#delete-webhook-message) return 403 `INVALID_API_ORIGIN` when the [`Origin` header](/http-api/#cross-origin-requests) is one of the instance's own web app origins.
+<a id="origin-refusal"></a>
 
-## Webhook object
+## 拒绝来源
 
-A webhook belongs to one guild channel. Its token never changes, and anyone with the ID and token can execute, edit or delete the webhook.
+[执行网点](#execute-webhook). [GitHub 图像](#execute-github-webhook). [黑头](#execute-slack-webhook). [无状态](#execute-instatus-webhook)和[自由桌面](#execute-libredesk-webhook)召回，[获取网路消息](#get-webhook-message). [编辑 Webhook 信件](#edit-webhook-message)和[删除 Webhook 信件](#delete-webhook-message)在[`Origin` header](/http-api/#cross-origin-requests)是该实例本身的网络应用出处之一时还原了403个`INVALID_API_ORIGIN`.
 
-### Structure
+<a id="webhook-object"></a>
 
-| Field | Type | Description |
+## 维吾尔语 object
+
+网路呼号属于一盾频道。它的符号永远不会改变，任何有ID和符号的人都可以执行，编辑或删除webhook.
+
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the webhook |
-| guild_id | snowflake | The ID of the guild the webhook is in |
-| channel_id | snowflake | The ID of the channel the webhook posts to |
-| name | string | The name the webhook posts under (1-80 characters) |
-| avatar | ?string | The avatar hash the webhook posts under |
-| type | integer | The [webhook type](#webhook-types) |
-| token?<sup>1</sup> | string | The secret token that executes the webhook (64 characters) |
-| user | [partial user](/http-api/users/#partial-user-object) object | The account that created the webhook |
-| source_guild?<sup>2</sup> | [webhook source guild](#webhook-source-guild-object) object | The guild of the followed announcement channel |
-| source_channel?<sup>2</sup> | [webhook source channel](#webhook-source-channel-object) object | The followed announcement channel |
+| id | snowflake | 网路上的ID( 网络) |
+| guild_id | snowflake | 网友们的ID在 |
+| channel_id | snowflake | 频道的 ID 张贴到 |
+| name | string | 网名下 (1- 80 个字符) 的网名 |
+| avatar | ?string | 照片来自Avatar 已公布在博客上 |
+| type | integer | [网点类型](#webhook-types) 时速 |
+| 标志？<sup> 1 个</sup> | string | 执行 Webhook (64个字符) 的秘密符牌 |
+| user | [部分用户](/http-api/users/#partial-user-object)   object | 创建 Webhook 的账户 |
+| source_guild ? <sup> 2 </sup> | [webhook 源码行](#webhook-source-guild-object)   object | 以下宣布频道的盾牌 |
+| source_channel ? <sup> 2 </sup> | [Webhook 源频道](#webhook-source-channel-object)   object | 以下的宣布频道 |
 
-<sup>1</sup> Absent on a channel follower webhook
+<sup> 1 </sup> 在频道跟踪器 Webhook 上缺席
 
-<sup>2</sup> Only on a channel follower webhook, while its creator can view the announcement channel
+<sup> 2 </sup> 只在频道后继器 Webhook上，而其创建者可以查看公告频道
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -64,1004 +78,1280 @@ A webhook belongs to one guild channel. Its token never changes, and anyone with
 }
 ```
 
-## Webhook types
+<a id="webhook-types"></a>
 
-| Value | Name | Description |
+## 网络hook 类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 | INCOMING | Posts the messages its token holder sends |
-| 2 | CHANNEL_FOLLOWER | Posts copies of messages published in a followed announcement channel |
+| 1 | INCOMING | 张贴其代号持有人发送的信息 |
+| 2 | CHANNEL_FOLLOWER | 张贴随后在公告频道上发布的信息副本 |
 
-[Follow announcement channel](/http-api/channels/#follow-announcement-channel) creates a channel follower webhook. You can get, update and delete it like an incoming webhook, but every token route returns 404 `UNKNOWN_WEBHOOK` for it. Copies stop arriving while its creator can't view the announcement channel.
+[跟随公告频道](/http-api/channels/#follow-announcement-channel) 创建频道后继器 Webhook. 您可以像接通的webhook一样得到，更新并删除它，但每个符号路由都会为它返回404 `UNKNOWN_WEBHOOK`. 复制品停止到达，而其创作者无法查看公告频道。
 
-## Webhook source guild object
+<a id="webhook-source-guild-object"></a>
 
-The guild that owns the announcement channel a channel follower webhook follows.
+## Webhook 源代码为 object
 
-### Structure
+拥有公告频道的行走者：
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the guild |
-| name | string | The name of the guild |
-| icon? | ?string | The icon hash of the guild |
+| id | snowflake | 吉德的ID 符号 |
+| name | string | 盾牌名称 |
+| icon? | ?string | 盾的图标散列 |
 
-## Webhook source channel object
+<a id="webhook-source-channel-object"></a>
 
-The announcement channel a channel follower webhook follows.
+## Webhook 源频道 object
 
-### Structure
+公告频道一个频道追随者webhook接踵而至。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the announcement channel |
-| name | string | The name of the announcement channel |
+| id | snowflake | 公告频道的ID |
+| name | string | 公告频道名称 |
 
-## Token webhook object
+<a id="token-webhook-object"></a>
 
-Token routes return this shorter form of the [webhook object](#webhook-object).
+## 切入网络 hook object
 
-### Structure
+Token 路由返回这种更短的[网点对象](#webhook-object)形式。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the webhook |
-| guild_id | snowflake | The ID of the guild the webhook is in |
-| channel_id | snowflake | The ID of the channel the webhook posts to |
-| name | string | The name the webhook posts under (1-80 characters) |
-| avatar | ?string | The avatar hash the webhook posts under |
-| type | integer | The [webhook type](#webhook-types), always `1` |
-| token | string | The secret token that executes the webhook |
+| id | snowflake | 网路上的ID( 网络) |
+| guild_id | snowflake | 网友们的ID在 |
+| channel_id | snowflake | 频道的 ID 张贴到 |
+| name | string | 网名下 (1- 80 个字符) 的网名 |
+| avatar | ?string | 照片来自Avatar 已公布在博客上 |
+| type | integer | [网点类型](#webhook-types), 总是`1` |
+| token | string | 执行 Webhook 的秘密符号 |
 
-## Webhook message body
+<a id="webhook-message-body"></a>
 
-[Execute webhook](#execute-webhook) takes this body. A body with nothing to post returns 400 `CANNOT_SEND_EMPTY_MESSAGE`. A webhook name, message content or embed text that matches the instance blocklists returns 403 `CONTENT_BLOCKED`.
+## Webhook 信件正文
 
-### Structure
+[执行网点](#execute-webhook) 带走这个身体。一个无所事事的尸体返回400个`CANNOT_SEND_EMPTY_MESSAGE`。匹配实例块列表的 Webhook 名称、消息内容或嵌入文本返回 403 `CONTENT_BLOCKED`。
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| content?<sup>1</sup> | ?string | The message content |
-| embeds? | array[[rich embed](/http-api/messages/#rich-embed-object) object] | Up to [max_embeds_per_message](/http-api/instance/#limit-keys) embeds (default 10) |
-| attachments? | array[[pre-uploaded attachment](/http-api/messages/#pre-uploaded-attachment-object) object] | Attachment metadata |
-| message_reference?<sup>2</sup> | ?[message reference input](/http-api/messages/#message-reference-input-object) object | A reply or forward reference |
-| allowed_mentions?<sup>3</sup> | ?[allowed mentions](/http-api/messages/#allowed-mentions-object) object | Which mentions notify |
-| flags? | integer | [Message flags](/http-api/messages/#message-flags) |
-| favorite_meme_id? | ?snowflake | Accepted, but webhook messages never attach a favourite meme |
-| sticker_ids? | ?array[snowflake] | Up to 3 sticker IDs |
-| tts? | boolean | Accepted, but webhook messages are never text-to-speech |
-| nonce?<sup>4</sup> | string \| integer | A client-generated message identifier (1-32 characters) |
-| username? | ?string | A name for this message only (1-80 characters) |
-| avatar_url? | ?string | An `http` or `https` avatar URL for this message only, skipped when it can't be fetched |
-| thread_name?<sup>5</sup> | string | The name of a new forum post (1-100 characters) |
-| applied_tags?<sup>5</sup> | array[snowflake] | The IDs of the tags for a new forum post (max 5) |
+| 内容？<sup> 1 个</sup> | ?string | 消息内容 |
+| embeds? | array  [[rich embed](/http-api/messages/#rich-embed-object)   object ] | 最多 [最大内存(_M)](/http-api/instance/#limit-keys) 嵌入( 默认 10) |
+| attachments? | array  [[pre-uploaded attachment](/http-api/messages/#pre-uploaded-attachment-object)   object ] | 附件元数据 |
+| message_reference ? <sup> 2 </sup> | ? [消息参考输入](/http-api/messages/#message-reference-input-object)   object | 答复或转发参考 |
+| allowed_mentions ? <sup> 3 </sup> | ? [允许引用](/http-api/messages/#allowed-mentions-object)   object | 提到通知 |
+| flags? | integer | [信件标记](/http-api/messages/#message-flags) |
+| favorite_meme_id? | ?snowflake | 接受，但网游消息从未附上最喜爱的meme |
+| sticker_ids? | ? array [ snowflake ] | 最多3个贴纸标识 |
+| tts? | boolean | 已接受，但 Webhook 信件从不发短信 |
+| 诺斯？<sup> 4 </sup> 时间轴： | string  \\|  integer | 客户端生成的消息标识符( 1- 32 个字符) |
+| username? | ?string | 仅此信件的名称( 1- 80 个字符) |
+| avatar_url? | ?string | 仅针对此信件的`http` 或 `https` avatar URL, 当无法获取时跳过 |
+| thread_name ? <sup> 5 </sup> | string | 新论坛站名(1-100个字符) |
+| applied_tags ? <sup> 5 </sup> | array [ snowflake ] | 新建论坛站点标签的标识( 最大 5) |
 
-<sup>1</sup> Up to the guild's [max_message_length](/http-api/instance/#limit-keys) or 4,000 characters, whichever is larger
+<sup> 1 </sup> 上至 guild 的 [最大(_M) _ 消息_ 长度](/http-api/instance/#limit-keys) 或 4000 个字符，以较大者为准
 
-<sup>2</sup> The referenced message must be in the webhook's channel, or in the thread that `thread_id` points to. A forward must reference a message the webhook posted. A reply can reference any message there, but the returned message has `referenced_message` only when the webhook posted it. When the webhook didn't post it, the returned message's `mentions` has only the users that `content` mentions. The reply still pings the author of the referenced message unless `allowed_mentions.replied_user` is false
+<sup> 2 </sup> 引用消息必须在webhook的通道中，或`thread_id`指向的线程中。前方必须参考网页上张贴的信息。回复可以引用那里的任何消息，但返回的消息只有在webhook发布时才有`referenced_message`. 当webhook没有发出时，返回的消息的`mentions`只有`content`提到的用户。除非`allowed_mentions.replied_user`是虚假的，否则回复仍会按住引用信件的作者
 
-<sup>3</sup> When omitted, only user mentions notify. Role mentions, `@everyone` and `@here` notify only when `allowed_mentions` allows them
+<sup> 3 </sup> 省略时，只有用户提及通知。角色提到，`@everyone`和`@here`只有在`allowed_mentions`允许时才通知。
 
-<sup>4</sup> Repeating a nonce within five minutes returns the first message and creates no new one
+<sup> 4 </sup> 5分钟内重复一个非ce返回第一个消息，没有创建新的信息
 
-<sup>5</sup> Only for a [webhook in a forum or media channel](/http-api/forums/#webhooks-in-forums)
+<sup> 5 </sup> 只用于[webhook in a forum or media channel](/http-api/forums/#webhooks-in-forums)
 
-## Webhook message edit body
+<a id="webhook-message-edit-body"></a>
 
-[Edit webhook message](#edit-webhook-message) takes this body. Each field you send replaces the stored value, and a body with no content, embeds or `flags` returns 400 `CANNOT_SEND_EMPTY_MESSAGE`.
+## Webhook 消息编辑正文
 
-### Structure
+[编辑 Webhook 信件](#edit-webhook-message) 带走这个身体。您发送的每个字段都会替换所存储的值，一个没有内容的正文，嵌入或`flags`返回400 `CANNOT_SEND_EMPTY_MESSAGE`.
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| content? | ?string | The new message content |
-| embeds? | array[[rich embed](/http-api/messages/#rich-embed-object) object] | The new embeds, where an empty array removes them all |
-| flags? | integer | The new [message flags](/http-api/messages/#message-flags) |
-| allowed_mentions? | ?[allowed mentions](/http-api/messages/#allowed-mentions-object) object | Which mentions the edited message keeps, where leaving it out keeps only user mentions. An edit never notifies anyone |
+| content? | ?string | 新消息内容 |
+| embeds? | array  [[rich embed](/http-api/messages/#rich-embed-object)   object ] | 新的嵌入，一个空的 array 将全部取出 |
+| flags? | integer | 新的[信件标记](/http-api/messages/#message-flags) 时间 |
+| allowed_mentions? | ? [允许引用](/http-api/messages/#allowed-mentions-object)   object | 其中提到编辑后的信件保存，其中保留它只保留用户提及。编辑从未通知任何人 |
 
-## List guild webhooks
+<a id="list-guild-webhooks"></a>
+
+## 列出 guild webhoks 语句
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/webhooks" bot />
 
-Returns the [webhooks](#webhook-object) in a guild, limited to channels where you have both `VIEW_CHANNEL` and `MANAGE_WEBHOOKS`.
+返回 [网络用户](#webhook-object) 以盾为单位，仅限于您同时拥有 `VIEW_CHANNEL` 和 `MANAGE_WEBHOOKS` 的频道。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[webhook](#webhook-object) object] | The webhooks were returned |
+| 200 | array  [[webhook](#webhook-object)   object ] | 网络呼声被还回去了 |
 
-The rate limit is 40 requests per 10 seconds, on the `webhook:list::guild_id` bucket.
+速率限制为每10秒40个请求，在`webhook:list::guild_id`桶上。
 
-## List channel webhooks
+<a id="list-channel-webhooks"></a>
+
+## 列表频道webhooks
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/webhooks" bot />
 
-Returns the [webhooks](#webhook-object) in a channel.
+返回频道中的 [网络用户](#webhook-object)。
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[webhook](#webhook-object) object] | The webhooks were returned |
+| 200 | array  [[webhook](#webhook-object)   object ] | 网络呼声被还回去了 |
 
-The rate limit is 40 requests per 10 seconds, on the `webhook:list::channel_id` bucket.
+速率限制为每10秒40个请求，在`webhook:list::channel_id`桶上。
 
-## Create webhook
+<a id="create-webhook"></a>
+
+## 创建网点
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/webhooks" bot auditReason />
 
-Creates an incoming webhook in a guild text, voice, announcement, forum or media channel and returns it with its token. A guild can have [max_webhooks_per_guild](/http-api/instance/#limit-keys) webhooks (default 1,000) and a channel [max_webhooks_per_channel](/http-api/instance/#limit-keys) (default 15).
+创建一个以盾形文字、语音、公告、论坛或媒体频道收录的webhook,并以其符号返回。一个盾可以拥有[最大值_ webhooks_per_guild](/http-api/instance/#limit-keys) webhooks(默认为1000)和一个频道[最大值_ webhooks_ per_ channel](/http-api/instance/#limit-keys)(默认为15).
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The webhook name (1-80 characters) |
-| avatar? | ?base64 string | A base64 or data URI avatar image, up to [avatar_max_size](/http-api/instance/#limit-keys) (default 10 MiB) |
+| name | string | 网名( 1- 80 个字符) |
+| avatar? | 基数64 string | 一个基数64或数据 URI avatar 图像，最高为 [vatar_max_大小](/http-api/instance/#limit-keys)(默认为 10 MiB) |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [webhook](#webhook-object) object | The webhook was created |
-| 400 | [error response](/http-api/#error-response) | `MAX_WEBHOOKS_PER_GUILD` or `MAX_WEBHOOKS_PER_CHANNEL` when the limit is hit |
+| 200 | [网点](#webhook-object)   object | 创建了网点 |
+| 400 | [错误回应](/http-api/#error-response) | 击出限制时的`MAX_WEBHOOKS_PER_GUILD`或`MAX_WEBHOOKS_PER_CHANNEL` |
 
-ReOverChat sends [Webhooks Update](/gateway/events/#webhooks-update) and records a `WEBHOOK_CREATE` audit log entry.
+ReOverChat发送[Webhooks 更新](/gateway/events/#webhooks-update)并记录了`WEBHOOK_CREATE`的审计日志条目。
 
-The rate limit is 10 requests per minute, on the `webhook:create::channel_id` bucket.
+速率限制是每分钟10个请求，在`webhook:create::channel_id`桶上。
 
-## Get webhook
+<a id="get-webhook"></a>
+
+## 获取网钩
 
 <RouteHeader method="GET" path="/v1/webhooks/{webhook_id}" bot />
 
-Returns a [webhook object](#webhook-object).
+返回一个[网点对象](#webhook-object)。
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [webhook](#webhook-object) object | The webhook was returned |
+| 200 | [网点](#webhook-object)   object | 网钩被还回去了 |
 
-The rate limit is 100 requests per 10 seconds, on the `webhook:read::webhook_id` bucket.
+速率限制是每10秒100个请求，在`webhook:read::webhook_id`桶上。
 
-## Update webhook
+<a id="update-webhook"></a>
+
+## 更新网签
 
 <RouteHeader method="PATCH" path="/v1/webhooks/{webhook_id}" bot auditReason />
 
-Updates a webhook and returns the [webhook object](#webhook-object). To move it, you need `MANAGE_WEBHOOKS` in the new channel too, and the new channel must be in the same guild as the old one.
+更新一个 webhook并返回 [网点对象](#webhook-object)。要移动它，你还需要在新频道中使用`MANAGE_WEBHOOKS`,而新频道必须和旧频道相同。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | string | The new name (1-80 characters) |
-| avatar?<sup>1</sup> | ?base64 string | The new avatar image, or null to remove it |
-| channel_id?<sup>2</sup> | snowflake | The channel to move the webhook to |
+| name? | string | 新名称(1-80个字符) |
+| 阿凡达？<sup> 1 个</sup> | 基数64 string | 新的外观图像，或 null 以删除它 |
+| channel_id ? <sup> 2 </sup> | snowflake | 移动网页的通道 |
 
-<sup>1</sup> Uses the same rules as [Create webhook](#create-webhook). A channel follower webhook returns 400 `INVALID_FORM_BODY` for any `avatar`
+<sup> 1 </sup>使用与[创建网点](#create-webhook)相同的规则。一个频道跟踪器 Webhook 返回 400 `INVALID_FORM_BODY` 任何 `avatar`
 
-<sup>2</sup> A channel follower webhook can only move to a guild text channel that doesn't already follow the same announcement channel
+<sup> 2 </sup> A 频道后继者 Webhook 只能移动到一个已经不遵循同一公告频道的盾形文本频道
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [webhook](#webhook-object) object | The webhook was updated |
-| 400 | [error response](/http-api/#error-response) | `MAX_WEBHOOKS_PER_CHANNEL` when the new channel is full |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FOLLOW_TARGET_CHANNEL` or `CHANNEL_ALREADY_FOLLOWED` for a channel follower webhook |
-| 400 | [error response](/http-api/#error-response) | `FOLLOW_TARGET_NOT_AGE_RESTRICTED` or `FOLLOW_TARGET_CONTENT_WARNING_REQUIRED` for a channel follower webhook |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_CHANNEL` when the new channel is missing or in another guild |
+| 200 | [网点](#webhook-object)   object | 网页被更新了 |
+| 400 | [错误回应](/http-api/#error-response) | 新频道满后`MAX_WEBHOOKS_PER_CHANNEL` |
+| 400 | [错误回应](/http-api/#error-response) | 频道后继器 Webhook 的 `INVALID_FOLLOW_TARGET_CHANNEL` 或 `CHANNEL_ALREADY_FOLLOWED` |
+| 400 | [错误回应](/http-api/#error-response) | 频道后继器 Webhook 的 `FOLLOW_TARGET_NOT_AGE_RESTRICTED` 或 `FOLLOW_TARGET_CONTENT_WARNING_REQUIRED` |
+| 404 | [错误回应](/http-api/#error-response) | 当新频道丢失或另加一行时 `UNKNOWN_CHANNEL` |
 
-ReOverChat sends [Webhooks Update](/gateway/events/#webhooks-update) for the old channel and, after a move, the new one. It records a `WEBHOOK_UPDATE` audit log entry.
+ReOverChat为旧频道发出[Webhooks 更新](/gateway/events/#webhooks-update),再动后为新频道。它记录了一个`WEBHOOK_UPDATE`的审计日志条目。
 
-The rate limit is 20 requests per 10 seconds, on the `webhook:update::webhook_id` bucket.
+速率限制是每10秒有20个请求，在`webhook:update::webhook_id`桶上。
 
-## Delete webhook
+<a id="delete-webhook"></a>
+
+## 删除网点
 
 <RouteHeader method="DELETE" path="/v1/webhooks/{webhook_id}" bot auditReason />
 
-Deletes a webhook for good. Messages it already posted stay in the channel, and deleting a channel follower webhook unfollows the announcement channel.
+将一个 Webhook 删除为好。信件已张贴在频道中，删除一个频道后继器 Webhook 无法跟随公告频道。
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The webhook was deleted |
+| 204 | empty | 网页被删除 |
 
-ReOverChat sends [Webhooks Update](/gateway/events/#webhooks-update) and records a `WEBHOOK_DELETE` audit log entry.
+ReOverChat发送[Webhooks 更新](/gateway/events/#webhooks-update)并记录了`WEBHOOK_DELETE`的审计日志条目。
 
-The rate limit is 20 requests per 10 seconds, on the `webhook:delete::webhook_id` bucket.
+速率限制是每10秒有20个请求，在`webhook:delete::webhook_id`桶上。
 
-## Get webhook with token
+<a id="get-webhook-with-token"></a>
+
+## 以符号取取出网签
 
 <RouteHeader method="GET" path="/v1/webhooks/{webhook_id}/{token}" />
 
-Returns a [token webhook object](#token-webhook-object).
+返回一个[符号网钩对象](#token-webhook-object)。
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [token webhook](#token-webhook-object) object | The webhook was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_WEBHOOK` when the ID and token don't match |
+| 200 | [符号网钩](#token-webhook-object)   object | 网钩被还回去了 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_WEBHOOK` 当ID和符号不匹配时 |
 
-The rate limit is 100 requests per 10 seconds, on the `webhook:read::webhook_id` bucket.
+速率限制是每10秒100个请求，在`webhook:read::webhook_id`桶上。
 
-## Update webhook with token
+<a id="update-webhook-with-token"></a>
+
+## 以符号更新 Webhook
 
 <RouteHeader method="PATCH" path="/v1/webhooks/{webhook_id}/{token}" />
 
-Updates a webhook and returns the [token webhook object](#token-webhook-object). It can't move the webhook, and sending `channel_id` returns 400 `INVALID_FORM_BODY`.
+更新一个 webhook并返回 [符号网钩对象](#token-webhook-object)。它不能移动webhook,发送`channel_id`返回400`INVALID_FORM_BODY`.
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | string | The new name (1-80 characters) |
-| avatar? | ?base64 string | The new avatar image, or null to remove it |
+| name? | string | 新名称(1-80个字符) |
+| avatar? | 基数64 string | 新的外观图像，或 null 以删除它 |
 
-### Response
+<a id="response-7"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [token webhook](#token-webhook-object) object | The webhook was updated |
+| 200 | [符号网钩](#token-webhook-object)   object | 网页被更新了 |
 
-ReOverChat sends [Webhooks Update](/gateway/events/#webhooks-update) and records no audit log entry.
+ReOverChat发送[Webhooks 更新](/gateway/events/#webhooks-update),并记录没有审计日志条目。
 
-The rate limit is 20 requests per 10 seconds, on the `webhook:update::webhook_id` bucket.
+速率限制为每10秒有20个请求，在`webhook:update::webhook_id`桶上。
 
-## Delete webhook with token
+<a id="delete-webhook-with-token"></a>
+
+## 删除带有符号的 Webhook
 
 <RouteHeader method="DELETE" path="/v1/webhooks/{webhook_id}/{token}" />
 
-Deletes a webhook for good, without an audit log entry.
+删去一个“witchook”为好，而不包含审计日志条目。
 
-### Response
+<a id="response-8"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The webhook was deleted |
+| 204 | empty | 网页被删除 |
 
-ReOverChat sends [Webhooks Update](/gateway/events/#webhooks-update).
+(原始内容存档于2017-03-27). ReOverChat sends [Webhooks 更新](/gateway/events/#webhooks-update).
 
-The rate limit is 20 requests per 10 seconds, on the `webhook:delete::webhook_id` bucket.
+速率限制为每10秒有20个请求，在`webhook:delete::webhook_id`桶上。
 
-## Execute webhook
+<a id="execute-webhook"></a>
+
+## 执行网点
 
 <RouteHeader method="POST" path="/v1/webhooks/{webhook_id}/{token}" />
 
-Posts a [message](/http-api/messages/#message-object) as the webhook. Send JSON, or `multipart/form-data` to upload files.
+将一个[消息](/http-api/messages/#message-object)作为网签。发送 JSON ,或 `multipart/form-data` 上传文件。
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| wait? | boolean | Whether to return the created message (default false) |
-| thread_id? | snowflake | The ID of a thread in the webhook's channel to post in |
+| wait? | boolean | 是否返回创建的消息( 默认为假) |
+| thread_id? | snowflake | 在 Webhook 频道中一条线的 ID 发布到 |
 
-### JSON body
+<a id="json-body-3"></a>
 
-The body is a [webhook message body](#webhook-message-body).
+### JSON 体积
 
-### Multipart body
+尸体是[网络hook 信件正文](#webhook-message-body)的。
 
-| Field | Type | Description |
+<a id="multipart-body"></a>
+
+### 多部分机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| payload_json? | string | A JSON [webhook message body](#webhook-message-body) |
-| files[n]?<sup>1</sup> | binary | A file, where n is its index |
-| content?<sup>2</sup> | string | The message content |
-| nonce?<sup>2</sup> | string | A client-generated message identifier |
-| tts?<sup>2</sup> | string | The text-to-speech flag |
-| flags?<sup>2</sup> | string | The message flags |
+| payload_json? | string | 一个JSON [网络hook 信件正文](#webhook-message-body) |
+| 文档？<sup> 1 个</sup> | binary | 文件，N 是其索引 |
+| 内容？<sup> 2 </sup> 时间轴： | string | 消息内容 |
+| 诺斯？<sup> 2 </sup> 时间轴： | string | 客户端生成的消息标识符 |
+| ⁇ ? <sup> 2 </sup> 时间轴： | string | 文字对语音的标志 |
+| 标志？<sup> 2 </sup> 时间轴： | string | 信息旗号 |
 
-<sup>1</sup> n runs from 0 to the [max_attachments_per_message](/http-api/instance/#limit-keys) limit minus one
+<sup> 1 </sup> n 运行于 0 到 [最大(_A)](/http-api/instance/#limit-keys) 限制负 1
 
-<sup>2</sup> Overrides the same field in `payload_json`
+<sup> 2 </sup> 覆盖了 `payload_json` 中相同的字段
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](/http-api/messages/#message-object) object | The message was created and `wait` is true |
-| 204 | empty | The message was created and `wait` is false |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SEND_EMPTY_MESSAGE` when there is nothing to post |
-| 400 | [error response](/http-api/#error-response) | `WEBHOOK_FORUM_TARGET_REQUIRED` when a forum or media webhook sends no `thread_id` or `thread_name` |
-| 400 | [error response](/http-api/#error-response) | `WEBHOOK_FORUM_TARGET_CONFLICT` when a forum or media webhook sends both |
-| 400 | [error response](/http-api/#error-response) | `WEBHOOK_THREAD_NAME_REQUIRES_FORUM` when `thread_name` or `applied_tags` targets another channel type |
-| 400 | [error response](/http-api/#error-response) | `FORUM_TAG_REQUIRED` or `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` when the forum needs a tag |
-| 400 | [error response](/http-api/#error-response) | `THREAD_LOCKED` or `MAX_ACTIVE_THREADS` for the target thread |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_CHANNEL` when `thread_id` is not a thread in the webhook's channel |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_FORUM_TAG` when `applied_tags` has a tag the forum doesn't have |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MESSAGE` when the referenced message isn't there, or a forward references a message another author posted |
+| 200 | [消息](/http-api/messages/#message-object)   object | 信件创建了，`wait` 属实 |
+| 204 | empty | 信件创建和 `wait` 是虚假的 |
+| 400 | [错误回应](/http-api/#error-response) | 当没有可以张贴时，`CANNOT_SEND_EMPTY_MESSAGE` |
+| 400 | [错误回应](/http-api/#error-response) | 当一个论坛或媒体webhook发送无`thread_id`或`thread_name`时`WEBHOOK_FORUM_TARGET_REQUIRED` |
+| 400 | [错误回应](/http-api/#error-response) | 当一个论坛或媒体webhook同时发送时，`WEBHOOK_FORUM_TARGET_CONFLICT` |
+| 400 | [错误回应](/http-api/#error-response) | `WEBHOOK_THREAD_NAME_REQUIRES_FORUM` 当`thread_name`或`applied_tags`瞄准另一个信道类型时 |
+| 400 | [错误回应](/http-api/#error-response) | 当论坛需要标记时，`FORUM_TAG_REQUIRED` 或 `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` |
+| 400 | [错误回应](/http-api/#error-response) | 目标线程的`THREAD_LOCKED`或`MAX_ACTIVE_THREADS` |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_CHANNEL` 当`thread_id`不是 Webhook 频道中的线程时 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_FORUM_TAG` 当 `applied_tags` 有标签时，论坛没有 |
+| 404 | [错误回应](/http-api/#error-response) | 当引用信件不存在时`UNKNOWN_MESSAGE`, 或一个转发引用信件的作者 |
 
-ReOverChat sends [Message Create](/gateway/events/#message-create).
+(原始内容存档于2017-03-27). ReOverChat sends [信件创建](/gateway/events/#message-create).
 
-The rate limit is 60 requests per minute, on the `webhook:execute::webhook_id` bucket.
+速率限制是每分钟60个请求，在`webhook:execute::webhook_id`桶上。
 
-## Get webhook message
+<a id="get-webhook-message"></a>
+
+## 获取网路消息
 
 <RouteHeader method="GET" path="/v1/webhooks/{webhook_id}/{token}/messages/{message_id}" />
 
-Returns a [message](/http-api/messages/#message-object) the webhook posted in its current channel.
+返回当前频道中张贴的 [消息](/http-api/messages/#message-object) 网页hook。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| thread_id? | snowflake | The ID of the thread the message is in |
+| thread_id? | snowflake | 消息的线程的 ID 在 |
 
-### Response
+<a id="response-10"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](/http-api/messages/#message-object) object | The message was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MESSAGE` when the message isn't in the webhook's channel or the `thread_id` thread, or another author posted it |
+| 200 | [消息](/http-api/messages/#message-object)   object | 信件被退回 |
+| 404 | [错误回应](/http-api/#error-response) | 当消息不在webhook的频道或`thread_id`线程中时，或者另一个作者发布时，`UNKNOWN_MESSAGE` |
 
-The rate limit is 60 requests per minute, on the `webhook:message_get::webhook_id` bucket.
+速率限制为每分钟60个请求，在`webhook:message_get::webhook_id`桶上。
 
-## Edit webhook message
+<a id="edit-webhook-message"></a>
+
+## 编辑 Webhook 信件
 
 <RouteHeader method="PATCH" path="/v1/webhooks/{webhook_id}/{token}/messages/{message_id}" />
 
-Edits a message the webhook posted and returns the [message](/http-api/messages/#message-object). You can edit default messages and replies, but not forwards.
+编辑已张贴的 Webhook 信件并返回 [消息](/http-api/messages/#message-object)。您可以编辑默认信件和回复，但不能转发。
 
-### Query parameters
+<a id="query-parameters-2"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| thread_id? | snowflake | The ID of the thread the message is in |
+| thread_id? | snowflake | 消息的线程的 ID 在 |
 
-### JSON body
+<a id="json-body-4"></a>
 
-The body is a [webhook message edit body](#webhook-message-edit-body).
+### JSON 体积
 
-### Response
+尸体是[Webhook 消息编辑正文](#webhook-message-edit-body)的。
 
-| Status | Body | Condition |
+<a id="response-11"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [message](/http-api/messages/#message-object) object | The message was edited |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_MODIFY_SYSTEM_WEBHOOK` when the message type can't be edited |
-| 400 | [error response](/http-api/#error-response) | `THREAD_ARCHIVED` or `THREAD_LOCKED` for the thread |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MESSAGE` when the message isn't in the webhook's channel or the `thread_id` thread, or another author posted it |
+| 200 | [消息](/http-api/messages/#message-object)   object | 消息已经编辑过 |
+| 400 | [错误回应](/http-api/#error-response) | 无法编辑消息类型时的`CANNOT_MODIFY_SYSTEM_WEBHOOK` |
+| 400 | [错误回应](/http-api/#error-response) | 线程的 `THREAD_ARCHIVED` 或 `THREAD_LOCKED` |
+| 404 | [错误回应](/http-api/#error-response) | 当消息不在webhook的频道或`thread_id`线程中时，或者另一个作者发布时，`UNKNOWN_MESSAGE` |
 
-ReOverChat sends [Message Update](/gateway/events/#message-update).
+(原始内容存档于2017-03-27). ReOverChat sends [信件更新](/gateway/events/#message-update).
 
-The rate limit is 30 requests per minute, on the `webhook:message_edit::webhook_id` bucket.
+速率限制是每分钟30个请求，在`webhook:message_edit::webhook_id`桶上。
 
-## Delete webhook message
+<a id="delete-webhook-message"></a>
+
+## 删除 Webhook 信件
 
 <RouteHeader method="DELETE" path="/v1/webhooks/{webhook_id}/{token}/messages/{message_id}" />
 
-Deletes a message the webhook posted.
+删除已张贴的 Webhook 信件。
 
-### Query parameters
+<a id="query-parameters-3"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| thread_id? | snowflake | The ID of the thread the message is in |
+| thread_id? | snowflake | 消息的线程的 ID 在 |
 
-### Response
+<a id="response-12"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The message was deleted |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MESSAGE` when the message isn't in the webhook's channel or the `thread_id` thread, or another author posted it |
+| 204 | empty | 信件被删除 |
+| 404 | [错误回应](/http-api/#error-response) | 当消息不在webhook的频道或`thread_id`线程中时，或者另一个作者发布时，`UNKNOWN_MESSAGE` |
 
-ReOverChat sends [Message Delete](/gateway/events/#message-delete).
+(原始内容存档于2017-03-27). ReOverChat sends [信件删除](/gateway/events/#message-delete).
 
-The `webhook:message_delete::webhook_id` bucket allows 30 requests per minute.
+`webhook:message_delete::webhook_id`桶允许每分钟30个请求。
 
-## Slack callback objects
+<a id="slack-callback-objects"></a>
 
-[Execute Slack webhook](#execute-slack-webhook) takes a Slack incoming webhook body and turns each attachment into an embed.
+## 黑色回调对象
 
-### Slack callback object
+[执行 Slack 网络hook](#execute-slack-webhook)取出一个Slack来袭的网钩身体，将每个附件变成嵌入。
 
-#### Structure
+<a id="slack-callback-object"></a>
 
-| Field | Type | Description |
+### 黑召回 object
+
+<a id="structure-6"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text? | string | The message content |
-| username? | string | A name for this message only (1-80 characters) |
-| icon_url? | string | An avatar URL for this message only |
-| attachments? | array[[Slack attachment](#slack-attachment-object) object] | Attachments to turn into embeds |
+| text? | string | 消息内容 |
+| username? | string | 仅此信件的名称( 1- 80 个字符) |
+| icon_url? | string | 仅用于此消息的可视化 URL |
+| attachments? | array  [[Slack attachment](#slack-attachment-object)   object ] | 变成嵌入式附件 |
 
-### Slack attachment object
+<a id="slack-attachment-object"></a>
 
-#### Structure
+### 黑色附件 object
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| fallback? | string | The embed description when `pretext` and `text` are absent |
-| pretext? | string | The first line of the embed description |
-| text? | string | The rest of the embed description |
-| color? | string | The embed colour as six hex digits, with or without `#` |
-| title? | string | The embed title |
-| title_link? | string | The embed URL |
-| fields? | array[[Slack attachment field](#slack-attachment-field-object) object] | The embed fields |
-| footer? | string | The embed footer |
-| ts? | integer | The embed timestamp in Unix seconds |
-| author_name? | string | The embed author name |
-| author_link? | string | The embed author URL, used with `author_name` |
-| author_icon? | string | The embed author icon URL, used with `author_name` |
-| image_url? | string | The embed image URL |
-| thumb_url? | string | The embed thumbnail URL |
+| fallback? | string | `pretext`和`text`缺席时嵌入的描述 |
+| pretext? | string | 嵌入式描述的第一行 |
+| text? | string | 其余的嵌入式描述 |
+| color? | string | 嵌入色为 6 二进制位数，有或没有 `#` |
+| title? | string | 嵌入式标题 |
+| title_link? | string | 嵌入的 URL 中 |
+| fields? | array  [[Slack attachment field](#slack-attachment-field-object)   object ] | 嵌入地 |
+| footer? | string | 嵌入脚印 |
+| ts? | integer | Unix 秒内嵌入的时间戳 |
+| author_name? | string | 嵌入的作者名称 |
+| author_link? | string | 嵌入的作者 URL , 与 `author_name` 一起使用 |
+| author_icon? | string | 嵌入的作者图标 URL ,与 `author_name` 一同使用 |
+| image_url? | string | 嵌入的图像 URL |
+| thumb_url? | string | 嵌入的缩略图 URL |
 
-ReOverChat drops a URL that isn't an absolute `http` or `https` URL of at most 2,048 characters.
+ReOverChat 丢出一个URL,它不是一个绝对的`http`或`https` URL,最多2,048个字符。
 
-### Slack attachment field object
+<a id="slack-attachment-field-object"></a>
 
-#### Structure
+### 黑附件字段 object
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| title? | string | The embed field name |
-| value? | string | The embed field value |
-| short? | boolean | Whether the embed field is inline (default false) |
+| title? | string | 嵌入字段名称 |
+| value? | string | 嵌入的字段值 |
+| short? | boolean | 嵌入字段是否内置( 默认假) |
 
-A field without both a title and a value is dropped.
+一个既无标题又无值的字段被删除。
 
-## GitHub callback objects
+<a id="github-callback-objects"></a>
 
-[Execute GitHub webhook](#execute-github-webhook) takes the body GitHub sends. ReOverChat ignores any field that isn't in these tables.
+## GitHub 回调对象
 
-### GitHub callback object
+[执行 GitHub 网络hook](#execute-github-webhook)取出"克特克"(GitHub)发来的尸体。ReOverChat 忽略了这些表格中没有的任何字段。
 
-#### Structure
+<a id="github-callback-object"></a>
 
-| Field | Type | Description |
+### GitHub 调用 object
+
+<a id="structure-9"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| action? | ?string | The event action |
-| answer? | ?[GitHub comment](#github-comment-object) object | The accepted discussion answer |
-| check_run? | ?[GitHub check run](#github-check-run-object) object | The check run |
-| check_suite? | ?[GitHub check suite](#github-check-suite-object) object | The check suite |
-| comment? | ?[GitHub comment](#github-comment-object) object | The issue, review, commit or discussion comment |
-| commits? | ?array[[GitHub commit](#github-commit-object) object] | The pushed commits |
-| compare? | ?string | The comparison URL of a push |
-| discussion? | ?[GitHub discussion](#github-discussion-object) object | The discussion |
-| forced? | ?boolean | Whether the push was forced |
-| forkee? | ?[GitHub service](#github-service-object) object | The new fork |
-| head_commit? | ?[GitHub commit](#github-commit-object) object | The head commit of a push |
-| issue? | ?[GitHub issue](#github-issue-object) object | The issue |
-| member? | ?[GitHub user](#github-user-object) object | The added collaborator |
-| pull_request? | ?[GitHub issue](#github-issue-object) object | The pull request |
-| ref_type? | ?string | `branch` or `tag` |
-| ref? | ?string | The Git reference |
-| release? | ?[GitHub release](#github-release-object) object | The release |
-| repository? | ?[GitHub service](#github-service-object) object | The repository, needed for every event |
-| review? | ?[GitHub review](#github-review-object) object | The pull request review |
-| sender | [GitHub user](#github-user-object) object | The user who triggered the event |
+| action? | ?string | 事件行动 |
+| answer? | ? [GitHub 注释](#github-comment-object)   object | 接受的讨论答复 |
+| check_run? | ? [GitHub 检查运行](#github-check-run-object)   object | 检查运行 |
+| check_suite? | ? [GitHub 检查套件](#github-check-suite-object)   object | 支票套间 |
+| comment? | ? [GitHub 注释](#github-comment-object)   object | 问题、审查、承诺或讨论 |
+| commits? | ? array  [[GitHub commit](#github-commit-object)   object ] | 被逼进的 |
+| compare? | ?string | 一个推力的比较 URL |
+| discussion? | ? [GitHub 讨论](#github-discussion-object)   object | 讨论情况 |
+| forced? | ?boolean | 推是不是强迫的 |
+| forkee? | ? [GitHub 服务](#github-service-object)   object | 新的叉子 |
+| head_commit? | ? [GitHub 执行](#github-commit-object)   object | 头部进行一推 |
+| issue? | ? [GitHub 问题](#github-issue-object)   object | 二。问题 |
+| member? | ? [GitHub 用户](#github-user-object)   object | 新的合作者 |
+| pull_request? | ? [GitHub 问题](#github-issue-object)   object | 拉取请求 |
+| ref_type? | ?string | `branch` 或 `tag` 键 |
+| ref? | ?string | Git 参考文献 |
+| release? | ? [GitHub 发布](#github-release-object)   object | 释放 |
+| repository? | ? [GitHub 服务](#github-service-object)   object | 每次活动都需要的存储库 |
+| review? | ? [GitHub 审查](#github-review-object)   object | 拉取请求审查 |
+| sender | [GitHub 用户](#github-user-object)   object | 触发事件的用户 |
 
-A field with the wrong type returns 400 `INVALID_FORM_BODY`.
+错误类型字段返回 400 `INVALID_FORM_BODY`。
 
-### GitHub user object
+<a id="github-user-object"></a>
 
-#### Structure
+### GitHub 用户 object
 
-| Field | Type | Description |
+<a id="structure-10"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer | The GitHub user ID |
-| login | string | The GitHub login, shown as the embed author |
-| html_url | string | The profile URL |
-| avatar_url | string | The avatar URL |
+| id | integer | GitHub 用户 ID |
+| login | string | GitHub 登录，显示为嵌入式作者 |
+| html_url | string | 剖面图 URL |
+| avatar_url | string | 虚构的URL |
 
-### GitHub service object
+<a id="github-service-object"></a>
 
-#### Structure
+### GitHub 服务 object
 
-| Field | Type | Description |
+<a id="structure-11"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer | The GitHub repository ID |
-| html_url | string | The repository URL |
-| name | string | The repository name |
-| full_name | string | The repository name with its owner |
+| id | integer | GitHub 寄存器 ID |
+| html_url | string | 仓库 URL |
+| name | string | 仓库名称 |
+| full_name | string | 拥有者的仓库名称 |
 
-### GitHub author object
+<a id="github-author-object"></a>
 
-#### Structure
+### GitHub 作者 object 翻译
 
-| Field | Type | Description |
+<a id="structure-12"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| username? | ?string | The GitHub username |
-| name | string | The author name shown beside each commit |
+| username? | ?string | GitHub 用户名 |
+| name | string | 在每个任务旁显示作者姓名 |
 
-### GitHub commit object
+<a id="github-commit-object"></a>
 
-#### Structure
+### GitHub 执行 object
 
-| Field | Type | Description |
+<a id="structure-13"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The commit SHA |
-| url | string | The commit URL |
-| message | string | The commit message |
-| author | [GitHub author](#github-author-object) object | The commit author |
+| id | string | 承诺 SHA |
+| url | string | 承诺 URL |
+| message | string | 承诺信息 |
+| author | [GitHub 作者( GitHub )](#github-author-object)   object | 作案人 |
 
-### GitHub comment object
+<a id="github-comment-object"></a>
 
-#### Structure
+### GitHub 注释 object
 
-| Field | Type | Description |
+<a id="structure-14"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string \| integer | The comment ID |
-| html_url | string | The comment URL |
-| user | [GitHub user](#github-user-object) object | The comment author |
-| commit_id? | ?string | The commit SHA, needed for `commit_comment` |
-| body | string | The comment body |
+| id | string  \\|  integer | 评论 ID |
+| html_url | string | 评论 URL |
+| user | [GitHub 用户](#github-user-object)   object | 评论作者 |
+| commit_id? | ?string | `commit_comment` 所需的承诺 SHA |
+| body | string | 评论机构 |
 
-### GitHub discussion object
+<a id="github-discussion-object"></a>
 
-#### Structure
+### GitHub 讨论object
 
-| Field | Type | Description |
+<a id="structure-15"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| title | string | The discussion title |
-| number | integer | The discussion number |
-| html_url | string | The discussion URL |
-| answer_html_url? | ?string | The accepted answer URL |
-| body? | ?string | The discussion body |
-| user | [GitHub user](#github-user-object) object | The discussion author |
+| title | string | 讨论标题 |
+| number | integer | 讨论编号 |
+| html_url | string | 讨论URL |
+| answer_html_url? | ?string | 被接受的答案 URL |
+| body? | ?string | 讨论机构 |
+| user | [GitHub 用户](#github-user-object)   object | 讨论作者 |
 
-### GitHub issue object
+<a id="github-issue-object"></a>
 
-#### Structure
+### GitHub 问题 object
 
-| Field | Type | Description |
+<a id="structure-16"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string \| integer | The issue or pull request ID |
-| number | integer | The issue or pull request number |
-| html_url | string | The issue or pull request URL |
-| user | [GitHub user](#github-user-object) object | The issue or pull request author |
-| title | string | The issue or pull request title |
-| body? | ?string | The body, shown only for the `opened` action |
+| id | string  \\|  integer | 问题或拉取请求 ID |
+| number | integer | 问题或拉取请求号 |
+| html_url | string | 问题或拉取请求 URL |
+| user | [GitHub 用户](#github-user-object)   object | 问题或拉取请求作者 |
+| title | string | 问题或拉取请求标题 |
+| body? | ?string | 身体，只显示在`opened`动作上 |
 
-### GitHub release object
+<a id="github-release-object"></a>
 
-#### Structure
+### GitHub 发布 object 命令
 
-| Field | Type | Description |
+<a id="structure-17"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | integer | The release ID |
-| tag_name | string | The Git tag name |
-| html_url | string | The release URL |
-| body? | ?string | The release notes |
+| id | integer | 释放 ID |
+| tag_name | string | Git 标签名称 |
+| html_url | string | 释放 URL |
+| body? | ?string | 发行笔记 |
 
-### GitHub review object
+<a id="github-review-object"></a>
 
-#### Structure
+### GitHub 检讨 object
 
-| Field | Type | Description |
+<a id="structure-18"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user | [GitHub user](#github-user-object) object | The review author |
-| body? | ?string | The review body |
-| html_url | string | The review URL |
-| state | string | The review state |
+| user | [GitHub 用户](#github-user-object)   object | 复审提交人 |
+| body? | ?string | 审查机构 |
+| html_url | string | 复议URL |
+| state | string | 审查状态 |
 
-### GitHub check pull request object
+<a id="github-check-pull-request-object"></a>
 
-#### Structure
+### GitHub 检查拉取请求 object
 
-| Field | Type | Description |
+<a id="structure-19"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| number | integer | The pull request number |
+| number | integer | 拉取请求号 |
 
-### GitHub check application object
+<a id="github-check-application-object"></a>
 
-#### Structure
+### GitHub 检查应用程序 object
 
-| Field | Type | Description |
+<a id="structure-20"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The check application name |
+| name | string | 检查申请名称 |
 
-### GitHub check suite object
+<a id="github-check-suite-object"></a>
 
-#### Structure
+### GitHub 检查套件 object
 
-| Field | Type | Description |
+<a id="structure-21"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| conclusion? | ?string | The conclusion, where `skipped` posts nothing and `success` shows green |
-| head_branch? | ?string | The head branch |
-| head_sha | string | The head commit SHA |
-| pull_requests? | ?array[[GitHub check pull request](#github-check-pull-request-object) object] | The pull requests |
-| app | [GitHub check application](#github-check-application-object) object | The check application |
+| conclusion? | ?string | 这个结论，`skipped` 没有任何文章，`success` 显示绿色 |
+| head_branch? | ?string | 头部分支 |
+| head_sha | string | 头部执行 SHA |
+| pull_requests? | ? array  [[GitHub check pull request](#github-check-pull-request-object)   object ] | 拉取请求 |
+| app | [GitHub 检查应用程序](#github-check-application-object)   object | 检查程序 |
 
-### GitHub check run output object
+<a id="github-check-run-output-object"></a>
 
-#### Structure
+### GitHub 检查运行输出 object
 
-| Field | Type | Description |
+<a id="structure-22"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| title? | ?string | The output title |
-| summary? | ?string | The output summary |
+| title? | ?string | 输出标题 |
+| summary? | ?string | 产出摘要 |
 
-### GitHub check run object
+<a id="github-check-run-object"></a>
 
-#### Structure
+### GitHub 检查运行 object
 
-| Field | Type | Description |
+<a id="structure-23"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| conclusion? | ?string | The conclusion, where `success` shows green |
-| name | string | The check run name |
-| html_url | string | The check run URL |
-| check_suite | [GitHub check suite](#github-check-suite-object) object | The parent check suite |
-| details_url? | ?string | The details URL |
-| output? | ?[GitHub check run output](#github-check-run-output-object) object | The check output |
-| pull_requests? | ?array[[GitHub check pull request](#github-check-pull-request-object) object] | The pull requests |
+| conclusion? | ?string | 这个结论，`success` 显示绿色 |
+| name | string | 检查运行名称 |
+| html_url | string | 检查运行 URL |
+| check_suite | [GitHub 检查套件](#github-check-suite-object)   object | 父检查套件 |
+| details_url? | ?string | 细节 URL |
+| output? | ? [GitHub 检查运行输出](#github-check-run-output-object)   object | 检查输出 |
+| pull_requests? | ? array  [[GitHub check pull request](#github-check-pull-request-object)   object ] | 拉取请求 |
 
-## GitHub event types
+<a id="github-event-types"></a>
 
-The `X-GitHub-Event` header picks the event. ReOverChat posts a message only for these events and actions, and accepts any other callback without posting.
+## GitHub 事件类型
 
-| Value | Description |
+`X-GitHub-Event`头取出事件。ReOverChat只为这些事件和行动发布消息，并接受其他任何回电而不发布。
+
+| 数值 | 说明 |
 | --- | --- |
-| check_run | A finished check run, action `completed` |
-| check_suite | A finished check suite, action `completed` |
-| commit_comment | A comment on a commit, action `created` |
-| create | A new branch or tag |
-| delete | A deleted branch or tag |
-| discussion | A new discussion, action `created` |
-| discussion_comment | A comment on a discussion, action `created` |
-| fork | A new fork |
-| issue_comment | A comment on an issue or pull request, action `created` |
-| issues | An issue, action `opened`, `closed` or `reopened` |
-| member | A new collaborator, action `added` |
-| public | The repository made public |
-| pull_request | A pull request, action `opened`, `closed` or `reopened` |
-| pull_request_review | A pull request review, action `submitted` |
-| pull_request_review_comment | A pull request review comment, action `created` |
-| push | A push, with one line per commit |
-| release | A release, action `published` |
-| repository | A new repository, action `created` |
-| watch | A star, action `started` |
+| check_run | 完成检查运行，动作为 `completed` |
+| check_suite | 完成的检查套件，动作 `completed` |
+| commit_comment | 对一项承诺的评论，行动`created` |
+| create | 新分支或标签 |
+| delete | 删除的分支或标签 |
+| discussion | 新的讨论，行动`created` |
+| discussion_comment | 对讨论的评论，行动`created` |
+| fork | 一个新的叉子 |
+| issue_comment | 对一个问题或拉取请求的评论，动作 `created` |
+| issues | 一个问题，动作 `opened` , `closed` 或 `reopened` |
+| member | 新的合作者，动作 `added` |
+| public | 存放处已公开 |
+| pull_request | 拉取请求，动作 `opened` , `closed` 或 `reopened` |
+| pull_request_review | 拉取请求审查，动作 `submitted` |
+| pull_request_review_comment | 调用请求审查注释，动作 `created` |
+| push | 推一推，每犯一行 |
+| release | 发布，动作 `published` |
+| repository | 一个新的仓库，动作 `created` |
+| watch | 一个恒星，动作为`started` |
 
-## Instatus callback objects
+<a id="instatus-callback-objects"></a>
 
-[Execute Instatus webhook](#execute-instatus-webhook) takes the body Instatus sends. A value that is too long returns 400 `INVALID_FORM_BODY`. ReOverChat posts the incident if it has a name, then the maintenance if it has a name, and otherwise the component update.
+## 不状态回调对象
 
-### Instatus callback object
+[执行 Instatus webhook](#execute-instatus-webhook) 取出身体的状态发送。一个太长的值返回 400 `INVALID_FORM_BODY`。ReOverChat如果有名就贴出事件，如果有名就贴出维护，否则更新组件。
 
-#### Structure
+<a id="instatus-callback-object"></a>
 
-| Field | Type | Description |
+### 不状态回调 object
+
+<a id="structure-24"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| meta? | ?[Instatus metadata](#instatus-metadata-object) object | Callback metadata |
-| page? | ?[Instatus page](#instatus-page-object) object | The status page, used for the embed footer and link |
-| incident? | ?[Instatus incident](#instatus-incident-object) object | The incident |
-| maintenance? | ?[Instatus maintenance](#instatus-maintenance-object) object | The maintenance |
-| component_update? | ?[Instatus component update](#instatus-component-update-object) object | The component status change |
-| component? | ?[Instatus component](#instatus-component-object) object | The component |
+| meta? | ? [无状态元数据](#instatus-metadata-object)   object | 回调元数据 |
+| page? | ? [状态页面](#instatus-page-object)   object | 用于嵌入页脚和链接的状态页面 |
+| incident? | ? [无状态事件](#instatus-incident-object)   object | 事件 |
+| maintenance? | ? [状态维护](#instatus-maintenance-object)   object | 维修费 |
+| component_update? | ? [状态组件更新](#instatus-component-update-object)   object | 构成部分状况变化 |
+| component? | ? [无状态元件](#instatus-component-object)   object | 构成部分 |
 
-### Instatus metadata object
+<a id="instatus-metadata-object"></a>
 
-#### Structure
+### 无状态元数据 object
 
-| Field | Type | Description |
+<a id="structure-25"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| unsubscribe? | ?string | The unsubscribe URL |
-| documentation? | ?string | The documentation URL |
+| unsubscribe? | ?string | 未订阅的 URL |
+| documentation? | ?string | 文档 URL |
 
-### Instatus page object
+<a id="instatus-page-object"></a>
 
-#### Structure
+### 状态页面 object
 
-| Field | Type | Description |
+<a id="structure-26"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | ?string | The page ID |
-| status_indicator? | ?string | The status indicator |
-| status_description? | ?string | The status description, used as the footer |
-| url? | ?string | The page URL |
+| id? | ?string | 页面 ID |
+| status_indicator? | ?string | 状态指标 |
+| status_description? | ?string | 状态描述，用作页脚 |
+| url? | ?string | 页面 URL |
 
-### Instatus affected component object
+<a id="instatus-affected-component-object"></a>
 
-#### Structure
+### 无状态受影响的组件 object
 
-| Field | Type | Description |
+<a id="structure-27"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | ?string | The component ID |
-| name? | ?string | The component name |
-| status? | ?string | The component status |
+| id? | ?string | 组件 ID |
+| name? | ?string | 组件名称 |
+| status? | ?string | 构成部分状况 |
 
-### Instatus component object
+<a id="instatus-component-object"></a>
 
-#### Structure
+### 无状态元件 object
 
-| Field | Type | Description |
+<a id="structure-28"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | ?string | The component ID |
-| name? | ?string | The component name |
-| status? | ?string | The component status |
-| created_at? | ?string | The creation time |
+| id? | ?string | 组件 ID |
+| name? | ?string | 组件名称 |
+| status? | ?string | 构成部分状况 |
+| created_at? | ?string | 创建时间 |
 
-### Instatus incident update object
+<a id="instatus-incident-update-object"></a>
 
-#### Structure
+### 无状态事件更新 object
 
-| Field | Type | Description |
+<a id="structure-29"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | ?string | The update ID |
-| incident_id? | ?string | The incident ID |
-| markdown? | ?string | The update text |
-| status? | ?string | The update status |
-| created_at? | ?string | The creation time |
-| updated_at? | ?string | The update time |
+| id? | ?string | 更新的 ID |
+| incident_id? | ?string | 事件 ID |
+| markdown? | ?string | 更新文本 |
+| status? | ?string | 更新状态 |
+| created_at? | ?string | 创建时间 |
+| updated_at? | ?string | 更新时间 |
 
-ReOverChat posts the latest update as the embed description.
+ReOverChat将最新更新作为嵌入式描述发布。
 
-### Instatus incident object
+<a id="instatus-incident-object"></a>
 
-#### Structure
+### 无状态事件 object
 
-| Field | Type | Description |
+<a id="structure-30"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | ?string | The incident ID |
-| name? | ?string | The incident name, used as the embed title |
-| url? | ?string | The incident URL |
-| status? | ?string | An [Instatus status value](#instatus-status-values) |
-| backfilled? | ?boolean | Whether the incident was backfilled |
-| created_at? | ?string | The creation time |
-| updated_at? | ?string | The update time |
-| resolved_at? | ?string | The resolution time |
-| incident_updates? | ?array[[Instatus incident update](#instatus-incident-update-object) object] | The incident updates |
-| affected_components? | ?array[[Instatus affected component](#instatus-affected-component-object) object] | The affected components |
+| id? | ?string | 事件 ID |
+| name? | ?string | 事件名称，作为嵌入式标题 |
+| url? | ?string | 事件 URL |
+| status? | ?string | 一个[状态值](#instatus-status-values) |
+| backfilled? | ?boolean | 事件是否回填 |
+| created_at? | ?string | 创建时间 |
+| updated_at? | ?string | 更新时间 |
+| resolved_at? | ?string | 决议时间 |
+| incident_updates? | ? array  [[Instatus incident update](#instatus-incident-update-object)   object ] | 事件最新消息 |
+| affected_components? | ? array  [[Instatus affected component](#instatus-affected-component-object)   object ] | 受影响的组成部分 |
 
-### Instatus maintenance update object
+<a id="instatus-maintenance-update-object"></a>
 
-#### Structure
+### 状态维护更新 object
 
-| Field | Type | Description |
+<a id="structure-31"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | ?string | The update ID |
-| maintenance_id? | ?string | The maintenance ID |
-| markdown? | ?string | The update text |
-| created_at? | ?string | The creation time |
-| updated_at? | ?string | The update time |
+| id? | ?string | 更新的 ID |
+| maintenance_id? | ?string | 维护ID |
+| markdown? | ?string | 更新文本 |
+| created_at? | ?string | 创建时间 |
+| updated_at? | ?string | 更新时间 |
 
-### Instatus maintenance object
+<a id="instatus-maintenance-object"></a>
 
-#### Structure
+### 无状态维护 object
 
-| Field | Type | Description |
+<a id="structure-32"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id? | ?string | The maintenance ID |
-| name? | ?string | The maintenance name, used as the embed title |
-| url? | ?string | The maintenance URL |
-| status? | ?string | An [Instatus status value](#instatus-status-values) |
-| maintenance_start_date? | ?string | The start of the window |
-| maintenance_end_date? | ?string | The end of the window |
-| backfilled? | ?boolean | Whether the maintenance was backfilled |
-| created_at? | ?string | The creation time |
-| updated_at? | ?string | The update time |
-| resolved_at? | ?string | The resolution time |
-| maintenance_updates? | ?array[[Instatus maintenance update](#instatus-maintenance-update-object) object] | The maintenance updates |
-| affected_components? | ?array[[Instatus affected component](#instatus-affected-component-object) object] | The affected components |
+| id? | ?string | 维护ID |
+| name? | ?string | 用作嵌入式标题的维护名称 |
+| url? | ?string | 维护URL |
+| status? | ?string | 一个[状态值](#instatus-status-values) |
+| maintenance_start_date? | ?string | 窗口的开始 |
+| maintenance_end_date? | ?string | 窗口的尽头 |
+| backfilled? | ?boolean | 维护是否回填 |
+| created_at? | ?string | 创建时间 |
+| updated_at? | ?string | 更新时间 |
+| resolved_at? | ?string | 决议时间 |
+| maintenance_updates? | ? array  [[Instatus maintenance update](#instatus-maintenance-update-object)   object ] | 维护更新 |
+| affected_components? | ? array  [[Instatus affected component](#instatus-affected-component-object)   object ] | 受影响的组成部分 |
 
-### Instatus component update object
+<a id="instatus-component-update-object"></a>
 
-#### Structure
+### 无状态组件更新 object
 
-| Field | Type | Description |
+<a id="structure-33"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| created_at? | ?string | The time of the change |
-| new_status? | ?string | The new component status |
-| component_id? | ?string | The component ID |
+| created_at? | ?string | 变化的时间 |
+| new_status? | ?string | 新的构成部分状况 |
+| component_id? | ?string | 组件 ID |
 
-## Instatus status values
+<a id="instatus-status-values"></a>
 
-ReOverChat uppercases a status and drops everything except letters, which turns `degraded_performance` into `DEGRADEDPERFORMANCE`. Each value sets the label, and every value except `UP` and `HASISSUES` also sets the embed colour. Any other status is shown as sent.
+## 状态值
 
-| Value | Description |
+ReOverChat 大写一个状态并丢弃除字母以外的一切，字母将`degraded_performance`变成`DEGRADEDPERFORMANCE`. 每个值设置了标签，除了`UP`和`HASISSUES`之外，每个值也设置了嵌入的颜色。任何其他状态均以发送方式显示。
+
+| 数值 | 说明 |
 | --- | --- |
-| UP | Shown as "All systems operational" |
-| HASISSUES | Shown as "Has issues" |
-| OPERATIONAL | Shown as "Operational" |
-| UNDERMAINTENANCE | Shown as "Under maintenance" |
-| DEGRADEDPERFORMANCE | Shown as "Degraded performance" |
-| PARTIALOUTAGE | Shown as "Partial outage" |
-| MAJOROUTAGE | Shown as "Major outage" |
-| INVESTIGATING | Shown as "Investigating" |
-| IDENTIFIED | Shown as "Identified" |
-| MONITORING | Shown as "Monitoring" |
-| RESOLVED | Shown as "Resolved" |
-| NOTSTARTEDYET | Shown as "Scheduled" |
-| PLANNED | Shown as "Planned" |
-| INPROGRESS | Shown as "In progress" |
-| COMPLETED | Shown as "Completed" |
+| UP | 显示为“ 全部系统可操作” |
+| HASISSUES | 显示为“ 问题” |
+| OPERATIONAL | 显示为“ 操作 ” |
+| UNDERMAINTENANCE | 显示为“ 在维护下 ” |
+| DEGRADEDPERFORMANCE | 显示为"降级表演" |
+| PARTIALOUTAGE | 显示为“ Partial Excuse ” |
+| MAJOROUTAGE | 显示为"主出道" |
+| INVESTIGATING | 显示为"调查" |
+| IDENTIFIED | 显示为"已识别" |
+| MONITORING | 显示为“ 监视 ” |
+| RESOLVED | 显示为“ 已解决 ” |
+| NOTSTARTEDYET | 显示为"已排定" |
+| PLANNED | 显示为“ 计划 ” |
+| INPROGRESS | 显示为“ 进行中 ” |
+| COMPLETED | 显示为“ 已完成 ” |
 
-## Libredesk callback objects
+<a id="libredesk-callback-objects"></a>
 
-[Execute Libredesk webhook](#execute-libredesk-webhook) takes the body Libredesk sends. Fields outside these tables are ignored, and ReOverChat never posts contact email addresses, phone numbers or attachment URLs.
+## 自由桌面回调对象
 
-### Libredesk callback object
+[执行 Libredesk 网页浏览器](#execute-libredesk-webhook)取取了Libredesk发送的机体。这些表格外的字段被忽略了，而"ReOverChat"从不发布与电子邮件地址，电话号码或附件URL联系的邮件。
 
-#### Structure
+<a id="libredesk-callback-object"></a>
 
-| Field | Type | Description |
+### 自由桌面调用 object
+
+<a id="structure-34"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| event | string | The [Libredesk event type](#libredesk-event-types) |
-| payload | [Libredesk payload](#libredesk-payload-object) object | The event data |
+| event | string | [自由桌面事件类型](#libredesk-event-types) 时速 |
+| payload | [自由桌面负载](#libredesk-payload-object)   object | 事件数据 |
 
-### Libredesk payload object
+<a id="libredesk-payload-object"></a>
 
-Each event uses only the fields that apply to it.
+### 自由桌面负载object
 
-#### Structure
+每个事件只使用适用于它的字段。
 
-| Field | Type | Description |
+<a id="structure-35"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| uuid?<sup>1</sup> | ?string | The conversation UUID |
-| reference_number?<sup>1</sup> | ?string | The conversation reference number |
-| subject?<sup>1</sup> | ?string | The conversation subject |
-| inbox_name?<sup>1</sup> | ?string | The inbox name |
-| contact?<sup>1</sup> | ?[Libredesk person](#libredesk-person-object) object | The contact |
-| conversation_uuid? | ?string | The conversation UUID on other events |
-| conversation? | ?[Libredesk conversation](#libredesk-conversation-object) object | The conversation after the change |
-| previous_status? | ?string | The status before a status change |
-| new_status? | ?string | The status after a status change |
-| snooze_until? | ?string | The end of a snooze |
-| previous_tags? | ?array[string] | The tags before a tag change |
-| new_tags? | ?array[string] | The tags after a tag change |
-| assigned_to? | ?integer | The Libredesk user ID of the new assignee |
-| type? | ?string | The message type, where `activity` posts nothing |
-| status? | ?string | The message delivery status, or the conversation status on `conversation.created` |
-| text_content? | ?string | The plain text of the message, shortened to 1,000 characters |
-| private? | ?boolean | Whether the message is a private note |
-| sender_type? | ?string | `contact` or `agent` |
-| meta? | ?[Libredesk message metadata](#libredesk-message-metadata-object) object | The message metadata |
-| attachments? | ?array[[Libredesk attachment](#libredesk-attachment-object) object] | The message attachments |
-| author? | ?[Libredesk person](#libredesk-person-object) object | The message author |
-| name? | ?string | The Libredesk webhook name on `webhook.test` |
+| 乌伊？<sup> 1 个</sup> | ?string | 对话 UUID |
+| reference_number ? <sup> 1 </sup> | ?string | 对话参考号 |
+| 主题？<sup> 1 个</sup> | ?string | 对话主题 |
+| inbox_name ? <sup> 1 </sup> | ?string | 收件箱名称 |
+| 联系？<sup> 1 个</sup> | ? [免费服务台人员](#libredesk-person-object)   object | 联系人 |
+| conversation_uuid? | ?string | 关于其他事件的谈话 UUID |
+| conversation? | ? [自由桌面对话](#libredesk-conversation-object)   object | 改变后的对话 |
+| previous_status? | ?string | 地位变化前的状况 |
+| new_status? | ?string | 状态改变后的状况 |
+| snooze_until? | ?string | 鼻涕的结束 |
+| previous_tags? | ? array [ string ] | 标签更改前的标签 |
+| new_tags? | ? array [ string ] | 标签更改后 |
+| assigned_to? | ?integer | 新受让人的自由桌面用户ID |
+| type? | ?string | 消息类型，`activity` 不张贴任何信息 |
+| status? | ?string | 消息发送状态，或`conversation.created`上的对话状态 |
+| text_content? | ?string | 信件的简洁文本，缩写为 1 000 个字符 |
+| private? | ?boolean | 信件是否是私人笔记 |
+| sender_type? | ?string | `contact` 或 `agent` 键 |
+| meta? | ? [Libredesk 信件元数据](#libredesk-message-metadata-object)   object | 消息元数据 |
+| attachments? | ? array  [[Libredesk attachment](#libredesk-attachment-object)   object ] | 信件附件 |
+| author? | ? [免费服务台人员](#libredesk-person-object)   object | 信件作者 |
+| name? | ?string | `webhook.test` 上的 Libredesk 网络hook 名称 |
 
-<sup>1</sup> Only on `conversation.created`
+<sup> 1 </sup> 仅在`conversation.created`上
 
-### Libredesk conversation object
+<a id="libredesk-conversation-object"></a>
 
-#### Structure
+### 自由桌面对话object
 
-| Field | Type | Description |
+<a id="structure-36"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| uuid? | ?string | The conversation UUID |
-| reference_number? | ?string | The reference number |
-| subject? | ?string | The subject |
-| inbox_name? | ?string | The inbox name |
-| status_category? | ?string | `open`, `waiting` or `resolved` |
+| uuid? | ?string | 对话 UUID |
+| reference_number? | ?string | 参考编号 |
+| subject? | ?string | 主题 |
+| inbox_name? | ?string | 收件箱名称 |
+| status_category? | ?string | `open` , `waiting` 或 `resolved` 的缩写 |
 
-### Libredesk person object
+<a id="libredesk-person-object"></a>
 
-#### Structure
+### 自由桌面人员object
 
-| Field | Type | Description |
+<a id="structure-37"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| first_name? | ?string | The first name |
-| last_name? | ?string | The last name |
+| first_name? | ?string | 第一个名字 |
+| last_name? | ?string | 姓氏 |
 
-### Libredesk message metadata object
+<a id="libredesk-message-metadata-object"></a>
 
-#### Structure
+### Libredesk 消息元数据object
 
-| Field | Type | Description |
+<a id="structure-38"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| is_automated? | ?boolean | Whether an automation rule sent the message |
-| is_csat? | ?boolean | Whether the message is a satisfaction survey, which posts nothing |
-| continuity_email? | ?boolean | Whether the message is a continuity email digest, which posts nothing |
+| is_automated? | ?boolean | 自动化规则是否发送消息 |
+| is_csat? | ?boolean | 信息是否为满意调查， |
+| continuity_email? | ?boolean | 信件是否为连续的电子邮件摘要，哪些内容没有发布 |
 
-### Libredesk attachment object
+<a id="libredesk-attachment-object"></a>
 
-#### Structure
+### 自由桌面附件 object
 
-| Field | Type | Description |
+<a id="structure-39"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | ?string | The file name |
+| name? | ?string | 文件名称 |
 
-## Libredesk event types
+<a id="libredesk-event-types"></a>
 
-| Value | Description |
+## 自由桌面事件类型
+
+| 数值 | 说明 |
 | --- | --- |
-| conversation.created | A new conversation |
-| conversation.status_changed | A status change |
-| conversation.tags_changed | Tags added or removed |
-| conversation.assigned | An agent assigned |
-| conversation.unassigned | An agent removed |
-| message.created | A new contact message, agent reply, private note or automated reply |
-| message.updated | An outgoing message that failed to send |
-| webhook.test | A test delivery from the Libredesk webhook settings |
+| 对话。创建 | 新的对话 |
+| 谈话 status_changed 齐克 | 状态变化 |
+| 谈话 tags_changed 齐克 | 添加或删除的标记 |
+| 对话。指定 | 指定代理人 |
+| 对话。未经签名 | 一个代理已删除 |
+| 信件。已创建 | 新的联系信息、代理回复、私人便条或自动回复 |
+| 消息更新 | 未发送的发送信件 |
+| 测试 | Libredesk Webhook 设置的测试交付 |
 
-## Execute GitHub webhook
+<a id="execute-github-webhook"></a>
+
+## 执行 GitHub 网络hook
 
 <RouteHeader method="POST" path="/v1/webhooks/{webhook_id}/{token}/github" />
 
-Posts one embed for a GitHub event, under the name "GitHub". Use this route's URL as the payload URL in GitHub, with the content type `application/json`. Mentions in GitHub text never notify anyone.
+贴出一个嵌入 GitHub 事件，名称为 " GitHub"。将这条路线的URL作为GitHub中的负载URL,内容类型为`application/json`. 在 GitHub 文本中提及绝不通知任何人。
 
-### Query parameters
+<a id="query-parameters-4"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| thread_id? | snowflake | The ID of a thread to post in, needed for a forum or media channel |
+| thread_id? | snowflake | 要张贴的线程的 ID, 论坛或媒体频道所需的 |
 
-### Request headers
+<a id="request-headers"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-GitHub-Event? | string | The [GitHub event type](#github-event-types) |
-| X-GitHub-Delivery? | string | The delivery ID, where a repeat within 24 hours posts nothing |
+| X -吉特Hub -Event? (英语). | string | [GitHub 事件类型](#github-event-types) 时速 |
+| X -吉特哈布 - 交付？ | string | 在24小时之内重复发送的 ID 没有任何内容 |
 
-### JSON body
+<a id="json-body-5"></a>
 
-The body is a [GitHub callback](#github-callback-object) object.
+### JSON 体积
 
-### Response
+身体为[GitHub 回调](#github-callback-object) object.
 
-| Status | Body | Condition |
+<a id="response-13"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The callback was accepted, whether or not it posted a message |
-| 400 | [error response](/http-api/#error-response) | `WEBHOOK_SERVICE_FORUM_UNSUPPORTED` when a forum or media webhook sends no `thread_id` |
+| 204 | empty | 复电被接受，不管它是否贴出信息 |
+| 400 | [错误回应](/http-api/#error-response) | 当一个论坛或媒体webhook发送不为`thread_id`时的`WEBHOOK_SERVICE_FORUM_UNSUPPORTED` |
 
-The rate limit is 200 requests per minute, on the `webhook:github::webhook_id` bucket.
+速率限制是每分钟200个请求，在`webhook:github::webhook_id`桶上。
 
-## Execute Slack webhook
+<a id="execute-slack-webhook"></a>
+
+## 执行 Slack 网络hook
 
 <RouteHeader method="POST" path="/v1/webhooks/{webhook_id}/{token}/slack" />
 
-Posts a message from a Slack incoming webhook body. Mentions never notify anyone, and a repeated callback posts again.
+发布一个来自一个Slack coming webhook body的信息。提到永远不要通知任何人，重复的回调帖子。
 
-### Query parameters
+<a id="query-parameters-5"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| thread_id? | snowflake | The ID of a thread to post in, needed for a forum or media channel |
+| thread_id? | snowflake | 要张贴的线程的 ID, 论坛或媒体频道所需的 |
 
-### JSON body
+<a id="json-body-6"></a>
 
-The body is a [Slack callback](#slack-callback-object) object.
+### JSON 体积
 
-### Response
+身体为[黑调回](#slack-callback-object) object.
 
-| Status | Body | Condition |
+<a id="response-14"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | the text `ok` | The message was created |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SEND_EMPTY_MESSAGE` when there is no text and no attachment becomes an embed |
-| 400 | [error response](/http-api/#error-response) | `WEBHOOK_SERVICE_FORUM_UNSUPPORTED` when a forum or media webhook sends no `thread_id` |
+| 200 | 文本 `ok` | 信件已经创建 |
+| 400 | [错误回应](/http-api/#error-response) | 当没有文本和附件成为嵌入式时`CANNOT_SEND_EMPTY_MESSAGE` |
+| 400 | [错误回应](/http-api/#error-response) | 当一个论坛或媒体webhook发送不为`thread_id`时的`WEBHOOK_SERVICE_FORUM_UNSUPPORTED` |
 
-The rate limit is 60 requests per minute, on the `webhook:execute::webhook_id` bucket.
+速率限制为每分钟60个请求，在`webhook:execute::webhook_id`桶上。
 
-## Execute Instatus webhook
+<a id="execute-instatus-webhook"></a>
+
+## 执行 Instatus webhook
 
 <RouteHeader method="POST" path="/v1/webhooks/{webhook_id}/{token}/instatus" />
 
-Posts one embed for an Instatus incident, maintenance or component update, under the name "Instatus". A repeat of the same update within 24 hours posts nothing.
+将一个嵌入状态事件、维护或组件更新的封面，以“状态”为名。在24小时内重复同样的更新，没有任何内容。
 
-### JSON body
+<a id="json-body-7"></a>
 
-The body is an [Instatus callback](#instatus-callback-object) object.
+### JSON 体积
 
-### Response
+身体为[不状态回调](#instatus-callback-object) object.
 
-| Status | Body | Condition |
+<a id="response-15"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The callback was accepted, whether or not it posted a message |
-| 400 | [error response](/http-api/#error-response) | `WEBHOOK_SERVICE_FORUM_UNSUPPORTED` for a webhook in a forum or media channel |
+| 204 | empty | 复电被接受，不管它是否贴出信息 |
+| 400 | [错误回应](/http-api/#error-response) | 论坛或媒体频道中的网点 |
 
-The rate limit is 200 requests per minute, on the `webhook:instatus::webhook_id` bucket.
+速率限制是每分钟200个请求，在`webhook:instatus::webhook_id`桶上。
 
-## Execute Libredesk webhook
+<a id="execute-libredesk-webhook"></a>
+
+## 执行 Libredesk 网页浏览器
 
 <RouteHeader method="POST" path="/v1/webhooks/{webhook_id}/{token}/libredesk" />
 
-Posts one embed for a Libredesk help desk event, under the name "Libredesk". In the Libredesk admin settings, add a webhook with this route's URL and pick the events to send. The Libredesk secret is optional because the token in the URL is the credential.
+以“Libredesk”为名，为Libredesk服务台活动设置1个嵌入台。在 Libredesk 管理员设置中，添加一个带有此路由的 URL 的 Webhook 并选择要发送的事件。Libredesk秘密是可选的，因为URL中的符是证书。
 
-### Query parameters
+<a id="query-parameters-6"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| thread_id? | snowflake | The ID of a thread to post in, needed for a forum or media channel |
+| thread_id? | snowflake | 要张贴的线程的 ID, 论坛或媒体频道所需的 |
 
-### JSON body
+<a id="json-body-8"></a>
 
-The body is a [Libredesk callback](#libredesk-callback-object) object.
+### JSON 体积
 
-### Response
+身体为[自由桌面调用](#libredesk-callback-object) object.
 
-| Status | Body | Condition |
+<a id="response-16"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The callback was accepted, whether or not it posted a message |
-| 400 | [error response](/http-api/#error-response) | `WEBHOOK_SERVICE_FORUM_UNSUPPORTED` when a forum or media webhook sends no `thread_id` |
+| 204 | empty | 复电被接受，不管它是否贴出信息 |
+| 400 | [错误回应](/http-api/#error-response) | 当一个论坛或媒体webhook发送不为`thread_id`时的`WEBHOOK_SERVICE_FORUM_UNSUPPORTED` |
 
-The rate limit is 200 requests per minute, on the `webhook:libredesk::webhook_id` bucket.
+速率限制是每分钟200个请求，在`webhook:libredesk::webhook_id`桶上。

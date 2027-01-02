@@ -1,38 +1,48 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Soundboard
-description: Soundboard sound objects, the guild soundboard routes, and the routes that play a sound or your entrance sound in a voice channel.
+title: 音板
+description: 音板音效对象、服务器音板接口，以及在语音频道播放音效或入场音效的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-These routes answer 404 unless the soundboard is on through [the ReOverChat voice rollout](/admin-api/fluxer-voice/#soundboard). The guild routes need the soundboard on for that guild, the default sound list needs it on for you, and sending a sound needs a call where every connection is on the ReOverChat voice server. Where it is off, [entrance sounds](/http-api/entrance-sounds/) work as before.
+这些路线回答404,除非声板通过[重覆的语音演示](/admin-api/fluxer-voice/#soundboard). Gild 路由需要该行的音板，默认的音程列表需要它为您服务，发送一个音效需要呼叫，每个连接都在ReOverChat 语音服务器上。关闭的地方，[入口声音](/http-api/entrance-sounds/)的工作与以前一样。
 
-A soundboard sound is a short audio clip that anyone in a voice channel can play for everyone else in it. There is a list of default sounds every user can use, and a guild can store its own sounds. Members use a guild's sounds in that guild, and premium users can use them in every guild they are a member of.
+音板音是语音频道中任何人可以为里面的其他人播放的短音频片段。每个用户都可以使用默认声音列表，而一个盾可以存储自己的声音。会员们用的是荷兰盾的声音，溢价用户可以用在他们加入的每一个荷兰盾。
 
-Playing a sound sends a [Voice Channel Effect Send](/gateway/events/#voice-channel-effect-send) event to everyone in the channel, the sender included. The event has only the sound ID and volume. Each client fetches the clip from the [Media Proxy](/media-proxy/routes/) at `/soundboard-sounds/{sound_id}` and plays it locally, so the soundboard works the same with every voice engine and nothing is mixed into the sender's microphone.
+播放一个声音会向频道中的每个人发送[语音频道效果发送](/gateway/events/#voice-channel-effect-send)事件，包括发送者。该事件只有音效为ID并有音量。每个客户端在`/soundboard-sounds/{sound_id}`取出[媒体代理](/media-proxy/routes/)的剪辑并在当地播放，因此声板与每个语音引擎都一样工作，没有任何东西被混入发送者的麦克风。
 
-## Soundboard sound object
+<a id="soundboard-sound-object"></a>
 
-### Structure
+## 声板声音 object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| sound_id | snowflake | The ID of the sound |
-| name | string | The name of the sound (2-32 characters) |
-| volume | float | The volume of the sound, from 0 to 1 |
-| emoji_id | ?snowflake | The ID of the sound's custom emoji |
-| emoji_name | ?string | The unicode character of the sound's emoji |
-| guild_id? | snowflake | The ID of the guild the sound belongs to, absent for default sounds |
-| available | boolean | Whether the sound can be used. A guild with more sounds than its [limit](#sound-limits) keeps the oldest ones available |
-| user?<sup>1</sup> | [partial user](/http-api/users/#partial-user-object) object | The account that created the sound |
-| user_id?<sup>2</sup> | snowflake | The ID of the account that created the sound |
+| sound_id | snowflake | 声音的ID |
+| name | string | 声音的名称(2-32个字符) |
+| volume | float | 音量，从 0 到 1 |
+| emoji_id | ?snowflake | 声音自定义的 emoji 的 ID |
+| emoji_name | ?string | 声音的"emoji"的单码字符 |
+| guild_id? | snowflake | 音素的 ID 属于，默认音素不包含 |
+| available | boolean | 声音是否可用。一个比它的[限制](#sound-limits) 更能发出声音的盾保留最古老的 |
+| 用户？<sup> 1 个</sup> | [部分用户](/http-api/users/#partial-user-object)   object | 创建声音的账户 |
+| user_id ? <sup> 2 </sup> | snowflake | 创建声音的账户的ID |
 
-<sup>1</sup> Only on the create and update responses, and on [List guild soundboard sounds](#list-guild-soundboard-sounds) and [Get guild soundboard sound](#get-guild-soundboard-sound) when you have [CREATE_EXPRESSIONS](/http-api/permissions/) or [MANAGE_EXPRESSIONS](/http-api/permissions/)
+<sup> 1 </sup> 只在创建和更新响应上，在有[评议_评议](/http-api/permissions/)或[管理办法](/http-api/permissions/)时，则使用[列出盾形音板声音](#list-guild-soundboard-sounds)和[获取盾形音板声音](#get-guild-soundboard-sound).
 
-<sup>2</sup> Only in Gateway events
+仅在网关事件中使用<sup> 2 </sup>
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -46,243 +56,301 @@ Playing a sound sends a [Voice Channel Effect Send](/gateway/events/#voice-chann
 }
 ```
 
-## Sound limits
+<a id="sound-limits"></a>
 
-A guild can have 8 sounds, set by the `max_guild_soundboard_sounds` [limit key](/http-api/instance/#limit-keys). With [MORE_SOUNDBOARD](/http-api/guilds/#guild-features) the limit is `max_guild_soundboard_sounds_more` (96). When a guild loses `MORE_SOUNDBOARD`, it keeps its sounds, the oldest ones up to the limit stay available, and ReOverChat sends a [Guild Soundboard Sounds Update](/gateway/events/#guild-soundboard-sounds-update) event for the sounds that changed.
+## 音效限制
 
-A guild with at least one sound has the [SOUNDBOARD](/http-api/guilds/#guild-features) feature. ReOverChat sets it with the first sound and clears it with the last.
+一个盾可以有8个音，由`max_guild_soundboard_sounds` [限制密钥](/http-api/instance/#limit-keys) 所设置。以[更多音响](/http-api/guilds/#guild-features)为极限为`max_guild_soundboard_sounds_more` (96). 当一个盾丢失了`MORE_SOUNDBOARD` 时，它会保留它的声音，最古老的声音会一直维持到可用的极限，而ReOverChat会为变化的声音发送[关节音板声音更新](/gateway/events/#guild-soundboard-sounds-update)事件。
 
-## List default soundboard sounds
+至少有一个声音的盾有[声音](/http-api/guilds/#guild-features)的特性。重放"OverChat"以第一发声设定并用最后一发声清除。
+
+<a id="list-default-soundboard-sounds"></a>
+
+## 列出默认声音板声音
 
 <RouteHeader method="GET" path="/v1/soundboard-default-sounds" bot />
 
-Returns the sounds every user can use, as an array of [soundboard sound](#soundboard-sound-object) objects without `guild_id`.
+返回每个用户可以使用的声音，作为[声音板声音](#soundboard-sound-object)对象的array,没有`guild_id`.
 
-### Default sounds
+<a id="default-sounds"></a>
 
-Every instance has the same 14 default sounds. Their IDs are small numbers rather than snowflakes, their volume is 1, they are always available, and their audio comes from the [Media Proxy](/media-proxy/routes/#get-soundboard-sound) like any other sound. To use one as an entrance sound, set `join_sound` to its `sound_id` with `guild_id` `"0"`.
+### 默认声音
+
+每个实例都有相同的14个默认声音。他们的ID是小数字而不是雪花，其音量为1,它们总是可用的，其音频像其他任何声音一样来自[媒体代理](/media-proxy/routes/#get-soundboard-sound). 要使用一个作为出入口声音，将`join_sound`设置为它的`sound_id`并用`guild_id` `"0"`.
 
 | sound_id | name | emoji_name |
 | --- | --- | --- |
-| 1 | Quack | 🦆 |
-| 2 | Air horn | 📯 |
-| 3 | Crickets | 🦗 |
-| 4 | Golf clap | ⛳ |
-| 5 | Sad trombone | 🎺 |
-| 6 | Ba dum tss | 🥁 |
-| 7 | Yay | 🙌 |
-| 8 | Applause | 👏 |
-| 9 | Drumroll | 🪘 |
-| 10 | Record scratch | 💿 |
-| 11 | Gasp | 😱 |
-| 12 | Laugh track | 😂 |
-| 13 | Boing | 🪀 |
-| 14 | Ta-da | 🎉 |
+| 1 | 夸克语 | 🦆 |
+| 2 | 空气角( 空气角 ) | 📯 |
+| 3 | 板块 | 🦗 |
+| 4 | 高尔夫拍手 | ⛳ |
+| 5 | 忧伤的长号 | 🎺 |
+| 6 | 巴顿策 | 🥁 |
+| 7 | 耶，你喜欢吗？ | 🙌 |
+| 8 | 鼓掌 | 👏 |
+| 9 | 鼓声 | 🪘 |
+| 10 | 记录抓取 | 💿 |
+| 11 | 轻声 | 😱 |
+| 12 | 笑音轨 | 😂 |
+| 13 | 宾 | 🪀 |
+| 14 | ⁇ | 🎉 |
 
-The clips are CC0 recordings from Freesound. Their authors are listed in the [third-party licenses](https://github.com/fluxerapp/fluxer/blob/main/fluxer_static/THIRD_PARTY_LICENSES.md).
+片段由Freesoud所出自CC0录音。他们的作者列于[第三方许可证](https://github.com/fluxerapp/fluxer/blob/main/fluxer_static/THIRD_PARTY_LICENSES.md).
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[soundboard sound](#soundboard-sound-object) object] | The default sounds were returned |
+| 200 | array  [[soundboard sound](#soundboard-sound-object)   object ] | 默认声音已返回 |
 
-The rate limit is 30 requests per 10 seconds, on the `soundboard:default:list::user_id` bucket.
+速率限制是每10秒30个请求，在`soundboard:default:list::user_id`桶上。
 
-## List guild soundboard sounds
+<a id="list-guild-soundboard-sounds"></a>
+
+## 列出盾形音板声音
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/soundboard-sounds" bot />
 
-Returns the guild's sounds. You need to be a member of the guild.
+返回盾的声音。你得加入德国盾
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | object with `items`, an array[[soundboard sound](#soundboard-sound-object) object] | The sounds were returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_GUILD` when you aren't a member |
+| 200 | object 与 `items` 相通，为 array 相通的相通。 | 声音还原了 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_GUILD` 当你不是会员时 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:soundboard:list::guild_id` bucket.
+速率限制为每10秒60个请求，在`guild:soundboard:list::guild_id`桶上。
 
-## Get guild soundboard sound
+<a id="get-guild-soundboard-sound"></a>
+
+## 获取盾形音板声音
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/soundboard-sounds/{sound_id}" bot />
 
-Returns one of the guild's sounds. You need to be a member of the guild.
+返回一个盾的声音。你得加入德国盾
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [soundboard sound](#soundboard-sound-object) object | The sound was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` when the sound isn't in the guild |
+| 200 | [声音板声音](#soundboard-sound-object)   object | 声音还原了 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` 当声音不在荷兰盾时 |
 
-This route shares the `guild:soundboard:list::guild_id` bucket with List guild soundboard sounds.
+此路由与 List guild 声音板声音共享 `guild:soundboard:list::guild_id` 桶。
 
-## Create guild soundboard sound
+<a id="create-guild-soundboard-sound"></a>
+
+## 创建盾形音板声音
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/soundboard-sounds" bot auditReason />
 
-Creates a sound and returns it. You need [CREATE_EXPRESSIONS](/http-api/permissions/). ReOverChat sends a [Guild Soundboard Sound Create](/gateway/events/#guild-soundboard-sound-create) event and writes a `SOUNDBOARD_SOUND_CREATE` [audit log entry](/http-api/guild-audit-logs/).
+创建一个声音并返回它。你需要[评议_评议](/http-api/permissions/)(英语：[评议_评议](/http-api/permissions/)). ReOverChat发送了[Guild 声音板声音创建](/gateway/events/#guild-soundboard-sound-create)事件并写出`SOUNDBOARD_SOUND_CREATE` [审计记录条目](/http-api/guild-audit-logs/).
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the sound (2-32 characters) |
-| sound | base64 string | The MP3 or OGG file as base64 or a data URL, at most 512 KiB and 5.2 seconds |
-| volume? | ?float | The volume of the sound, from 0 to 1 (default 1) |
-| emoji_id? | ?snowflake | The ID of a custom emoji for the sound |
-| emoji_name? | ?string | A unicode emoji for the sound, ignored when `emoji_id` is set |
+| name | string | 声音的名称(2-32个字符) |
+| sound | 基数64 string | MP3 或 OGG 文件作为基数64 或 URL 的数据，最多512 KiB 和 5.2秒 |
+| volume? | ?float | 声音的音量，从 0 到 1( 默认 1) |
+| emoji_id? | ?snowflake | 音效自定义的 emoji 的 ID |
+| emoji_name? | ?string | 声音的 Unicode emoji, 设置为 `emoji_id` 时忽略 |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [soundboard sound](#soundboard-sound-object) object | The sound was created |
-| 400 | [error response](/http-api/#error-response) | `MAX_GUILD_SOUNDBOARD_SOUNDS` when the guild is at its [limit](#sound-limits), `SOUNDBOARD_SOUND_INVALID_FORMAT` for a file that isn't MP3 or OGG, `SOUNDBOARD_SOUND_DURATION_EXCEEDS_LIMIT` for a clip over 5.2 seconds, or another invalid field |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` without CREATE_EXPRESSIONS |
+| 200 | [声音板声音](#soundboard-sound-object)   object | 声音是创建的 |
+| 400 | [错误回应](/http-api/#error-response) | `MAX_GUILD_SOUNDBOARD_SOUNDS` 当 guild 处于它 [限制](#sound-limits) 时，`SOUNDBOARD_SOUND_INVALID_FORMAT` 用于一个不是 MP3 或 OGG 的文件，`SOUNDBOARD_SOUND_DURATION_EXCEEDS_LIMIT` 用于一个超过 5.2 秒的剪辑，或者另一个无效的字段。 |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 不带CREATE_EXPRESSIONS |
 
-The rate limit is 10 requests per 30 seconds, on the `guild:soundboard:create::guild_id` bucket.
+速率限制为每30秒有10个请求，在`guild:soundboard:create::guild_id`桶上。
 
-## Modify guild soundboard sound
+<a id="modify-guild-soundboard-sound"></a>
+
+## 修改盾形音板声音
 
 <RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/soundboard-sounds/{sound_id}" bot auditReason />
 
-Updates a sound and returns it. The creator needs [CREATE_EXPRESSIONS](/http-api/permissions/) or [MANAGE_EXPRESSIONS](/http-api/permissions/), and anyone else needs MANAGE_EXPRESSIONS. ReOverChat sends a [Guild Soundboard Sound Update](/gateway/events/#guild-soundboard-sound-update) event and writes a `SOUNDBOARD_SOUND_UPDATE` audit log entry.
+更新一个声音并返回它。创造者需要[评议_评议](/http-api/permissions/)或[管理办法](/http-api/permissions/),其他人也需要MANAGE_EXPRESSIONS. ReOverChat发送了[关节声板声音更新](/gateway/events/#guild-soundboard-sound-update)事件并写出`SOUNDBOARD_SOUND_UPDATE`审计日志条目。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | string | The name of the sound (2-32 characters) |
-| volume? | ?float | The volume of the sound, from 0 to 1. Null sets it to 1 |
-| emoji_id? | ?snowflake | The ID of a custom emoji for the sound |
-| emoji_name? | ?string | A unicode emoji for the sound |
+| name? | string | 声音的名称(2-32个字符) |
+| volume? | ?float | 音量从0到1. 零点定在一分 |
+| emoji_id? | ?snowflake | 音效自定义的 emoji 的 ID |
+| emoji_name? | ?string | 音效为 Unicode emoji |
 
-Sending either emoji field replaces both. Send null in both to remove the emoji.
+送出任何一种爱莫吉字段都会取代两者。发送null两个去除emoji.
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [soundboard sound](#soundboard-sound-object) object | The sound was updated |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` without the permission for this sound |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` when the sound isn't in the guild |
+| 200 | [声音板声音](#soundboard-sound-object)   object | 声音更新了 |
+| 403 | [错误回应](/http-api/#error-response) | 未经此声音许可的`MISSING_PERMISSIONS` |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` 当声音不在荷兰盾时 |
 
-The rate limit is 20 requests per 10 seconds, on the `guild:soundboard:update::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:soundboard:update::guild_id`桶上。
 
-## Delete guild soundboard sound
+<a id="delete-guild-soundboard-sound"></a>
+
+## 删除盾形音板声音
 
 <RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/soundboard-sounds/{sound_id}" bot auditReason />
 
-Deletes a sound and its file and returns 204. The creator needs [CREATE_EXPRESSIONS](/http-api/permissions/) or [MANAGE_EXPRESSIONS](/http-api/permissions/), and anyone else needs MANAGE_EXPRESSIONS. ReOverChat sends a [Guild Soundboard Sound Delete](/gateway/events/#guild-soundboard-sound-delete) event and writes a `SOUNDBOARD_SOUND_DELETE` audit log entry.
+删除一个声音及其文件并返回204。创造者需要[评议_评议](/http-api/permissions/)或[管理办法](/http-api/permissions/),其他人也需要MANAGE_EXPRESSIONS. ReOverChat发送了[关节音板声音删除](/gateway/events/#guild-soundboard-sound-delete)事件并写出`SOUNDBOARD_SOUND_DELETE`审计日志条目。
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | none | The sound was deleted |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` without the permission for this sound |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` when the sound isn't in the guild |
+| 204 | none | 声音被删除了 |
+| 403 | [错误回应](/http-api/#error-response) | 未经此声音许可的`MISSING_PERMISSIONS` |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` 当声音不在荷兰盾时 |
 
-The rate limit is 10 requests per 30 seconds, on the `guild:soundboard:delete::guild_id` bucket.
+速率限制为每30秒有10个请求，在`guild:soundboard:delete::guild_id`桶上。
 
-## Get soundboard sound guild
+<a id="get-soundboard-sound-guild"></a>
+
+## 获取音板声音盾
 
 <RouteHeader method="GET" path="/v1/soundboard-sounds/{sound_id}/guild/{guild_id}" />
 
-Returns the public presentation of the guild that owns the sound, as an [expression source guild](/http-api/expressions/#expression-source-guild-object) object. The guild must be discoverable. You don't need to be a member.
+返回拥有声音的盾的公开演示文稿，作为 [表达式源代码](/http-api/expressions/#expression-source-guild-object) object。盾必须可以发现。你不需要成为会员。
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [expression source guild](/http-api/expressions/#expression-source-guild-object) object | The guild was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` when the sound isn't in the guild, or `UNKNOWN_GUILD` when the guild isn't discoverable |
+| 200 | [表达式源代码](/http-api/expressions/#expression-source-guild-object)   object | 盾牌还了 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` 当声音不在荷兰文中，或`UNKNOWN_GUILD` 当荷兰文无法发现时 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:soundboard:source::user_id` bucket.
+速率限制为每10秒60个请求，在`guild:soundboard:source::user_id`桶上。
 
-## Send soundboard sound
+<a id="send-soundboard-sound"></a>
+
+## 发送音板声音
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/send-soundboard-sound" bot />
 
-Plays a sound in a voice channel and returns 204. ReOverChat sends a [Voice Channel Effect Send](/gateway/events/#voice-channel-effect-send) event to everyone in the channel, you included.
+在语音频道播放声音并返回204. ReOverChat向频道中的每个人发送了[语音频道效果发送](/gateway/events/#voice-channel-effect-send)事件，包括您在内。
 
-You need to be connected to the channel, and you can't be server muted, deafened or suppressed. In a guild channel you need [SPEAK](/http-api/permissions/) and [USE_SOUNDBOARD](/http-api/permissions/). A default sound or a sound from the channel's guild needs nothing more. A sound from another guild also needs [USE_EXTERNAL_SOUNDS](/http-api/permissions/) in a guild channel, premium, and membership of the sound's guild. The soundboard works in DM and group DM calls, where every guild sound counts as a sound from another guild. Stage channels don't support the soundboard.
+需要与频道相接，不能被服务器哑音，耳聋或被压制。在一个行道中，您需要[塞拉利昂](/http-api/permissions/)和[使用电话](/http-api/permissions/)。从频道的行中默认发出的声音或声音不需要更多的了。另一行行会的一出声音也需要一行行会道的[使用时间(_E)](/http-api/permissions/),溢出，并加入该行会的会籍。音板工作在DM和组名DM调用，其中每个行会声都算作从另一个行会声中发出来的声音。舞台频道不支持音板。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| sound_id | snowflake | The ID of the sound to send |
-| source_guild_id? | ?snowflake | The ID of the sound's guild, not required |
+| sound_id | snowflake | 声音的 ID 发送 |
+| source_guild_id? | ?snowflake | 声音的 ID 盾，不需要 |
 
-### Response
+<a id="response-7"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | none | The sound was sent |
-| 400 | [error response](/http-api/#error-response) | `USER_NOT_IN_VOICE` when you aren't connected to the channel, or `INVALID_CHANNEL_TYPE` for a stage or a channel without voice |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` when you are server muted, deafened or suppressed, or a permission or premium is missing |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` when the sound doesn't exist or isn't available |
+| 204 | none | 声音被发出 |
+| 400 | [错误回应](/http-api/#error-response) | 未连接频道时为`USER_NOT_IN_VOICE`,或没有声音的舞台或频道时为`INVALID_CHANNEL_TYPE` |
+| 403 | [错误回应](/http-api/#error-response) | 当您是服务器哑音、聋哑或被压制，或缺少权限或溢价时，`MISSING_PERMISSIONS` |
+| 404 | [错误回应](/http-api/#error-response) | 当声音不存在或不存在时`UNKNOWN_SOUNDBOARD_SOUND` |
 
-The rate limit is a burst of 4 requests that refills at 1 every 1.25 seconds, on the `voice:soundboard:send::user_id::channel_id` bucket. A send counts only once it passes the checks above. Everyone in a call also shares 8 sounds per 10 seconds on the `voice:soundboard:channel::channel_id` bucket, and that 429 has `X-RateLimit-Scope` set to [`shared`](/topics/rate-limits/#scopes). Official clients send up to 4 sounds in a row and then 1 every 1.5 seconds, and play at most 1 sound from each person and 3 sounds in a call at once.
+速率限制是4个请求的冲出，每1.25秒以1个回填，在`voice:soundboard:send::user_id::channel_id`桶上。寄件人只有在通过上面的支票后才会算数。每一个在电话里的人在`voice:soundboard:channel::channel_id`桶上也分享了每10秒8个声音，429的`X-RateLimit-Scope`设置为[`shared`](/topics/rate-limits/#scopes). 官方客户连续发送最多4个声音，再每1.5秒发送1个声音，最多播放每人发出1个声音，一次发出3个声音。
 
-## Send custom call sound
+<a id="send-custom-call-sound"></a>
+
+## 发送自定义调用声音
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/custom-call-sounds" />
 
-Plays your entrance sound in a guild voice channel and returns 204. Your client calls this once after you join. ReOverChat sends a [Voice Channel Effect Send](/gateway/events/#voice-channel-effect-send) event to everyone in the channel, you included.
+以盾形语音频道播放您的出入口声音并返回204。你加入后你的客户会打这个电话 ReOverChat向频道中的每个人发送了[语音频道效果发送](/gateway/events/#voice-channel-effect-send)事件，包括您在内。
 
-Your entrance sound is the `join_sound` of your [guild settings](/http-api/users/settings/#user-guild-settings-object) for the channel's guild, or else the one on your DM settings row, which applies to every guild. When neither is set, or the sound was deleted or isn't available, ReOverChat returns 204 and sends nothing. DM and group DM calls also get 204 and no event. Entrance sounds need premium, and the same rules as [Send soundboard sound](#send-soundboard-sound) apply.
+您的出入口声音是您[盾牌设置](/http-api/users/settings/#user-guild-settings-object)的`join_sound`,用于频道的行上，或者在您DM设置行上的一个，适用于每个行上。当两个都没有设定，或者声音被删除或没有可用时，ReOverChat返回204并发送一无所有。DM和group DM的呼叫也得到204而无事可做。入口声音需要额外补偿，并且适用与[发送音板声音](#send-soundboard-sound)相同的规则。
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| animation_type? | ?integer | The type of animation, 0 for `PREMIUM` or 1 for `BASIC` (default 1) |
-| animation_id? | ?integer | The ID of the animation, from 0 to 20 (default 0) |
+| animation_type? | ?integer | 动画类型，0 为 `PREMIUM` 或 1 为 `BASIC` (默认 1) |
+| animation_id? | ?integer | 动画的ID, 从 0 到 20 (默认 0) |
 
-### Response
+<a id="response-8"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | none | The entrance sound was sent, or there was nothing to send |
-| 400 | [error response](/http-api/#error-response) | `USER_NOT_IN_VOICE` when you aren't connected to the channel, or `INVALID_CHANNEL_TYPE` for a stage |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` without premium, a missing permission, or when you are server muted, deafened or suppressed |
+| 204 | none | 入口的声音是发送的，或者没有什么可以发送的 |
+| 400 | [错误回应](/http-api/#error-response) | 未连接频道时为`USER_NOT_IN_VOICE`,或舞台时为`INVALID_CHANNEL_TYPE` |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 不附加，缺少权限，或当服务器变哑、聋或被压制时 |
 
-The rate limit is 3 requests per 30 seconds, on the `voice:custom_call_sound:send::user_id::channel_id` bucket.
+速率限制是每30秒有3个请求，在`voice:custom_call_sound:send::user_id::channel_id`桶上。
 
-## Legacy sounds
+<a id="legacy-sounds"></a>
 
-Entrance sounds you uploaded before the soundboard became legacy sounds. A legacy sound keeps its ID, name and audio and works only as your own `join_sound`, with `guild_id` set to `"0"`. It never appears in a guild's soundboard or the default list, and nobody can send it with [Send soundboard sound](#send-soundboard-sound) or use it as their entrance sound. No route creates, uploads or edits a legacy sound. Accounts that never had an entrance sound have none. Bot tokens can't call these routes.
+## 遗产的声音
 
-## List legacy sounds
+声音板变成遗留的声音之前上传的声音一个遗留的声音保留了它的ID ,名称和音频，并且只能作为自己的`join_sound` 工作，而`guild_id`设置为`"0"` . 它从不出现在盾形的音板或默认列表中，没有人可以用[发送音板声音](#send-soundboard-sound)发送，或者用它作为他们的入门音。没有程序创建、上传或编辑遗留的声音。从未出现过入口声的账号没有瓶子不能叫这些路线
+
+<a id="list-legacy-sounds"></a>
+
+## 列出遗留声音
 
 <RouteHeader method="GET" path="/v1/users/@me/legacy-sounds" />
 
-Returns your legacy sounds as [soundboard sound objects](#soundboard-sound-object) with `volume` 1, no emoji, `available` true, your `user_id` and no `guild_id`.
+返回您的后传声音为 [声音板声音对象](#soundboard-sound-object) 与 `volume` 1, 没有 emoji, `available` true, 您的 `user_id` 和没有 `guild_id`。
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[soundboard sound](#soundboard-sound-object)] | Your legacy sounds, empty when you have none |
+| 200 | array  [[soundboard sound](#soundboard-sound-object) ] | 你的遗产听起来很空虚，当你没有的时候 |
 
-The rate limit is 30 requests per minute, on the `user:legacy_sound:list` bucket.
+速率限制为每分钟30个请求，在`user:legacy_sound:list`桶上。
 
-## Delete legacy sound
+<a id="delete-legacy-sound"></a>
+
+## 删除遗留的声音
 
 <RouteHeader method="DELETE" path="/v1/users/@me/legacy-sounds/{sound_id}" />
 
-Deletes one of your legacy sounds and its audio. Every `join_sound` of yours that pointed at it is cleared, and each changed settings row sends a [User Guild Settings Update](/gateway/events/#user-guild-settings-update) event.
+删除您遗留下来的音效及其音频。您的每个指向它的`join_sound`都被清除，每个更改的设置行都会发送[用户关联设置更新](/gateway/events/#user-guild-settings-update)事件。
 
-### Response
+<a id="response-10"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | none | The sound was deleted |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` when you have no legacy sound with this ID |
+| 204 | none | 声音被删除了 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_SOUNDBOARD_SOUND` 当你没有遗留的声音与这个ID |
 
-The rate limit is 20 requests per minute, on the `user:legacy_sound:delete` bucket.
+速率限制是每分钟20个请求，在`user:legacy_sound:delete`桶上。

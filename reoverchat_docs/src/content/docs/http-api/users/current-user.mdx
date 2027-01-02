@@ -1,485 +1,584 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Current user
-description: Routes that get and change the account making the request.
+title: 当前用户
+description: 获取和修改发起请求的账号的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-These routes get and change the account that made the request, a [user object](/http-api/users/#user-object). Every route except [Get current user](#get-current-user) needs a user session and doesn't accept bot or OAuth2 tokens. Changing credentials and the account lifecycle routes need [sudo mode](/http-api/users/mfa/#sudo-mode).
+这些路由获得并更改了提出这个请求的账户，一个[用户对象](/http-api/users/#user-object). 除了[获取当前用户](#get-current-user)之外，每个路由都需要用户会话，不接受bot或OAuth2令牌。更改证书和账户使用周期需要[sudo 模式](/http-api/users/mfa/#sudo-mode)。
 
-## Guild entry object
+<a id="guild-entry-object"></a>
 
-The guild an account joined or is visiting after signing up with an invite.
+## 关节条目 object
 
-### Structure
+一个账户在与邀请书签约后加入或正在访问。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id | snowflake | The guild the account entered |
-| mode | string | `member` when the account joined, `visit` when it is visiting without joining |
+| guild_id | snowflake | 账户输入的盾 |
+| mode | string | 账户加入时为`member`, 账户访问时未加入时为`visit` |
 
-## Date of birth result object
+<a id="date-of-birth-result-object"></a>
 
-### Structure
+## 出生日期 object
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user | [user](/http-api/users/#user-object) object | The updated account |
-| entry | ?[guild entry](#guild-entry-object) object | The guild to open next, or null |
+| user | [用户](/http-api/users/#user-object)   object | 更新账户 |
+| entry | ? [盾条目](#guild-entry-object)   object | 下一个打开的盾，或 null |
 
-## Email code delivery object
+<a id="email-code-delivery-object"></a>
 
-### Structure
+## 电子邮件代码发送 object
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code_expires_at | ISO8601 timestamp | When the emailed code stops working, 10 minutes after sending |
-| resend_available_at | ISO8601 timestamp | When another code can be requested, 30 seconds after sending |
+| code_expires_at | ISO8601 乘以时标 | 当电子邮件代码停止工作时，发送后十分钟 |
+| resend_available_at | ISO8601 乘以时标 | 当可以请求另一个代码时，发送后30秒 |
 
-## Claim result object
+<a id="claim-result-object"></a>
 
-### Structure
+## 索赔结果 object
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| next_step | string | `confirm_email` when the emailed code still has to be entered, otherwise `none` |
-| user | [user](/http-api/users/#user-object) object | The updated account |
-| code_expires_at?<sup>1</sup> | ISO8601 timestamp | When the emailed code stops working |
-| resend_available_at?<sup>1</sup> | ISO8601 timestamp | When another code can be requested |
+| next_step | string | 当电子邮件代码仍然需要输入时，`confirm_email`, 否则 `none` |
+| user | [用户](/http-api/users/#user-object)   object | 更新账户 |
+| code_expires_at ? <sup> 1 </sup> | ISO8601 乘以时标 | 当电子邮件代码停止工作时 |
+| resend_available_at ? <sup> 1 </sup> | ISO8601 乘以时标 | 当可以请求另一个代码时 |
 
-<sup>1</sup> Present only when `next_step` is `confirm_email`
+<sup> 1 </sup> 仅在 `next_step` 为 `confirm_email` 时才出现
 
-## Get current user
+<a id="get-current-user"></a>
+
+## 获取当前用户
 
 <RouteHeader method="GET" path="/v1/users/@me" bot oauth2="identify" />
 
-Returns the current [user](/http-api/users/#user-object) object. An OAuth2 bearer needs the `identify` [scope](/http-api/oauth2/#oauth2-scopes) and gets `email` only with the `email` scope.
+返回当前 [用户](/http-api/users/#user-object) object。一个OAuth2的持卡人需要`identify` [范围](/http-api/oauth2/#oauth2-scopes),并且只得到`email`的`email`范围。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user](/http-api/users/#user-object) object | The account was returned |
-| 403 | [error response](/http-api/#error-response) | `MISSING_OAUTH_SCOPE` when a bearer lacks the `identify` scope |
+| 200 | [用户](/http-api/users/#user-object)   object | 账户被退回了 |
+| 403 | [错误回应](/http-api/#error-response) | 当持卡人缺少`identify`范围时，`MISSING_OAUTH_SCOPE` |
 
-The rate limit is 40 requests per 10 seconds, on the `user:settings:get` bucket, shared with [Get current user settings](/http-api/users/settings/#get-current-user-settings).
+速率限制为每10秒40个请求，在`user:settings:get`桶上，与[获取当前用户设置](/http-api/users/settings/#get-current-user-settings)共享。
 
-## Modify current user
+<a id="modify-current-user"></a>
+
+## 修改当前用户
 
 <RouteHeader method="PATCH" path="/v1/users/@me" />
 
-Changes the account and returns the updated [user](/http-api/users/#user-object) object. A different username or discriminator, `new_password` and `email_token` need [sudo verification](/http-api/users/mfa/#sudo-mode) for a claimed account.
+更改账户并返回更新后的[用户](/http-api/users/#user-object) object。一个不同的用户名或歧视者，`new_password`和`email_token`需要[sudo 验证](/http-api/users/mfa/#sudo-mode)进行索赔账户。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| username?<sup>1</sup> | string | Username (1-32 ASCII letters, digits or underscores) |
-| discriminator?<sup>2</sup> | string \| integer | Discriminator (1-4 decimal digits) |
-| global_name? | ?string | Display name (1-32 characters), or null to clear |
-| email?<sup>3</sup> | string | Always rejected, use `email_token` |
-| new_password?<sup>4</sup> | string | New password (8-256 characters) |
-| password? | string | Current password (8-256 characters) |
-| avatar?<sup>5</sup> | ?string | Base64-encoded avatar image, or null to clear |
-| banner?<sup>5</sup> <sup>6</sup> | ?string | Base64-encoded banner image, or null to clear |
-| bio?<sup>7</sup> | ?string | Biography (1 character up to the `max_bio_length` limit, 320 by default), or null to clear |
-| pronouns? | ?string | Pronouns (1-40 characters), or null to clear |
-| accent_color? | ?integer | Packed 24-bit RGB colour (0-16777215), or null to clear |
-| timezone?<sup>8</sup> | ?string | IANA timezone identifier (1-128 characters), or null to clear |
-| timezone_privacy_flags? | integer | [Profile field privacy flags](/http-api/users/#profile-field-privacy-flags) for the timezone |
-| hidden_profile_badges?<sup>12</sup> | array[string] | The full list of [badge keys](/http-api/users/#hiding-badges) to hide from other people, at most 1008 |
-| premium_badge_hidden?<sup>13</sup> | boolean | Deprecated. Use the hidden badge list |
-| premium_badge_masked? | boolean | Whether to show a lifetime badge as an ordinary subscription badge |
-| premium_badge_timestamp_hidden? | boolean | Whether to hide the premium activation time |
-| premium_badge_sequence_hidden?<sup>13</sup> | boolean | Deprecated. Use the hidden badge list |
-| premium_enabled_override?<sup>9</sup> | boolean | Whether a staff override grants premium entitlements |
-| has_dismissed_premium_onboarding?<sup>10</sup> | boolean | Whether the premium onboarding flow was dismissed |
-| has_unread_gift_inventory?<sup>11</sup> | boolean | Whether the gift inventory has unread items |
-| mention_flags? | integer | Full [reply mention preference](/http-api/users/#reply-mention-preferences) value, one of `0`, `1`, `2`, `5` or `6` |
-| email_token? | string | Email token (1-256 characters) from [verify new email](/http-api/users/email-and-password/#verify-new-email) |
-| mfa_method? | string | Sudo mode method, one of `totp`, `webauthn` or `email_code` |
-| mfa_code? | string | Authenticator or backup code (1-32 characters) |
-| webauthn_response? | [WebAuthn assertion](/http-api/users/mfa/#webauthn-assertion-object) object | WebAuthn assertion |
-| webauthn_challenge? | string | WebAuthn challenge (1-256 characters) |
-| email_code_ticket? | string | The ticket from [send a sudo email code](/http-api/users/mfa/#send-a-sudo-email-code) (1-128 characters) |
-| email_code? | string | The 6-digit code from that email |
+| 用户名？<sup> 1 个</sup> | string | 用户名(1-32 ASCII 字母，数字或下划线) |
+| 歧视者？<sup> 2 </sup> 时间轴： | string  \\|  integer | 歧视者(1-4个小数) |
+| global_name? | ?string | 显示名称( 1- 32 个字符) , 或 null 以清除 |
+| 电子邮件？<sup> 3个</sup> 时间轴： | string | 总是拒绝，使用 `email_token` |
+| new_password ? <sup> 4 </sup> | string | 新密码( 8-256 个字符) |
+| password? | string | 当前密码( 8-256 个字符) |
+| 阿凡达？<sup> 5 </sup> 时间轴： | ?string | Base64- encoded avatar 图像，或 null 以清除 |
+| 横幅？<sup> 5 </sup> <sup> 6 </sup>  ⁇ 克。 | ?string | Base64- 编码的横幅图像，或 null 以清除 |
+| 生物吗？<sup> 7 个</sup> | ?string | 传记 (1个字符上到 `max_bio_length` 的极限，默认为 320), 或 null 以清除 |
+| pronouns? | ?string | 代名词 (1-40个字符),或 null 以清除 |
+| accent_color? | ?integer | 包装了24位的RGB颜色(0-16777215),或用null来清除 |
+| 时区？<sup> 8 </sup> 齐克 | ?string | IANA 时区标识符 (1- 128 个字符), 或 null 以清除 |
+| timezone_privacy_flags? | integer | 时区使用[配置字段隐私旗](/http-api/users/#profile-field-privacy-flags) |
+| hidden_profile_badges ? <sup> 12 </sup> | array [ string ] | [徽标密钥](/http-api/users/#hiding-badges) 隐藏于他人的完整列表，最多1008 |
+| premium_badge_hidden ? <sup> 13 </sup> | boolean | 堕地。使用隐藏的徽章列表 |
+| premium_badge_masked? | boolean | 是否将终生徽章显示为普通订阅徽章 |
+| premium_badge_timestamp_hidden? | boolean | 是否隐藏溢价激活时间 |
+| premium_badge_sequence_hidden ? <sup> 13 </sup> | boolean | 堕地。使用隐藏的徽章列表 |
+| premium_enabled_override ? <sup> 9 </sup> | boolean | 工作人员是否超越应享保险费 |
+| has_dismissed_premium_onboarding ? <sup> 10 </sup> | boolean | 上船流量的溢价是否被取消 |
+| has_unread_gift_inventory ? <sup> 11 </sup> | boolean | 礼品目录是否有未读项 |
+| mention_flags? | integer | 完整[答复中提及偏好](/http-api/users/#reply-mention-preferences)值，为`0`.,为`1`.,为`2`.,为`5`或zq5q. |
+| email_token? | string | 电子邮件令牌 (1-256个字符) 来自[校验新邮件](/http-api/users/email-and-password/#verify-new-email) |
+| mfa_method? | string | Sudo模式法，为`totp` ,`webauthn` 或`email_code`的一种。 |
+| mfa_code? | string | 认证或备份代码(1-32个字符) |
+| webauthn_response? | [WebAuthn 主张](/http-api/users/mfa/#webauthn-assertion-object)   object | WebAuthn 主张 |
+| webauthn_challenge? | string | WebAuthn 挑战 (1-256个字符) |
+| email_code_ticket? | string | [发送 sudo 电子邮件代码](/http-api/users/mfa/#send-a-sudo-email-code) (1-128个字符)的票价 |
+| email_code? | string | 那封邮件的六位数代码 |
 
-<sup>1</sup> Can't be `everyone` or `here` and can't contain `fluxer` or `system message`. On an instance with the `none` tag style, a name another account has in any letter case returns `USERNAME_ALREADY_TAKEN`
+<sup> 1 </sup> 无法被`everyone`或`here`并不能包含`fluxer`或`system message`. 在使用 `none` 标签样式的一例中，一个账户的名称在任何信件中都会返回 `USERNAME_ALREADY_TAKEN`
 
-<sup>2</sup> Without a username, needs the custom discriminator entitlement or returns `CHANGING_DISCRIMINATOR_REQUIRES_PREMIUM`. A taken pair returns `TAG_ALREADY_TAKEN`. On an instance with the `none` tag style the discriminator is always `0000` and any other value returns `DISCRIMINATOR_NOT_SUPPORTED_ON_INSTANCE`
+<sup> 2 </sup> 没有用户名，需要习惯歧视者的权利或返回`CHANGING_DISCRIMINATOR_REQUIRES_PREMIUM` . 一对相机返回 `TAG_ALREADY_TAKEN`。使用 `none` 标记样式的示例中，歧视者总是 `0000`, 任何其他值返回 `DISCRIMINATOR_NOT_SUPPORTED_ON_INSTANCE`
 
-<sup>3</sup> Returns [`EMAIL_MUST_BE_CHANGED_VIA_TOKEN`](/http-api/errors/), and `INVALID_EMAIL_FORMAT` when the value is not an address
+<sup> 3 </sup> 返回 [`EMAIL_MUST_BE_CHANGED_VIA_TOKEN`](/http-api/errors/) , 当值不是地址时返回 `INVALID_EMAIL_FORMAT`
 
-<sup>4</sup> A claimed account that already has a password also sends the current `password` or gets `PASSWORD_NOT_SET`. A breached password returns [`PASSWORD_IS_TOO_COMMON`](/http-api/errors/) when the instance checks for them
+<sup> 4 </sup> A声称的账户已经拥有了密码，也发送了当前的`password`或得到`PASSWORD_NOT_SET`. 当实例检查时，密码被破译返回 [`PASSWORD_IS_TOO_COMMON`](/http-api/errors/)
 
-<sup>5</sup> Can start with a `data:...;base64,` prefix
+<sup> 5 </sup> 可以用`data:...;base64,`的前缀开头
 
-<sup>6</sup> Any non-null value needs the animated banner entitlement or returns [`BANNERS_REQUIRE_PREMIUM`](/http-api/errors/)
+<sup> 6 </sup> 任何非 null 值需要动画旗下权利或返回 [`BANNERS_REQUIRE_PREMIUM`](/http-api/errors/)
 
-<sup>7</sup> The `max_bio_length` instance limit also applies, and a longer bio returns `CONTENT_EXCEEDS_MAX_LENGTH` as the error
+<sup> 7 </sup> `max_bio_length` 例限也适用，以更长时间的生物回报 `CONTENT_EXCEEDS_MAX_LENGTH` 作为错误
 
-<sup>8</sup> An unknown identifier returns `INVALID_TIMEZONE_IDENTIFIER`. A first timezone sent without `timezone_privacy_flags` is visible to everyone, as with `EVERYONE`
+<sup> 8 </sup> 一个未知的标识符返回`INVALID_TIMEZONE_IDENTIFIER` . 首个没有`timezone_privacy_flags`发送的时区对每个人都可见，就像`EVERYONE`一样
 
-<sup>9</sup> Needs the [`STAFF`](/http-api/users/#public-user-flags) flag or returns 403 [`MISSING_ACCESS`](/http-api/errors/)
+<sup> 9 </sup> 需要[`STAFF`](/http-api/users/#public-user-flags)旗或返回 403 [`MISSING_ACCESS`](/http-api/errors/)
 
-<sup>10</sup> Only `true` has an effect
+<sup> 10 </sup> 只有`true`有效果
 
-<sup>11</sup> Only `false` has an effect
+<sup> 11 </sup> 只有`false`有效果。
 
-<sup>12</sup> Replaces the saved list. A key that is neither a built-in badge kind nor `custom:{id}` returns `INVALID_FORM_BODY`, and keys of custom badges that no longer exist are dropped
+<sup> 12 </sup> 替换所保存列表。一个既不是内置徽章类型的键，也不是`custom:{id}`返回`INVALID_FORM_BODY`的键，不再存在的自定义徽章键被丢弃。
 
-<sup>13</sup> `true` adds the field's [badge keys](#deprecated-badge-fields) to `hidden_profile_badges` and `false` removes them. Ignored when the request also sends `hidden_profile_badges`
+<sup> 13 </sup> `true` 将球场的[徽标密钥](#deprecated-badge-fields)加到`hidden_profile_badges`上，`false`去除。当请求同时发送 `hidden_profile_badges` 时被忽略
 
-### Deprecated badge fields
+<a id="deprecated-badge-fields"></a>
 
-| Field | Badge keys it hides |
+### 折损的徽章字段
+
+| 字段 | 它隐藏的徽章 |
 | --- | --- |
-| `premium_badge_hidden` | `plutonium`, `visionary` and `premium` |
+| `premium_badge_hidden` | `plutonium` , `visionary` 和 `premium` 相接点 |
 | `premium_badge_sequence_hidden` | `visionary_number` |
 | `operator_pass_badge_hidden` | `operator_pass` |
 
-### Account state
+<a id="account-state"></a>
 
-These checks depend on the [account tier](/http-api/users/#account-tiers) and the instance.
+### 账户状态
 
-| Condition | Result |
+这些检查取决于[账户层级](/http-api/users/#account-tiers)和实例。
+
+| 条件 | 结果 |
 | --- | --- |
-| An unverified account changes the username, discriminator, display name, avatar, banner, biography, pronouns, accent colour, timezone, timezone privacy or a premium badge field while `interaction_tier` is `legacy` | 403 [`PROFILE_EMAIL_VERIFICATION_REQUIRED`](/http-api/errors/) |
-| An [unclaimed](/http-api/users/#account-tiers) account sends a field other than `new_password`, `has_dismissed_premium_onboarding`, `has_unread_gift_inventory`, `email_token` and the sudo fields while `interaction_tier` is `legacy` | [`UNCLAIMED_ACCOUNTS_CAN_ONLY_SET_EMAIL_VIA_TOKEN`](/http-api/errors/) |
-| An unclaimed account on an `email` instance sends `new_password` without `email_token` while `interaction_tier` is `enforced` | 400 `USE_CLAIM_ROUTE` |
-| A [limited account](/http-api/users/#account-limitation) changes a profile field | 403 [`ACCOUNT_LIMITED`](/http-api/errors/) |
-| An account linked to the provider sends `new_password` or `email_token` while the instance [enforces single sign-on](/authentication/#single-sign-on-enforcement) | 403 [`SSO_REQUIRED`](/http-api/errors/) |
+| 未验证的账户更改用户名、歧义者、显示名称、浮雕、横幅、传记、代名词、口音颜色、时区、时区隐私或溢价徽章域，而 `interaction_tier` 是 `legacy` | 403  [`PROFILE_EMAIL_VERIFICATION_REQUIRED`](/http-api/errors/) |
+| [未声明](/http-api/users/#account-tiers)账户发送一个字段，但不包括`new_password`,`has_dismissed_premium_onboarding`,`has_unread_gift_inventory`,`email_token`和sudo字段，而`interaction_tier`是`legacy`. | [`UNCLAIMED_ACCOUNTS_CAN_ONLY_SET_EMAIL_VIA_TOKEN`](/http-api/errors/) |
+| `email`实例上的未声明账户发送`new_password`而不发送`email_token`,而`interaction_tier`为`enforced` | 400  `USE_CLAIM_ROUTE` |
+| [有限账户](/http-api/users/#account-limitation) 更改配置字段 | 403  [`ACCOUNT_LIMITED`](/http-api/errors/) |
+| 连接到提供者的账户发送 `new_password` 或 `email_token` 而实例 [执行单项签名](/authentication/#single-sign-on-enforcement) | 403  [`SSO_REQUIRED`](/http-api/errors/) |
 
-On an instance where people sign in with a username, `new_password` can come with `username` to claim the account in one request.
+在人们用用户名签名的情况下，`new_password`可以带着`username`来一个请求中要求账户。
 
-### Images and blocklists
+<a id="images-and-blocklists"></a>
 
-| Condition | Error |
+### 图像和块列表
+
+| 条件 | 错误 |
 | --- | --- |
-| An avatar or banner in a format other than PNG, JPEG, WebP, GIF, APNG, AVIF, HEIC, HEIF, JPEG XL or SVG | `INVALID_IMAGE_FORMAT` |
-| An avatar or banner larger than the `avatar_max_size` limit, 10485760 bytes by default | `IMAGE_SIZE_EXCEEDS_LIMIT` |
-| An animated avatar without the animated avatar entitlement | `ANIMATED_AVATARS_REQUIRE_PREMIUM` |
-| A username, display name, biography or pronouns that matches the instance blocklist | 403 [`CONTENT_BLOCKED`](/http-api/errors/) |
+| 以PNG,JPEG,WebP,GIF,APNG,AVIF,HEIC,HEIF等格式出现的活字或标语。 | `INVALID_IMAGE_FORMAT` |
+| 默认大于 `avatar_max_size` 极限的 avatar 或横幅，10485760 字节 | `IMAGE_SIZE_EXCEEDS_LIMIT` |
+| 动画动画版没有动画版的相片版权 | `ANIMATED_AVATARS_REQUIRE_PREMIUM` |
+| 用户名、显示名称、传记或代名词符合实例块列表 | 403  [`CONTENT_BLOCKED`](/http-api/errors/) |
 
-`STAFF` accounts skip the profile blocklist but not the phrase and URL blocklists.
+`STAFF`帐号跳过配置文件块列表，但不跳过短语和URL块列表。
 
-### Change limits
+<a id="change-limits"></a>
 
-A denied change returns 400 `INVALID_FORM_BODY` with the validation code.
+### 更改限制
 
-| Change | Allowance | Validation code |
+拒绝的更改返回 400 `INVALID_FORM_BODY` 与验证代码。
+
+| 变动 | 津贴 | 验证代码 |
 | --- | --- | --- |
-| Username or discriminator | 5 per 3 hours | `USERNAME_CHANGED_TOO_MANY_TIMES` |
-| Biography | 25 per 30 minutes | `BIO_CHANGED_TOO_MANY_TIMES` |
-| Pronouns | 25 per 30 minutes | `PRONOUNS_CHANGED_TOO_MANY_TIMES` |
-| Accent colour | 25 per 30 minutes | `ACCENT_COLOR_CHANGED_TOO_MANY_TIMES` |
-| Avatar | 25 per 30 minutes | `AVATAR_CHANGED_TOO_MANY_TIMES` |
-| Banner | 25 per 30 minutes | `BANNER_CHANGED_TOO_MANY_TIMES` |
+| 用户名或歧视者 | 每3小时5个 | `USERNAME_CHANGED_TOO_MANY_TIMES` |
+| 传记 | 每30分钟25次 | `BIO_CHANGED_TOO_MANY_TIMES` |
+| 代名词 | 每30分钟25次 | `PRONOUNS_CHANGED_TOO_MANY_TIMES` |
+| 角颜色 | 每30分钟25次 | `ACCENT_COLOR_CHANGED_TOO_MANY_TIMES` |
+| 有远见 | 每30分钟25次 | `AVATAR_CHANGED_TOO_MANY_TIMES` |
+| 横幅 | 每30分钟25次 | `BANNER_CHANGED_TOO_MANY_TIMES` |
 
-:::caution[A password change replaces the session]
-Sending `new_password` on a claimed account deletes every other session and issues a new token for the request. The response then has the fields of the [password change completion object](/http-api/users/email-and-password/#password-change-completion-object).
-:::
+zq1 ⁇ 在索赔账户上发送`new_password`会删除其他会话，并为请求发布新的令牌。回应之后有[密码更改补全对象](/http-api/users/email-and-password/#password-change-completion-object)的字段。：: 时间轴
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user](/http-api/users/#user-object) object | The account was updated |
-| 200 | [user](/http-api/users/#user-object) object with the [password change completion](/http-api/users/email-and-password/#password-change-completion-object) fields | A password change replaced the session |
-| 400 | [error response](/http-api/#error-response) | The body, image, tag, password, entitlement, change limit or sudo proof is invalid |
-| 403 | [error response](/http-api/#error-response) | Email verification, sudo verification or `STAFF` is needed, or content is blocked |
+| 200 | [用户](/http-api/users/#user-object)   object | 该账户已更新 |
+| 200 | [用户](/http-api/users/#user-object) object 与 [密码更改补全](/http-api/users/email-and-password/#password-change-completion-object) 字段 | 密码更改替换会话 |
+| 400 | [错误回应](/http-api/#error-response) | 主体、图像、标签、密码、权限、更改限制或sudo 证明无效 |
+| 403 | [错误回应](/http-api/#error-response) | 需要电子邮件验证、sudo验证或`STAFF`, 或内容被封锁 |
 
-ReOverChat sends [User Update](/gateway/events/#user-update) to the account.
+ReOverChat将[用户更新](/gateway/events/#user-update)发送给了账户。
 
-The rate limit is 20 requests per minute, on the `user:update` bucket.
+速率限制是每分钟20个请求，在`user:update`桶上。
 
-## Set date of birth
+<a id="set-date-of-birth"></a>
+
+## 确定出生日期
 
 <RouteHeader method="PUT" path="/v1/users/@me/date-of-birth" />
 
-Sets the date of birth of an account that has none and returns a [date of birth result](#date-of-birth-result-object) object. A date of birth can't be changed once set.
+设定一个账户的诞生日期，并返回 [出生结果日期](#date-of-birth-result-object) object。出生日期一旦确定，就不能改变。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| date_of_birth<sup>1</sup> | string | The date of birth as `YYYY-MM-DD` |
+| date_of_birth  <sup> 1 </sup> | string | 出生日期为`YYYY-MM-DD` |
 
-<sup>1</sup> A date that doesn't exist or is more than 120 years ago returns the field code `INVALID_DATE_OF_BIRTH_FORMAT`. A date less than 5 years ago, including today and later, returns the field code `IMPLAUSIBLE_DATE_OF_BIRTH` and leaves the account as it was
+<sup> 1 </sup> A 日期不存在或已超过120年，返回字段代码 `INVALID_DATE_OF_BIRTH_FORMAT` . 不到5年前，包括今天和以后，一个日期返回了字段代码`IMPLAUSIBLE_DATE_OF_BIRTH`,并按原样离开账户
 
-The minimum age follows the region of the client IP address and the instance's minimum age, as in [register an account](/http-api/authentication/#register-an-account). A person below it gets 403 `ACCOUNT_BELOW_MINIMUM_AGE`, and the account is closed and deleted after 72 hours.
+最低年龄与客户的IP地址相接，下方的人得到403个`ACCOUNT_BELOW_MINIMUM_AGE`,72小时后账户被关闭并被删除。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [date of birth result](#date-of-birth-result-object) object | The date of birth was set |
-| 400 | [error response](/http-api/#error-response) | The date is invalid |
-| 403 | [error response](/http-api/#error-response) | The person is below the minimum age |
-| 404 | [error response](/http-api/#error-response) | The instance doesn't [collect date of birth](/http-api/instance/#public-registration-fields-object) |
-| 409 | [error response](/http-api/#error-response) | The account already has a date of birth |
+| 200 | [出生结果日期](#date-of-birth-result-object)   object | 确定出生日期 |
+| 400 | [错误回应](/http-api/#error-response) | 日期无效 |
+| 403 | [错误回应](/http-api/#error-response) | 年龄低于最低年龄 |
+| 404 | [错误回应](/http-api/#error-response) | 这个例子不是[收集出生日期](/http-api/instance/#public-registration-fields-object) |
+| 409 | [错误回应](/http-api/#error-response) | 户口已经有出生日期 |
 
-ReOverChat sends [User Update](/gateway/events/#user-update), and [User Settings Update](/gateway/events/#user-settings-update) when settings still on their defaults change to match the age.
+ReOverChat 发送[用户更新](/gateway/events/#user-update) ,当设置仍然处于默认状态时，[用户设置更新](/gateway/events/#user-settings-update)会更改以与年龄相匹配。
 
-The rate limit is 5 requests per hour, on the `user:date_of_birth` bucket.
+费率限制是每小时5个请求，在`user:date_of_birth`桶上。
 
-## Skip date of birth
+<a id="skip-date-of-birth"></a>
+
+## 跳过出生日期
 
 <RouteHeader method="POST" path="/v1/users/@me/date-of-birth/skip" />
 
-Skips the date of birth for an account that has none, when the instance asks for a date of birth but lets people skip it, and returns a [date of birth result](#date-of-birth-result-object) object. The account is not asked again and is treated as an adult until it sets a date of birth.
+省略出生日期，以一个没有出生日期的账户为例，但让人们省略，并返回 [出生结果日期](#date-of-birth-result-object) object。账户不再询问，在确定出生日期之前作为成年人对待。
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [date of birth result](#date-of-birth-result-object) object | The date of birth was skipped |
-| 403 | [error response](/http-api/#error-response) | `DATE_OF_BIRTH_REQUIRED` when the instance requires a date of birth |
-| 404 | [error response](/http-api/#error-response) | The instance doesn't [collect date of birth](/http-api/instance/#public-registration-fields-object) |
-| 409 | [error response](/http-api/#error-response) | The account already has a date of birth |
+| 200 | [出生结果日期](#date-of-birth-result-object)   object | 出生日期被省略 |
+| 403 | [错误回应](/http-api/#error-response) | 案件需要出生日期时的`DATE_OF_BIRTH_REQUIRED` |
+| 404 | [错误回应](/http-api/#error-response) | 这个例子不是[收集出生日期](/http-api/instance/#public-registration-fields-object) |
+| 409 | [错误回应](/http-api/#error-response) | 户口已经有出生日期 |
 
-ReOverChat sends [User Update](/gateway/events/#user-update), and [User Settings Update](/gateway/events/#user-settings-update) when settings still on their defaults change to the adult defaults.
+ReOverChat 发送[用户更新](/gateway/events/#user-update) ,当仍在设置上的设置更改为成人默认时，则发送[用户设置更新](/gateway/events/#user-settings-update).
 
-The rate limit is 5 requests per hour, on the `user:date_of_birth` bucket.
+费率限制是每小时5个请求，在`user:date_of_birth`桶上。
 
-## Claim an account
+<a id="claim-an-account"></a>
+
+## 索赔帐户
 
 <RouteHeader method="POST" path="/v1/users/@me/claim" />
 
-Adds an email address, and optionally a password, to an unclaimed account so it can sign in from another device. Returns a [claim result](#claim-result-object) object.
+在一个无人认领的账户中添加电子邮件地址和可选密码，以便从另一个设备中签名。返回一个 [索赔结果](#claim-result-object) object。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| email?<sup>1</sup> | string | The email address to add |
-| password?<sup>2</sup> | string | The password to set (8-256 characters) |
+| 电子邮件？<sup> 1 个</sup> | string | 要添加的电子邮件地址 |
+| 密码？<sup> 2 </sup> 时间轴： | string | 设置的密码( 8-256 个字符) |
 
-<sup>1</sup> Needed on an `email` instance or the field code `EMAIL_IS_REQUIRED` is returned. Ignored on a `username` instance. An address already on another account returns `EMAIL_ALREADY_IN_USE` as the field code
+<sup> 1 </sup> 在 `email` 实例上需要的或字段代码 `EMAIL_IS_REQUIRED` 返回。在`username`实例中被忽略。另一个账户上的地址已返回 `EMAIL_ALREADY_IN_USE` 作为字段代码
 
-<sup>2</sup> Needed when the instance uses usernames to sign in, sends no email or has `verification_basis` set to `local_credential`, unless the account has a passkey. Without it the route returns 400 `PASSWORD_REQUIRED_TO_CLAIM`. A breached password returns `PASSWORD_IS_TOO_COMMON`
+<sup> 2 </sup> 当实例使用用户名签名，不发送电子邮件或`verification_basis`设置为`local_credential`时需要使用，除非账户有密码。没有它，路线返回400 `PASSWORD_REQUIRED_TO_CLAIM`。已破译的密码返回 `PASSWORD_IS_TOO_COMMON`
 
-On an instance that sends email, the address waits for [confirm the email address](#confirm-the-email-address). Otherwise it is confirmed at once and `next_step` is `none`.
+在发送电子邮件的情况下，地址会等待[确认电子邮件地址](#confirm-the-email-address)。否则，立即确认，`next_step`为`none`.
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [claim result](#claim-result-object) object | The account was claimed or the address waits for its code |
-| 400 | [error response](/http-api/#error-response) | The input is invalid, or `ACCOUNT_ALREADY_CLAIMED` |
-| 409 | [error response](/http-api/#error-response) | `CONFLICT` when the email address or password changed during the request |
+| 200 | [索赔结果](#claim-result-object)   object | 账户被声称，或地址等待它的代码 |
+| 400 | [错误回应](/http-api/#error-response) | 输入无效，或者 `ACCOUNT_ALREADY_CLAIMED` |
+| 409 | [错误回应](/http-api/#error-response) | 请求中电子邮件地址或密码更改时的`CONFLICT` |
 
-ReOverChat sends [User Update](/gateway/events/#user-update), and emails the code when `next_step` is `confirm_email`.
+ReOverChat sends [用户更新](/gateway/events/#user-update) , 当 `next_step` 为 `confirm_email` 时，电子邮件代码。
 
-The rate limit is 5 requests per hour, on the `user:claim` bucket.
+费率限制是每小时5个请求，在`user:claim`桶上。
 
-## Send an email confirmation code
+<a id="send-an-email-confirmation-code"></a>
+
+## 发送电子邮件确认代码
 
 <RouteHeader method="POST" path="/v1/users/@me/email-verification/send" />
 
-Emails a 6-digit code to the unconfirmed address of the account and returns an [email code delivery](#email-code-delivery-object) object.
+将一个6位数的代码发送到账户未确认的地址并返回一个[电子邮件代码传送](#email-code-delivery-object) object。
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [email code delivery](#email-code-delivery-object) object | The code was sent |
-| 400 | [error response](/http-api/#error-response) | `USE_CLAIM_ROUTE` for an unclaimed account or one without an address |
-| 400 | [error response](/http-api/#error-response) | `ACCOUNT_ALREADY_CLAIMED` for a confirmed address |
-| 400 | [error response](/http-api/#error-response) | `EMAIL_CODES_UNAVAILABLE` when no code can be sent |
+| 200 | [电子邮件代码传送](#email-code-delivery-object)   object | 密码已经发送 |
+| 400 | [错误回应](/http-api/#error-response) | `USE_CLAIM_ROUTE` 用于未申报账户或无地址账户 |
+| 400 | [错误回应](/http-api/#error-response) | `ACCOUNT_ALREADY_CLAIMED` 用于确认地址 |
+| 400 | [错误回应](/http-api/#error-response) | 无法发送代码时 `EMAIL_CODES_UNAVAILABLE` |
 
-The rate limit is 3 requests per 15 minutes, on the `user:email_verification` bucket.
+速率限制是每15分钟3个请求，在`user:email_verification`桶上。
 
-## Confirm the email address
+<a id="confirm-the-email-address"></a>
+
+## 确认电子邮件地址
 
 <RouteHeader method="POST" path="/v1/users/@me/email-verification/confirm" />
 
-Confirms the address with the emailed code and returns the updated [user](/http-api/users/#user-object) object.
+以电子邮件编码确认地址，并返回更新的 [用户](/http-api/users/#user-object) object。
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | string | The 6-digit code from the email |
+| code | string | 邮件中的6位数代码 |
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user](/http-api/users/#user-object) object | The address was confirmed |
-| 400 | [error response](/http-api/#error-response) | `INVALID_SIGN_IN_CODE` for a wrong code, `SIGN_IN_CODE_EXPIRED` after 5 wrong tries, 10 minutes or an address change |
+| 200 | [用户](/http-api/users/#user-object)   object | 地址已经确认 |
+| 400 | [错误回应](/http-api/#error-response) | 错误代码的`INVALID_SIGN_IN_CODE`, 5次错误尝试后为`SIGN_IN_CODE_EXPIRED`, 10分钟或地址更改 |
 
-ReOverChat sends [User Update](/gateway/events/#user-update).
+(原始内容存档于2017-03-27). ReOverChat sends [用户更新](/gateway/events/#user-update).
 
-The rate limit is 10 requests per minute, on the `user:email_verification:confirm` bucket.
+速率限制是每分钟10个请求，在`user:email_verification:confirm`桶上。
 
-<a id="forget-authorized-ips"></a>
+ <a id="forget-authorized-ips">  </a> 
 
-## Forget authorised IPs
+
+<a id="forget-authorised-ips"></a>
+
+## 忘记授权的IP
 
 <RouteHeader method="DELETE" path="/v1/users/@me/authorized-ips" mfa />
 
-Deletes every authorised IP record, and the next sign-in from any address needs fresh authorisation. Needs [sudo verification](/http-api/users/mfa/#sudo-mode).
+删除每个授权的IP记录，任何地址的下一个登录需要新的授权。需要 [sudo 验证](/http-api/users/mfa/#sudo-mode) 时使用。
 
-<a id="forget-authorized-ips-json-body"></a>
+ <a id="forget-authorized-ips-json-body">  </a> 
 
-### JSON body
 
-The [sudo verification object](/http-api/users/mfa/#sudo-verification-object), which can be empty when you send a sudo token.
+<a id="json-body-4"></a>
 
-<a id="forget-authorized-ips-response"></a>
+### JSON 体积
 
-### Response
+[sudo 校验对象](/http-api/users/mfa/#sudo-verification-object) , 发送sudo 令牌时可以空出。
 
-| Status | Body | Condition |
+ <a id="forget-authorized-ips-response">  </a> 
+
+
+<a id="response-7"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The records were deleted |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` |
+| 204 | empty | 记录被删除 |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` |
 
-The rate limit is 10 requests per minute, on the `user:authorized_ips:forget` bucket.
+速率限制是每分钟10个请求，在`user:authorized_ips:forget`桶上。
 
-## Disable current account
+<a id="disable-current-account"></a>
+
+## 禁用经常账户
 
 <RouteHeader method="POST" path="/v1/users/@me/disable" mfa />
 
-Disables the account and keeps its data. Needs [sudo verification](/http-api/users/mfa/#sudo-mode), and the response has no `X-Fluxer-Sudo-Mode-JWT` header.
+禁用账户并保存其数据。需要[sudo 验证](/http-api/users/mfa/#sudo-mode) ,且该响应没有`X-Fluxer-Sudo-Mode-JWT`头。
 
-### JSON body
+<a id="json-body-5"></a>
 
-The [sudo verification object](/http-api/users/mfa/#sudo-verification-object), which can be empty when you send a sudo token.
+### JSON 体积
 
-:::caution[Every session ends]
-Disabling deletes every session of the account, including the one that made the request. Signing in again enables the account unless a temporary suspension disabled it.
-:::
+[sudo 校验对象](/http-api/users/mfa/#sudo-verification-object) , 发送sudo 令牌时可以空出。
 
-### Response
+zq1 ⁇ 禁用删除账户的每个会话，包括请求的会话。重新签名可以让账户生效，除非暂时中止它。：: 时间轴
 
-| Status | Body | Condition |
+<a id="response-8"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The account was disabled |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` |
+| 204 | empty | 账户已禁用 |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` |
 
-The rate limit is 5 requests per hour, on the `user:account:disable` bucket.
+速率限制是每小时5个请求，在`user:account:disable`桶上。
 
-## Schedule current account deletion
+<a id="schedule-current-account-deletion"></a>
+
+## 经常账户删除时间表
 
 <RouteHeader method="POST" path="/v1/users/@me/delete" mfa />
 
-Schedules deletion of the account and deletes every session. Needs [sudo verification](/http-api/users/mfa/#sudo-mode).
+计划删除账户并删除每次会话。需要 [sudo 验证](/http-api/users/mfa/#sudo-mode) 时使用。
 
-### JSON body
+<a id="json-body-6"></a>
 
-The [sudo verification object](/http-api/users/mfa/#sudo-verification-object), which can be empty when you send a sudo token, together with these fields.
+### JSON 体积
 
-| Field | Type | Description |
+[sudo 校验对象](/http-api/users/mfa/#sudo-verification-object) , 当您发送一个sudo 令牌时，与这些字段一起可以空出。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| immediate? | boolean | Delete the account now instead of after the grace period |
-| delete_messages? | boolean | Delete every message the account sent along with the account. Otherwise the messages stay, with the author removed |
+| immediate? | boolean | 现在删除账户而不是宽限期之后 |
+| delete_messages? | boolean | 删除账户发送的每封信件。否则，信件会留下，而作者被删除 |
 
-:::caution[Signing in cancels the deletion]
-The deletion happens 14 days later by default, or within about a minute with `immediate`. Signing in before then cancels it, together with the message deletion. Once erasure has started, it can't be cancelled any more.
-:::
+:::caution[Signing in cancels the deletion] 齐克删除发生在默认的14天后，或与`immediate` 约一分之内。然后在签名前取消，同时删除信件。一旦去除后，就不能再被取消。zq1 ⁇
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | object with `pending_deletion_at`, an ISO 8601 timestamp | The deletion was scheduled for that time |
-| 400 | [error response](/http-api/#error-response) | The account owns a guild, `USER_OWNS_GUILDS` |
-| 409 | [error response](/http-api/#error-response) | `CONFLICT` when erasure has started |
+| 200 | object 与 `pending_deletion_at` 相接，为 ISO 8601 倍制印章 | 原订在那个时候删除 |
+| 400 | [错误回应](/http-api/#error-response) | 该账户拥有一个盾，`USER_OWNS_GUILDS` |
+| 409 | [错误回应](/http-api/#error-response) | `CONFLICT` 当已删除时 |
 
-ReOverChat emails the account when it has an address, once when the deletion is scheduled for later and once when the deletion is done.
+ReOverChat在有地址时发电子邮件给账户，一次是计划以后删除，一次是完成删除。
 
-The rate limit is 5 requests per hour, on the `user:account:delete` bucket.
+速率限制是每小时5个请求，在`user:account:delete`桶上。
 
-## Accept current policies
+<a id="accept-current-policies"></a>
+
+## 接受当前政策
 
 <RouteHeader method="POST" path="/v1/users/@me/terms-acceptance" />
 
-Records acceptance of the current terms of service and that the privacy policy was shown, and returns the updated [user](/http-api/users/#user-object) object.
+记录当前服务条款的接受程度，并显示隐私政策，并返回更新后的[用户](/http-api/users/#user-object) object.
 
-### JSON body
+<a id="json-body-7"></a>
 
-The body is an empty object.
+### JSON 体积
 
-### Response
+尸体是空的object。
 
-| Status | Body | Condition |
+<a id="response-10"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [user](/http-api/users/#user-object) object | The acceptance was recorded |
-| 400 | [error response](/http-api/#error-response) | The body is not a JSON object |
+| 200 | [用户](/http-api/users/#user-object)   object | 接受记录 |
+| 400 | [错误回应](/http-api/#error-response) | 身体不是个JSON object |
 
-ReOverChat sends [User Update](/gateway/events/#user-update).
+(原始内容存档于2017-03-27). ReOverChat sends [用户更新](/gateway/events/#user-update).
 
-The rate limit is 20 requests per minute, on the `user:update` bucket.
+速率限制是每分钟20个请求，在`user:update`桶上。
 
-## Preview profile badges
+<a id="preview-profile-badges"></a>
+
+## 预览配置文件徽章
 
 <RouteHeader method="POST" path="/v1/users/@me/profile-badges/preview" />
 
-Returns the account's [profile badges](/http-api/users/#profile-badge-object) as others would see them with the given settings, and every badge the account has with whether those settings hide it. Nothing is saved.
+返回账户的[配置徽章](/http-api/users/#profile-badge-object), 因为其他人会用给定的设置看到它们，而账户中所有的徽章都包含这些设置是否隐藏它。无所取救。
 
-### JSON body
+<a id="json-body-8"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| hidden_profile_badges? | array[string] | Preview with these [badge keys](/http-api/users/#hiding-badges) hidden |
-| premium_badge_masked? | boolean | Preview with the premium badge masked |
-| premium_badge_timestamp_hidden? | boolean | Preview with the premium badge date hidden |
-| operator_pass_badge_timestamp_hidden? | boolean | Preview with the date the Operator Pass was first held hidden |
-| operator_pass_badge_count_hidden? | boolean | Preview with the number of Operator Passes hidden |
+| hidden_profile_badges? | array [ string ] | 用这些 [徽标密钥](/http-api/users/#hiding-badges) 隐藏预览 |
+| premium_badge_masked? | boolean | 用假徽章预览 |
+| premium_badge_timestamp_hidden? | boolean | 以隐藏的溢价徽标日期预览 |
+| operator_pass_badge_timestamp_hidden? | boolean | 预览操作员通行证首次被隐藏的日期 |
+| operator_pass_badge_count_hidden? | boolean | 用隐藏的运算符通道数预览 |
 
-A field you leave out keeps the saved value. The deprecated `premium_badge_hidden`, `premium_badge_sequence_hidden` and `operator_pass_badge_hidden` fields work as in [Modify current user](#modify-current-user).
+保留保存的值。被腐烂的`premium_badge_hidden` ,`premium_badge_sequence_hidden` 和`operator_pass_badge_hidden` 等字段工作如[修改当前用户](#modify-current-user).
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| profile_badges | array[[profile badge](/http-api/users/#profile-badge-object) object] | The badges other people would see, in display order |
-| own_badges | array[[own profile badge](#own-profile-badge-object) object] | Every badge the account holds, in display order |
+| profile_badges | array  [[profile badge](/http-api/users/#profile-badge-object)   object ] | 别人看到的徽章按显示顺序排列 |
+| own_badges | array  [[own profile badge](#own-profile-badge-object)   object ] | 账户的每个徽章按显示顺序排列 |
 
-### Own profile badge object
+<a id="own-profile-badge-object"></a>
 
-A [profile badge](/http-api/users/#profile-badge-object) with a `hidden` field. A masked Visionary badge is listed as `visionary` here, because that is the key you hide.
+### 拥有配置徽章 object
 
-| Field | Type | Description |
+一个[配置文件徽章](/http-api/users/#profile-badge-object)并有`hidden`字段。蒙面的Visionary徽章在这里被列为`visionary`,因为这是你隐藏的关键。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| key | string | The badge's identity, and the value to put in `hidden_profile_badges` |
-| kind | string | The badge type |
-| label | string | The badge description in your locale |
-| asset | ?string | The badge image hash, or null for a text badge, a custom badge or a built-in badge with a replaced image |
-| asset_url | ?string | The image URL of a custom badge or of a built-in badge with a replaced image |
-| aspect_ratio | ?number | The image width divided by its height |
-| caption | ?string | The short badge text, such as `#42` |
-| href | ?string | The URL a click opens |
-| small_asset? | string | The image hash for 20 pixels and smaller |
-| count? | ?integer | The number of Operator Passes the badge stands for |
-| accessible_label? | ?string | The label for screen readers |
-| details? | ?[badge details](/http-api/users/#badge-details-object) object | The tooltip content |
-| hidden | boolean | Whether the badge key is in the previewed `hidden_profile_badges` |
+| key | string | 徽章的身份，和在 `hidden_profile_badges` 中的值 |
+| kind | string | 徽章类型 |
+| label | string | 您所在区域中的徽章描述 |
+| asset | ?string | 徽章图像散列，或null 用于文本徽章，自定义徽章或带有被替换的图像的内置徽章 |
+| asset_url | ?string | 自定义徽章或内置徽章有被替换图像的图像 URL |
+| aspect_ratio | ?number | 图像宽度除以高度 |
+| caption | ?string | 短徽章文本，如 `#42` |
+| href | ?string | 点击打开 URL |
+| small_asset? | string | 20 像素和较小的图像散列 |
+| count? | ?integer | 接线员人数传出徽章代表 |
+| accessible_label? | ?string | 屏幕阅读器的标签 |
+| details? | ? [徽章细节](/http-api/users/#badge-details-object)   object | 工具提示内容 |
+| hidden | boolean | 徽章密钥是否在预览的 `hidden_profile_badges` 中 |
 
-### Response
+<a id="response-11"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The badges were returned |
+| 200 | 回应机构 | 警徽还了 |
 
-The rate limit is 100 requests per 10 seconds, on the `user:profile::target_id` bucket.
+速率限制是每10秒100个请求，在`user:profile::target_id`桶上。
 
-## Reset current premium state
+<a id="reset-current-premium-state"></a>
+
+## 重置当前溢价状态
 
 <RouteHeader method="POST" path="/v1/users/@me/premium/reset" />
 
-Clears every premium field on the account. You need the [`STAFF`](/http-api/users/#public-user-flags) flag.
+清理账户中每个溢价字段。你需要[`STAFF`](/http-api/users/#public-user-flags)标志
 
-### Response
+<a id="response-12"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The premium state was cleared |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` without the `STAFF` flag |
+| 204 | empty | 溢价状态被清除 |
+| 403 | [错误回应](/http-api/#error-response) | 无`STAFF`旗的`MISSING_ACCESS` |
 
-ReOverChat sends [User Update](/gateway/events/#user-update).
+(原始内容存档于2017-03-27). ReOverChat sends [用户更新](/gateway/events/#user-update).
 
-The rate limit is 20 requests per minute, on the `user:update` bucket.
+速率限制是每分钟20个请求，在`user:update`桶上。

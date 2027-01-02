@@ -1,118 +1,148 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Multi-factor authentication
-description: TOTP, backup codes, WebAuthn credentials and sudo mode.
+title: 多因素认证
+description: TOTP、备用码、WebAuthn 凭据与 sudo 模式。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-An account can use a TOTP authenticator app and WebAuthn credentials such as passkeys as a second factor, with one-use backup codes as a fallback. A registered passkey works for [sudo mode](#sudo-mode) and passwordless login right away, but password login asks for it only after [Set WebAuthn two-factor authentication](#set-webauthn-two-factor-authentication) turns it on for the account.
+一个账户可以使用TOTP认证器的app和WebAuthn证书，如密码作为第二个因子，一个使用后备份代码作为倒置。一个注册的密码为[sudo 模式](#sudo-mode)和立即无密码登录工作，但密码登录只有在[设置 WebAuthn 二要素认证](#set-webauthn-two-factor-authentication)为账户打开后才会要求。
 
-## TOTP parameters
+<a id="totp-parameters"></a>
 
-ReOverChat accepts six-digit HMAC-SHA-1 codes with a 30-second time step and one step of clock skew either way. Your client generates the Base32 secret, shows it to the user and sends it with a code to [Enable TOTP MFA](#enable-totp-mfa).
+## TOTP 参数
 
-## Backup codes
+ReOverChat 接受六位数的HMAC - SHA - 1 代码，每条路都采用30秒的时间步和1步的时钟摇摆。您的客户端生成 Base32 密钥，向用户显示，并用代码发送到 [启用 TOTP MFA](#enable-totp-mfa)。
 
-An account gets 10 backup codes when it enables TOTP, and when it turns on passkeys as a second factor while it has no unused codes. Each code works once, and ReOverChat ignores case, spaces and hyphens when it compares them. You can send a backup code wherever a TOTP code is accepted, except in [Enable TOTP MFA](#enable-totp-mfa). ReOverChat deletes every code when the account is left with no second factor.
+<a id="backup-codes"></a>
 
-A user who lost both their codes and their authenticator can get the codes back by email without sudo mode:
+## 备份代码
 
-1. [Start MFA backup codes challenge](#start-mfa-backup-codes-challenge) emails a code to the account and returns a ticket that stays valid for 30 minutes.
-2. [Verify MFA backup codes challenge code](#verify-mfa-backup-codes-challenge-code) trades the code, which lasts 10 minutes, for the current codes and a proof.
-3. [Regenerate MFA backup codes](#regenerate-mfa-backup-codes) uses the proof to replace the set.
+一个账户在启用TOTP时获得10个备份代码，当它打开密码作为第二个因子时却没有未使用的代码。每个代码一次有效，而ReOverChat在比较时忽略了大小写，空格和连字符。您可以在接受TOTP代码时发送备份代码，除非在[启用 TOTP MFA](#enable-totp-mfa)中。ReOverChat 在账户没有第二个因素时删除每个代码。
 
-The account needs a verified email address and a second factor turned on. On an instance where people sign in with a username these routes return 400 `EMAIL_UNAVAILABLE_ON_INSTANCE`, and on an instance that sends no email they return 400 `EMAIL_CODES_UNAVAILABLE`. Ticket, code and proof errors come back as `INVALID_FORM_BODY` [validation errors](/http-api/#validation-error-object).
+一个既失去代码又失去认证器的用户可以不用sudo模式通过电子邮件获取代码：
 
-Each step also has a limit of its own, on top of its route bucket.
+1. 国家 [启动 MFA 备份代码挑战](#start-mfa-backup-codes-challenge) 将代码发送给账户，并返回有效期为30分钟的票。2. 国家 [验证 MFA 备份代码挑战代码](#verify-mfa-backup-codes-challenge-code) 交换代码，持续10分钟，用于当前代码和证明。3个 [重新生成多边渔业局的备份代码](#regenerate-mfa-backup-codes)使用证明来替换集。
 
-| Step | Limit |
+该账户需要经过核实的电子邮件地址和打开的第二个因素。在用户名下签名的人返回400个`EMAIL_UNAVAILABLE_ON_INSTANCE`, 车票，密码和证明错误以`INVALID_FORM_BODY` [校验错误](/http-api/#validation-error-object) 的形式出现。
+
+每一步都有自己的极限，在其路线桶上。
+
+| 步骤 | 限制 |
 | --- | --- |
-| Start | 3 emails per 15 minutes for each account |
-| Resend | 3 emails per 15 minutes for each account, and 30 seconds between emails on a ticket |
-| Verify | 5 attempts per 15 minutes for each ticket |
-| Regenerate | 5 attempts per 15 minutes for each ticket |
+| 开始 | 每个账户每15分钟3个电子邮件 |
+| 重新发送 | 每个账户每15分钟发3封邮件，每张票的电子邮件间隔30秒 |
+| 校验 | 每张票每出15分钟5次 |
+| 重新生成 | 每张票每出15分钟5次 |
 
-## Sudo mode
+<a id="sudo-mode"></a>
 
-Sudo mode is a recent proof that the account holder is present, and security-sensitive operations need it. Send the proof as [sudo verification object](#sudo-verification-object) fields in the JSON body, or send an earlier token in the `X-Fluxer-Sudo-Mode-JWT` header. After a TOTP, backup code, passkey or email code proof, ReOverChat returns a token in the same response header, and it works for five minutes on any of the account's sessions. A password proof returns no token, and the account sends `password` on each call.
+## Sudo 模式
 
-The first row that matches the account says which proofs it can send.
+Sudo模式是账户持有者在场的最新证明，安全敏感操作需要它。在JSON正文中将证明作为[sudo 校验对象](#sudo-verification-object)字段发送，或在`X-Fluxer-Sudo-Mode-JWT`头中发送更早的符号。在TOTP ,备份代码，密码或电子邮件代码证明后，ReOverChat在同一响应头返回一个指使符，它在账户的任何会话上工作5分钟。密码证明返回无令牌，账户在每次通话时都会发送`password`.
 
-| Account state | Proof to send |
+与账户匹配的第一行表示它可以发送哪些证明。
+
+| 账户状态 | 发送证明 |
 | --- | --- |
-| A second factor is turned on | `mfa_method` of `totp` or `webauthn` with its fields |
-| Has a password | `password`, or `webauthn` with a passkey |
-| Has a confirmed email address on an instance that sends email | `mfa_method` of `email_code` after [Send a sudo email code](#send-a-sudo-email-code), or `webauthn` with a passkey |
-| Connected to SSO | Nothing, from a session that signed in with SSO in the last 10 minutes. Older sessions sign in with SSO again first |
-| None of these | Nothing, and the operation goes ahead |
+| 打开第二个因素 | `mfa_method` of `totp` 或 `webauthn` 及其球场 |
+| 有密码 | `password` ,或带密码的`webauthn` |
+| 在发送电子邮件的案例中，有一个确认的电子邮件地址 | [发送 sudo 电子邮件代码](#send-a-sudo-email-code)后为`mfa_method`的`email_code`,或用有密码的`webauthn`. |
+| 连接到 SSO | 没什么，从一个会议与SSO 在过去的10分钟。旧会话再次与 SSO 一同签入 |
+| 没有这些 | 没什么，手术就开始了 |
 
-Without a proof, the request returns 403 `SUDO_MODE_REQUIRED` with the [sudo mode methods](#sudo-mode-methods-object) fields. A wrong password returns 400 `INVALID_PASSWORD` on the path `password`, and a wrong TOTP code, backup code or passkey assertion returns 400 `INVALID_MFA_CODE` on the path `mfa_code`. The `totp` method allows 10 attempts per 15 minutes for each account, and a correct code resets the count. A wrong email code returns 400 `INVALID_SIGN_IN_CODE`, a ticket past 10 minutes or 5 wrong tries returns 400 `SIGN_IN_CODE_EXPIRED`, and an unknown ticket returns 400 `UNKNOWN_SIGN_IN_TICKET`.
+没有证据，请求会返回 403 `SUDO_MODE_REQUIRED` 与 [sudo 模式方法](#sudo-mode-methods-object) 字段。一个错误的密码返回了路径`password`上的400 `INVALID_PASSWORD`,一个错误的TOTP代码，备份代码或密码断言返回路径`mfa_code`上的400 `INVALID_MFA_CODE`. `totp`方法允许每个账户每15分钟10次尝试，正确的代码重排计数。错误的电子邮件代码返回400 `INVALID_SIGN_IN_CODE`, 超过10分钟或5分钟的票试图返回400 `SIGN_IN_CODE_EXPIRED`, 未知的票返回400 `UNKNOWN_SIGN_IN_TICKET`.
 
-## Sudo mode methods object
+<a id="sudo-mode-methods-object"></a>
 
-`SUDO_MODE_REQUIRED` responses have these fields at the top level of the [error response](/http-api/#error-response).
+## Sudo 模式方法 object
 
-### Structure
+`SUDO_MODE_REQUIRED` 的响应在 [错误回应](/http-api/#error-response) 的顶端有这些字段。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| has_mfa | boolean | Whether the account has TOTP or at least one passkey |
-| methods | [sudo mode method availability](#sudo-mode-method-availability-object) object | The proofs the account can give |
+| has_mfa | boolean | 账户是否拥有 TOTP 或至少一个密码 |
+| methods | [Sudo 模式可用性方法](#sudo-mode-method-availability-object)   object | 账户可以提供的证据 |
 
-## Sudo mode method availability object
+<a id="sudo-mode-method-availability-object"></a>
 
-### Structure
+## Sudo 模式方法可用性 object
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| totp | boolean | Whether the account has TOTP enabled |
-| webauthn | boolean | Whether the account has at least one passkey |
-| backup_codes<sup>1</sup> | boolean | Whether the account has at least one unused backup code |
-| email_code? | boolean | Whether the account can prove sudo mode with an emailed code |
-| password? | boolean | Whether the account can prove sudo mode with its password |
-| sso_reauth | boolean | Whether the account proves sudo mode by signing in with SSO again. Always false while the instance has SSO turned off |
+| totp | boolean | 账户是否启用了 TOTP |
+| webauthn | boolean | 账户是否有至少一个密码 |
+| backup_codes  <sup> 1 </sup> | boolean | 该账户是否有至少一个未使用的备份代码 |
+| email_code? | boolean | 账户是否可以用电子邮件编码证明 sudo 模式 |
+| password? | boolean | 账户是否可以用密码证明 sudo 模式 |
+| sso_reauth | boolean | 账户是否再次与 SSO 签名来证明 sudo 模式。当实例 SSO 已关闭时总是虚假 |
 
-<sup>1</sup> A backup code goes in `mfa_code` with `mfa_method` set to `totp`, also on an account without TOTP. There is no `backup_codes` method
+<sup> 1 </sup> A 备份代码以 `mfa_code` 与 `mfa_method` 设置为 `totp` ,同样在一个没有 TOTP 的账户上。没有`backup_codes`方法
 
-## Sudo MFA methods object
+<a id="sudo-mfa-methods-object"></a>
 
-### Structure
+## Sudo MFA 方法 object
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| totp | boolean | Whether the account has TOTP enabled |
-| webauthn | boolean | Whether the account has at least one passkey |
-| backup_codes | boolean | Whether the account has at least one unused backup code |
-| has_mfa | boolean | Whether the account has TOTP or at least one passkey |
-| email_code? | boolean | Whether the account can prove sudo mode with an emailed code |
-| password? | boolean | Whether the account can prove sudo mode with its password |
+| totp | boolean | 账户是否启用了 TOTP |
+| webauthn | boolean | 账户是否有至少一个密码 |
+| backup_codes | boolean | 该账户是否有至少一个未使用的备份代码 |
+| has_mfa | boolean | 账户是否拥有 TOTP 或至少一个密码 |
+| email_code? | boolean | 账户是否可以用电子邮件编码证明 sudo 模式 |
+| password? | boolean | 账户是否可以用密码证明 sudo 模式 |
 
-## Sudo verification object
+<a id="sudo-verification-object"></a>
 
-Operations that need [sudo mode](#sudo-mode) accept these fields in their JSON body.
+## Sudo 校验 object
 
-### Structure
+需要[sudo 模式](#sudo-mode)的操作在其JSON体中接受这些字段。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| password? | string | Account password (8-256 characters) |
-| mfa_method? | string | One of `totp`, `webauthn` or `email_code` |
-| mfa_code? | string | TOTP code or unused backup code, for `totp` (1-32 characters) |
-| webauthn_response? | [WebAuthn assertion](#webauthn-assertion-object) object | The assertion for `webauthn_challenge`, when `mfa_method` is `webauthn` |
-| webauthn_challenge? | string | Challenge from [Create sudo WebAuthn authentication options](#create-sudo-webauthn-authentication-options) (1-256 characters) |
-| email_code_ticket? | string | Ticket from [Send a sudo email code](#send-a-sudo-email-code), for `email_code` (1-128 characters) |
-| email_code? | string | The 6-digit code from the email, for `email_code` |
+| password? | string | 账户密码( 8-256 个字符) |
+| mfa_method? | string | `totp` 中的一种，`webauthn` 或 `email_code` |
+| mfa_code? | string | TOTP代码或未使用的备份代码，用于`totp` (1-32个字符) |
+| webauthn_response? | [WebAuthn 主张](#webauthn-assertion-object)   object | `webauthn_challenge`的断言，当`mfa_method`是`webauthn`时 |
+| webauthn_challenge? | string | [创建 sudo WebAuthn 认证选项](#create-sudo-webauthn-authentication-options)(1-256个字符)的挑战 |
+| email_code_ticket? | string | 车票来自[发送 sudo 电子邮件代码](#send-a-sudo-email-code) ,为`email_code` (1-128个字符) |
+| email_code? | string | 电子邮件中的6位数代码，用于 `email_code` |
 
-## MFA backup codes object
+<a id="mfa-backup-codes-object"></a>
 
-### Structure
+## MFA 备份代码 object
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| backup_codes | array[[MFA backup code](#mfa-backup-code-object) object] | The account's current backup codes |
+| backup_codes | array  [[MFA backup code](#mfa-backup-code-object)   object ] | 账户的当前备份代码 |
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -123,569 +153,737 @@ Operations that need [sudo mode](#sudo-mode) accept these fields in their JSON b
 }
 ```
 
-## MFA backup code object
+<a id="mfa-backup-code-object"></a>
 
-### Structure
+## MFA 备份代码 object
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | string | The code, two groups of four lowercase letters and digits |
-| consumed | boolean | Whether the code has been used |
+| code | string | 代码，二组四个小写字母和数字 |
+| consumed | boolean | 是否使用代码 |
 
-## MFA backup codes challenge object
+<a id="mfa-backup-codes-challenge-object"></a>
 
-### Structure
+## MFA 备份代码挑战 object
 
-| Field | Type | Description |
+<a id="structure-6"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ticket | string | The ticket to send in later steps |
-| code_expires_at | ISO8601 timestamp | When the emailed code expires |
-| resend_available_at | ISO8601 timestamp | When you can ask for another code |
+| ticket | string | 以后送来的票 |
+| code_expires_at | ISO8601 乘以时标 | 当电子邮件代码过期时 |
+| resend_available_at | ISO8601 乘以时标 | 当你可以要求另一个代码 |
 
-## MFA backup codes verification object
+<a id="mfa-backup-codes-verification-object"></a>
 
-### Structure
+## MFA 备份代码验证 object
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| backup_codes | array[[MFA backup code](#mfa-backup-code-object) object] | The account's current backup codes |
-| verification_proof | string | The proof for [Regenerate MFA backup codes](#regenerate-mfa-backup-codes) |
+| backup_codes | array  [[MFA backup code](#mfa-backup-code-object)   object ] | 账户的当前备份代码 |
+| verification_proof | string | [重新生成多边渔业局的备份代码](#regenerate-mfa-backup-codes) 的证据 |
 
-## WebAuthn credential object
+<a id="webauthn-credential-object"></a>
 
-An account can have up to 10 WebAuthn credentials.
+## WebAuthn 证书
 
-### Structure
+一个账户最多可拥有10个WebAuthn证书。
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | Base64url credential ID |
-| name | string | Name the user gave the credential (1-100 characters) |
-| created_at | ISO8601 timestamp | When the credential was registered |
-| last_used_at | ?ISO8601 timestamp | When the credential was last used, or null if never |
-| rp_id | string | The domain the passkey was created for |
+| id | string | 基础64url 证书 ID |
+| name | string | 用户给证书的名称( 1- 100 个字符) |
+| created_at | ISO8601 乘以时标 | 证书注册时 |
+| last_used_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 证书最后一次使用时，如果从未使用，则使用null |
+| rp_id | string | 密码是用来创建域的 |
 
-## WebAuthn credential descriptor object
+<a id="webauthn-credential-descriptor-object"></a>
 
-### Structure
+## WebAuthn 证书描述符 object
 
-| Field | Type | Description |
+<a id="structure-9"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | Base64url credential ID |
-| type | string | Always `public-key` |
-| transports? | array[string] | [Transports](#webauthn-authenticator-transports) the authenticator reported at registration, or `internal`, `hybrid`, `usb`, `nfc` and `ble` when it reported none |
+| id | string | 基础64url 证书 ID |
+| type | string | 总是`public-key` |
+| transports? | array [ string ] | 在登记时报告验证人[运输](#webauthn-authenticator-transports), 或`internal`., `hybrid`., `usb`., `nfc`和`ble`时报告无 |
 
-## WebAuthn authenticator transports
+<a id="webauthn-authenticator-transports"></a>
 
-| Value | Description |
+## WebAuthn 认证器传输
+
+| 数值 | 说明 |
 | --- | --- |
-| ble | Bluetooth Low Energy |
-| cable | Cloud-assisted Bluetooth Low Energy |
-| hybrid | Hybrid transport |
-| internal | Platform authenticator |
-| nfc | Near-field communication |
-| smart-card | Smart card |
-| usb | USB authenticator |
+| ble | 蓝牙低能 |
+| cable | 云助蓝牙低能 |
+| hybrid | 混合运输 |
+| internal | 平台认证器 |
+| nfc | 字段通信 |
+| 智能卡 | 智能卡 |
+| usb | USB 验证器 |
 
-## WebAuthn assertion object
+<a id="webauthn-assertion-object"></a>
 
-The `PublicKeyCredential` JSON the browser WebAuthn API produces.
+## WebAuthn 断言 object
 
-### Structure
+浏览器WebAuthn API 所出出自`PublicKeyCredential` JSON.
 
-| Field | Type | Description |
+<a id="structure-10"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | Base64url credential ID |
-| rawId | string | Base64url raw credential ID |
-| response | [WebAuthn assertion response](#webauthn-assertion-response-object) object | Authenticator assertion response |
-| authenticatorAttachment? | string | Either `cross-platform` or `platform` |
-| clientExtensionResults | [WebAuthn client extension results](#webauthn-client-extension-results-object) object | Client extension outputs |
-| type | string | Always `public-key` |
+| id | string | 基础64url 证书 ID |
+| 原始图像 | string | 基础64url 原始证书ID |
+| response | [WebAuthn 断言答复](#webauthn-assertion-response-object)   object | 认证人断言答复 |
+| 鉴定员？ | string | 或 `cross-platform` 或 `platform` |
+| 客户端扩展结果 | [WebAuthn 客户端扩展结果](#webauthn-client-extension-results-object)   object | 客户扩展产出 |
+| type | string | 总是`public-key` |
 
-## WebAuthn assertion response object
+<a id="webauthn-assertion-response-object"></a>
 
-### Structure
+## WebAuthn 断言响应object
 
-| Field | Type | Description |
+<a id="structure-11"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| clientDataJSON | string | Base64url client data JSON |
-| authenticatorData | string | Base64url authenticator data |
-| signature | string | Base64url assertion signature |
-| userHandle? | string | Base64url user handle, for a discoverable credential |
+| 客户端DataJSON | string | Base64url 客户端数据JSON |
+| 认证数据 | string | Base64url 验证器数据 |
+| signature | string | Base64url 主张签名 |
+| 用户 Handle ? | string | Base64url 用户控件，用于可发现证书 |
 
-## WebAuthn registration response object
+<a id="webauthn-registration-response-object"></a>
 
-### Structure
+## WebAuthn 注册响应object
 
-| Field | Type | Description |
+<a id="structure-12"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | Base64url credential ID |
-| rawId | string | Base64url raw credential ID |
-| response | [WebAuthn attestation response](#webauthn-attestation-response-object) object | Authenticator attestation response |
-| authenticatorAttachment? | string | Either `cross-platform` or `platform` |
-| clientExtensionResults | [WebAuthn client extension results](#webauthn-client-extension-results-object) object | Client extension outputs |
-| type | string | Always `public-key` |
+| id | string | 基础64url 证书 ID |
+| 原始图像 | string | 基础64url 原始证书ID |
+| response | [WebAuthn 证明答复](#webauthn-attestation-response-object)   object | 认证人证明答复 |
+| 鉴定员？ | string | 或 `cross-platform` 或 `platform` |
+| 客户端扩展结果 | [WebAuthn 客户端扩展结果](#webauthn-client-extension-results-object)   object | 客户扩展产出 |
+| type | string | 总是`public-key` |
 
-## WebAuthn attestation response object
+<a id="webauthn-attestation-response-object"></a>
 
-### Structure
+## WebAuthn 验证响应 object
 
-| Field | Type | Description |
+<a id="structure-13"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| clientDataJSON | string | Base64url client data JSON |
-| attestationObject | string | Base64url attestation object |
-| authenticatorData? | string | Base64url authenticator data |
-| transports? | array[string] | [Transports](#webauthn-authenticator-transports) the authenticator supports |
-| publicKeyAlgorithm? | integer | COSE public key algorithm identifier |
-| publicKey? | string | Base64url credential public key |
+| 客户端DataJSON | string | Base64url 客户端数据JSON |
+| 证明对象 | string | 基础64url 证明object |
+| 验证数据？ | string | Base64url 验证器数据 |
+| transports? | array [ string ] | 认证器支持的[运输](#webauthn-authenticator-transports) |
+| 公钥算法？ | integer | COSE 公钥算法标识符 |
+| 公钥？ | string | Base64url 证书公用钥匙 |
 
-## WebAuthn client extension results object
+<a id="webauthn-client-extension-results-object"></a>
 
-ReOverChat accepts extension result fields beyond these.
+## WebAuthn 客户端扩展结果 object
 
-### Structure
+ReOverChat 接受这些之外的扩展结果字段。
 
-| Field | Type | Description |
+<a id="structure-14"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| appid? | boolean | Whether the AppID extension was used |
-| credProps? | [WebAuthn credential properties](#webauthn-credential-properties-object) object | Credential properties output |
-| hmacCreateSecret? | boolean | Whether the authenticator created an HMAC secret |
+| appid? | boolean | 是否使用 AppID 扩展名 |
+| 证据？ | [WebAuthn 证书属性](#webauthn-credential-properties-object)   object | 证书属性输出 |
+| 创造秘密？ | boolean | 认证者是否创建了 HMAC 秘密 |
 
-## WebAuthn credential properties object
+<a id="webauthn-credential-properties-object"></a>
 
-### Structure
+## WebAuthn 证书属性 object
 
-| Field | Type | Description |
+<a id="structure-15"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| rk? | boolean | Whether the created credential is discoverable |
+| rk? | boolean | 创建的证书是否可以发现 |
 
-## WebAuthn authentication options object
+<a id="webauthn-authentication-options-object"></a>
 
-The options to pass to `navigator.credentials.get()`, returned for sudo mode here and for login on [HTTP authentication](/http-api/authentication/).
+## WebAuthn 认证选项object
 
-### Structure
+转到 `navigator.credentials.get()` 的选项，返回到这里的 sudo 模式，并登录到 [HTTP 认证](/http-api/authentication/) 上。
 
-| Field | Type | Description |
+<a id="structure-16"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| challenge | string | Base64url one-use challenge, valid for five minutes |
-| timeout | integer | Authenticator timeout in milliseconds, always `60000` |
-| rpId | string | Relying party ID, the instance's `FLUXER_PASSKEY_RP_ID` |
-| allowCredentials? | array[[WebAuthn credential descriptor](#webauthn-credential-descriptor-object) object] | The account's passkeys, left out for discoverable login |
-| userVerification | string | One of `discouraged`, `preferred` or `required` |
+| challenge | string | Base64url 单用挑战，5分钟有效 |
+| timeout | integer | 验证器超时以毫秒计，总是 `60000` |
+| 密码 | string | 亲朋好友ID, |
+| 允许证书？ | array  [[WebAuthn credential descriptor](#webauthn-credential-descriptor-object)   object ] | 该账户的密码，留待可发现的登录 |
+| 用户验证 | string | `discouraged` 中的一种，`preferred` 或 `required` |
 
-## WebAuthn registration options object
+<a id="webauthn-registration-options-object"></a>
 
-The options to pass to `navigator.credentials.create()`.
+## WebAuthn 注册选项object
 
-### Structure
+传递到 `navigator.credentials.create()` 的选项。
 
-| Field | Type | Description |
+<a id="structure-17"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| rp | [WebAuthn relying party](#webauthn-relying-party-object) object | Relying party identity |
-| user | [WebAuthn registration user](#webauthn-registration-user-object) object | The account the credential belongs to |
-| challenge | string | Base64url one-use challenge, valid for five minutes |
-| pubKeyCredParams | array[[WebAuthn public key parameter](#webauthn-public-key-parameter-object) object] | Accepted algorithms, COSE `-8`, `-7` and `-257` |
-| timeout | integer | Authenticator timeout in milliseconds, always `60000` |
-| excludeCredentials | array[[WebAuthn credential descriptor](#webauthn-credential-descriptor-object) object] | The account's existing credentials |
-| authenticatorSelection | [WebAuthn authenticator selection](#webauthn-authenticator-selection-object) object | Authenticator requirements |
-| attestation | string | Always `none` |
-| extensions | [WebAuthn client extension inputs](#webauthn-client-extension-inputs-object) object | Requested extensions, `credProps` only |
-| hints | array[string] | Always empty |
+| rp | [WebAuthn 依赖方](#webauthn-relying-party-object)   object | 依赖方身份 |
+| user | [WebAuthn 注册用户](#webauthn-registration-user-object)   object | 证书的账户属于 |
+| challenge | string | Base64url 单用挑战，5分钟有效 |
+| pubKey CredParams 车厢 | array  [[WebAuthn public key parameter](#webauthn-public-key-parameter-object)   object ] | 接受算法，COSE `-8`,`-7`和`-257` |
+| timeout | integer | 验证器超时以毫秒计，总是 `60000` |
+| 排除证书 | array  [[WebAuthn credential descriptor](#webauthn-credential-descriptor-object)   object ] | 账户的现有证书 |
+| 认证符选择 | [WebAuthn 认证器选择](#webauthn-authenticator-selection-object)   object | 认证要求 |
+| attestation | string | 总是`none` |
+| extensions | [WebAuthn 客户端扩展输入](#webauthn-client-extension-inputs-object)   object | 请求的扩展，仅为 `credProps` |
+| hints | array [ string ] | 总是空 |
 
-## WebAuthn relying party object
+<a id="webauthn-relying-party-object"></a>
 
-### Structure
+## WebAuthn 依赖方 object
 
-| Field | Type | Description |
+<a id="structure-18"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | Relying party display name |
-| id | string | Relying party ID, the instance's `FLUXER_PASSKEY_RP_ID` |
+| name | string | 依赖方显示名称 |
+| id | string | 亲朋好友ID, |
 
-## WebAuthn registration user object
+<a id="webauthn-registration-user-object"></a>
 
-### Structure
+## WebAuthn 注册用户 object
 
-| Field | Type | Description |
+<a id="structure-19"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | User handle, the account [snowflake](/snowflakes/) as a decimal string in base64url |
-| name | string | Account username |
-| displayName | string | Account username |
+| id | string | 用户控件，账户 [雪花雪花雪花雪花](/snowflakes/) 作为 base64url 中的 decimal string |
+| name | string | 账户用户名 |
+| 显示Name | string | 账户用户名 |
 
-## WebAuthn public key parameter object
+<a id="webauthn-public-key-parameter-object"></a>
 
-### Structure
+## WebAuthn 公钥参数object
 
-| Field | Type | Description |
+<a id="structure-20"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| alg | integer | COSE algorithm identifier |
-| type | string | Always `public-key` |
+| alg | integer | COSE 算法标识符 |
+| type | string | 总是`public-key` |
 
-## WebAuthn authenticator selection object
+<a id="webauthn-authenticator-selection-object"></a>
 
-### Structure
+## WebAuthn 认证器选择 object
 
-| Field | Type | Description |
+<a id="structure-21"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| authenticatorAttachment? | string | Either `cross-platform` or `platform` |
-| requireResidentKey? | boolean | Whether a discoverable credential is required |
-| residentKey? | string | One of `discouraged`, `preferred` or `required` |
-| userVerification? | string | One of `discouraged`, `preferred` or `required` |
+| 鉴定员？ | string | 或 `cross-platform` 或 `platform` |
+| 需要住钥匙吗？ | boolean | 是否需要可发现证书 |
+| 居士凯？ | string | `discouraged` 中的一种，`preferred` 或 `required` |
+| 用户验证？ | string | `discouraged` 中的一种，`preferred` 或 `required` |
 
-## WebAuthn client extension inputs object
+<a id="webauthn-client-extension-inputs-object"></a>
 
-### Structure
+## WebAuthn 客户端扩展输入object
 
-| Field | Type | Description |
+<a id="structure-22"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| appid? | string | AppID extension value |
-| credProps? | boolean | Whether credential properties are requested |
-| hmacCreateSecret? | boolean | Whether HMAC secret creation is requested |
-| minPinLength? | boolean | Whether minimum PIN length is requested |
+| appid? | string | AppID 扩展值 |
+| 证据？ | boolean | 是否要求证书属性 |
+| 创造秘密？ | boolean | 是否请求 HMAC 秘密创建 |
+| 敏平伦斯？ | boolean | 是否请求最小的 PIN 长度 |
 
-## Sudo email code object
+<a id="sudo-email-code-object"></a>
 
-### Structure
+## Sudo 电子邮件代码 object
 
-| Field | Type | Description |
+<a id="structure-23"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ticket | string | The value to send back as `email_code_ticket` |
-| code_expires_at | ISO8601 timestamp | When the emailed code expires, 10 minutes after sending |
-| resend_available_at | ISO8601 timestamp | When you can ask for another code, 30 seconds after sending |
+| ticket | string | 以 `email_code_ticket` 格式返回的值 |
+| code_expires_at | ISO8601 乘以时标 | 当电子邮件代码过期时，发送后10分钟 |
+| resend_available_at | ISO8601 乘以时标 | 当你可以要求另一个代码，30秒后发送 |
 
-## WebAuthn two-factor object
+<a id="webauthn-two-factor-object"></a>
 
-### Structure
+## WebAuthn 二要素 object
 
-| Field | Type | Description |
+<a id="structure-24"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user | [user](/http-api/users/#user-object) object | The updated account |
-| backup_codes | ?array[[MFA backup code](#mfa-backup-code-object) object] | The 10 new codes, or null when the call created none |
+| user | [用户](/http-api/users/#user-object)   object | 更新账户 |
+| backup_codes | ? array  [[MFA backup code](#mfa-backup-code-object)   object ] | 10 个新代码，或 null 当呼叫创建无 |
 
-## Enable TOTP MFA
+<a id="enable-totp-mfa"></a>
+
+## 启用 TOTP MFA
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/totp/enable" mfa />
 
-Enables TOTP and returns 10 new backup codes. You need [sudo mode](#sudo-mode) and a [verified account](/http-api/users/#account-tiers). Sends a [User Update](/gateway/events/#user-update) Gateway event.
+启用 TOTP并返回10个新的备份代码。你需要[sudo 模式](#sudo-mode)和一个[已核实账户](/http-api/users/#account-tiers). 发送 [用户更新](/gateway/events/#user-update) 网关事件。
 
-### JSON body
+<a id="json-body"></a>
 
-The body is a [sudo verification object](#sudo-verification-object) with these added fields.
+### JSON 体积
 
-| Field | Type | Description |
+身体为[sudo 校验对象](#sudo-verification-object)并带有这些被添加的字段。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| secret | string | Base32 TOTP secret your client generated (1-256 characters) |
-| code | string | Current TOTP code for `secret`, not a backup code (1-32 characters) |
+| secret | string | Base32 TOTP 隐藏您的客户端生成 (1-256 个字符) |
+| code | string | 当前`secret`的TOTP代码，而非备份代码 (1-32个字符) |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [MFA backup codes](#mfa-backup-codes-object) object | TOTP was enabled |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CODE` on the path `code`, or `TWO_FA_ALREADY_ENABLED` when TOTP is already enabled |
-| 403 | [error response](/http-api/#error-response) | `MFA_EMAIL_VERIFICATION_REQUIRED` or `ACCOUNT_VERIFICATION_REQUIRED` when the account isn't verified |
+| 200 | [MFA 备份代码](#mfa-backup-codes-object)   object | 启用了TOTP |
+| 400 | [错误回应](/http-api/#error-response) | 路径上 `INVALID_CODE` 的`code` , 或 `TWO_FA_ALREADY_ENABLED` 当 TOTP 已经启用时 `TWO_FA_ALREADY_ENABLED`。 |
+| 403 | [错误回应](/http-api/#error-response) | 未核实账户时的`MFA_EMAIL_VERIFICATION_REQUIRED`或`ACCOUNT_VERIFICATION_REQUIRED` |
 
-The rate limit is 10 requests per minute, on the `user:mfa:totp:enable` bucket.
+速率限制是每分钟10个请求，在`user:mfa:totp:enable`桶上。
 
-## Disable TOTP MFA
+<a id="disable-totp-mfa"></a>
+
+## 禁用 TOTP MFA
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/totp/disable" mfa />
 
-Disables TOTP under [sudo mode](#sudo-mode) and returns 204. This deletes every backup code unless passkeys stay on as a second factor. Sends a [User Update](/gateway/events/#user-update) Gateway event.
+在 [sudo 模式](#sudo-mode) 下禁用 TOTP 并返回 204. 此删除每个备份代码，除非密码作为第二个因子继续使用。发送 [用户更新](/gateway/events/#user-update) 网关事件。
 
-### JSON body
+<a id="json-body-1"></a>
 
-The body extends the [sudo verification object](#sudo-verification-object) with this field.
+### JSON 体积
 
-| Field | Type | Description |
+身体将[sudo 校验对象](#sudo-verification-object)与这个领域相延伸。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code<sup>1</sup> | string | Current TOTP code or unused backup code (1-32 characters) |
+| 代码 <sup> 1 </sup> | string | 当前TOTP代码或未使用的备份代码(1-32个字符) |
 
-<sup>1</sup> Without a sudo token or `mfa_method`, `code` also proves sudo mode
+<sup> 1 </sup> 没有 sudo 令牌或 `mfa_method` , `code` 也证明 sudo 模式
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | TOTP was disabled |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CODE` on the path `code`, or `INVALID_MFA_CODE` on the path `mfa_code` when `code` proves sudo mode |
-| 400 | [error response](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` when TOTP isn't enabled |
+| 204 | empty | TOTP 已禁用。 |
+| 400 | [错误回应](/http-api/#error-response) | 当`code`证明 sudo 模式时，在路径 `code` 上的`INVALID_CODE`,或在路径 `mfa_code` 上的`INVALID_MFA_CODE` |
+| 400 | [错误回应](/http-api/#error-response) | 未启用TOTP时的`TWO_FACTOR_REQUIRED` |
 
-The rate limit is 10 requests per minute, on the `user:mfa:totp:disable` bucket.
+速率限制是每分钟10个请求，在`user:mfa:totp:disable`桶上。
 
-## List MFA backup codes
+<a id="list-mfa-backup-codes"></a>
+
+## 列出 MFA 备份代码
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/backup-codes" mfa />
 
-Returns the account's backup codes, and replaces them with 10 new codes first when `regenerate` is true. You need [sudo mode](#sudo-mode), and replacing the codes also needs a [verified account](/http-api/users/#account-tiers).
+返回账户的备份代码，并在`regenerate`属实时首先以10个新代码来替换。你需要[sudo 模式](#sudo-mode),替换代码也需要[已核实账户](/http-api/users/#account-tiers).
 
-### JSON body
+<a id="json-body-2"></a>
 
-The body extends the [sudo verification object](#sudo-verification-object) with this field.
+### JSON 体积
 
-| Field | Type | Description |
+身体将[sudo 校验对象](#sudo-verification-object)与这个领域相延伸。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| regenerate | boolean | Whether to delete the current codes and create 10 new ones |
+| regenerate | boolean | 是否删除当前代码并创建10个新代码 |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [MFA backup codes](#mfa-backup-codes-object) object | The current or new codes were returned |
-| 403 | [error response](/http-api/#error-response) | `MFA_EMAIL_VERIFICATION_REQUIRED` or `ACCOUNT_VERIFICATION_REQUIRED` when `regenerate` is true and the account isn't verified |
+| 200 | [MFA 备份代码](#mfa-backup-codes-object)   object | 已返回当前或新的代码 |
+| 403 | [错误回应](/http-api/#error-response) | `MFA_EMAIL_VERIFICATION_REQUIRED` 或 `ACCOUNT_VERIFICATION_REQUIRED` 当 `regenerate` 是真实的，而账户没有被验证 |
 
-The rate limit is 6 requests per minute, on the `user:mfa:backup_codes` bucket.
+速率限制为每分钟6个请求，在`user:mfa:backup_codes`桶上。
 
-## Start MFA backup codes challenge
+<a id="start-mfa-backup-codes-challenge"></a>
+
+## 启动 MFA 备份代码挑战
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/backup-codes/challenge" />
 
-Emails a verification code to the account and returns a ticket. The body is empty or `{}`.
+向账户发送核查代码并返回一张票。身体为空或`{}`.
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [MFA backup codes challenge](#mfa-backup-codes-challenge-object) object | The code was sent |
-| 400 | [error response](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` when the account has no second factor turned on |
-| 400 | [error response](/http-api/#error-response) | `EMAIL_CODES_UNAVAILABLE` when the instance doesn't send email |
-| 403 | [error response](/http-api/#error-response) | `MFA_EMAIL_VERIFICATION_REQUIRED` when the email address is unverified |
+| 200 | [MFA 备份代码挑战](#mfa-backup-codes-challenge-object)   object | 密码已经发送 |
+| 400 | [错误回应](/http-api/#error-response) | 当账户没有第二个因子打开时`TWO_FACTOR_REQUIRED` |
+| 400 | [错误回应](/http-api/#error-response) | 当实例不发送电子邮件时 `EMAIL_CODES_UNAVAILABLE` |
+| 403 | [错误回应](/http-api/#error-response) | 电子邮件地址未验证时的`MFA_EMAIL_VERIFICATION_REQUIRED` |
 
-The `user:mfa:backup_codes_challenge:start` bucket allows 6 requests per minute.
+`user:mfa:backup_codes_challenge:start`桶允许每分钟6个请求。
 
-## Resend MFA backup codes challenge code
+<a id="resend-mfa-backup-codes-challenge-code"></a>
+
+## 重新发送 MFA 备份代码挑战代码
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/backup-codes/challenge/resend" />
 
-Emails a new code for the ticket and returns 204. The old code and any proof already issued for the ticket stop working.
+发邮件给新密码退票204. 旧代码和已经发布的证明停止售票。
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ticket | string | Ticket from [Start MFA backup codes challenge](#start-mfa-backup-codes-challenge) (1-256 characters) |
+| ticket | string | 出自[启动 MFA 备份代码挑战](#start-mfa-backup-codes-challenge)的车票(1-256个字符) |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | A new code was sent |
-| 400 | [error response](/http-api/#error-response) | `INVALID_OR_EXPIRED_TICKET` when the ticket is unknown or expired |
+| 204 | empty | 发送了新代码 |
+| 400 | [错误回应](/http-api/#error-response) | 当票价不明或过期时`INVALID_OR_EXPIRED_TICKET` |
 
-The `user:mfa:backup_codes_challenge:resend` bucket allows 6 requests per minute.
+`user:mfa:backup_codes_challenge:resend`桶允许每分钟6个请求。
 
-## Verify MFA backup codes challenge code
+<a id="verify-mfa-backup-codes-challenge-code"></a>
+
+## 验证 MFA 备份代码挑战代码
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/backup-codes/challenge/verify" />
 
-Checks the emailed code, which works only once, and returns the account's backup codes and a proof of the check.
+检查仅有效一次的电子邮件代码，并返回账户的备份代码和支票证明。
 
-### JSON body
+<a id="json-body-4"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ticket | string | Ticket from [Start MFA backup codes challenge](#start-mfa-backup-codes-challenge) (1-256 characters) |
-| code | string | The code from the email (1-256 characters) |
+| ticket | string | 出自[启动 MFA 备份代码挑战](#start-mfa-backup-codes-challenge)的车票(1-256个字符) |
+| code | string | 电子邮件中的代码( 1-256 个字符) |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [MFA backup codes verification](#mfa-backup-codes-verification-object) object | The code was accepted |
-| 400 | [error response](/http-api/#error-response) | `INVALID_VERIFICATION_CODE`, `VERIFICATION_CODE_EXPIRED` or `VERIFICATION_CODE_NOT_ISSUED` |
+| 200 | [外交部备份编码核查](#mfa-backup-codes-verification-object)   object | 密码被接受 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_VERIFICATION_CODE` , `VERIFICATION_CODE_EXPIRED` 或 `VERIFICATION_CODE_NOT_ISSUED` 的缩写 |
 
-The `user:mfa:backup_codes_challenge:verify` bucket allows 20 requests per minute.
+`user:mfa:backup_codes_challenge:verify`桶允许每分钟有20个请求。
 
-## Regenerate MFA backup codes
+<a id="regenerate-mfa-backup-codes"></a>
+
+## 重生成 MFA 备份代码
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/backup-codes/challenge/regenerate" />
 
-Replaces the account's backup codes with 10 new ones. The ticket and proof can be used again until the ticket expires.
+将账户的备份代码替换为10个新的代码。车票和证明可以再次使用，直到车票过期。
 
-### JSON body
+<a id="json-body-5"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ticket | string | Ticket from [Start MFA backup codes challenge](#start-mfa-backup-codes-challenge) (1-256 characters) |
-| verification_proof | string | Proof from [Verify MFA backup codes challenge code](#verify-mfa-backup-codes-challenge-code) (1-256 characters) |
+| ticket | string | 出自[启动 MFA 备份代码挑战](#start-mfa-backup-codes-challenge)的车票(1-256个字符) |
+| verification_proof | string | [验证 MFA 备份代码挑战代码](#verify-mfa-backup-codes-challenge-code)(1-256个字符)的证据 |
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [MFA backup codes](#mfa-backup-codes-object) object | The codes were replaced |
-| 400 | [error response](/http-api/#error-response) | `INVALID_PROOF_TOKEN`, `INVALID_OR_EXPIRED_TICKET` or `TWO_FACTOR_REQUIRED` |
+| 200 | [MFA 备份代码](#mfa-backup-codes-object)   object | 密码被替换了 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_PROOF_TOKEN` , `INVALID_OR_EXPIRED_TICKET` 或 `TWO_FACTOR_REQUIRED` 的缩写 |
 
-The `user:mfa:backup_codes_challenge:regenerate` bucket allows 6 requests per minute.
+`user:mfa:backup_codes_challenge:regenerate`桶允许每分钟6个请求。
 
-## List WebAuthn credentials
+<a id="list-webauthn-credentials"></a>
+
+## 列出 WebAuthn 证书
 
 <RouteHeader method="GET" path="/v1/users/@me/mfa/webauthn/credentials" />
 
-Returns the account's WebAuthn credentials.
+返回账户的 WebAuthn 证书。
 
-### Response
+<a id="response-7"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[WebAuthn credential](#webauthn-credential-object) object] | The credentials were returned |
+| 200 | array  [[WebAuthn credential](#webauthn-credential-object)   object ] | 全权证书已退还 |
 
-The rate limit is 40 requests per 10 seconds, on the `mfa:webauthn:list` bucket.
+速率限制为每10秒40个请求，在`mfa:webauthn:list`桶上。
 
-## Create WebAuthn registration options
+<a id="create-webauthn-registration-options"></a>
+
+## 创建 WebAuthn 注册选项
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/webauthn/credentials/registration-options" mfa />
 
-Returns a registration challenge for [Register WebAuthn credential](#register-webauthn-credential). You need [sudo mode](#sudo-mode) and a [verified account](/http-api/users/#account-tiers) or one that only needs a password, and the response never has a sudo token in it, even when the request had one.
+返回 [注册 WebAuthn 证书](#register-webauthn-credential) 的注册挑战。您需要[sudo 模式](#sudo-mode)和[已核实账户](/http-api/users/#account-tiers)或只需要密码的一款，而该响应中也从未包含有sudo令牌，即使请求中有一个。
 
-### JSON body
+<a id="json-body-6"></a>
 
-The body is a [sudo verification object](#sudo-verification-object).
+### JSON 体积
 
-### Response
+尸体是[sudo 校验对象](#sudo-verification-object)的。
 
-| Status | Body | Condition |
+<a id="response-8"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [WebAuthn registration options](#webauthn-registration-options-object) object | The challenge was created |
-| 400 | [error response](/http-api/#error-response) | `WEBAUTHN_CREDENTIAL_LIMIT_REACHED` when the account has 10 credentials |
-| 403 | [error response](/http-api/#error-response) | `MFA_EMAIL_VERIFICATION_REQUIRED` when the account needs to confirm or add an email address to be verified |
+| 200 | [WebAuthn 注册选项](#webauthn-registration-options-object)   object | 挑战的产生 |
+| 400 | [错误回应](/http-api/#error-response) | 账户有10个证书时的`WEBAUTHN_CREDENTIAL_LIMIT_REACHED` |
+| 403 | [错误回应](/http-api/#error-response) | 当账户需要确认或添加要验证的电子邮件地址时，`MFA_EMAIL_VERIFICATION_REQUIRED` |
 
-The rate limit is 20 requests per 10 seconds, on the `mfa:webauthn:registration_options` bucket.
+速率限制为每10秒有20个请求，在`mfa:webauthn:registration_options`桶上。
 
-## Register WebAuthn credential
+<a id="register-webauthn-credential"></a>
+
+## 注册 WebAuthn 证书
 
 <RouteHeader method="POST" path="/v1/users/@me/mfa/webauthn/credentials" />
 
-Adds a WebAuthn credential to the account and returns 204. A challenge works only once, even when registration fails, and you need new options to try again. Sends a [WebAuthn Credentials Update](/gateway/events/#webauthn-credentials-update) Gateway event, and a [User Update](/gateway/events/#user-update) event for the account's first credential.
+在账户中添加 WebAuthn 证书并返回 204。一个挑战只起作用一次，即使注册失败，你还需要新的选项来再次尝试。发送一个[WebAuthn 证书更新](/gateway/events/#webauthn-credentials-update) Gateway事件，以及一个[用户更新](/gateway/events/#user-update)事件，作为账户的第一个证书。
 
-### JSON body
+<a id="json-body-7"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| response | [WebAuthn registration response](#webauthn-registration-response-object) object | The authenticator's response to the challenge |
-| challenge | string | Challenge from [Create WebAuthn registration options](#create-webauthn-registration-options) (1-1024 characters) |
-| name | string | Name for the credential (1-100 characters) |
+| response | [WebAuthn 注册响应](#webauthn-registration-response-object)   object | 验证员对挑战的回应 |
+| challenge | string | [创建 WebAuthn 注册选项](#create-webauthn-registration-options)(1-1024个字符)的挑战 |
+| name | string | 证书的名称( 1- 100 个字符) |
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The credential was registered |
-| 400 | [error response](/http-api/#error-response) | `INVALID_WEBAUTHN_CREDENTIAL`, `INVALID_WEBAUTHN_PUBLIC_KEY_FORMAT` or `INVALID_WEBAUTHN_CREDENTIAL_COUNTER` |
-| 400 | [error response](/http-api/#error-response) | `WEBAUTHN_CREDENTIAL_LIMIT_REACHED` when the account has 10 credentials |
-| 403 | [error response](/http-api/#error-response) | `MFA_EMAIL_VERIFICATION_REQUIRED` when the account needs to confirm or add an email address to be verified |
+| 204 | empty | 证书已经注册 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_WEBAUTHN_CREDENTIAL` , `INVALID_WEBAUTHN_PUBLIC_KEY_FORMAT` 或 `INVALID_WEBAUTHN_CREDENTIAL_COUNTER` 的缩写 |
+| 400 | [错误回应](/http-api/#error-response) | 账户有10个证书时的`WEBAUTHN_CREDENTIAL_LIMIT_REACHED` |
+| 403 | [错误回应](/http-api/#error-response) | 当账户需要确认或添加要验证的电子邮件地址时，`MFA_EMAIL_VERIFICATION_REQUIRED` |
 
-The rate limit is 10 requests per minute, on the `mfa:webauthn:register` bucket.
+速率限制是每分钟10个请求，在`mfa:webauthn:register`桶上。
 
-## Rename WebAuthn credential
+<a id="rename-webauthn-credential"></a>
+
+## 重命名 WebAuthn 证书
 
 <RouteHeader method="PATCH" path="/v1/users/@me/mfa/webauthn/credentials/{credential_id}" mfa />
 
-Renames a WebAuthn credential under [sudo mode](#sudo-mode) and returns 204. Sends a [WebAuthn Credentials Update](/gateway/events/#webauthn-credentials-update) Gateway event.
+在 [sudo 模式](#sudo-mode) 下重命名一个 WebAuthn 证书并返回 204. 发送 [WebAuthn 证书更新](/gateway/events/#webauthn-credentials-update) 网关事件。
 
-### JSON body
+<a id="json-body-8"></a>
 
-The body extends the [sudo verification object](#sudo-verification-object) with this field.
+### JSON 体积
 
-| Field | Type | Description |
+身体将[sudo 校验对象](#sudo-verification-object)与这个领域相延伸。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | New name for the credential (1-100 characters) |
+| name | string | 证书的新名称( 1- 100 个字符) |
 
-### Response
+<a id="response-10"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The credential was renamed |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_WEBAUTHN_CREDENTIAL` |
+| 204 | empty | 证书被重新命名 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_WEBAUTHN_CREDENTIAL` |
 
-The rate limit is 20 requests per 10 seconds, on the `mfa:webauthn:update` bucket.
+速率限制为每10秒有20个请求，在`mfa:webauthn:update`桶上。
 
-## Delete WebAuthn credential
+<a id="delete-webauthn-credential"></a>
+
+## 删除 WebAuthn 证书
 
 <RouteHeader method="DELETE" path="/v1/users/@me/mfa/webauthn/credentials/{credential_id}" mfa />
 
-Deletes a WebAuthn credential under [sudo mode](#sudo-mode) and returns 204. Deleting the last credential also turns off passkeys as a second factor, and without TOTP it deletes every backup code. Sends a [WebAuthn Credentials Update](/gateway/events/#webauthn-credentials-update) Gateway event, and a [User Update](/gateway/events/#user-update) event when it deletes the last credential.
+删除 [sudo 模式](#sudo-mode) 下的 WebAuthn 证书并返回 204。删除上一个证书也关闭了作为第二个因子的密码，没有TOTP它就删除了每一个备份代码。发送一个 [WebAuthn 证书更新](/gateway/events/#webauthn-credentials-update) 网关事件，删除最后一个证书时发送一个 [用户更新](/gateway/events/#user-update) 事件。
 
-### JSON body
+<a id="json-body-9"></a>
 
-The body is a [sudo verification object](#sudo-verification-object).
+### JSON 体积
 
-### Response
+尸体是[sudo 校验对象](#sudo-verification-object)的。
 
-| Status | Body | Condition |
+<a id="response-11"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The credential was deleted |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_WEBAUTHN_CREDENTIAL` |
+| 204 | empty | 证书被删除 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_WEBAUTHN_CREDENTIAL` |
 
-The rate limit is 10 requests per minute, on the `mfa:webauthn:delete` bucket.
+速率限制是每分钟10个请求，在`mfa:webauthn:delete`桶上。
 
-## Set WebAuthn two-factor authentication
+<a id="set-webauthn-two-factor-authentication"></a>
+
+## 设置 WebAuthn 二要素认证
 
 <RouteHeader method="PUT" path="/v1/users/@me/mfa/webauthn/two-factor" mfa />
 
-Turns passkeys on or off as a second factor at password login. Turning it off needs [sudo mode](#sudo-mode). Turning it on needs a [verified account](/http-api/users/#account-tiers) and a passkey check in the same request: `mfa_method` set to `webauthn` with a `webauthn_response` and `webauthn_challenge` from [Create sudo WebAuthn authentication options](#create-sudo-webauthn-authentication-options). A sudo token or password alone is not enough to turn it on. Turning it on creates 10 backup codes when the account has no unused codes, and turning it off without TOTP deletes every backup code. Sends a [User Update](/gateway/events/#user-update) Gateway event when the setting changes.
+在密码登录时，打开或关闭密码作为第二个因素。关闭它需要[sudo 模式](#sudo-mode)。打开它需要[已核实账户](/http-api/users/#account-tiers)和同一请求中的密码检查：`mfa_method`设置为`webauthn`,用`webauthn_response`和`webauthn_challenge`从[创建 sudo WebAuthn 认证选项](#create-sudo-webauthn-authentication-options). 单凭一个sudo符或密码不足以打开。在账户没有未使用的代码时打开它创建了10个备份代码，在不使用TOTP的情况下关闭它删除了每个备份代码。当设置更改时，发送 [用户更新](/gateway/events/#user-update) 网关事件。
 
-### JSON body
+<a id="json-body-10"></a>
 
-The body extends the [sudo verification object](#sudo-verification-object) with this field.
+### JSON 体积
 
-| Field | Type | Description |
+身体将[sudo 校验对象](#sudo-verification-object)与这个领域相延伸。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| enabled | boolean | Whether passkeys are a second factor at password login |
+| enabled | boolean | 密码登录时，密码是否为第二个因素 |
 
-### Response
+<a id="response-12"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [WebAuthn two-factor](#webauthn-two-factor-object) object | The setting was saved |
-| 400 | [error response](/http-api/#error-response) | `NO_PASSKEYS_REGISTERED` when turning it on with no credentials |
-| 400 | [error response](/http-api/#error-response) | `PASSKEY_CONFIRMATION_REQUIRED` when turning it on without a passkey check |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` with `INVALID_MFA_CODE` on `mfa_code` when the passkey check fails |
-| 403 | [error response](/http-api/#error-response) | `MFA_EMAIL_VERIFICATION_REQUIRED` or `ACCOUNT_VERIFICATION_REQUIRED` when turning it on and the account isn't verified |
+| 200 | [WebAuthn 二要素](#webauthn-two-factor-object)   object | 设置已保存 |
+| 400 | [错误回应](/http-api/#error-response) | `NO_PASSKEYS_REGISTERED` 打开时没有证书 |
+| 400 | [错误回应](/http-api/#error-response) | `PASSKEY_CONFIRMATION_REQUIRED` 打开时没有密码检查 |
+| 400 | [错误回应](/http-api/#error-response) | 当密码检查失败时，`INVALID_FORM_BODY` 与 `INVALID_MFA_CODE` 一起在 `mfa_code` 上 |
+| 403 | [错误回应](/http-api/#error-response) | 打开时的`MFA_EMAIL_VERIFICATION_REQUIRED`或`ACCOUNT_VERIFICATION_REQUIRED`,账户未核实 |
 
-The rate limit is 10 requests per minute, on the `mfa:webauthn:two_factor` bucket.
+速率限制是每分钟10个请求，在`mfa:webauthn:two_factor`桶上。
 
-## Get sudo MFA methods
+<a id="get-sudo-mfa-methods"></a>
+
+## 获取 sudo MFA 方法
 
 <RouteHeader method="GET" path="/v1/users/@me/sudo/mfa-methods" />
 
-Returns the [sudo mode](#sudo-mode) proofs the account can give.
+返回账户所能提供的[sudo 模式](#sudo-mode)证明。
 
-### Response
+<a id="response-13"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [sudo MFA methods](#sudo-mfa-methods-object) object | The methods were returned |
+| 200 | [sudo 多边渔业基金方法](#sudo-mfa-methods-object)   object | 方法已经归还 |
 
-The rate limit is 20 requests per minute, on the `sudo:mfa:methods` bucket.
+速率限制是每分钟20个请求，在`sudo:mfa:methods`桶上。
 
-## Send a sudo email code
+<a id="send-a-sudo-email-code"></a>
+
+## 发送 sudo 电子邮件代码
 
 <RouteHeader method="POST" path="/v1/users/@me/sudo/email-code" />
 
-Emails a 6-digit code for [sudo mode](#sudo-mode) to an account that has no password and no second factor. The code lasts 10 minutes and allows 5 wrong tries.
+将[sudo 模式](#sudo-mode)的6位数代码发送到一个没有密码和第二个因子的账户。代码持续10分钟，允许5个错误尝试。
 
-### Response
+<a id="response-14"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [sudo email code](#sudo-email-code-object) object | The code was sent |
-| 400 | [error response](/http-api/#error-response) | `SUDO_SECOND_FACTOR_REQUIRED` when the account has a second factor turned on |
-| 400 | [error response](/http-api/#error-response) | `EMAIL_CODES_UNAVAILABLE` when the account has a password or no verified email address, or the instance doesn't send email |
-| 429 | [rate limit response](/topics/rate-limits/#rate-limit-response-object) | Too many codes were sent or too many wrong codes were tried |
+| 200 | [sudo 电子邮件代码](#sudo-email-code-object)   object | 密码已经发送 |
+| 400 | [错误回应](/http-api/#error-response) | 账户有第二个因子打开时的`SUDO_SECOND_FACTOR_REQUIRED` |
+| 400 | [错误回应](/http-api/#error-response) | 当账户有密码或没有经过核实的电子邮件地址，或者实例不发送电子邮件时，`EMAIL_CODES_UNAVAILABLE` |
+| 429 | [比率限制回复](/topics/rate-limits/#rate-limit-response-object) | 发送了太多的代码或者尝试了太多错误代码 |
 
-The rate limit is 5 requests per 15 minutes, on the `sudo:email_code` bucket.
+速率限制是每15分钟5个请求，在`sudo:email_code`桶上。
 
-## Create sudo WebAuthn authentication options
+<a id="create-sudo-webauthn-authentication-options"></a>
+
+## 创建 sudo WebAuthn 认证选项
 
 <RouteHeader method="POST" path="/v1/users/@me/sudo/webauthn/authentication-options" />
 
-Returns a sudo challenge that lists the account's passkeys. Send the signed result as `webauthn_response` and `webauthn_challenge` in a [sudo verification object](#sudo-verification-object).
+返回列出账户密码的 sudo 挑战。以 `webauthn_response` 和 `webauthn_challenge` 的形式发送签名结果。
 
-### Response
+<a id="response-15"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [WebAuthn authentication options](#webauthn-authentication-options-object) object | The challenge was created |
-| 400 | [error response](/http-api/#error-response) | `NO_PASSKEYS_REGISTERED` |
+| 200 | [WebAuthn 认证选项](#webauthn-authentication-options-object)   object | 挑战的产生 |
+| 400 | [错误回应](/http-api/#error-response) | `NO_PASSKEYS_REGISTERED` |
 
-The rate limit is 10 requests per minute, on the `sudo:webauthn:options` bucket.
+速率限制是每分钟10个请求，在`sudo:webauthn:options`桶上。

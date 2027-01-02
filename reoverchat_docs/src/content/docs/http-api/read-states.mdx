@@ -1,29 +1,39 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Read states
-description: Per-channel read states and the routes that acknowledge them in bulk.
+title: 已读状态
+description: 按频道记录的已读状态以及批量确认的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A read state records how far you have read in one channel. Only user accounts can call the routes on this page. To acknowledge a single message, use [Acknowledge message](/http-api/messages/#acknowledge-message).
+读取状态记录您在一个频道读取的深度。只有用户账户才能调用此页面上的路由。要识别单个消息，请使用 [确认消息](/http-api/messages/#acknowledge-message)。
 
-No HTTP route lists read states. You get them as `read_states` in the [Ready](/gateway/events/#ready) payload, and [Message ACK](/gateway/events/#message-ack) events send changes after that.
+没有HTTP路由列表读取状态。以[准备](/gateway/events/#ready)负载中的`read_states`形式得到，[信件 ACK](/gateway/events/#message-ack)事件会发出之后的变化。
 
-## Read state object
+<a id="read-state-object"></a>
 
-### Structure
+## 读取状态 object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the channel |
-| mention_count | integer | The number of unread mentions (0-2,147,483,647) |
-| last_message_id | ?snowflake | The highest message ID the account has read through |
-| last_pin_timestamp | ?ISO8601 timestamp | The time of the last acknowledged pin |
-| version? | string | Always `0` |
-| flags? | integer | The [read state flags](#read-state-flags), only on threads, forum channels and media channels |
+| id | snowflake | 频道的 ID |
+| mention_count | integer | 未读数(0-2,147,483,647) |
+| last_message_id | ?snowflake | 账户读取的最高信件 ID |
+| last_pin_timestamp | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 最后一个确认的针的时间 |
+| version? | string | 总是`0` |
+| flags? | integer | [读取州旗](#read-state-flags), 只在线条、论坛频道和媒体频道上 |
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -35,83 +45,107 @@ No HTTP route lists read states. You get them as `read_states` in the [Ready](/g
 }
 ```
 
-## Read state flags
+<a id="read-state-flags"></a>
 
-| Value | Name | Description |
+## 读取州旗
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | IS_GUILD_CHANNEL | The entry belongs to a guild channel |
-| 1 &lt;&lt; 1 | IS_THREAD | The entry belongs to a thread |
+| 1(lt;) &lt; 0 | IS_GUILD_CHANNEL | 此条目属于一个盾形频道 |
+| 1(lt;) &lt; 1 | IS_THREAD | 此条目属于线程 |
 
-A session that doesn't declare the [`channel_threads` client capability](/http-api/threads/#client-capability) gets no read states for threads, forum channels or media channels.
+不声明 [`channel_threads` client capability](/http-api/threads/#client-capability) 的会话不会为线程，论坛频道或媒体频道读取状态。
 
-## Read state acknowledgement object
+<a id="read-state-acknowledgement-object"></a>
 
-One entry in the body of [Acknowledge read states](#acknowledge-read-states).
+## 读取状态确认object
 
-### Structure
+[识别读取状态](#acknowledge-read-states)体内有一个条目。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | snowflake | The ID of the channel to acknowledge |
-| message_id | snowflake | The ID of the message to read through |
-| mention_count? | integer | The number of mentions to store (0-2,147,483,647, default `0`) |
-| manual? | boolean | Whether to set `last_message_id` to `message_id` even when it is lower |
+| channel_id | snowflake | 频道的 ID 以确认 |
+| message_id | snowflake | 要读取的信件的 ID |
+| mention_count? | integer | 要存储的引用次数( 0-2, 147, 483, 647, 默认为 `0` ) |
+| manual? | boolean | 是否将 `last_message_id` 设置为 `message_id` , 即使它更低 |
 
-Without `manual`, an entry whose `message_id` is below the current `last_message_id` changes nothing. With `manual`, a lower `message_id` marks the later messages unread again.
+没有`manual` ,则其`message_id`低于当前`last_message_id`的条目将改变无为。以 `manual` 表示，下为 `message_id` 表示后一消息再次被读取。
 
-## Bulk read state acknowledgement object
+<a id="bulk-read-state-acknowledgement-object"></a>
 
-One entry in the body of [Mark channels as read](#mark-channels-as-read).
+## 批量读取状态确认object
 
-### Structure
+[将频道标记为已读](#mark-channels-as-read)体内有一个条目。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | snowflake | The ID of the channel to acknowledge |
-| message_id | snowflake | The ID of the message to read through |
+| channel_id | snowflake | 频道的 ID 以确认 |
+| message_id | snowflake | 要读取的信件的 ID |
 
-## Acknowledge read states
+<a id="acknowledge-read-states"></a>
+
+## 识别读取状态
 
 <RouteHeader method="POST" path="/v1/read-states/ack" />
 
-Applies the [read state acknowledgements](#read-state-acknowledgement-object) and returns the [read states](#read-state-object) that result, in the order you sent them. The response leaves out thread, forum channel and media channel read states that your session can't receive. Sends a [Message ACK](/gateway/events/#message-ack) event to your sessions for each entry. Each entry also clears delivered push notifications for its channel up to the submitted `message_id`.
+应用 [读取状态确认](#read-state-acknowledgement-object) 并返回结果的 [读取状态](#read-state-object), 以您发送的顺序。响应中留下了线程，论坛频道和媒体频道读取的表示您无法接收会话。为每个条目发送一个 [信件 ACK](/gateway/events/#message-ack) 事件到您的会话中。每个条目还清除了发送的其频道的推进通知，直至提交的`message_id`.
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| read_states | array[[read state acknowledgement](#read-state-acknowledgement-object) object] | The acknowledgements to apply (1-100) |
+| read_states | array  [[read state acknowledgement](#read-state-acknowledgement-object)   object ] | 适用的确认书(1-100) |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| read_states | array[[read state](#read-state-object) object] | The read states after the acknowledgements |
+| read_states | array  [[read state](#read-state-object)   object ] | 读取在确认之后 |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The acknowledgements were applied |
+| 200 | 回应机构 | 已采用确认办法 |
 
-The rate limit is 20 requests per 10 seconds, on the `read_state:ack_bulk` bucket.
+速率限制为每10秒有20个请求，在`read_state:ack_bulk`桶上。
 
-## Mark channels as read
+<a id="mark-channels-as-read"></a>
+
+## 将频道标记为已读
 
 <RouteHeader method="POST" path="/v1/read-states/ack-bulk" />
 
-Marks each channel as read through `message_id` and sets its mention count to `0`. It works like [Acknowledge read states](#acknowledge-read-states) without `mention_count` or `manual` and returns no body. An entry whose `message_id` is below the current `last_message_id` changes nothing. Sends a [Message ACK](/gateway/events/#message-ack) event to your sessions for each entry. Each entry also clears delivered push notifications for its channel, up to the `message_id` you sent.
+标记每个频道通过`message_id`读取，并将其引用数设置为`0`. 其作用如：[识别读取状态](#acknowledge-read-states)没有`mention_count`或`manual`,并返回无体。其`message_id`低于当前`last_message_id`的条目会改变什么。为每个条目发送一个 [信件 ACK](/gateway/events/#message-ack) 事件到您的会话。每个条目还清除了发送的其频道的按下通知，直到你发送的`message_id`.
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| read_states | array[[bulk read state acknowledgement](#bulk-read-state-acknowledgement-object) object] | The channel and message pairs to acknowledge (1-100) |
+| read_states | array  [[bulk read state acknowledgement](#bulk-read-state-acknowledgement-object)   object ] | 要确认的频道和信件对 (-1-100) |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The acknowledgements were applied |
+| 204 | empty | 已采用确认办法 |
 
-The rate limit is 20 requests per 10 seconds, on the `read_state:ack_bulk` bucket.
+速率限制为每10秒有20个请求，在`read_state:ack_bulk`桶上。

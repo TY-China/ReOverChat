@@ -1,46 +1,56 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Guild members
-description: Guild member objects, profiles, voice moderation, ownership, removal and roles.
+title: 服务器成员
+description: 服务器成员对象、个人资料、语音审核、所有权转让、移除与角色。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A guild member is an account that has joined a guild, with a nickname, avatar, roles and moderation state that apply in that guild only.
+一个行会成员是一个已经加入行会的账户，它有一个昵称，活生生的，角色和温和状态，只适用于行会。
 
-Every route here needs membership of the guild, and a target that isn't a member returns 404 `UNKNOWN_MEMBER`.
+每一个路线都需要加入荷兰盾，
 
-## Guild member object
+<a id="guild-member-object"></a>
 
-### Structure
+## 服务器成员object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user | [partial user](/http-api/users/#partial-user-object) object | The account the membership belongs to |
-| nick | ?string | The nickname in this guild |
-| avatar<sup>1</sup> | ?string | The image hash of the guild avatar |
-| banner<sup>1</sup> | ?string | The image hash of the guild banner |
-| accent_color | ?integer | The guild profile accent colour as packed 24-bit RGB |
-| roles<sup>2</sup> | array[snowflake] | The IDs of the member's roles (max 250) |
-| joined_at | ISO8601 timestamp | The time the account joined this guild |
-| mute<sup>3</sup> | boolean | Whether the member is muted in voice |
-| deaf | boolean | Whether the member is deafened in voice |
-| communication_disabled_until<sup>4</sup> | ?ISO8601 timestamp | The time the communication timeout ends |
-| profile_flags?<sup>5</sup> | integer | The [guild member profile flags](#guild-member-profile-flags) set on the membership |
-| mention_flags?<sup>5</sup> | integer | The [reply mention preference](/http-api/users/#reply-mention-preferences) for this guild, masked to `& 3` |
-| mention_reply_flags?<sup>5</sup> | integer | The full [reply mention preference](/http-api/users/#reply-mention-preferences) bitfield for this guild |
+| user | [部分用户](/http-api/users/#partial-user-object)   object | 会员所属账户 |
+| nick | ?string | 此盾中的昵称 |
+| avatar <sup> 1 </sup> 时间轴： | ?string | 盾形活字的图像散列 |
+| 横幅 | ?string | 盾牌标志的图像散列 |
+| accent_color | ?integer | 装入的 24bit RGB 的盾形配置口音颜色 |
+| 角色 <sup> 2 </sup> | array [ snowflake ] | 成员角色的标识(最多250个) |
+| joined_at | ISO8601 乘以时标 | 账户加入此盾的时间 |
+| 哑弹 <sup> 3 </sup> | boolean | 成员是否在语音上哑音 |
+| deaf | boolean | 成员是否在声音中耳聋 |
+| communication_disabled_until  <sup> 4 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 通讯超时结束的时间 |
+| profile_flags ? <sup> 5 </sup> | integer | [成员配置旗](#guild-member-profile-flags)确定成员 |
+| mention_flags ? <sup> 5 </sup> | integer | 隐藏到`& 3`的这行行 |
+| mention_reply_flags ? <sup> 5 </sup> | integer | 用于此盾的 [答复中提及偏好](/http-api/users/#reply-mention-preferences) 位元 |
 
-<sup>1</sup> An animated hash starts with `a_`. After the account's premium perks end, an animated `avatar` is returned without `a_` and `banner` is null
+<sup> 1 </sup> 动画散列从`a_`开始。账户溢价平价结束后，一出动画`avatar`在不使用`a_`的情况下返回，而`banner`为null.
 
-<sup>2</sup> The everyone role is never listed
+<sup> 2 </sup> 每个人的角色从未列出
 
-<sup>3</sup> True for a moderator mute and while a communication timeout is active
+<sup> 3 </sup> True 用于一个变哑人和当通信超时活动时
 
-<sup>4</sup> The time can be in the past, and the [communication timeout](/http-api/permissions/#communication-timeout) is only active until that time
+<sup> 4 </sup> 时间可以在过去，而[通讯超时](/http-api/permissions/#communication-timeout) 只在那时活动
 
-<sup>5</sup> Omitted when the value is 0
+当值为 0 时，<sup> 5 </sup> 发出
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -57,302 +67,362 @@ Every route here needs membership of the guild, and a target that isn't a member
 }
 ```
 
-## Guild member profile flags
+<a id="guild-member-profile-flags"></a>
 
-A set flag makes the member show the default avatar or banner in this guild in place of their account one.
+## 会员简介旗
 
-| Value | Name | Description |
+一个设定的标志让成员在此盾中显示默认的avatar或横幅来取而代之的账户一。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | AVATAR_UNSET | Show the default avatar |
-| 1 &lt;&lt; 1 | BANNER_UNSET | Show the default banner |
+| 1(lt;) &lt; 0 | AVATAR_UNSET | 显示默认的外观 |
+| 1(lt;) &lt; 1 | BANNER_UNSET | 显示默认横幅 |
 
-## Guild member update object
+<a id="guild-member-update-object"></a>
 
-The request body for [Modify current guild member](#modify-current-guild-member) and [Modify guild member](#modify-guild-member). An omitted field keeps its value.
+## 会员更新 object
 
-### Structure
+[修改当前盾牌成员](#modify-current-guild-member)和[修改盾牌成员](#modify-guild-member)的请求机构。省略的字段保留其值。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| nick?<sup>1</sup> | ?string | The nickname (1-32 characters) |
-| roles?<sup>2</sup> | array[snowflake] | The complete replacement role set (max 250) |
-| avatar?<sup>3</sup> | ?base64 string | The guild avatar image data, or null to clear it |
-| banner?<sup>3</sup> | ?base64 string | The guild banner image data, or null to clear it |
-| bio? | ?string | The guild profile biography (1 character up to the `max_bio_length` limit, 320 by default) |
-| pronouns? | ?string | The guild profile pronouns (1-40 characters) |
-| accent_color? | ?integer | The guild profile accent colour as packed 24-bit RGB (0-16777215) |
-| profile_flags? | ?integer | The [guild member profile flags](#guild-member-profile-flags) to store |
-| mention_flags?<sup>4</sup> | ?integer | The full [reply mention preference](/http-api/users/#reply-mention-preferences) value for this guild, one of `0`, `1`, `2`, `5` or `6` |
-| mute? | boolean | Whether the member is muted in voice |
-| deaf? | boolean | Whether the member is deafened in voice |
-| communication_disabled_until?<sup>5</sup> | ?ISO8601 timestamp | The time the communication timeout ends |
-| timeout_reason? | ?string | The reason for the timeout (1-512 characters) |
-| channel_id?<sup>6</sup> | ?snowflake | The voice or stage channel to move the member into, or null to disconnect them |
-| connection_id?<sup>6</sup> | ?string | The voice connection to move, defaulting to all of them (1-32 characters) |
+| 尼克吗？<sup> 1 个</sup> | ?string | 昵称( 1- 32 个字符) |
+| 角色吗？<sup> 2 </sup> 时间轴： | array [ snowflake ] | 完整的替换角色集(最多250个) |
+| 阿凡达？<sup> 3个</sup> 时间轴： | 基数64 string | 盾形相机图像数据，或 null 来清除它 |
+| 横幅？<sup> 3个</sup> 时间轴： | 基数64 string | 盾旗图像数据，或 null 来清除它 |
+| bio? | ?string | 吉德简介传记 (1个字符上至`max_bio_length`的极限，默认为320个) |
+| pronouns? | ?string | Gild 配置文件代名词 (1-40 个字符) |
+| accent_color? | ?integer | 装入的 24 位 RGB (0-16777215) 的盾形口音颜色 |
+| profile_flags? | ?integer | 要存储的 [成员配置旗](#guild-member-profile-flags) |
+| mention_flags ? <sup> 4 </sup> | ?integer | 此克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克 |
+| mute? | boolean | 成员是否在语音上哑音 |
+| deaf? | boolean | 成员是否在声音中耳聋 |
+| communication_disabled_until ? <sup> 5 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 通讯超时结束的时间 |
+| timeout_reason? | ?string | 超时的原因(1-512个字符) |
+| channel_id ? <sup> 6 </sup> | ?snowflake | 将成员移动到或null的语音或舞台频道 |
+| connection_id ? <sup> 6 </sup> | ?string | 移动的语音连接，默认为全部 (1- 32 个字符) |
 
-<sup>1</sup> A blank string clears the nickname
+<sup> 1 </sup> A 空白 string 清除昵称
 
-<sup>2</sup> Roles missing from the array are removed, and unknown role IDs are dropped. Roles that [belong to a bot](/http-api/permissions/#bot-roles) stay on the member when left out, and adding one fails with `MANAGED_ROLE_CANNOT_BE_ASSIGNED`
+<sup> 2 </sup> 从array中缺失的角色被去除，并丢弃未知的角色ID. [属于机器人](/http-api/permissions/#bot-roles) 被忽略时留在成员上的角色，添加一个与 `MANAGED_ROLE_CANNOT_BE_ASSIGNED` 失败的角色
 
-<sup>3</sup> Base64 image data with an optional data URL prefix. The decoded size is limited by `avatar_max_size` in the [instance limits](/http-api/instance/#limit-keys)
+<sup> 3 </sup> Base64图像数据，带有可选数据URL前缀。解码大小由 `avatar_max_size` 在 [实例限制](/http-api/instance/#limit-keys) 中限制
 
-<sup>4</sup> 0 restores the account-level preference
+<sup> 4 </sup> 0 恢复账户级别优先级
 
-<sup>5</sup> Null or a past time clears the timeout, and a time more than 365.25 days ahead returns `TIMEOUT_CANNOT_EXCEED_365_DAYS`
+<sup> 5 </sup> Null 或过去时间清除超时，超过365.25天的时间返回 `TIMEOUT_CANNOT_EXCEED_365_DAYS`
 
-<sup>6</sup> A `connection_id` that isn't one of the member's voice connections returns 400 `USER_NOT_IN_VOICE` instead
+<sup> 6 </sup> A `connection_id` 并非成员语音连接之一返回400 `USER_NOT_IN_VOICE` 代替
 
-A member moved into a [stage channel](/voice/#stage-channels) joins the audience, unless they are a stage moderator and the stage isn't live. In a stage channel, `deaf` needs `DEAFEN_MEMBERS` for the guild, and `mute` stays on the member in the audience and applies when they speak.
+一个成员搬入了[舞台频道](/voice/#stage-channels),加入观众行列，除非他们是舞台主持人，舞台没有直播。在舞台频道中，`deaf`需要`DEAFEN_MEMBERS`来表示"盾",而`mute`则留在观众席上，并在演讲时应用。
 
-## List guild members
+<a id="list-guild-members"></a>
+
+## 名单盾成员
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/members" bot />
 
-Returns [guild member objects](#guild-member-object) in ascending user ID order. It needs no permission.
+以升序用户 ID 返回 [盾牌成员对象](#guild-member-object)。它不需要许可。
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| limit? | integer | The maximum number of members to return (1-1000, default 1) |
-| after? | snowflake | Only return members with a user ID greater than this |
+| limit? | integer | 成员返回的最多人数(11,000,缺省 1) |
+| after? | snowflake | 仅返回用户 ID 以上的成员 |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[guild member](#guild-member-object) object] | Members were returned |
+| 200 | array  [[guild member](#guild-member-object)   object ] | 成员返回 |
 
-The rate limit is 40 requests per 10 seconds, on the `guild:members::guild_id` bucket.
+速率限制为每10秒40个请求，在`guild:members::guild_id`桶上。
 
-## Get current guild member
+<a id="get-current-guild-member"></a>
+
+## 获取当前盾成员
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/members/@me" bot />
 
-Returns your own [guild member object](#guild-member-object).
+返回您的 [成员对象](#guild-member-object)。
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild member](#guild-member-object) object | The membership was returned |
+| 200 | [盾成员](#guild-member-object)   object | 成员已归还 |
 
-The rate limit is 40 requests per 10 seconds, on the `guild:members::guild_id` bucket.
+速率限制为每10秒40个请求，在`guild:members::guild_id`桶上。
 
-## Get guild member
+<a id="get-guild-member"></a>
+
+## 获取盾牌成员
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/members/{user_id}" bot />
 
-Returns one member's [guild member object](#guild-member-object).
+返回一个成员的[成员对象](#guild-member-object)。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild member](#guild-member-object) object | The membership was returned |
+| 200 | [盾成员](#guild-member-object)   object | 成员已归还 |
 
-The rate limit is 40 requests per 10 seconds, on the `guild:members::guild_id` bucket.
+速率限制为每10秒40个请求，在`guild:members::guild_id`桶上。
 
-## Modify current guild member
+<a id="modify-current-guild-member"></a>
+
+## 修改当前盾牌成员
 
 <RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/members/@me" bot auditReason />
 
-Updates your own membership and returns the [guild member object](#guild-member-object).
+更新自己的会员身份并返回 [成员对象](#guild-member-object)。
 
-| Change | Permission |
+| 变动 | 权限 |
 | --- | --- |
-| nick | [CHANGE_NICKNAME](/http-api/permissions/), and without it ReOverChat ignores `nick` |
-| mute | [MUTE_MEMBERS](/http-api/permissions/) |
-| deaf | [DEAFEN_MEMBERS](/http-api/permissions/), for the guild when the member is in a stage channel |
-| channel_id | [MOVE_MEMBERS](/http-api/permissions/), and [VIEW_CHANNEL](/http-api/permissions/) and [CONNECT](/http-api/permissions/) in the destination |
+| nick | [变化_NICKNAME](/http-api/permissions/),没有它，ReOverChat忽略了`nick` |
+| mute | [微波段数](/http-api/permissions/) |
+| deaf | [(南非语)](/http-api/permissions/) , 表示成员在舞台频道时的盾 |
+| channel_id | [移动(_M)](/http-api/permissions/), 以及目的地的[维尤克·钱内尔](/http-api/permissions/)和[连接](/http-api/permissions/) |
 
-When `interaction_tier` is `legacy`, an [unverified account](/http-api/users/#account-tiers) can't change `nick`, `avatar`, `banner`, `bio`, `pronouns`, `accent_color` or `profile_flags`. When `interaction_tier` is `enforced`, an unverified account can't set a new `avatar` and gets 403 `PROFILE_EMAIL_VERIFICATION_REQUIRED`. Clearing it with null still works. `banner`, `bio` and `accent_color` are ignored without the `feature_per_guild_profiles` [limit](/http-api/instance/#limit-keys). An animated `avatar` without the `feature_animated_avatar` limit returns 400 `INVALID_FORM_BODY` with `ANIMATED_AVATARS_REQUIRE_PREMIUM`, and nothing is saved. A timed-out member can't change `nick`, and you can't time yourself out.
+当`interaction_tier`为`legacy`时，[未核实账户](/http-api/users/#account-tiers)不能改变`nick`,`avatar`,`banner`,`bio`,`pronouns`,`accent_color`或`profile_flags`. 当`interaction_tier`是`enforced`时，未经验证的账户不能设置新的`avatar`并获得403 `PROFILE_EMAIL_VERIFICATION_REQUIRED`. 用null来清点还行 `banner` ,`bio` 和`accent_color` 被忽略，没有`feature_per_guild_profiles` [限制](/http-api/instance/#limit-keys) . 一个动画的`avatar`没有`feature_animated_avatar`的限制，用`ANIMATED_AVATARS_REQUIRE_PREMIUM`返回了400`INVALID_FORM_BODY`,没有保存。一个超时的成员不能改变`nick`,你也不能自己超时。
 
-You can change each of `avatar`, `banner`, `bio`, `pronouns` and `accent_color` 25 times per 30 minutes in each guild. Going over returns 400 `INVALID_FORM_BODY` with a field code such as `AVATAR_CHANGED_TOO_MANY_TIMES`, and nothing is saved.
+您可以在每行行驶30分钟中，每行可更改`avatar`,`banner`,`bio`,`pronouns`和`accent_color`25次。返回 400 `INVALID_FORM_BODY` 时使用 `AVATAR_CHANGED_TOO_MANY_TIMES` 等字段代码，并且没有保存。
 
-### JSON body
+<a id="json-body"></a>
 
-The body is a [guild member update object](#guild-member-update-object) without `roles`, which ReOverChat ignores here.
+### JSON 体积
 
-### Response
+身体为[成员更新对象](#guild-member-update-object),没有`roles`,ReOverChat在此忽略。
 
-| Status | Body | Condition |
+<a id="response-3"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild member](#guild-member-object) object | The membership was updated |
-| 400 | [error response](/http-api/#error-response) | `USER_NOT_IN_VOICE` when `channel_id` is set and the member isn't in voice |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` for a missing voice permission or a timeout on yourself |
-| 403 | [error response](/http-api/#error-response) | `PROFILE_EMAIL_VERIFICATION_REQUIRED`, `COMMUNICATION_DISABLED`, `CONTENT_BLOCKED` or `ACCOUNT_LIMITED` |
+| 200 | [盾成员](#guild-member-object)   object | 成员情况得到更新 |
+| 400 | [错误回应](/http-api/#error-response) | `USER_NOT_IN_VOICE` 当 `channel_id` 被设定时，成员没有在语音中 |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 缺少语音权限或自己超时 |
+| 403 | [错误回应](/http-api/#error-response) | `PROFILE_EMAIL_VERIFICATION_REQUIRED` , `COMMUNICATION_DISABLED` , `CONTENT_BLOCKED` 或 `ACCOUNT_LIMITED` |
 
-ReOverChat sends [Guild Member Update](/gateway/events/#guild-member-update).
+(原始内容存档于2017-03-27). ReOverChat sends [会员最新情况](/gateway/events/#guild-member-update).
 
-The rate limit is 20 requests per 10 seconds, on the `guild:member:update::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:member:update::guild_id`桶上。
 
-## Modify guild member
+<a id="modify-guild-member"></a>
+
+## 修改盾牌成员
 
 <RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/members/{user_id}" bot auditReason />
 
-Updates another member and returns the [guild member object](#guild-member-object). Each field needs the permission below and, except for `roles`, a higher role than the target. The guild owner skips the permission and role checks.
+更新另一个成员并返回 [成员对象](#guild-member-object)。每个字段需要下面的许可，除了`roles`外，一个比目标更高的角色。盾主跳过权限和角色检查。
 
-| Change | Permission |
+| 变动 | 权限 |
 | --- | --- |
-| nick | [MANAGE_NICKNAMES](/http-api/permissions/) |
-| roles | [MANAGE_ROLES](/http-api/permissions/) and a higher role than every role added or removed |
-| timeout | [MODERATE_MEMBERS](/http-api/permissions/), and the target can't have [ADMINISTRATOR](/http-api/permissions/) |
-| mute | [MUTE_MEMBERS](/http-api/permissions/) |
-| deaf | [DEAFEN_MEMBERS](/http-api/permissions/), for the guild when the member is in a stage channel |
-| channel_id | [MOVE_MEMBERS](/http-api/permissions/), and [VIEW_CHANNEL](/http-api/permissions/) and [CONNECT](/http-api/permissions/) in the destination |
+| nick | [管理(_N)](/http-api/permissions/) |
+| roles | [管理方式(_R)](/http-api/permissions/) 和比每个角色增加或删除的更高角色 |
+| timeout | [模拟(_M)](/http-api/permissions/),目标不能有[署长](/http-api/permissions/) |
+| mute | [微波段数](/http-api/permissions/) |
+| deaf | [(南非语)](/http-api/permissions/) , 表示成员在舞台频道时的盾 |
+| channel_id | [移动(_M)](/http-api/permissions/), 以及目的地的[维尤克·钱内尔](/http-api/permissions/)和[连接](/http-api/permissions/) |
 
-ReOverChat ignores `avatar`, `banner`, `bio`, `pronouns`, `accent_color`, `profile_flags` and `mention_flags` here, but a blocked `bio` or `pronouns` still returns 403 `CONTENT_BLOCKED`. `MANAGE_ROLES` and `MODERATE_MEMBERS` are [elevated permissions](/http-api/permissions/#elevated-permissions).
+ReOverChat 忽略了 `avatar` , `banner` , `bio` , `pronouns` , `accent_color` , `profile_flags` 和 `mention_flags` 在这里，但是一个被封锁的 `bio` 或 `pronouns` 仍然返回 403 `CONTENT_BLOCKED`。`MANAGE_ROLES`和`MODERATE_MEMBERS`为[提升权限](/http-api/permissions/#elevated-permissions).
 
-If `user_id` is your own ID, profile fields follow [Modify current guild member](#modify-current-guild-member).
+如果 `user_id` 是您自己的 ID , 配置字段会跟随 [修改当前盾牌成员](#modify-current-guild-member)。
 
-### JSON body
+<a id="json-body-1"></a>
 
-The body is a [guild member update object](#guild-member-update-object).
+### JSON 体积
 
-### Response
+尸体是[成员更新对象](#guild-member-update-object)的。
 
-| Status | Body | Condition |
+<a id="response-4"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild member](#guild-member-object) object | The membership was updated |
-| 400 | [error response](/http-api/#error-response) | `USER_NOT_IN_VOICE` when the target isn't in voice, or `TWO_FACTOR_REQUIRED` in an elevated-MFA guild |
-| 400 | [error response](/http-api/#error-response) | `INVALID_ROLE_ID` for the everyone role, or `CHANNEL_DOES_NOT_EXIST` or `CHANNEL_MUST_BE_VOICE` for `channel_id`, which accepts a voice or stage channel |
-| 400 | [error response](/http-api/#error-response) | For a move into a stage, `STAGE_FULL` when the stage or the guild's stages are at the instance limit, or `STAGE_CLIENT_UNSUPPORTED` when a moved connection belongs to a session without [stage support](/voice/#client-support) |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` for a missing permission or role check, a target with ADMINISTRATOR, or a timeout on yourself |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` for blocked profile text, or `STAGE_CHANNELS_UNAVAILABLE` for a move into a stage in a guild with `STAGE_CHANNELS_DISABLED` |
+| 200 | [盾成员](#guild-member-object)   object | 成员情况得到更新 |
+| 400 | [错误回应](/http-api/#error-response) | 当目标不在语音中时`USER_NOT_IN_VOICE`,或者在高调-MFA 克盾中`TWO_FACTOR_REQUIRED` |
+| 400 | [错误回应](/http-api/#error-response) | 每个角色的`INVALID_ROLE_ID`,或`CHANNEL_DOES_NOT_EXIST`或`CHANNEL_MUST_BE_VOICE`为`channel_id`,接受语音或舞台频道。 |
+| 400 | [错误回应](/http-api/#error-response) | 对于一个阶段的移动，当舞台或荷兰盾的阶段处于实例限制时，`STAGE_FULL`;或者当一个移动的连接属于一个没有[阶段支持](/voice/#client-support)的会话时，`STAGE_CLIENT_UNSUPPORTED` |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 用于缺失权限或角色检查，带有ADMINISTRATOR的目标，或是自己超时 |
+| 403 | [错误回应](/http-api/#error-response) | `CONTENT_BLOCKED` 用于被屏蔽的配置文件文本，或 `STAGE_CHANNELS_UNAVAILABLE` 用于在以 `STAGE_CHANNELS_DISABLED` 的盾形上移动到一个舞台 |
 
-ReOverChat sends [Guild Member Update](/gateway/events/#guild-member-update). If the member joined through an [invite](/http-api/invites/#invite-object) with `temporary` set, a non-empty `roles` makes their membership permanent.
+(原始内容存档于2017-03-27). ReOverChat sends [会员最新情况](/gateway/events/#guild-member-update). 如果该成员通过[邀请](/http-api/invites/#invite-object)与`temporary`套装加入，则非空的`roles`即可成为其常任理事国。
 
-The rate limit is 20 requests per 10 seconds, on the `guild:member:update::guild_id` bucket.
+速率限制是每10秒20个请求，在`guild:member:update::guild_id`桶上。
 
-## Remove guild member
+<a id="remove-guild-member"></a>
+
+## 删除盾牌成员
 
 <RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/members/{user_id}" bot auditReason />
 
-Removes a member from the guild. You need [KICK_MEMBERS](/http-api/permissions/), an [elevated permission](/http-api/permissions/#elevated-permissions), and a higher role than the target. Removing yourself or the guild owner returns 404 `UNKNOWN_MEMBER` instead.
+从盾中删除一个成员。您需要[缩写：](/http-api/permissions/), 一个[提升权限](/http-api/permissions/#elevated-permissions), 以及比目标更高的角色。切换到您自己，或是盾牌所有者返回 404 `UNKNOWN_MEMBER`。
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The member was removed |
-| 400 | [error response](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` in an elevated-MFA guild |
+| 204 | empty | 委员被撤职 |
+| 400 | [错误回应](/http-api/#error-response) | 高端- MFA 盾的 `TWO_FACTOR_REQUIRED` |
 
-ReOverChat sends [Guild Member Remove](/gateway/events/#guild-member-remove) to the guild and [Guild Delete](/gateway/events/#guild-delete) to the removed account.
+ReOverChat将[成员删除](/gateway/events/#guild-member-remove)发送到盾，将[关节删除](/gateway/events/#guild-delete)发送到已删除的账户。
 
-The rate limit is 20 requests per 10 seconds, on the `guild:member:remove::guild_id` bucket.
+速率限制是每10秒有20个请求，在`guild:member:remove::guild_id`桶上。
 
-## Transfer guild ownership
+<a id="transfer-guild-ownership"></a>
+
+## 转移盾所有权
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/transfer-ownership" bot auditReason mfa />
 
-Makes another member the owner and returns the [guild object](/http-api/guilds/#guild-object). Only the current owner can call it, with the [sudo verification fields](/http-api/guilds/#sudo-verification-fields) unless the owner is a bot. The previous owner keeps their roles.
+让另一个成员成为所有者并返回 [盾形对象](/http-api/guilds/#guild-object)。只有目前所有者可以称它为[sudo 校验字段](/http-api/guilds/#sudo-verification-fields),除非所有者是bot. 前任主人保留他们的角色。
 
-### Request headers
+<a id="request-headers"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| X-Fluxer-Sudo-Mode-JWT? | string | The existing sudo mode proof |
+| X-Fluxer-Sudo-Mode-JWT ? | string | 现有的 sudo 模式证明 |
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| new_owner_id | snowflake | The ID of the member to make the new owner |
-| password? | string | The current owner's password |
-| mfa_method? | string | The second factor to verify, one of `totp`, `webauthn` or `email_code` |
-| mfa_code? | string | The authenticator code, required when the method is `totp` (1-32 characters) |
-| webauthn_response? | [WebAuthn assertion](/http-api/authentication/#webauthn-assertion) object | The assertion produced when the method is `webauthn` |
-| webauthn_challenge? | string | The challenge bound to the WebAuthn assertion |
-| email_code_ticket? | string | The ticket from [send a sudo email code](/http-api/users/mfa/#send-a-sudo-email-code) (1-128 characters) |
-| email_code? | string | The 6-digit code from that email |
+| new_owner_id | snowflake | 成为新主人的成员的ID |
+| password? | string | 当前所有者的密码 |
+| mfa_method? | string | 需要验证的第二个因子，一个为`totp` , `webauthn` 或 `email_code` |
+| mfa_code? | string | 验证码，当方法为`totp`(1-32个字符)时需要 |
+| webauthn_response? | [WebAuthn 主张](/http-api/authentication/#webauthn-assertion)   object | 方法为`webauthn`时得出的断言 |
+| webauthn_challenge? | string | 与WebAuthn主张相联的挑战 |
+| email_code_ticket? | string | [发送 sudo 电子邮件代码](/http-api/users/mfa/#send-a-sudo-email-code) (1-128个字符)的票价 |
+| email_code? | string | 那封邮件的六位数代码 |
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild](/http-api/guilds/#guild-object) object | Ownership was transferred |
-| 400 | [error response](/http-api/#error-response) | The password or code is wrong, or `CANNOT_TRANSFER_OWNERSHIP_TO_BOT` when the target is a bot |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` with the available proofs in `methods`, or `MISSING_PERMISSIONS` when you aren't the owner |
-| 403 | [error response](/http-api/#error-response) | `ACCOUNT_VERIFICATION_REQUIRED` when `interaction_tier` is `enforced` and the new owner isn't [verified](/http-api/users/#account-tiers) |
+| 200 | [盾](/http-api/guilds/#guild-object)   object | 所有权被转让 |
+| 400 | [错误回应](/http-api/#error-response) | 密码或代码错误，或当目标为机器人时的 `CANNOT_TRANSFER_OWNERSHIP_TO_BOT` |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` 带有 `methods` 中的现有证据，或者在您不是 `MISSING_PERMISSIONS` 时使用 `methods` |
+| 403 | [错误回应](/http-api/#error-response) | `ACCOUNT_VERIFICATION_REQUIRED` 当`interaction_tier`是`enforced`,而新所有者不是[已核实](/http-api/users/#account-tiers)时 |
 
-ReOverChat sends [Guild Update](/gateway/events/#guild-update).
+(原始内容存档于2017-03-27). ReOverChat sends [关节更新](/gateway/events/#guild-update).
 
-The rate limit is 20 requests per 10 seconds, on the `guild:update::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:update::guild_id`桶上。
 
-## Add guild member role
+<a id="add-guild-member-role"></a>
+
+## 添加盾成员角色
 
 <RouteHeader method="PUT" path="/v1/guilds/{guild_id}/members/{user_id}/roles/{role_id}" bot auditReason />
 
-Adds one role to a member. You need [MANAGE_ROLES](/http-api/permissions/), an [elevated permission](/http-api/permissions/#elevated-permissions), and a higher role than the role you add, unless you're the guild owner.
+向成员添加一个角色。你需要[管理方式(_R)](/http-api/permissions/),一个[提升权限](/http-api/permissions/#elevated-permissions),一个比你添加的角色更高的角色，除非你是盾的拥有者。
 
-### Response
+<a id="response-7"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The member has the role |
-| 400 | [error response](/http-api/#error-response) | `INVALID_ROLE_ID` for the everyone role, or `TWO_FACTOR_REQUIRED` in an elevated-MFA guild |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` without MANAGE_ROLES or a higher role than the role, or `MANAGED_ROLE_CANNOT_BE_ASSIGNED` when the role [belongs to a bot](/http-api/permissions/#bot-roles) |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_ROLE` when the role doesn't exist and you're the owner |
+| 204 | empty | 成员有这个角色 |
+| 400 | [错误回应](/http-api/#error-response) | 每个人角色的`INVALID_ROLE_ID`, 或高调- MFA 吉德的`TWO_FACTOR_REQUIRED` |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 不带MANAGE_ROLES 或比角色更高的角色，或 `MANAGED_ROLE_CANNOT_BE_ASSIGNED` 当角色为[属于机器人](/http-api/permissions/#bot-roles)时 |
+| 404 | [错误回应](/http-api/#error-response) | 当角色不存在时你就是主人公 |
 
-ReOverChat sends [Guild Member Update](/gateway/events/#guild-member-update), and a temporary member becomes permanent, even if they already have the role.
+ReOverChat sends [会员最新情况](/gateway/events/#guild-member-update) 临时成员成为永久成员，即使他们已经拥有这个角色。
 
-The rate limit is 20 requests per 10 seconds, on the `guild:member:role:add::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:member:role:add::guild_id`桶上。
 
-## Remove guild member role
+<a id="remove-guild-member-role"></a>
+
+## 删除 guild 成员角色
 
 <RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/members/{user_id}/roles/{role_id}" bot auditReason />
 
-Removes one role from a member. The rules are the same as [Add guild member role](#add-guild-member-role).
+从成员中删除一个角色。规则与[添加盾成员角色](#add-guild-member-role)相同。
 
-### Response
+<a id="response-8"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The member doesn't have the role |
-| 400 | [error response](/http-api/#error-response) | `INVALID_ROLE_ID` for the everyone role, or `TWO_FACTOR_REQUIRED` in an elevated-MFA guild |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` without MANAGE_ROLES or a higher role than the role, or `MANAGED_ROLE_CANNOT_BE_ASSIGNED` when the role [belongs to a bot](/http-api/permissions/#bot-roles) |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_ROLE` when the role doesn't exist and you're the owner |
+| 204 | empty | 成员没有这个角色 |
+| 400 | [错误回应](/http-api/#error-response) | 每个人角色的`INVALID_ROLE_ID`, 或高调- MFA 吉德的`TWO_FACTOR_REQUIRED` |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 不带MANAGE_ROLES 或比角色更高的角色，或 `MANAGED_ROLE_CANNOT_BE_ASSIGNED` 当角色为[属于机器人](/http-api/permissions/#bot-roles)时 |
+| 404 | [错误回应](/http-api/#error-response) | 当角色不存在时你就是主人公 |
 
-ReOverChat sends [Guild Member Update](/gateway/events/#guild-member-update).
+(原始内容存档于2017-03-27). ReOverChat sends [会员最新情况](/gateway/events/#guild-member-update).
 
-The `guild:member:role:remove::guild_id` bucket allows 20 requests per 10 seconds.
+`guild:member:role:remove::guild_id`桶允许每10秒有20个请求。
 
-## Add current member role
+<a id="add-current-member-role"></a>
+
+## 添加当前成员角色
 
 <RouteHeader method="PUT" path="/v1/guilds/{guild_id}/members/@me/roles/{role_id}" bot auditReason />
 
-Adds a role from the guild's [self-assignable role sections](/http-api/guilds/#self-assignable-role-section-object) to you. The guild needs `SELF_ASSIGNABLE_ROLES_ENABLED`, and you need one of the section's `required_role_ids` if it has any. You must meet the guild's [verification level](/http-api/guilds/#verification-levels) and can't be timed out. With a `max_roles` of 1, ReOverChat swaps out your other role from the section. Any other role follows [Add guild member role](#add-guild-member-role). So does a role with moderation permissions, in the guild or in any channel, and a role that isn't below every role with moderation permissions.
+向您添加一个来自 guild [自分配角色科](/http-api/guilds/#self-assignable-role-section-object) 的角色。吉德需要`SELF_ASSIGNABLE_ROLES_ENABLED`, 如果有，你需要一节的`required_role_ids`。你必须见见荷兰盾的[核查水平](/http-api/guilds/#verification-levels),不能被超时。以一号的`max_roles`,ReOverChat交换出您在区域中的其他角色。任何其他角色都跟随[添加盾成员角色](#add-guild-member-role). 在节制许可下，在盾牌或任何频道上，一个角色也是这样，在节制许可下，这个角色并不低于每个角色。
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | You have the role |
-| 400 | [error response](/http-api/#error-response) | `INVALID_ROLE_ID` for the everyone role |
-| 400 | [error response](/http-api/#error-response) | `MAX_SELF_ASSIGNED_ROLES` when you already have the most roles the section allows |
-| 403 | [error response](/http-api/#error-response) | `GUILD_VERIFICATION_REQUIRED`, `GUILD_EMAIL_VERIFICATION_REQUIRED` or `ACCOUNT_TOO_NEW_FOR_GUILD` before you meet the verification level |
-| 403 | [error response](/http-api/#error-response) | `COMMUNICATION_DISABLED` while you're timed out, or `ACCOUNT_LIMITED` |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` when the role isn't self-assignable and you can't manage it |
+| 204 | empty | 你扮演这个角色 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_ROLE_ID` 给每个人的角色 |
+| 400 | [错误回应](/http-api/#error-response) | `MAX_SELF_ASSIGNED_ROLES` 当您已经拥有该区允许的最大角色时 |
+| 403 | [错误回应](/http-api/#error-response) | 在达到校验水平前，`GUILD_VERIFICATION_REQUIRED` , `GUILD_EMAIL_VERIFICATION_REQUIRED` 或 `ACCOUNT_TOO_NEW_FOR_GUILD` |
+| 403 | [错误回应](/http-api/#error-response) | 超时时为`COMMUNICATION_DISABLED`, 或为`ACCOUNT_LIMITED` |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 当角色不能自我指定，你无法管理它 |
 
-When your roles change, ReOverChat sends [Guild Member Update](/gateway/events/#guild-member-update) and records a [`MEMBER_ROLE_UPDATE`](/http-api/guild-audit-logs/#audit-actions) entry with `self_assignable` and no reason. A temporary member stays temporary.
+当您的角色改变时，ReOverChat 发送[会员最新情况](/gateway/events/#guild-member-update),并记录一个[`MEMBER_ROLE_UPDATE`](/http-api/guild-audit-logs/#audit-actions)的条目，其中有`self_assignable`,没有原因。临时成员是临时成员。
 
-The `guild:member:self_role:update::guild_id` bucket allows 10 requests per 30 seconds, shared with [Remove current member role](#remove-current-member-role).
+`guild:member:self_role:update::guild_id`桶允许每30秒有10个请求，与[删除当前成员角色](#remove-current-member-role)共享。
 
-## Remove current member role
+<a id="remove-current-member-role"></a>
+
+## 删除当前成员角色
 
 <RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/members/@me/roles/{role_id}" bot auditReason />
 
-Removes a self-assignable role from you. The guild and section rules are the same as [Add current member role](#add-current-member-role), but a timeout, the verification level and moderation permissions on the role don't block it.
+从您中删除一个可自行指定的角色。盾和节规则与[添加当前成员角色](#add-current-member-role)相同，但一个超时，关于角色的验证水平和节制权限并不阻碍。
 
-### Response
+<a id="response-10"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | You don't have the role |
-| 400 | [error response](/http-api/#error-response) | `INVALID_ROLE_ID` for the everyone role |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` when the role isn't self-assignable and you can't manage it |
+| 204 | empty | 你没有这个角色 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_ROLE_ID` 给每个人的角色 |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 当角色不能自我指定，你无法管理它 |
 
-When your roles change, ReOverChat sends [Guild Member Update](/gateway/events/#guild-member-update) and records a [`MEMBER_ROLE_UPDATE`](/http-api/guild-audit-logs/#audit-actions) entry with `self_assignable` and no reason.
+当您的角色改变时，ReOverChat 发送[会员最新情况](/gateway/events/#guild-member-update),并记录一个[`MEMBER_ROLE_UPDATE`](/http-api/guild-audit-logs/#audit-actions)的条目，其中有`self_assignable`,没有原因。
 
-The `guild:member:self_role:update::guild_id` bucket allows 10 requests per 30 seconds, shared with [Add current member role](#add-current-member-role).
+`guild:member:self_role:update::guild_id`桶允许每30秒有10个请求，与[添加当前成员角色](#add-current-member-role)共享。

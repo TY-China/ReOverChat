@@ -1,60 +1,65 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Threads
-description: Thread objects, starting and archiving threads, archived thread lists, thread search and thread permissions.
+title: 子区
+description: 子区对象、创建与归档子区、已归档子区列表、子区搜索与子区权限。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A thread is a channel inside a guild text, announcement, forum or media channel with its own messages. Public and announcement threads are visible to everyone who can view the parent, and a private thread is visible to its [members](/http-api/thread-members/) and to thread moderators.
+线程是荷兰盾文本，公告，论坛或媒体频道内带有自己信息的一个频道。公共和公告线程可见于能查看母线的每个人，而一则私人线程可见于它的[成员](/http-api/thread-members/)和线程主持人。
 
-:::note[User requests need the `channel_threads` client capability]
-A user request needs the `channel_threads` [client capability](#client-capability), and a bot needs none.
-:::
+:::note[User requests need the `channel_threads` client capability] 时间轴一个用户请求需要`channel_threads` [客户能力](#client-capability),一个bot不需要。：: 时间轴
 
-## Thread object
+<a id="thread-object"></a>
 
-A thread is a [channel object](/http-api/channels/#channel-object) with the fields below.
+## 子区 object
 
-### Structure
+线程为[频道对象](/http-api/channels/#channel-object),下有字段。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id<sup>1</sup> | snowflake | The ID of the thread |
-| type | integer | The [thread type](#thread-types) |
-| guild_id | snowflake | The ID of the guild |
-| parent_id | snowflake | The ID of the parent channel |
-| owner_id | snowflake | The ID of the user or webhook that created the thread |
-| name | string | The name of the thread (1-100 characters) |
-| last_message_id | ?snowflake | The ID of the most recent message |
-| last_pin_timestamp | ?ISO8601 timestamp | The time a message was most recently pinned |
-| rate_limit_per_user | integer | The slowmode interval in seconds (0-21,600) |
-| flags | integer | The [channel flags](/http-api/forums/#channel-flags) of the thread (only `PINNED`, on a forum post) |
-| thread_metadata | [thread metadata](#thread-metadata-object) object | The archive and lock state of the thread |
-| message_count | integer | The number of messages, not counting deleted messages or the first message of a forum post |
-| total_message_sent | integer | The number of messages ever sent, not counting the first message of a forum post |
-| member_count | integer | The number of thread members, capped at 50 |
-| applied_tags? | array[snowflake] | The IDs of the [forum tags](/http-api/forums/#forum-tag-object) on a forum post (max 5) |
-| member_ids_preview? | array[snowflake] | The IDs of the newest members of a forum post (max 8) |
-| member? | [thread member](/http-api/thread-members/#thread-member-object) object | The thread member object of the caller, when the caller is a member |
+| id <sup> 1 </sup> 维基百科中的相关条目：克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克。 | snowflake | 线程的 ID |
+| type | integer | [线程类型](#thread-types) 时速 |
+| guild_id | snowflake | 吉德的ID 符号 |
+| parent_id | snowflake | 母频道的 ID |
+| owner_id | snowflake | 创建线程的用户或网络hook 的 ID |
+| name | string | 线程的名称( 1- 100 个字符) |
+| last_message_id | ?snowflake | 最新消息的ID |
+| last_pin_timestamp | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 消息被封住的时间 |
+| rate_limit_per_user | integer | 以秒计的慢模式间隔( 0- 21 600) |
+| flags | integer | 线程的 [频道标志](/http-api/forums/#channel-flags)( 仅 `PINNED`, 在一个论坛帖子上) |
+| thread_metadata | [线程元数据](#thread-metadata-object)   object | 线程的归档和锁定状态 |
+| message_count | integer | 信件数量，不计已删除信件或论坛后的第一个信件 |
+| total_message_sent | integer | 发送信件的数量，不包括论坛文章的首发信件 |
+| member_count | integer | 线状成员数量，上限为 50 个 |
+| applied_tags? | array [ snowflake ] | 论坛站点上的[论坛标签](/http-api/forums/#forum-tag-object)的ID(最大5个) |
+| member_ids_preview? | array [ snowflake ] | 论坛最新成员的身份(最多8个) |
+| member? | [线程成员](/http-api/thread-members/#thread-member-object)   object | 打电话者的线程成员 object 当打电话者是成员时 |
 
-<sup>1</sup> A thread started from a message has the ID of that message
+<sup> 1 </sup> 从一个消息开始的线程有该消息的ID
 
-The schema also declares these fields, and ReOverChat never sends them on a thread.
+计划也宣布了这些地块，而ReOverChat从不将地块一线发送。
 
 <details>
-<summary>Fields a thread never has</summary>
 
-- `topic`, `url`, `icon` and `position`
-- `bitrate`, `user_limit`, `voice_connection_limit`, `rtc_region` and `rtc_p2p`
-- `permission_overwrites`, `recipients` and `nicks`
-- `nsfw`, `nsfw_override`, `content_warning_level` and `content_warning_text`
-- `default_auto_archive_duration`, `default_thread_rate_limit_per_user`, `available_tags` and `default_reaction_emoji`
-- `default_sort_order`, `default_forum_layout` and `default_tag_setting`
+<summary> 字段线条从未有</summary>
 
-</details>
+- `topic`.、`url`.、`icon`和`position` - `bitrate`.、`user_limit`.、`voice_connection_limit`.、`rtc_region`.和`rtc_p2p`. - `permission_overwrites`、`recipients`和`nicks` - `nsfw`.、`nsfw_override`.、`content_warning_level`.和`content_warning_text`. - `default_auto_archive_duration`, `default_thread_rate_limit_per_user`, `available_tags`和`default_reaction_emoji`; - `default_sort_order`、`default_forum_layout`和`default_tag_setting`
 
-### Example
+ </details> 
+
+
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -81,329 +86,405 @@ The schema also declares these fields, and ReOverChat never sends them on a thre
 }
 ```
 
-## Thread metadata object
+<a id="thread-metadata-object"></a>
 
-The archive and lock state of a thread.
+## 子区元数据object
 
-### Structure
+线程的归档和锁定状态。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| archived | boolean | Whether the thread is archived |
-| auto_archive_duration | integer | The [auto archive duration](#auto-archive-durations) in minutes |
-| archive_timestamp | ISO8601 timestamp | The time the archive state or auto archive duration last changed, or the creation time |
-| locked | boolean | Whether only thread moderators can act in the thread |
-| invitable? | boolean | Whether members who are not thread moderators can add members, on a private thread |
-| create_timestamp | ISO8601 timestamp | The time the thread was created |
+| archived | boolean | 线程是否存档 |
+| auto_archive_duration | integer | 分钟后，[自动归档持续时间](#auto-archive-durations) |
+| archive_timestamp | ISO8601 乘以时标 | 归档状态或自动归档期限上次更改的时间，或创建时间 |
+| locked | boolean | 是否只有线程主持人可以在线程中发挥作用 |
+| invitable? | boolean | 不属于线程主持人的成员是否可以在私人线程上添加成员 |
+| create_timestamp | ISO8601 乘以时标 | 线程创建时间 |
 
-## Thread types
+<a id="thread-types"></a>
 
-| Value | Name | Description |
+## 子区类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 10 | ANNOUNCEMENT_THREAD | A thread in an announcement channel |
-| 11 | PUBLIC_THREAD | A thread in a guild text channel, or a forum post |
-| 12 | PRIVATE_THREAD | A thread in a guild text channel visible to its members and to thread moderators |
+| 10 | ANNOUNCEMENT_THREAD | 公告频道中的子区 |
+| 11 | PUBLIC_THREAD | 盾形文本通道中的子区，或论坛帖 |
+| 12 | PRIVATE_THREAD | 成员及线程主持人可见的盾形文本通道中的线程 |
 
-## Auto archive durations
+<a id="auto-archive-durations"></a>
 
-| Value | Description |
+## 自动归档持续时间
+
+| 数值 | 说明 |
 | --- | --- |
-| 60 | One hour |
-| 1440 | One day |
-| 4320 | Three days, the default |
-| 10080 | One week |
+| 60 | 一个小时 |
+| 1440 | 总有一天 |
+| 4320 | 三天，默认 |
+| 10080 | 一个星期 |
 
-A new thread ignores the parent's `default_auto_archive_duration`.
+新线程忽略了父的 `default_auto_archive_duration`。
 
-## Thread lifecycle
+<a id="thread-lifecycle"></a>
 
-ReOverChat archives a thread `auto_archive_duration` minutes after its last message or its `archive_timestamp`, whichever is later, and sends [Thread Update](/gateway/threads/#thread-update). A pinned forum post is never archived automatically. A guild can have at most 1,000 active threads, and starting or unarchiving one past that returns 400 `MAX_ACTIVE_THREADS`.
+## 线程生命周期
 
-Sending a message to an archived thread unarchives it.
+ReOverChat 保存了一条线程 `auto_archive_duration` 的后几分钟，或它的 `archive_timestamp` , 以较晚者为准，并发送 [子区更新](/gateway/threads/#thread-update)。一个被绑定的论坛帖从不自动存档。一个盾最多可以有1000个活线程，开始或解存档一个返回400 `MAX_ACTIVE_THREADS`的过去。
 
-| Thread | Refused actions | Error |
+向存档线条发送消息时未存档。
+
+| 子区 | 拒绝的行动 | 错误 |
 | --- | --- | --- |
-| Archived | Reacting, pinning, editing, joining, leaving and changing members. Deleting a message still works | 400 `THREAD_ARCHIVED` |
-| Locked | Sending, reacting, pinning, editing, joining and adding members, for anyone who is not a thread moderator | 400 `THREAD_LOCKED` |
+| 已存档 | 回应，打针，编辑，加入，离开和改变成员。删除消息仍然有效 | 400  `THREAD_ARCHIVED` |
+| 锁定 | 发送、回应、发号施令、编辑、加入和加入成员，为不是线程主持人的人服务 | 400  `THREAD_LOCKED` |
 
-## Thread permissions
+<a id="thread-permissions"></a>
 
-A thread has no permission overwrites. ReOverChat uses the permissions of the parent with [`SEND_MESSAGES_IN_THREADS`](/http-api/permissions/#permissions) in place of `SEND_MESSAGES`.
+## 子区权限
 
-### Thread moderators
+线程没有权限覆盖。ReOverChat 使用 [`SEND_MESSAGES_IN_THREADS`](/http-api/permissions/#permissions) 取代 `SEND_MESSAGES` 的父的权限。
 
-A thread moderator is the guild owner, a member with `ADMINISTRATOR`, or a member with `MANAGE_THREADS` in the parent who is not timed out.
+<a id="thread-moderators"></a>
 
-### Access rules
+### 子区主持人
 
-A timed-out member who is not the guild owner and doesn't have [ADMINISTRATOR](/http-api/permissions/) can read, join and leave threads and delete messages, but gets 403 `COMMUNICATION_DISABLED` for anything else.
+线程主持人是行走行走行者，是拥有`ADMINISTRATOR`的会员，或者是在父母中拥有`MANAGE_THREADS`的会员，没有超时。
 
-A caller who is not a member or thread moderator gets 403 `MISSING_ACCESS` for a private thread.
+<a id="access-rules"></a>
 
-## Start thread from message
+### 查阅规则
+
+一个不为盾的拥有者且没有[署长](/http-api/permissions/)的超时成员可以读取，加入并留下线程并删除消息，但获得403 `COMMUNICATION_DISABLED`作为其他任何信息。
+
+一个不是成员或线程主持人的来电者为一私人线程获得403 `MISSING_ACCESS`.
+
+<a id="start-thread-from-message"></a>
+
+## 从信件开始子区
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/messages/{message_id}/threads" bot auditReason />
 
-Starts a thread from a regular message or a reply in a guild text or announcement channel and returns a [thread object](#thread-object). You need the `CREATE_PUBLIC_THREADS` and `READ_MESSAGE_HISTORY` permissions.
+从正则消息或回复开始，在盾形文本或公告通道中返回 [线程对象](#thread-object)。您需要 `CREATE_PUBLIC_THREADS` 和 `READ_MESSAGE_HISTORY` 权限。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the thread (1-100 characters) |
-| auto_archive_duration? | integer | The [auto archive duration](#auto-archive-durations) in minutes (default 4320) |
-| rate_limit_per_user? | integer | The slowmode interval in seconds (0-21,600, default from the parent) |
+| name | string | 线程的名称( 1- 100 个字符) |
+| auto_archive_duration? | integer | 分钟后 [自动归档持续时间](#auto-archive-durations) (默认为 4320) |
+| rate_limit_per_user? | integer | 以秒计的慢模式间隔( 0- 21 600, 默认来自父程序) |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 201 | [thread](#thread-object) object | The thread was started |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_MODIFY_SYSTEM_WEBHOOK` when the message is a system message |
-| 400 | [error response](/http-api/#error-response) | `THREAD_ALREADY_CREATED_FOR_MESSAGE` when the message already started a thread |
-| 400 | [error response](/http-api/#error-response) | `SLOWMODE_RATE_LIMITED` when the parent slowmode applies |
+| 201 | [线程](#thread-object)   object | 线程已经开始了 |
+| 400 | [错误回应](/http-api/#error-response) | 当消息是系统消息时`CANNOT_MODIFY_SYSTEM_WEBHOOK` |
+| 400 | [错误回应](/http-api/#error-response) | 当消息已启动子区时 `THREAD_ALREADY_CREATED_FOR_MESSAGE` |
+| 400 | [错误回应](/http-api/#error-response) | 当父慢模式适用时 `SLOWMODE_RATE_LIMITED` |
 
-ReOverChat sends [Thread Create](/gateway/threads/#thread-create), and [Message Update](/gateway/events/#message-update) for the source message.
+ReOverChat 为源消息发送[子区创建](/gateway/threads/#thread-create),并发送[信件更新](/gateway/events/#message-update).
 
-The rate limit is 10 requests per 10 seconds, on the `channel:thread:create::channel_id` bucket.
+速率限制是每10秒有10个请求，在`channel:thread:create::channel_id`桶上。
 
-## Start thread
+<a id="start-thread"></a>
+
+## 开始线程
 
 <RouteHeader method="POST" path="/v1/channels/{channel_id}/threads" bot auditReason />
 
-Starts a thread with no source message, or creates a post in a forum or media channel. A public or announcement thread needs `CREATE_PUBLIC_THREADS`, a private thread needs `CREATE_PRIVATE_THREADS` and a forum post needs `SEND_MESSAGES`.
+启动一条没有源消息的子区，或在论坛或媒体频道中创建一个帖子。公共或公告线程需要`CREATE_PUBLIC_THREADS` ,私人线程需要`CREATE_PRIVATE_THREADS`,论坛站点需要`SEND_MESSAGES` .
 
-### JSON body
+<a id="json-body-1"></a>
 
-The body depends on the parent channel type, and you can send it as multipart form data with the JSON in `payload_json`. A forum post can attach `files[n]` parts as in [Create message](/http-api/messages/#create-message).
+### JSON 体积
 
-#### Text and announcement channel body
+机体取决于母信道类型，您可以将其作为多段形式数据以`payload_json`来发送。一个论坛站点可以像[创建信件](/http-api/messages/#create-message)一样附加`files[n]`部分。
 
-| Field | Type | Description |
+<a id="text-and-announcement-channel-body"></a>
+
+#### 文本和公告频道机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the thread (1-100 characters) |
-| type | integer | The [thread type](#thread-types) to start |
-| auto_archive_duration? | integer | The [auto archive duration](#auto-archive-durations) in minutes (default 4320) |
-| rate_limit_per_user? | integer | The slowmode interval in seconds (0-21,600, default from the parent) |
-| invitable? | boolean | Whether members who are not thread moderators can add members, on a private thread (default true) |
+| name | string | 线程的名称( 1- 100 个字符) |
+| type | integer | 开始的[线程类型](#thread-types) |
+| auto_archive_duration? | integer | 分钟后 [自动归档持续时间](#auto-archive-durations) (默认为 4320) |
+| rate_limit_per_user? | integer | 以秒计的慢模式间隔( 0- 21 600, 默认来自父程序) |
+| invitable? | boolean | 不属于线程主持人的成员是否可以添加成员，在私人线程上( 默认为真) |
 
-#### Forum post body
+<a id="forum-post-body"></a>
 
-| Field | Type | Description |
+#### 论坛员额机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the post (1-100 characters) |
-| message | object | The first message, with the fields of [Create message](/http-api/messages/#create-message) other than `message_reference`, `nonce`, `tts` and `favorite_meme_id` |
-| applied_tags? | array[snowflake] | The IDs of the forum tags to apply (max 5, required under `REQUIRE_TAG`) |
-| auto_archive_duration? | integer | The [auto archive duration](#auto-archive-durations) in minutes (default 4320) |
-| rate_limit_per_user? | integer | The slowmode interval in seconds (0-21,600, default from the parent) |
-| type? | integer | The thread type (`11` only) |
+| name | string | 帖名(1-100个字符) |
+| message | object | 首个消息，包含[创建信件](/http-api/messages/#create-message)以外的域名：`message_reference`. |
+| applied_tags? | array [ snowflake ] | 要应用的论坛标记的ID( 最大 5, 需要 `REQUIRE_TAG` ) |
+| auto_archive_duration? | integer | 分钟后 [自动归档持续时间](#auto-archive-durations) (默认为 4320) |
+| rate_limit_per_user? | integer | 以秒计的慢模式间隔( 0- 21 600, 默认来自父程序) |
+| type? | integer | 线程类型( 只为 `11`) |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 201 | [forum post](/http-api/forums/#forum-post-object) object | The post was created in a forum or media channel |
-| 201 | [thread](#thread-object) object | The thread was started in a guild text or announcement channel |
-| 400 | [error response](/http-api/#error-response) | `INVALID_CHANNEL_TYPE` when the thread type does not fit the channel |
-| 400 | [error response](/http-api/#error-response) | `FORUM_TAG_REQUIRED` when a post under `REQUIRE_TAG` has no tag |
-| 400 | [error response](/http-api/#error-response) | `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` when a non-moderator's post under `REQUIRE_TAG` has no tag and every tag is moderated |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_FORUM_TAG` when a tag does not exist |
+| 201 | [论坛员额](/http-api/forums/#forum-post-object)   object | 该帖子是在论坛或媒体频道创建的 |
+| 201 | [线程](#thread-object)   object | 线程以盾形文本或公告通道启动 |
+| 400 | [错误回应](/http-api/#error-response) | 当线程类型不符合信道时 `INVALID_CHANNEL_TYPE` |
+| 400 | [错误回应](/http-api/#error-response) | `FORUM_TAG_REQUIRED` 当 `REQUIRE_TAG` 下的一个帖子没有标签时 |
+| 400 | [错误回应](/http-api/#error-response) | `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` 当`REQUIRE_TAG`下的非调制器的帖子没有标签，并且每个标签都会被调制 |
+| 404 | [错误回应](/http-api/#error-response) | 当标签不存在时 `UNKNOWN_FORUM_TAG` |
 
-ReOverChat sends [Thread Create](/gateway/threads/#thread-create).
+(原始内容存档于2017-03-27). ReOverChat sends [子区创建](/gateway/threads/#thread-create).
 
-The rate limit is 10 requests per 10 seconds, on the `channel:thread:create::channel_id` bucket.
+速率限制为每10秒有10个请求，在`channel:thread:create::channel_id`桶上。
 
-## Modify thread
+<a id="modify-thread"></a>
 
-[Modify channel](/http-api/channels/#modify-channel) on a thread takes the body below and returns the [thread object](#thread-object).
+## 修改子区
 
-| Who | Can |
+线上[修改频道](/http-api/channels/#modify-channel)取下体并回取[线程对象](#thread-object).
+
+| 谁 | 可以吗？ |
 | --- | --- |
-| Any thread member | Unarchive the thread |
-| The thread owner or a thread moderator | Change `name`, `auto_archive_duration`, `invitable` and `applied_tags`, and archive or lock the thread |
-| Only a thread moderator | Change `rate_limit_per_user` or `flags`, unlock the thread, or change anything in a locked thread |
+| 任何线程成员 | 取消线程的归档 |
+| 线程所有者或线程导师 | 更改 `name` , `auto_archive_duration` , `invitable` 和 `applied_tags` , 归档或锁定线程。 |
+| 只有一个线程导师 | 更改 `rate_limit_per_user` 或 `flags` , 解锁线程，或改变锁定线程中的任何内容 |
 
-### Thread body
+<a id="thread-body"></a>
 
-| Field | Type | Description |
+### 子区体
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | string | The name of the thread (1-100 characters) |
-| archived? | ?boolean | Whether the thread is archived (null leaves it unchanged) |
-| auto_archive_duration? | integer | The [auto archive duration](#auto-archive-durations) in minutes |
-| locked? | ?boolean | Whether only thread moderators can act in the thread (null leaves it unchanged) |
-| rate_limit_per_user? | ?integer | The slowmode interval in seconds (0-21,600, null sets 0) |
-| flags? | integer | The [channel flags](/http-api/forums/#channel-flags) (only `PINNED`, on a forum post) |
-| applied_tags? | array[snowflake] | The complete set of forum tag IDs on a forum post (max 5) |
-| invitable? | ?boolean | Whether members who are not thread moderators can add members, on a private thread |
+| name? | string | 线程的名称( 1- 100 个字符) |
+| archived? | ?boolean | 线程是否存档 (null 保留它不变) |
+| auto_archive_duration? | integer | 分钟后，[自动归档持续时间](#auto-archive-durations) |
+| locked? | ?boolean | 是否只有线程主持人可以在线程中发挥作用(null不改变) |
+| rate_limit_per_user? | ?integer | 以秒为单位的慢跑间隔( 0- 21, null sets 0) |
+| flags? | integer | [频道标志](/http-api/forums/#channel-flags)(只使用`PINNED`,在论坛帖子上) |
+| applied_tags? | array [ snowflake ] | 论坛帖子上的完整论坛标签标识( 最大 5) |
+| invitable? | ?boolean | 不属于线程主持人的成员是否可以在私人线程上添加成员 |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [thread](#thread-object) object | The thread was modified |
-| 400 | [error response](/http-api/#error-response) | `MAX_PINNED_THREADS_IN_FORUM` when the forum already has a pinned post |
+| 200 | [线程](#thread-object)   object | 线程被修改 |
+| 400 | [错误回应](/http-api/#error-response) | 当论坛已经设置了固定位置时 `MAX_PINNED_THREADS_IN_FORUM` |
 
-ReOverChat sends [Thread Update](/gateway/threads/#thread-update) when a field changes. The rate limit is the one for [Modify channel](/http-api/channels/#modify-channel).
+当一个字段改变时，ReOverChat发送[子区更新](/gateway/threads/#thread-update). 速率限制是[修改频道](/http-api/channels/#modify-channel)的。
 
-## Delete thread
+<a id="delete-thread"></a>
 
-[Delete or leave channel](/http-api/channels/#delete-or-leave-channel) on a thread deletes it with its messages. You need to be a [thread moderator](#thread-moderators). ReOverChat sends [Thread Delete](/gateway/threads/#thread-delete).
+## 删除子区
 
-## List active guild threads
+线条上的[删除或离开频道](/http-api/channels/#delete-or-leave-channel)会用它的信息删除。你需要是一个[线程调节器](#thread-moderators)。(原始内容存档于2018-03-26). ReOverChat sends [删除子区](/gateway/threads/#thread-delete).
+
+<a id="list-active-guild-threads"></a>
+
+## 列出活动行迹
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/threads/active" bot />
 
-Returns every active thread in the guild that the bot can view, newest first.
+返回机器人可以查看的盾形中的每一条活动线程，首先是最新线程。
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| threads | array[[thread](#thread-object) object] | The active threads |
-| members | array[[thread member](/http-api/thread-members/#thread-member-object) object] | A thread member object for each returned thread the bot joined |
+| threads | array  [[thread](#thread-object)   object ] | 活动线程 |
+| members | array  [[thread member](/http-api/thread-members/#thread-member-object)   object ] | 每一个返回的线程的线程成员object |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | active threads object | The threads were returned |
-| 404 | [error response](/http-api/#error-response) | `NOT_FOUND` when the caller is a user |
+| 200 | 活动线程 object | 线被还回去了 |
+| 404 | [错误回应](/http-api/#error-response) | 调用者为用户时的`NOT_FOUND` |
 
-The rate limit is 5 requests per 10 seconds, on the `guild:threads:active::guild_id` bucket.
+速率限制是每10秒有5个请求，在`guild:threads:active::guild_id`桶上。
 
-## List public archived threads
+<a id="list-public-archived-threads"></a>
+
+## 列出公共存档子区
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/threads/archived/public" bot />
 
-Returns the archived public and announcement threads of a channel, most recently archived first. You need `READ_MESSAGE_HISTORY`.
+返回一个频道的存档公开和公告子区，最近一次是先存档。你需要`READ_MESSAGE_HISTORY`(英语：`READ_MESSAGE_HISTORY`).
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| before? | ISO8601 timestamp | Return threads archived before this time |
-| limit? | integer | The maximum number of threads to return (2-100, default 50) |
+| before? | ISO8601 乘以时标 | 返回线程在此时间之前存档 |
+| limit? | integer | 返回的最大线程数( 2- 100, 默认为 50) |
 
-### Response body
+<a id="response-body-1"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| threads | array[[thread](#thread-object) object] | The archived threads |
-| members | array[[thread member](/http-api/thread-members/#thread-member-object) object] | A thread member object for each returned thread the caller joined |
-| has_more | boolean | Whether more threads are available |
+| threads | array  [[thread](#thread-object)   object ] | 存档子区 |
+| members | array  [[thread member](/http-api/thread-members/#thread-member-object)   object ] | 调用者加入的每个返回线程的线程成员 object |
+| has_more | boolean | 是否有更多线程可用 |
 
-The `channel:threads:archived:list::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:threads:archived:list::channel_id`桶允许每10秒有20个请求。
 
-## List private archived threads
+<a id="list-private-archived-threads"></a>
+
+## 列出私有存档子区
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/threads/archived/private" bot />
 
-Returns the archived private threads of a guild text channel, most recently archived first. You need `READ_MESSAGE_HISTORY`, and you have to be a [thread moderator](#thread-moderators).
+返回已存档的荷兰文文本通道的私有线程，最近一次是先存档的。你需要`READ_MESSAGE_HISTORY`, 你必须是一个[线程调节器](#thread-moderators)。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| before? | ISO8601 timestamp | Return threads archived before this time |
-| limit? | integer | The maximum number of threads to return (2-100, default 50) |
+| before? | ISO8601 乘以时标 | 返回线程在此时间之前存档 |
+| limit? | integer | 返回的最大线程数( 2- 100, 默认为 50) |
 
-### Response body
+<a id="response-body-2"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| threads | array[[thread](#thread-object) object] | The archived threads |
-| members | array[[thread member](/http-api/thread-members/#thread-member-object) object] | A thread member object for each returned thread the caller joined |
-| has_more | boolean | Whether more threads are available |
+| threads | array  [[thread](#thread-object)   object ] | 存档子区 |
+| members | array  [[thread member](/http-api/thread-members/#thread-member-object)   object ] | 调用者加入的每个返回线程的线程成员 object |
+| has_more | boolean | 是否有更多线程可用 |
 
-The `channel:threads:archived:list::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:threads:archived:list::channel_id`桶允许每10秒有20个请求。
 
-## List joined private archived threads
+<a id="list-joined-private-archived-threads"></a>
+
+## 列表已加入私人存档子区
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/users/@me/threads/archived/private" bot />
 
-Returns the archived private threads of a guild text channel that you joined, newest thread first. You need `READ_MESSAGE_HISTORY`.
+返回您加入的 guild 文本通道的存档私有线程，首先是最新的线程。你需要`READ_MESSAGE_HISTORY`(英语：`READ_MESSAGE_HISTORY`).
 
-### Query parameters
+<a id="query-parameters-2"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| before? | snowflake | Return threads with an ID below this thread ID |
-| limit? | integer | The maximum number of threads to return (2-100, default 50) |
+| before? | snowflake | 返回线程在此线程 ID 下方 ID |
+| limit? | integer | 返回的最大线程数( 2- 100, 默认为 50) |
 
-### Response body
+<a id="response-body-3"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| threads | array[[thread](#thread-object) object] | The archived threads |
-| members | array[[thread member](/http-api/thread-members/#thread-member-object) object] | A thread member object for each returned thread the caller joined |
-| has_more | boolean | Whether more threads are available |
+| threads | array  [[thread](#thread-object)   object ] | 存档子区 |
+| members | array  [[thread member](/http-api/thread-members/#thread-member-object)   object ] | 调用者加入的每个返回线程的线程成员 object |
+| has_more | boolean | 是否有更多线程可用 |
 
-The `channel:threads:archived:list::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:threads:archived:list::channel_id`桶允许每10秒有20个请求。
 
-## Search threads
+<a id="search-threads"></a>
+
+## 搜索子区
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/threads/search" bot />
 
-Searches the threads of a channel by name and tag. You need `READ_MESSAGE_HISTORY`, and a caller who is not a thread moderator only finds public threads and the private threads they joined.
+按名称和标签搜索频道的子区。您需要 `READ_MESSAGE_HISTORY` , 而一个不是线程主持人的呼叫者只会找到公共线程和他们加入的私线。
 
-### Query parameters
+<a id="query-parameters-3"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | string | The text to match in thread names (max 100 characters) |
-| tag? | array[snowflake] | The forum tag IDs to filter by, repeated once per tag (max 20) |
-| tag_setting? | string | `match_some` or `match_all` (default from the channel) |
-| archived? | boolean | Whether to return only archived or only active threads (default both) |
-| sort_by? | string | `last_message_time`, `archive_time`, `relevance` or `creation_time` (default `last_message_time`) |
-| sort_order? | string | `asc` or `desc` (default `desc`) |
-| limit? | integer | The maximum number of threads to return (1-25, default 25) |
-| offset? | integer | The number of threads to skip (0-9,975, default 0) |
-| max_id? | snowflake | Return threads with an ID below this ID |
-| min_id? | snowflake | Return threads with an ID above this ID |
-| slop? | integer | Accepted and ignored (0-100, default 2) |
+| name? | string | 线程名称匹配的文本( 最大 100 个字符) |
+| tag? | array [ snowflake ] | 要过滤的论坛标签ID, 每标签重复一次( 最多 20) |
+| tag_setting? | string | `match_some` 或 `match_all`( 频道默认) |
+| archived? | boolean | 是否只返回已存档或仅返回活动子区( 默认两者兼有) |
+| sort_by? | string | `last_message_time` , `archive_time` , `relevance` 或 `creation_time` (默认为 `last_message_time` ) |
+| sort_order? | string | `asc` 或 `desc` (默认为`desc` ) |
+| limit? | integer | 返回的最大线程数 (1-25, 默认为 25) |
+| offset? | integer | 要跳过的线程数 (0- 9, 975, 默认 0) |
+| max_id? | snowflake | 返回线程，其下方为 ID |
+| min_id? | snowflake | 返回线程，上方为 ID |
+| slop? | integer | 接受并被忽略 (0- 100, 默认 2) |
 
-### Response body
+<a id="response-body-4"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| threads | array[[thread](#thread-object) object] | The matching threads |
-| members | array[[thread member](/http-api/thread-members/#thread-member-object) object] | A thread member object for each returned thread the caller joined |
-| has_more | boolean | Whether more threads are available |
-| total_results | integer | The number of matching threads |
-| first_messages? | array[[message](/http-api/messages/#message-object) object] | The first message of each returned forum post |
+| threads | array  [[thread](#thread-object)   object ] | 匹配线程 |
+| members | array  [[thread member](/http-api/thread-members/#thread-member-object)   object ] | 调用者加入的每个返回线程的线程成员 object |
+| has_more | boolean | 是否有更多线程可用 |
+| total_results | integer | 匹配子区的数量 |
+| first_messages? | array  [[message](/http-api/messages/#message-object)   object ] | 每个返回论坛的首个消息 |
 
-While the thread index for the guild is being built, the API returns 202 with the body below, and you retry after `retry_after` seconds.
+正在构建盾的线程索引时，API返回202,其下方为正文，您在`retry_after`秒后重试。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | string | Always `SEARCH_INDEX_NOT_READY` |
-| message | string | A description of the response |
-| documents_indexed | integer | Always `0` |
-| retry_after | number | The seconds to wait before retrying, always `2` |
+| code | string | 总是`SEARCH_INDEX_NOT_READY` |
+| message | string | 答复说明 |
+| documents_indexed | integer | 总是`0` |
+| retry_after | number | 重试前等待秒，总是`2` |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | The response body above | The search finished |
-| 202 | The body after the response body | The thread index is being built |
-| 403 | [error response](/http-api/#error-response) | `FEATURE_TEMPORARILY_DISABLED` when thread search is off on the instance |
+| 200 | 以上回应机构 | 搜索结束 |
+| 202 | 回应机体之后的机体 | 线程索引正在构建中 |
+| 403 | [错误回应](/http-api/#error-response) | 当线程搜索在实例中关闭时 `FEATURE_TEMPORARILY_DISABLED` |
 
-The `channel:threads:search::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:threads:search::channel_id`桶允许每10秒有20个请求。
 
-## Thread messages
+<a id="thread-messages"></a>
 
-| Value | Name | Description |
+## 子区消息
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 18 | THREAD_CREATED | A system message in the parent for a new public or announcement thread |
-| 21 | THREAD_STARTER_MESSAGE | The first message of a thread started from a message, which references the source message |
+| 18 | THREAD_CREATED | 父信件中用于新建公共或公告子区的系统信息 |
+| 21 | THREAD_STARTER_MESSAGE | 线程的第一个消息从一条消息开始，它引用了源消息 |
 
-A thread started from a message gets `THREAD_CREATED` only when that message is not among the 5 newest in the parent.
+一条消息的线程只有在消息不属于父信件中最新的5个时，才会得到`THREAD_CREATED`。
 
-A message that started a thread has a `thread` field with the [thread object](#thread-object) and the `HAS_THREAD` flag (1 &lt;&lt; 5). Sending a message in a thread adds you and every mentioned user who can view the parent as thread members.
+启动线程的信息有一个`thread`字段，有[线程对象](#thread-object)和`HAS_THREAD`旗 (1 &lt;&lt; 5). 在子区中发送消息会添加您和每一个可以将父信件视为子区成员的被提及用户。
 
-## Client capability
+<a id="client-capability"></a>
 
-A user request needs a session token and `channel_threads` in the `X-Fluxer-Features` header, or every route with a route header on this page returns 404 `NOT_FOUND`. An OAuth2 token can't declare the capability.
+## 客户能力
 
-On other routes, a user without the capability sees no threads, and a route that looks up a thread by ID returns 404 `UNKNOWN_CHANNEL`. A Gateway session uses the `CHANNEL_THREADS` [session flag](/gateway/threads/#session-flag).
+用户请求需要`X-Fluxer-Features`头部中的会话符和`channel_threads`,或本页上每个带有路由头的路由返回404 `NOT_FOUND`. OAuth2 标记不能声明能力。
+
+在其他路线上，没有能力的用户看不到线程，一个通过ID向上看线程的路线返回了404 `UNKNOWN_CHANNEL`. 一个网关会话使用`CHANNEL_THREADS` [会话旗](/gateway/threads/#session-flag) .

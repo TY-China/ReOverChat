@@ -1,36 +1,41 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: CAPTCHA handling
-description: How a client solves the ALTCHA proof-of-work check.
+title: CAPTCHA 验证处理
+description: 客户端如何完成 ALTCHA 工作量证明校验。
 ---
 
-Some operations return 400 `CAPTCHA_REQUIRED` with an [ALTCHA](https://altcha.org) proof-of-work challenge when the request has no solved challenge. Your client solves it without user input and retries with the `X-Captcha-Token` header.
+一些操作在请求未解决挑战时，会以[阿尔恰](https://altcha.org)的证明工作挑战返回400 `CAPTCHA_REQUIRED`. 您的客户端在不使用用户输入的情况下解决，并用 `X-Captcha-Token` 头重试。
 
-## Turn the check on or off
+<a id="turn-the-check-on-or-off"></a>
 
-The check is on by default. An instance admin can turn it off or change its cost in the [captcha configuration](/admin-api/instance/#captcha-configuration-object). The `captcha.provider` field in [instance discovery](/http-api/instance/#captcha-configuration-object) is `altcha` while the check is on and `none` while it is off.
+## 打开或关闭支票
 
-## Solve a challenge
+支票默认是开的一个实例管理员可以在[抓取配置](/admin-api/instance/#captcha-configuration-object)中关闭或改变成本。[实例发现](/http-api/instance/#captcha-configuration-object)中的`captcha.provider`字段为`altcha`,而检查在开时为`altcha`;而`none`在关闭时为`none`.
 
-1. Send the request without `X-Captcha-Token`.
-2. Read `altcha_challenge` from the 400 `CAPTCHA_REQUIRED` [error response](/http-api/#error-response).
-3. Solve it with an ALTCHA v2 solver that supports `PBKDF2/SHA-256`.
-4. Retry the same request with `X-Captcha-Token` set to the [token](#token-format).
+<a id="solve-a-challenge"></a>
 
-The error response has these fields alongside `code` and `message`.
+## 解决难题
 
-| Field | Type | Description |
+1. 国家不使用`X-Captcha-Token`发送请求。2. 国家从400 `CAPTCHA_REQUIRED` [错误回应](/http-api/#error-response)读取`altcha_challenge` . 3个用支持`PBKDF2/SHA-256`的ALTCHA v2解析器解决。4,第4条。用 `X-Captcha-Token` 设置到 [符号](#token-format) 重试同样的请求。
+
+错误响应有这些字段与`code`和`message`相并列。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| captcha_provider | string | Always `altcha` |
-| altcha_challenge | object | An ALTCHA v2 challenge, with `parameters` and `signature` |
+| captcha_provider | string | 总是`altcha` |
+| altcha_challenge | object | ALTCHA v2挑战，有`parameters`和`signature` |
 
-A challenge works once and lasts 10 minutes. A rejected token returns 400 `INVALID_CAPTCHA` with a new challenge in the same fields.
+挑战一次并持续了10分钟。一个被拒绝的令牌返回 400 `INVALID_CAPTCHA`, 并在同一字段里有新的挑战。
 
-Some operations make their challenge harder after heavy use. Always solve the challenge in the most recent error response you got.
+一些行动在大量使用后使其挑战变得更加困难。总是在您得到的最新错误响应中解决挑战。
 
-## Token format
+<a id="token-format"></a>
 
-The token is the base64 encoding of this JSON object, and it can be at most 4096 characters. Copy `parameters` and `signature` unchanged from `altcha_challenge`.
+## 调试格式
+
+指使符是这个JSON object的基码64,最多可以有4096个字符。复制`parameters`和`signature` 不变的从`altcha_challenge`.
 
 ```json
 {
@@ -39,31 +44,35 @@ The token is the base64 encoding of this JSON object, and it can be at most 4096
 }
 ```
 
-`solution.time` is optional.
+`solution.time`是可选的。
 
-## Gated operations
+<a id="gated-operations"></a>
 
-With the check on, these need a solved challenge.
+## 联合业务
 
-| Method | Route | Operation |
+检查之后，这些需要解决的挑战。
+
+| 方法 | 路线 | 运行 |
 | --- | --- | --- |
-| POST | /v1/auth/register | [Register an account](/http-api/authentication/#register-an-account) |
-| POST | /v1/auth/register/handoff | [Start an account for the website](/http-api/authentication/#start-an-account-for-the-website) |
-| POST | /v1/auth/login | [Log in with a password](/http-api/authentication/#log-in-with-a-password) |
-| POST | /v1/auth/forgot | [Request password recovery](/http-api/authentication/#request-password-recovery) |
-| POST | /v1/auth/recover | [Recover an account](/http-api/authentication/#recover-an-account) |
-| POST | /v1/oauth2/applications | [Create application](/http-api/applications/#create-application) |
-| POST | /v1/gifts/{code}/redeem | [Redeem gift](/http-api/gifts/#redeem-gift) |
-| POST | /v1/users/@me/channels | [Create private channel](/http-api/users/private-channels/#create-private-channel) |
-| PUT | /v1/channels/{channel_id}/recipients/{user_id} | [Add group direct message recipient](/http-api/channels/#add-group-direct-message-recipient) |
+| POST | /v1/auth/register | [注册账户](/http-api/authentication/#register-an-account) |
+| POST | /v1/auth/register/handoff | [启动网站账户](/http-api/authentication/#start-an-account-for-the-website) |
+| POST | /v1/auth/login | [登录密码](/http-api/authentication/#log-in-with-a-password) |
+| POST | /v1/auth/forgot | [请求恢复密码](/http-api/authentication/#request-password-recovery) |
+| POST | /v1/auth/recover | [收回一个账户](/http-api/authentication/#recover-an-account) |
+| POST | /v1/oauth2/applications | [创建应用程序](/http-api/applications/#create-application) |
+| POST | /v1/gifts/{code}/redeem | [重礼](/http-api/gifts/#redeem-gift) |
+| POST | /v1/users/@me/channels | [创建私有频道](/http-api/users/private-channels/#create-private-channel) |
+| PUT | /v1/channels/{channel_id}/recipients/{user_id} | [添加组直接信件收件人](/http-api/channels/#add-group-direct-message-recipient) |
 
-Create private channel needs a challenge only when the body has `recipients`, which makes a group direct message. [Send an email code](/http-api/authentication/#send-an-email-code) needs one on sign-up. Send an email code, [identify an account](/http-api/authentication/#identify-an-account) and [verify an email code](/http-api/authentication/#verify-an-email-code) also need one after heavy use from one network, for one email address or across the instance.
+创建私人频道需要挑战，只当机体有`recipients` 时，这让一个团体直接消息。[发送电子邮件代码](/http-api/authentication/#send-an-email-code)需要一个注册。发送一个电子邮件代码，[识别账户](/http-api/authentication/#identify-an-account)和[验证电子邮件代码](/http-api/authentication/#verify-an-email-code)在从一个网络重用后也需要一个，用于一个电子邮件地址或跨实例。
 
-Some accounts skip the check. Handle a challenge on every gated operation anyway.
+有些账户跳过支票。不管怎么说，每一次登门行动都要面对挑战
 
-## Error codes
+<a id="error-codes"></a>
 
-| Code | Status | Description |
+## 错误代码
+
+| 代码 | 状态 | 说明 |
 | --- | --- | --- |
-| CAPTCHA_REQUIRED | 400 | The operation is gated and the request has no token |
-| INVALID_CAPTCHA | 400 | The token is malformed, expired, already used or wrong |
+| CAPTCHA_REQUIRED | 400 | 行动是关上门的，请求没有符号 |
+| INVALID_CAPTCHA | 400 | 符号有畸形、过期、已经使用或错误 |

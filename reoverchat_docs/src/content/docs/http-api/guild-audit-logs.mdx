@@ -1,59 +1,75 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Guild audit logs
-description: Guild audit log entries, audit actions, change fields and the audit log reason header.
+title: 服务器审计日志
+description: 服务器审计日志条目、审计动作、变更字段，以及审计日志原因请求头。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-An audit log entry records one change to a guild and who made it. You get entries with [List guild audit logs](#list-guild-audit-logs) or its [Admin API counterpart](/admin-api/guilds/#list-guild-audit-logs). Entries are kept for 45 days.
+审计日志记录了一次更改为盾，是谁做的。您可以得到[列出盾审计日志](#list-guild-audit-logs)或它的[API 管理员对口单位](/admin-api/guilds/#list-guild-audit-logs)的条目。条目保存45天。
 
-Each new entry is also sent as [Guild Audit Log Entry Create](/gateway/events/#guild-audit-log-entry-create) to sessions that have `VIEW_AUDIT_LOG` in the guild.
+每个新条目也以[关节审计日志条目创建](/gateway/events/#guild-audit-log-entry-create)的形式被发送到有`VIEW_AUDIT_LOG`的会话中。
 
-## Audit log reason
+<a id="audit-log-reason"></a>
 
-A route marked Audit reason accepts the `X-Audit-Log-Reason` header, listed with the [standard request headers](/http-api/#standard-request-headers). The API percent-decodes the value and then trims it, so you can send any UTF-8 text encoded with `encodeURIComponent`. A value that is not valid percent-encoding is used as sent. Encode a literal `%` as `%25`. A blank value or one over 512 characters is dropped and the request still succeeds.
+## 审计日志理由
 
-When the header is absent, [Create or replace guild ban](/http-api/guild-moderation/#create-or-replace-guild-ban) uses the body `reason`, and [Modify guild member](/http-api/guild-members/#modify-guild-member) uses `timeout_reason` if the body sets `communication_disabled_until`. Bot additions, message deletions made by [Delete message attachment](/http-api/messages/#delete-message-attachment) and entries made by [message deletion consolidation](#list-guild-audit-logs) never have a reason.
+审计理由接受 `X-Audit-Log-Reason` 头条，与 [标准请求头](/http-api/#standard-request-headers) 一起列出。API %- 解码值，然后剪切，这样您就可以发送任何用`encodeURIComponent`编码的UTF - 8文本。发送时使用无效的%编码值。将一个字元`%`编码为`%25`. 空值或超过512个字符被丢弃，请求仍然成功。
 
-## Guild audit log response object
+当头部缺席时，[创建或替换盾牌封条](/http-api/guild-moderation/#create-or-replace-guild-ban)使用正体为`reason`;如果正体设置为`communication_disabled_until`,[修改盾牌成员](/http-api/guild-members/#modify-guild-member)使用正体为`timeout_reason`. 瓶子添加，由[删除信件附件](/http-api/messages/#delete-message-attachment)制作的删除信件和由[信件删除合并](#list-guild-audit-logs)制作的条目，从没有任何理由。
 
-One page of entries with the users, webhooks and threads they reference.
+<a id="guild-audit-log-response-object"></a>
 
-### Structure
+## 联合审计日志响应object
 
-| Field | Type | Description |
+与用户，网友和他们参考的线程一页的条目。
+
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| audit_log_entries | array[[guild audit log entry](#guild-audit-log-entry-object) object] | The page of entries |
-| users | array[[partial user](/http-api/users/#partial-user-object) object] | The users the entries reference |
-| webhooks | array[[audit log webhook](#audit-log-webhook-object) object] | The webhooks that webhook entries target and that still exist |
-| threads?<sup>1</sup> | array[[thread](/http-api/threads/#thread-object) object] | The threads that thread entries target and that still exist |
+| audit_log_entries | array  [[guild audit log entry](#guild-audit-log-entry-object)   object ] | 条目页 |
+| users | array  [[partial user](/http-api/users/#partial-user-object)   object ] | 条目引用的用户 |
+| webhooks | array  [[audit log webhook](#audit-log-webhook-object)   object ] | 网页浏览条目目标以及仍然存在的网页 |
+| 线？<sup> 1 个</sup> | array  [[thread](/http-api/threads/#thread-object)   object ] | 线程条目目标和仍然存在的线程 |
 
-<sup>1</sup> Present only for a bot and for a user session that declares the [`channel_threads` client capability](/http-api/threads/#client-capability)
+<sup> 1 </sup> 仅为一个机器人和宣布 [`channel_threads` client capability](/http-api/threads/#client-capability) 的用户会话而显示
 
-`users` has every user an entry was made by or refers to. A deleted user comes back with the username `DeletedUser`.
+`users` 拥有每个用户的条目是由或被提及的。一个被删除的用户会带着用户名`DeletedUser`回来。
 
-## Guild audit log entry object
+<a id="guild-audit-log-entry-object"></a>
 
-One change to the guild.
+## 联合审计日志条目 object
 
-### Structure
+一更入行行行行行行。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the entry |
-| action_type | integer | The [audit action](#audit-actions) |
-| user_id<sup>1</sup> | snowflake | The ID of the user that did the action |
-| target_id<sup>2</sup> | ?string | The ID of the affected entity |
-| reason? | string | The [audit log reason](#audit-log-reason) |
-| options? | [audit log options](#audit-log-options-object) object | The options the action records |
-| changes? | array[[audit log change](#audit-log-change-object) object] | The fields the action changed |
+| id | snowflake | 条目的ID |
+| action_type | integer | [审计行动](#audit-actions) 时速 |
+| user_id  <sup> 1 </sup> | snowflake | 执行动作的用户的ID |
+| target_id  <sup> 2 </sup> | ?string | 受影响实体的ID |
+| reason? | string | [审计日志理由](#audit-log-reason) 时速 |
+| options? | [审计日志选项](#audit-log-options-object)   object | 动作记录的选项 |
+| changes? | array  [[audit log change](#audit-log-change-object)   object ] | 行动改变的领域 |
 
-<sup>1</sup> `0`, the system user, when ReOverChat made the change itself. That covers a member removal, ban or unban by an instance admin through the [Admin API](/admin-api/), an automatic invite pause and a managed role update
+<sup> 1 </sup> `0` 系统用户，ReOverChat自行更改时。包括由实例管理员通过[管理 API](/admin-api/)删除、禁止或取消成员资格、自动邀请暂停以及管理角色更新
 
-<sup>2</sup> The invite code for [INVITE_CREATE](#audit-actions) and [INVITE_DELETE](#audit-actions), and null for [MESSAGE_BULK_DELETE](#audit-actions)
+<sup> 2 </sup> [内存( C)](#audit-actions)和[内维蒂特语Name](#audit-actions)的特邀代码 null [(原始内容存档于2017-10-21) (英语). Message_Bulk_Delete](#audit-actions)
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -66,401 +82,449 @@ One change to the guild.
 }
 ```
 
-## Audit actions
+<a id="audit-actions"></a>
 
-Each value is an `action_type`, and the `action_type` query filter takes the same values. An update or a member move records an entry only when something changed. For GUILD_UPDATE, a change to only `guild_id`, `member_count` or an image width or height records nothing.
+## 审计行动
 
-| Value | Name | Description |
+每个值为`action_type` ,而`action_type`查询过滤器则取同值。更新或成员移动仅在某事改变时记录条目。对于GUILD_UPDATE ,更改为仅`guild_id` ,`member_count` 或图像宽度或高度记录无。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 | GUILD_UPDATE | Guild settings, custom invite URL or ownership changed. `target_id` is the guild |
-| 10 | CHANNEL_CREATE | Channel created. `target_id` is the channel and the option is `type` |
-| 11 | CHANNEL_UPDATE | Channel changed. `target_id` is the channel and the option is `type` |
-| 12 | CHANNEL_DELETE | Channel deleted. `target_id` is the channel and the option is `type` |
-| 13 | CHANNEL_OVERWRITE_CREATE<sup>1</sup> | Permission overwrite created. `target_id` is the role or member |
-| 14 | CHANNEL_OVERWRITE_UPDATE<sup>1</sup> | Permission overwrite changed. `target_id` is the role or member |
-| 15 | CHANNEL_OVERWRITE_DELETE<sup>1</sup> | Permission overwrite deleted. `target_id` is the role or member |
-| 20 | MEMBER_KICK | Member removed by a moderator. `target_id` is the user |
-| 21 | MEMBER_PRUNE<sup>2</sup> | Inactive members pruned |
-| 22 | MEMBER_BAN_ADD | Ban created or replaced. `target_id` is the user and the option is `delete_message_seconds` |
-| 23 | MEMBER_BAN_REMOVE | Ban removed. `target_id` is the user |
-| 24 | MEMBER_UPDATE | Member changed. `target_id` is the user |
-| 25 | MEMBER_ROLE_UPDATE | One role added to or removed from a member. `target_id` is the user and the options are `role_name` and `self_assignable` |
-| 26 | MEMBER_MOVE<sup>3</sup> | Member moved to another voice channel. `target_id` is the user |
-| 27 | MEMBER_DISCONNECT<sup>3</sup> | Member disconnected from voice. `target_id` is the user |
-| 28 | BOT_ADD | Bot added. `target_id` is the user and the option is `temporary` |
-| 30 | ROLE_CREATE | Role created. `target_id` is the role |
-| 31 | ROLE_UPDATE | Role changed. `target_id` is the role and the option is `role_name` |
-| 32 | ROLE_DELETE | Role deleted. `target_id` is the role |
-| 40 | INVITE_CREATE<sup>4</sup> | Invite created. `target_id` is the invite code |
-| 41 | INVITE_UPDATE<sup>2</sup> | Invite changed. `target_id` is the invite code |
-| 42 | INVITE_DELETE<sup>4</sup> | Invite deleted. `target_id` is the invite code |
-| 50 | WEBHOOK_CREATE<sup>5</sup> | Webhook created. `target_id` is the webhook and the options are `channel_id` and `type` |
-| 51 | WEBHOOK_UPDATE | Webhook changed. `target_id` is the webhook and the options are `channel_id` and `type` |
-| 52 | WEBHOOK_DELETE<sup>5</sup> | Webhook deleted. `target_id` is the webhook and the options are `channel_id` and `type` |
-| 60 | EMOJI_CREATE | Emoji created. `target_id` is the emoji |
-| 61 | EMOJI_UPDATE | Emoji changed. `target_id` is the emoji |
-| 62 | EMOJI_DELETE | Emoji deleted. `target_id` is the emoji |
-| 72 | MESSAGE_DELETE | Message deleted. `target_id` is the message and the option is `channel_id` |
-| 73 | MESSAGE_BULK_DELETE | Messages deleted together. `target_id` is null and the options are `channel_id` and `count` |
-| 74 | MESSAGE_PIN | Message pinned. `target_id` is the message and the options are `channel_id` and `message_id` |
-| 75 | MESSAGE_UNPIN | Message unpinned. `target_id` is the message and the options are `channel_id` and `message_id` |
-| 83 | STAGE_INSTANCE_CREATE | Stage started. `target_id` is the stage instance and the option is `channel_id` |
-| 84 | STAGE_INSTANCE_UPDATE | Stage changed. `target_id` is the stage instance and the option is `channel_id` |
-| 85 | STAGE_INSTANCE_DELETE<sup>6</sup> | Stage ended. `target_id` is the stage instance and the option is `channel_id` |
-| 90 | STICKER_CREATE | Sticker created. `target_id` is the sticker |
-| 91 | STICKER_UPDATE | Sticker changed. `target_id` is the sticker |
-| 92 | STICKER_DELETE | Sticker deleted. `target_id` is the sticker |
-| 110 | THREAD_CREATE | Thread created. `target_id` is the thread |
-| 111 | THREAD_UPDATE | Thread changed. `target_id` is the thread and the option is `type` |
-| 112 | THREAD_DELETE | Thread deleted. `target_id` is the thread and the option is `type` |
-| 130 | SOUNDBOARD_SOUND_CREATE | Soundboard sound created. `target_id` is the sound |
-| 131 | SOUNDBOARD_SOUND_UPDATE | Soundboard sound changed. `target_id` is the sound |
-| 132 | SOUNDBOARD_SOUND_DELETE | Soundboard sound deleted. `target_id` is the sound |
+| 1 | GUILD_UPDATE | Guild 设置，自定义邀请 URL 或所有权被更改。`target_id` 是一个盾 |
+| 10 | CHANNEL_CREATE | 频道创建。`target_id`是频道，选项是`type` |
+| 11 | CHANNEL_UPDATE | 频道改变。`target_id`是频道，选项是`type` |
+| 12 | CHANNEL_DELETE | 频道已删除。`target_id`是频道，选项是`type` |
+| 13 | CHANNEL_OVERWRITE_CREATE  <sup> 1 </sup> | 权限覆盖创建。`target_id` 是角色或成员 |
+| 14 | CHANNEL_OVERWRITE_UPDATE  <sup> 1 </sup> | 权限覆盖更改。`target_id` 是角色或成员 |
+| 15 | CHANNEL_OVERWRITE_DELETE  <sup> 1 </sup> | 权限覆盖已删除。`target_id` 是角色或成员 |
+| 20 | MEMBER_KICK | 成员被主持人删除。`target_id` 是用户 |
+| 21 | MEMBER_PRUNE  <sup> 2 </sup> | 非活动成员被查 |
+| 22 | MEMBER_BAN_ADD | 禁止创建或替换。`target_id`是用户，选项是`delete_message_seconds` |
+| 23 | MEMBER_BAN_REMOVE | 禁取去来。`target_id` 是用户 |
+| 24 | MEMBER_UPDATE | 成员更换。`target_id` 是用户 |
+| 25 | MEMBER_ROLE_UPDATE | 成员增加或取消一个角色。`target_id`是用户，选项是`role_name`和`self_assignable` |
+| 26 | MEMBER_MOVE  <sup> 3 </sup> | 成员搬到了另一个语音频道。`target_id` 是用户 |
+| 27 | MEMBER_DISCONNECT  <sup> 3 </sup> | 成员与声音断开。`target_id` 是用户 |
+| 28 | BOT_ADD | 博特又加进。`target_id`是用户，选项是`temporary` |
+| 30 | ROLE_CREATE | 创造出角色。`target_id`是这个角色 |
+| 31 | ROLE_UPDATE | 角色改变。`target_id`是角色，选项是`role_name` |
+| 32 | ROLE_DELETE | 角色被删除。`target_id`是这个角色 |
+| 40 | INVITE_CREATE  <sup> 4 </sup> | 请创建。`target_id` 是邀请码 |
+| 41 | INVITE_UPDATE  <sup> 2 </sup> | 请更改。`target_id` 是邀请码 |
+| 42 | INVITE_DELETE  <sup> 4 </sup> | 请删除。`target_id` 是邀请码 |
+| 50 | WEBHOOK_CREATE  <sup> 5 </sup> | 创建了 Webhook. `target_id`是网络hook,选项是`channel_id`和`type` |
+| 51 | WEBHOOK_UPDATE | 韦伯胡克变了。`target_id`是网络hook,选项是`channel_id`和`type` |
+| 52 | WEBHOOK_DELETE  <sup> 5 </sup> | 韦布克已删除。`target_id`是网络hook,选项是`channel_id`和`type` |
+| 60 | EMOJI_CREATE | 以摩地创造。`target_id`是emoji的词 |
+| 61 | EMOJI_UPDATE | 爱莫吉变了 `target_id`是emoji的词 |
+| 62 | EMOJI_DELETE | 爱莫吉删除了 `target_id`是emoji的词 |
+| 72 | MESSAGE_DELETE | 信件被删除。`target_id` 是消息，选项是`channel_id` |
+| 73 | MESSAGE_BULK_DELETE | 信件一起删除。`target_id`为null,选项为`channel_id`和`count`. |
+| 74 | MESSAGE_PIN | 留言被封住。`target_id`是消息，选项是`channel_id`和`message_id` |
+| 75 | MESSAGE_UNPIN | 消息解开 `target_id`是消息，选项是`channel_id`和`message_id` |
+| 83 | STAGE_INSTANCE_CREATE | 阶段开始。`target_id`是舞台实例，选项是`channel_id` |
+| 84 | STAGE_INSTANCE_UPDATE | 阶段改变。`target_id`是舞台实例，选项是`channel_id` |
+| 85 | STAGE_INSTANCE_DELETE  <sup> 6 </sup> | 阶段结束。`target_id`是舞台实例，选项是`channel_id` |
+| 90 | STICKER_CREATE | 粘贴已创建。`target_id`是贴纸 |
+| 91 | STICKER_UPDATE | 贴纸变了。`target_id`是贴纸 |
+| 92 | STICKER_DELETE | 贴子被删除。`target_id`是贴纸 |
+| 110 | THREAD_CREATE | 子区创建。`target_id` 是线程 |
+| 111 | THREAD_UPDATE | 子区变了 `target_id` 是线程，选项是 `type` |
+| 112 | THREAD_DELETE | 子区已删除。`target_id` 是线程，选项是 `type` |
+| 130 | SOUNDBOARD_SOUND_CREATE | 音板声音创建。`target_id` 是声音 |
+| 131 | SOUNDBOARD_SOUND_UPDATE | 声音板声音改变。`target_id` 是声音 |
+| 132 | SOUNDBOARD_SOUND_DELETE | 声音板声音已删除。`target_id` 是声音 |
 
-<sup>1</sup> The options are `id`, `type`, `channel_id` and `role_name`, and `role_name` is recorded only for a role other than `@everyone`
+<sup> 1 </sup> 选项是：`id` , `type` , `channel_id` 和 `role_name` ; `role_name` 仅为 `@everyone` 以外的角色录制。
 
-<sup>2</sup> Never recorded. The filter still accepts it
+<sup> 2 </sup> 从未录入。过滤器仍然接受
 
-<sup>3</sup> The options are `channel_id` and `count`, and `count` is always `1`. `channel_id` is the new channel for a move and the channel the member left for a disconnect
+<sup> 3 </sup> 选项为：`channel_id`和`count`;`count` 总是`1`. `channel_id` 是移动的新频道，成员离开的频道是断开的
 
-<sup>4</sup> The options are `max_age`, `max_uses`, `temporary`, `channel_id` and `inviter_id`, and the last two are recorded only when the invite has them
+<sup> 4 </sup> 选项是：`max_age` , `max_uses` , `temporary` , `channel_id` 和 `inviter_id` 后两个选项只有在邀请有它们时才被记录。
 
-<sup>5</sup> [Follow announcement channel](/http-api/channels/#follow-announcement-channel) records these in the following guild, with `type` `2`
+<sup> 5 </sup> [跟随公告频道](/http-api/channels/#follow-announcement-channel) 记录这些在下行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行行
 
-<sup>6</sup> Not recorded when a stage [ends on its own](/http-api/stage-instances/#automatic-end) or its channel is deleted
+<sup> 6 </sup> 当一个阶段 [单曲结束](/http-api/stage-instances/#automatic-end) 或其信道被删除时没有记录
 
-Deleting a channel deletes its threads and records only CHANNEL_DELETE.
+删除一个频道删除其子区并只记录 CHANNEL_DELETE .
 
-## Audit log options object
+<a id="audit-log-options-object"></a>
 
-An action records only the options listed for it in [audit actions](#audit-actions), and `options` is omitted when it has none.
+## 审计日志选项object
 
-### Structure
+一个动作只记录了[审计行动](#audit-actions)中列出的选项，而`options`则在无时被省略。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | string | The ID of the channel the action concerns |
-| count | number | The number of entities the action affected |
-| delete_member_days<sup>1</sup> | string | The whole days of messages a ban deleted |
-| delete_message_seconds | number | The seconds of messages a ban deleted, present when positive |
-| id | string | The ID of the role or member an overwrite applies to |
-| integration_type<sup>2</sup> | number | The type of the integration |
-| inviter_id | string | The ID of the user that created the invite |
-| max_age | number | The invite lifetime in seconds |
-| max_uses | number | The maximum use count of the invite |
-| members_removed<sup>2</sup> | number | The number of memberships the action removed |
-| message_id | string | The ID of the message the action concerns |
-| role_name | string | The name of the role when the entry was written |
-| self_assignable | boolean | Whether the member added or removed the role themselves through self-assignable role sections, present only when true |
-| temporary | boolean | Whether the invite or bot membership is temporary |
-| type | number | The channel type, permission overwrite type or webhook type |
-| uses<sup>2</sup> | number | The use count of the invite |
+| channel_id | string | 频道的 ID 动作关注 |
+| count | number | 行动所涉实体的数目 |
+| delete_member_days  <sup> 1 </sup> | string | 信件的全天删除 |
+| delete_message_seconds | number | 删除的禁言信息秒数，正时显示 |
+| id | string | 覆盖角色或成员的ID适用于 |
+| integration_type  <sup> 2 </sup> | number | 整合类型 |
+| inviter_id | string | 创建邀请的用户的 ID |
+| max_age | number | 被邀请的一生数秒 |
+| max_uses | number | 邀请的最大使用量 |
+| members_removed  <sup> 2 </sup> | number | 被删除的会员数目 |
+| message_id | string | 消息的 ID 涉及此行动 |
+| role_name | string | 写入条目时的角色名称 |
+| self_assignable | boolean | 成员是否通过可自行指定的角色章节自行添加或去除角色，仅在真实时显示 |
+| temporary | boolean | 二。邀请会员资格还是临时会员资格 |
+| type | number | 频道类型、权限覆盖类型或 Webhook 类型 |
+| 使用 <sup> 2 </sup> | number | 邀请的用量 |
 
-<sup>1</sup> Present only on older ban entries, which have no `delete_message_seconds`
+<sup> 1 </sup> 仅出现在旧有的禁入条目上，没有`delete_message_seconds`
 
-<sup>2</sup> Never recorded
+<sup> 2 </sup> 从未记录
 
-## Audit log change object
+<a id="audit-log-change-object"></a>
 
-One field an action changed. A creation has only `new_value`, a deletion has only `old_value`, and a modification has both.
+## 审计日志更改 object
 
-### Structure
+一个领域动作改变了。一个创建只有`new_value` ,一个删除只有`old_value` ,一个修改有两者。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| key | string | The name of the field that changed, from the [change fields](#change-fields) of the target |
-| old_value? | audit log change value | The value before the change |
-| new_value? | audit log change value | The value after the change |
+| key | string | 从目标 [更改字段](#change-fields) 更改的字段名称 |
+| old_value? | 审计日志更改值 | 更改前的值 |
+| new_value? | 审计日志更改值 | 更改后的值 |
 
-A change value is a string, number, boolean, null, an array of strings or numbers, or an object with `added` and `removed` string arrays. Permission masks and snowflakes are decimal strings. An update lists only the fields that differ.
+变化值为：string ,数字为：boolean;null;字符串或数字为：array;或object;有`added`;和`removed`;string等数组。许可口罩和雪花是十进制的字符串。更新仅列出不同的字段。
 
-### Change fields
+<a id="change-fields"></a>
 
-#### Guild change fields
+### 更改字段
 
-Recorded by [GUILD_UPDATE](#audit-actions).
+<a id="guild-change-fields"></a>
 
-| Field | Type | Description |
+#### 关节更改字段
+
+由[图形](#audit-actions)录制。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id | string | The ID of the guild |
-| name | string | The name of the guild (1-100 characters) |
-| owner_id | string | The ID of the guild owner |
-| vanity_url_code | ?string | The custom invite code |
-| icon_hash | ?string | The guild icon hash |
-| banner_hash | ?string | The guild banner hash |
-| banner_width | ?number | The guild banner width in pixels |
-| banner_height | ?number | The guild banner height in pixels |
-| splash_hash | ?string | The guild splash hash |
-| splash_width | ?number | The guild splash width in pixels |
-| splash_height | ?number | The guild splash height in pixels |
-| splash_card_alignment | number | The [splash card alignment](/http-api/guilds/#splash-card-alignments) |
-| embed_splash_hash | ?string | The guild embed splash hash |
-| embed_splash_width | ?number | The guild embed splash width in pixels |
-| embed_splash_height | ?number | The guild embed splash height in pixels |
-| features | array[string] | The [guild features](/http-api/guilds/#guild-features) sorted |
-| verification_level | number | The [verification level](/http-api/guilds/#verification-levels) |
-| mfa_level | number | The [MFA level](/http-api/guilds/#mfa-levels) |
-| nsfw_level | number | The [NSFW level](/http-api/guilds/#nsfw-levels) |
-| nsfw | boolean | Whether the guild is marked 18+ |
-| content_warning_level | number | The [guild content warning level](/http-api/guilds/#guild-content-warning-levels) |
-| content_warning_text | ?string | The content warning text |
-| explicit_content_filter | number | The [guild explicit content filter level](/http-api/guilds/#guild-explicit-content-filter-levels) |
-| default_message_notifications | number | The [default message notification level](/http-api/guilds/#default-message-notification-levels) |
-| system_channel_id | ?string | The ID of the system channel |
-| system_channel_flags | number | The [system channel flags](/http-api/guilds/#system-channel-flags) mask |
-| rules_channel_id<sup>1</sup> | ?string | The ID of the rules channel |
-| afk_channel_id | ?string | The ID of the AFK voice channel |
-| afk_timeout | number | The AFK timeout in seconds |
-| disabled_operations<sup>1</sup> | number | The [disabled guild operations](/http-api/guilds/#disabled-guild-operations) mask |
-| member_count<sup>1</sup> | number | The member count |
-| message_history_cutoff | ?ISO8601 timestamp | The message history cutoff |
-| self_assignable_role_ids | array[string] | The IDs of the roles in the [self-assignable role sections](/http-api/guilds/#self-assignable-role-section-object), section by section |
-| self_assignable_role_descriptions | array[string] | The description of each role in the self-assignable role sections, in the same order as `self_assignable_role_ids` |
-| self_assignable_role_section_contents | array[string] | The text of each self-assignable role section, in order |
-| self_assignable_role_section_max_roles | array[integer] | The most roles a member can choose from each self-assignable role section, in order. 0 means no limit |
-| self_assignable_required_role_ids | array[string] | The IDs of the roles members need to see each self-assignable role section, section by section |
+| guild_id | string | 吉德的ID 符号 |
+| name | string | 盾名(1-100个字符) |
+| owner_id | string | 盾牌所有者的 ID |
+| vanity_url_code | ?string | 自定义邀请码 |
+| icon_hash | ?string | 盾形图标散列 |
+| banner_hash | ?string | 盾牌的散列 |
+| banner_width | ?number | 以像素为单位的盾牌宽度 |
+| banner_height | ?number | 以像素为单位的盾牌高地 |
+| splash_hash | ?string | 盾形花纹 |
+| splash_width | ?number | 以像素为单位的盾形溅射宽度 |
+| splash_height | ?number | 以像素为单位的盾高 |
+| splash_card_alignment | number | [喷出卡对齐](/http-api/guilds/#splash-card-alignments) 时速 |
+| embed_splash_hash | ?string | 盾牌嵌入了花序 |
+| embed_splash_width | ?number | 盾形嵌入的溅出宽度，像素 |
+| embed_splash_height | ?number | 盾牌以像素嵌入的溅出高度 |
+| features | array [ string ] | [盾形特征](/http-api/guilds/#guild-features) 排序 |
+| verification_level | number | [核查水平](/http-api/guilds/#verification-levels) 时速 |
+| mfa_level | number | [外交部一级](/http-api/guilds/#mfa-levels) 时速 |
+| nsfw_level | number | [NSFW 级别](/http-api/guilds/#nsfw-levels) 时速 |
+| nsfw | boolean | 盾是否标出 18+ |
+| content_warning_level | number | [盾内容警告级别](/http-api/guilds/#guild-content-warning-levels) 时速 |
+| content_warning_text | ?string | 内容警告文本 |
+| explicit_content_filter | number | [明确内容过滤级别](/http-api/guilds/#guild-explicit-content-filter-levels) 时速 |
+| default_message_notifications | number | [默认信件通知级别](/http-api/guilds/#default-message-notification-levels) 时速 |
+| system_channel_id | ?string | 系统信道的 ID |
+| system_channel_flags | number | [系统频道标志](/http-api/guilds/#system-channel-flags) 口罩 |
+| rules_channel_id  <sup> 1 </sup> | ?string | 规则频道的ID |
+| afk_channel_id | ?string | AFK语音频道的ID |
+| afk_timeout | number | 以秒计的 AFK 超时 |
+| disabled_operations  <sup> 1 </sup> | number | [禁用盾牌操作](/http-api/guilds/#disabled-guild-operations) 口罩 |
+| member_count  <sup> 1 </sup> | number | 成员数 |
+| message_history_cutoff | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 信息历史断接 |
+| self_assignable_role_ids | array [ string ] | [自分配角色科](/http-api/guilds/#self-assignable-role-section-object) 中角色的标识，逐节 |
+| self_assignable_role_descriptions | array [ string ] | 在可自行分配的角色科中，按照`self_assignable_role_ids`的同顺序描述每个角色。 |
+| self_assignable_role_section_contents | array [ string ] | 每个可自行分配的角色部分的文本，顺序 |
+| self_assignable_role_section_max_roles | array [ integer ] | 一个成员可以从每个自分配的角色科中选择最多的角色，顺序排列。0 表示无限制 |
+| self_assignable_required_role_ids | array [ string ] | 角色的识别码需要查看每个可自行分配的角色科，逐个科。 |
 
-<sup>1</sup> Never recorded
+<sup> 1 </sup> 从未记录
 
-#### Channel change fields
+<a id="channel-change-fields"></a>
 
-Recorded by [CHANNEL_CREATE](#audit-actions), [CHANNEL_UPDATE](#audit-actions) and [CHANNEL_DELETE](#audit-actions).
+#### 频道更改字段
 
-| Field | Type | Description |
+由[切内尔克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克。](#audit-actions).,[(原始内容存档于2017-10-21) (中文(简体) ). CHANNEL_United](#audit-actions)和[切内尔克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克](#audit-actions)收录。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id | string | The ID of the channel |
-| type | number | The [channel type](/http-api/channels/#channel-types) |
-| name | ?string | The name of the channel |
-| topic | ?string | The topic of the channel |
-| url<sup>1</sup> | ?string | The destination URL of the channel |
-| parent_id | ?string | The ID of the parent category, or null for a top-level channel |
-| position | number | The position of the channel among its siblings |
-| nsfw | ?boolean | Whether the channel is marked 18+, or null when it has no override |
-| content_warning_level | number | The [content warning level](/http-api/channels/#content-warning-levels) |
-| content_warning_text | ?string | The content warning text |
-| rate_limit_per_user | number | The slowmode interval in seconds |
-| user_limit | ?number | The voice occupancy limit |
-| voice_connection_limit | ?number | The per-user voice connection limit |
-| bitrate | ?number | The voice bitrate in bits per second |
-| rtc_region | ?string | The pinned voice region, or null when the channel is routed automatically |
-| rtc_p2p | boolean | Whether the channel is pinned to peer-to-peer voice |
-| moderators_see_anonymous_votes | boolean | Whether members with `SEE_VOTES_ON_ANONYMOUS_POLLS` can see who voted on anonymous polls sent in the channel |
-| permission_overwrite_count<sup>2</sup> | number | The number of permission overwrites the channel has |
-| flags<sup>3</sup> | number | The [channel flags](/http-api/forums/#channel-flags) of the channel |
-| default_auto_archive_duration<sup>3</sup> | number | The stored default [auto archive duration](/http-api/threads/#auto-archive-durations) |
-| default_thread_rate_limit_per_user<sup>3</sup> | number | The slowmode interval in seconds new threads inherit |
-| available_tags<sup>3</sup> | array[[forum tag](/http-api/forums/#forum-tag-object) object] | The tags a post can apply |
-| default_reaction_emoji<sup>3</sup> | [default reaction](/http-api/forums/#default-reaction-object) object | The reaction clients show on each post |
-| default_sort_order<sup>3</sup> | number | The default [sort order](/http-api/forums/#forum-sort-orders) of posts |
-| default_forum_layout<sup>3</sup> | number | The default [layout](/http-api/forums/#forum-layouts) of posts |
-| default_tag_setting<sup>3</sup> | string | The default [tag matching](/http-api/forums/#forum-tag-settings) of a post search |
+| channel_id | string | 频道的 ID |
+| type | number | [频道类型](/http-api/channels/#channel-types) 时速 |
+| name | ?string | 频道名称 |
+| topic | ?string | 频道主题 |
+| url <sup> 1 </sup> 单曲 | ?string | 频道的目的地 URL |
+| parent_id | ?string | 父类的ID, 或顶级频道的null |
+| position | number | 该频道在兄弟姐妹中的位置 |
+| nsfw | ?boolean | 频道是否标有 18+ , 或当没有覆盖时的 null |
+| content_warning_level | number | [内容警告级别](/http-api/channels/#content-warning-levels) 时速 |
+| content_warning_text | ?string | 内容警告文本 |
+| rate_limit_per_user | number | 以秒计的慢模式间隔 |
+| user_limit | ?number | 语音占用期限 |
+| voice_connection_limit | ?number | 每个用户语音连接限制 |
+| bitrate | ?number | 语音比特率每秒比特 |
+| rtc_region | ?string | 被绑定的声音区域，或频道自动路由时的null |
+| rtc_p2p | boolean | 频道是否被绑定到对等声音 |
+| moderators_see_anonymous_votes | boolean | `SEE_VOTES_ON_ANONYMOUS_POLLS`的议员们能否看到谁在频道发送的匿名投票中投票？ |
+| permission_overwrite_count  <sup> 2 </sup> | number | 覆盖频道的权限数 |
+| 标志 <sup> 3 </sup> | number | 频道的 [频道标志](/http-api/forums/#channel-flags) |
+| default_auto_archive_duration  <sup> 3 </sup> | number | 存储的默认 [自动归档持续时间](/http-api/threads/#auto-archive-durations) |
+| default_thread_rate_limit_per_user  <sup> 3 </sup> | number | 以秒计的慢模式间隔新线程继承 |
+| available_tags  <sup> 3 </sup> | array  [[forum tag](/http-api/forums/#forum-tag-object)   object ] | 一个帖子可以应用的标签 |
+| default_reaction_emoji  <sup> 3 </sup> | [默认回应](/http-api/forums/#default-reaction-object)   object | 每个帖子上都有回应客户 |
+| default_sort_order  <sup> 3 </sup> | number | 默认的 [排序顺序](/http-api/forums/#forum-sort-orders) 员额 |
+| default_forum_layout  <sup> 3 </sup> | number | 默认的 [版式](/http-api/forums/#forum-layouts) 员额 |
+| default_tag_setting  <sup> 3 </sup> | string | 邮件搜索的默认 [标签匹配](/http-api/forums/#forum-tag-settings) |
 
-<sup>1</sup> Recorded only for a `GUILD_LINK` [channel type](/http-api/channels/#channel-types)
+<sup> 1 </sup> 仅记录为 `GUILD_LINK` [频道类型](/http-api/channels/#channel-types)
 
-<sup>2</sup> Never recorded. Each overwrite change gets its own [permission overwrite](#permission-overwrite-change-fields) entry
+<sup> 2 </sup> 从未录入。每个覆盖的更改都获得自己的[权限覆盖](#permission-overwrite-change-fields)条目
 
-<sup>3</sup> Recorded only by [CHANNEL_CREATE](#audit-actions) and [CHANNEL_UPDATE](#audit-actions), for channels with thread or forum settings
+<sup> 3 </sup> 仅由 [切内尔克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克。](#audit-actions) 和 [(原始内容存档于2017-10-21) (中文(简体) ). CHANNEL_United](#audit-actions) 收录，用于有线程或论坛设置的频道
 
-#### Thread change fields
+<a id="thread-change-fields"></a>
 
-Recorded by [THREAD_CREATE](#audit-actions), [THREAD_UPDATE](#audit-actions) and [THREAD_DELETE](#audit-actions).
+#### 子区更改字段
 
-| Field | Type | Description |
+由[3个](#audit-actions).,[三进制(_U)](#audit-actions)和[3个](#audit-actions)收录。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the thread |
-| type | number | The [thread type](/http-api/threads/#thread-types) |
-| archived | boolean | Whether the thread is archived |
-| locked | boolean | Whether the thread is locked |
-| auto_archive_duration | number | The [auto archive duration](/http-api/threads/#auto-archive-durations) in minutes |
-| rate_limit_per_user | number | The slowmode interval in seconds |
-| flags | number | The [channel flags](/http-api/forums/#channel-flags) of the thread |
-| invitable<sup>1</sup> | boolean | Whether members who are not thread moderators can add people to the thread |
-| applied_tags<sup>2</sup> | array[string] | The IDs of the applied [forum tags](/http-api/forums/#forum-tag-object) |
+| name | string | 线程名称 |
+| type | number | [线程类型](/http-api/threads/#thread-types) 时速 |
+| archived | boolean | 线程是否存档 |
+| locked | boolean | 线程是否锁定 |
+| auto_archive_duration | number | 分钟后，[自动归档持续时间](/http-api/threads/#auto-archive-durations) |
+| rate_limit_per_user | number | 以秒计的慢模式间隔 |
+| flags | number | 线程的 [频道标志](/http-api/forums/#channel-flags) |
+| 不可活化的<sup> 1 </sup> | boolean | 成员不是线程主持人，是否可以在线程中添加人员 |
+| applied_tags  <sup> 2 </sup> | array [ string ] | 应用的 [论坛标签](/http-api/forums/#forum-tag-object) 的ID |
 
-<sup>1</sup> Recorded only for a private thread
+<sup> 1 </sup> 仅为私人线程录制
 
-<sup>2</sup> Recorded only for a thread whose parent is a forum or media channel
+<sup> 2 </sup> 仅记录到其父为论坛或媒体频道的子区
 
-#### Permission overwrite change fields
+<a id="permission-overwrite-change-fields"></a>
 
-Recorded by [CHANNEL_OVERWRITE_CREATE](#audit-actions), [CHANNEL_OVERWRITE_UPDATE](#audit-actions) and [CHANNEL_OVERWRITE_DELETE](#audit-actions), and every value is a string.
+#### 权限覆盖更改字段
 
-| Field | Type | Description |
+由[(原始内容存档于2013-10-12). CHANNEL_OVERITE_CREATE](#audit-actions) ,[互联网档案馆的存檔，存档日期2013-12-04.](#audit-actions) 和[(原始内容存档于2017-10-21) (英语). CHANNEL_OVERITE](#audit-actions)所记录，每个值都是string.
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The ID of the role or member the overwrite applies to |
-| type | string | The [permission overwrite type](/http-api/channels/#permission-overwrite-types) |
-| allow | string | The [permission](/http-api/permissions/) mask the overwrite grants |
-| deny | string | The [permission](/http-api/permissions/) mask the overwrite denies |
+| id | string | 覆盖角色或成员的ID适用于 |
+| type | string | [权限覆盖类型](/http-api/channels/#permission-overwrite-types) 时速 |
+| allow | string | [权限](/http-api/permissions/) 掩盖了覆盖的赠款 |
+| deny | string | [权限](/http-api/permissions/) 遮盖覆盖否认 |
 
-#### Guild member change fields
+<a id="guild-member-change-fields"></a>
 
-Recorded by [MEMBER_UPDATE](#audit-actions) and [MEMBER_ROLE_UPDATE](#audit-actions).
+#### 成员更改字段
 
-| Field | Type | Description |
+由[成员(_U)](#audit-actions)和[成员_ROLE_更新](#audit-actions)录制。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user_id | string | The ID of the member |
-| nick | ?string | The member's nickname in this guild |
-| roles | array[string] | The role IDs of the member, sorted |
-| avatar_hash | ?string | The guild avatar hash |
-| banner_hash | ?string | The guild banner hash |
-| bio | ?string | The guild profile bio |
-| pronouns | ?string | The guild profile pronouns |
-| accent_color | ?number | The guild profile accent colour |
-| deaf | boolean | Whether a moderator has deafened the member |
-| mute | boolean | Whether a moderator has muted the member |
-| communication_disabled_until | ?ISO8601 timestamp | The time the communication restriction expires, or null when the member is not restricted |
-| temporary | boolean | Whether the membership is temporary |
+| user_id | string | 成员ID |
+| nick | ?string | 成员在这盾的外号 |
+| roles | array [ string ] | 成员的角色标识，排序 |
+| avatar_hash | ?string | 轮回活泼地 |
+| banner_hash | ?string | 盾牌的散列 |
+| bio | ?string | 盾形剖面图 |
+| pronouns | ?string | 盾形描述文件代名词 |
+| accent_color | ?number | 盾形外形口音颜色 |
+| deaf | boolean | 主持人是否使成员耳聋 |
+| mute | boolean | 主持人是否对成员进行哑音 |
+| communication_disabled_until | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 通信限制到期时间，或成员不受限制时的null |
+| temporary | boolean | 成员是否为临时成员 |
 
-#### Voice move change fields
+<a id="voice-move-change-fields"></a>
 
-Recorded by [MEMBER_MOVE](#audit-actions) and [MEMBER_DISCONNECT](#audit-actions).
+#### 语音移动更改字段
 
-| Field | Type | Description |
+由[成员移动](#audit-actions)和[成员_ DICONNET](#audit-actions)录制。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| channel_id<sup>1</sup> | string | The ID of the voice channel |
+| channel_id  <sup> 1 </sup> | string | 语音频道的ID |
 
-<sup>1</sup> A move has the previous channel as `old_value` and the destination as `new_value`, and a disconnect has only `old_value`
+<sup> 1 </sup> A 移动的上个信道为 `old_value` ,目的地为 `new_value` ,断开时只有 `old_value` .
 
-#### Stage instance change fields
+<a id="stage-instance-change-fields"></a>
 
-Recorded by [STAGE_INSTANCE_CREATE](#audit-actions), [STAGE_INSTANCE_UPDATE](#audit-actions) and [STAGE_INSTANCE_DELETE](#audit-actions).
+#### 阶段实例更改字段
 
-| Field | Type | Description |
+由[阶段(_INST)](#audit-actions).,[阶段_更新_](#audit-actions)和[阶段_ 插入_ 删除](#audit-actions)收录。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The ID of the stage instance |
-| channel_id | string | The ID of the stage channel |
-| topic | string | The topic of the stage (1-120 characters) |
-| privacy_level | number | The [privacy level](/http-api/stage-instances/#privacy-levels) |
+| id | string | 舞台实例的ID |
+| channel_id | string | 舞台频道的ID |
+| topic | string | 舞台主题 (1-120个字符) |
+| privacy_level | number | [隐私级别](/http-api/stage-instances/#privacy-levels) 时速 |
 
-#### Guild ban change fields
+<a id="guild-ban-change-fields"></a>
 
-Recorded by [MEMBER_BAN_ADD](#audit-actions) and [MEMBER_BAN_REMOVE](#audit-actions).
+#### 关节禁忌更改字段
 
-| Field | Type | Description |
+由[成员_BAN_ADD](#audit-actions)和[成员_BAN_REMOVE](#audit-actions)录制。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user_id | string | The ID of the banned user |
-| moderator_id | string | The ID of the user that issued the ban |
-| banned_at | ISO8601 timestamp | The time the ban was issued |
-| expires_at | ?ISO8601 timestamp | The expiry of a temporary ban, or null for a permanent ban |
-| reason<sup>1</sup> | ?string | The stored [ban](/http-api/guild-moderation/#guild-ban-object) reason |
+| user_id | string | 被禁用户的ID |
+| moderator_id | string | 发布禁令的用户的ID |
+| banned_at | ISO8601 乘以时标 | 发布禁令的时间 |
+| expires_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 临时禁令的到期，或永久禁令的null |
+| 原因 <sup> 1 </sup> | ?string | 存储的 [禁止( T)](/http-api/guild-moderation/#guild-ban-object) 原因 |
 
-<sup>1</sup> The reason stored on the ban, which is the body `reason` or, without one, the `X-Audit-Log-Reason` value
+<sup> 1 </sup> 禁用上存储的原因，即为正体 `reason` 或无正体 `X-Audit-Log-Reason` 值
 
-#### Guild role change fields
+<a id="guild-role-change-fields"></a>
 
-Recorded by [ROLE_CREATE](#audit-actions), [ROLE_UPDATE](#audit-actions) and [ROLE_DELETE](#audit-actions).
+#### 关节角色更改字段
 
-| Field | Type | Description |
+由[作用(_C)](#audit-actions).,[B. 选举](#audit-actions)和[乐乐](#audit-actions)收录。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| role_id | string | The ID of the role |
-| name | string | The name of the role (1-100 characters) |
-| permissions | string | The [permission](/http-api/permissions/) mask the role grants |
-| position | number | The position of the role in the guild hierarchy |
-| hoist_position | ?number | The member list position of the role, or null when it uses `position` |
-| color | number | The role colour as an integer |
-| icon_hash | ?string | The role icon hash |
-| unicode_emoji | ?string | The role Unicode emoji |
-| hoist | boolean | Whether the role is displayed separately |
-| mentionable | boolean | Whether the role is mentionable |
-| permissions_diff<sup>1</sup> | object | The permission names this change added and removed |
+| role_id | string | 该角色的ID |
+| name | string | 角色名称(1-100个字符) |
+| permissions | string | [权限](/http-api/permissions/) 掩盖角色的授予 |
+| position | number | 角色在盾级的地位 |
+| hoist_position | ?number | 成员列出角色的位置，或使用`position`时的null |
+| color | number | 角色颜色为 integer |
+| icon_hash | ?string | 角色图标散列 |
+| unicode_emoji | ?string | 角色 Unicode emoji |
+| hoist | boolean | 角色是否单独显示 |
+| mentionable | boolean | 角色是否可以提及 |
+| permissions_diff  <sup> 1 </sup> | object | 此更改添加并删除的权限名 |
 
-<sup>1</sup> Recorded only by [Modify guild role](/http-api/permissions/#modify-guild-role) when the mask changed, with `new_value` set and no `old_value` at all
+<sup> 1 </sup> 仅由 [修改盾牌角色](/http-api/permissions/#modify-guild-role) 所记录的口罩改变时，有 `new_value` 设置，完全没有 `old_value` .
 
-#### Invite change fields
+<a id="invite-change-fields"></a>
 
-Recorded by [INVITE_CREATE](#audit-actions) and [INVITE_DELETE](#audit-actions).
+#### 请更改字段
 
-| Field | Type | Description |
+由[内存( C)](#audit-actions)和[内维蒂特语Name](#audit-actions)录制。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | string | The code that identifies the invite |
-| channel_id | ?string | The ID of the channel the invite points at |
-| guild_id | ?string | The ID of the guild the invite belongs to |
-| inviter_id | ?string | The ID of the user that created the invite |
-| uses | number | The use count |
-| max_uses | number | The maximum use count |
-| max_age | number | The invite lifetime in seconds |
-| temporary | boolean | Whether accepting the invite grants a temporary membership |
-| created_at | ISO8601 timestamp | The time the invite was created |
+| code | string | 识别邀请的代码 |
+| channel_id | ?string | 频道的 ID 邀请点数： |
+| guild_id | ?string | 请柬的ID属于 |
+| inviter_id | ?string | 创建邀请的用户的 ID |
+| uses | number | 使用数 |
+| max_uses | number | 最大使用量数 |
+| max_age | number | 被邀请的一生数秒 |
+| temporary | boolean | 接受邀请是否给予临时成员资格 |
+| created_at | ISO8601 乘以时标 | 创建邀请的时间 |
 
-#### Webhook change fields
+<a id="webhook-change-fields"></a>
 
-Recorded by [WEBHOOK_CREATE](#audit-actions), [WEBHOOK_UPDATE](#audit-actions) and [WEBHOOK_DELETE](#audit-actions).
+#### Webhook 更改字段
 
-| Field | Type | Description |
+由[韦伯霍克语Name](#audit-actions).,[(原始内容存档于2017-09-21) (英语). WeBHOOK_update](#audit-actions)和[韦伯霍克-迪勒特](#audit-actions)收录。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | string | The ID of the webhook |
-| guild_id | ?string | The ID of the guild the webhook belongs to |
-| channel_id | ?string | The ID of the channel the webhook posts to |
-| name | string | The name the webhook posts under (1-80 characters) |
-| creator_id | ?string | The ID of the user that created the webhook |
-| avatar_hash | ?string | The webhook avatar hash |
-| type | number | The [webhook type](/http-api/webhooks/#webhook-types) |
+| id | string | 网路上的ID( 网络) |
+| guild_id | ?string | 网友属于 |
+| channel_id | ?string | 频道的 ID 张贴到 |
+| name | string | 网名下 (1- 80 个字符) 的网名 |
+| creator_id | ?string | 创建 Webhook 的用户的 ID |
+| avatar_hash | ?string | 网路上的活泼花朵 |
+| type | number | [网点类型](/http-api/webhooks/#webhook-types) 时速 |
 
-#### Emoji change fields
+<a id="emoji-change-fields"></a>
 
-Recorded by [EMOJI_CREATE](#audit-actions), [EMOJI_UPDATE](#audit-actions) and [EMOJI_DELETE](#audit-actions).
+#### Emoji 更改字段
 
-| Field | Type | Description |
+由[(原始内容存档于2017-10-21). EMOJI_CREATE](#audit-actions).,[(原始内容存档于2018-09-21) (英语). EMOJI_Unidate](#audit-actions)和[埃莫吉·迪莱特](#audit-actions)收录。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| emoji_id | string | The ID of the emoji |
-| name | string | The name of the emoji (2-32 characters) |
-| animated | boolean | Whether the emoji is animated |
-| creator_id | string | The ID of the user that created the emoji |
+| emoji_id | string | emoji的ID 语言 |
+| name | string | emoji (2-32个字符)的名称 |
+| animated | boolean | 爱莫吉是否动画 |
+| creator_id | string | 创建 emoji 的用户的 ID |
 
-#### Sticker change fields
+<a id="sticker-change-fields"></a>
 
-Recorded by [STICKER_CREATE](#audit-actions), [STICKER_UPDATE](#audit-actions) and [STICKER_DELETE](#audit-actions).
+#### 标签更改字段
 
-| Field | Type | Description |
+由[化学回应](#audit-actions).,[STICKER_UPDATE 软件](#audit-actions)和[STICKER_DELETE 软件](#audit-actions)收录。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| sticker_id | string | The ID of the sticker |
-| name | string | The name of the sticker (2-30 characters) |
-| description | ?string | The sticker description |
-| animated | boolean | Whether the sticker is animated |
-| creator_id | string | The ID of the user that created the sticker |
+| sticker_id | string | 贴纸上的ID |
+| name | string | 贴纸名 (2- 30 个字符) |
+| description | ?string | 贴纸描述 |
+| animated | boolean | 贴纸是否被动画 |
+| creator_id | string | 创建标签的用户的 ID |
 
-## Audit log webhook object
+<a id="audit-log-webhook-object"></a>
 
-A reduced [webhook object](/http-api/webhooks/#webhook-object) without the token, application ID and creator, and with `avatar_hash` in place of `avatar`.
+## 审计日志 Webhook object
 
-### Structure
+一个被缩小的[网点对象](/http-api/webhooks/#webhook-object)没有符号，应用程序ID和创建者，并用`avatar_hash`来代替`avatar`.
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the webhook |
-| type | integer | The [webhook type](/http-api/webhooks/#webhook-types) |
-| guild_id | ?snowflake | The ID of the guild containing the webhook |
-| channel_id | ?snowflake | The ID of the channel the webhook sends messages to |
-| name | string | The name the webhook posts under |
-| avatar_hash | ?string | The avatar hash of the webhook |
+| id | snowflake | 网路上的ID( 网络) |
+| type | integer | [网点类型](/http-api/webhooks/#webhook-types) 时速 |
+| guild_id | ?snowflake | 包含网钩的盾牌的ID |
+| channel_id | ?snowflake | 频道的 ID 向 Webhook 发送信件 |
+| name | string | 网路标签下的名称 |
+| avatar_hash | ?string | 网路上的阿凡达散列 |
 
-## List guild audit logs
+<a id="list-guild-audit-logs"></a>
+
+## 列出盾审计日志
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/audit-logs" bot />
 
-Returns one page of audit history as a [guild audit log response](#guild-audit-log-response-object) object, newest first. You need `VIEW_AUDIT_LOG`.
+返回一页审计历史为 [对审计日志的答复](#guild-audit-log-response-object) object , 首先是最新。你需要`VIEW_AUDIT_LOG`(英语：`VIEW_AUDIT_LOG`).
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| limit? | integer | The maximum number of entries to return (0-100, default 50) |
-| before? | snowflake | Returns entries older than this entry ID |
-| after? | snowflake | Returns entries newer than this entry ID |
-| user_id? | snowflake | Returns only entries made by this user |
-| action_type? | integer | Returns only entries with this [audit action](#audit-actions) |
+| limit? | integer | 返回的最大条目数( 0- 100, 默认为 50) |
+| before? | snowflake | 返回比此条目旧的条目 ID |
+| after? | snowflake | 返回比此条目更新的条目 ID |
+| user_id? | snowflake | 只返回该用户所做的条目 |
+| action_type? | integer | 只返回带有 [审计行动](#audit-actions) 的条目 |
 
-Two or more [MESSAGE_DELETE](#audit-actions) entries in a row by the same user in the same channel are replaced by one [MESSAGE_BULK_DELETE](#audit-actions) entry with a new ID and a `count`. This happens within about a minute of the deletions, and again on any read without `user_id` or `action_type`.
+由同一频道的同名用户一行中两个或两个以上的[邮件(_D)](#audit-actions)条目被一个[(原始内容存档于2017-10-21) (英语). Message_Bulk_Delete](#audit-actions)条目所取而代之的是一个新的ID和一个`count`. 这发生在删除的大约一分钟内，并且再次发生在任何没有`user_id`或`action_type`的读取上。
 
-A user session without the [`channel_threads` capability](/http-api/threads/#client-capability) gets no entries about threads, forum channels or media channels, and filtering by actions 110 to 112 returns 400.
+一个没有[`channel_threads` capability](/http-api/threads/#client-capability)的用户会话，不会获得关于线程，论坛频道或媒体频道的条目，并且通过动作110到112的过滤返回400.
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild audit log response](#guild-audit-log-response-object) object | The page was returned |
-| 400 | [error response](/http-api/#error-response) | `CANNOT_SPECIFY_BOTH_BEFORE_AND_AFTER` when both cursors are sent, or a filter value is invalid |
-| 403 | [error response](/http-api/#error-response) | You lack `VIEW_AUDIT_LOG` |
-| 404 | [error response](/http-api/#error-response) | The guild does not exist |
+| 200 | [对审计日志的答复](#guild-audit-log-response-object)   object | 页面被退回 |
+| 400 | [错误回应](/http-api/#error-response) | 当两个游标都发出时`CANNOT_SPECIFY_BOTH_BEFORE_AND_AFTER`, 或过滤值无效 |
+| 403 | [错误回应](/http-api/#error-response) | 你缺乏`VIEW_AUDIT_LOG` |
+| 404 | [错误回应](/http-api/#error-response) | 盾不存在 |
 
-The rate limit is 20 requests per 10 seconds, on the `guild:audit_logs::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:audit_logs::guild_id`桶上。

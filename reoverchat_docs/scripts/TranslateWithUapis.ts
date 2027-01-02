@@ -46,10 +46,14 @@ const glossaryPath = path.join(docsRoot, '..', 'docs-site', 'glossary.zh-CN.md')
 
 const API_URL = process.env.UAPIS_URL || 'https://uapis.cn/api/v1/translate/text';
 const API_KEY = process.env.UAPIS_API_KEY || '';
+// Backend protocol: 'auto' detects LibreTranslate by URL (localhost / /translate)
+// and accepts {q, source, target} -> {translatedText}; Uapis is the default.
+const API_KIND = process.env.UAPIS_KIND || 'auto';
+const LOCAL = API_KIND === 'libre' || (API_KIND === 'auto' && /\/translate(\?|$)/.test(API_URL) && !API_URL.includes('uapis.cn'));
 const DRY = process.env.UAPIS_DRY === '1';
 const FORCE = process.env.UAPIS_FORCE === '1';
 const MAX_CHARS = 2800; // API limit is 3000; keep a safety margin
-const MARKER = '已由 Uapis 机器翻译';
+const MARKER = '机器翻译初稿';
 
 type Manifest = Record<string, {status: string; translatedAt: string; chunks?: number}>;
 
@@ -145,7 +149,7 @@ const INLINE_PROTECTED: Array<RegExp> = [
 	// URLs
 	/https?:\/\/[^\s)\]<>"']+/g,
 	// API paths (e.g. /v1/channels/{id}/messages) and route-ish tokens
-	/`?\/v[0-9]+[A-Za-z0-9_/{}\-.:]*`?/g,
+	/`?\/v[0-9]+[A-Za-z0-9_/{}\-.:@]*`?/g,
 	// JSON-ish keys in prose like `channel_id`
 	/\b[a-z]+(?:_[a-z0-9]+)+\b/g,
 	// ALL_CAPS enum values (ACCESS_DENIED, GUILD_TEXT...)
@@ -162,26 +166,62 @@ function protect(text: string): {text: string; keep: string[]} {
 	const keep: string[] = [];
 	const put = (value: string): string => {
 		keep.push(value);
-		return ` ZQX${keep.length - 1}XQZ `;
+		// Placeholder format: an ASCII word token (zq<n>zq). MT engines keep it
+		// verbatim; it is also easy to recover when the engine adds spaces.
+		return ` zq${keep.length - 1}zq `;
 	};
+	// Fenced code blocks first.
+	for (const re of PROTECTED) out = out.replace(re, (m) => put(m));
+	// Inline code next, so links inside inline code stay part of the code span.
+	out = out.replace(/`[^`\n]*`/g, (m) => put(m));
+	// Whole Markdown links [text](target): the link text is already translated
+	// (see translateFile) and the target must stay verbatim; protecting the
+	// whole link keeps the sentence complete for the MT model.
+	out = out.replace(/\[([^\]\n]+)\]\(([^()\s]+)\)/g, (m) => put(m));
 	// JSX/HTML tags (<RouteHeader .../>, <a id="x"></a>, <Steps>, ...)
 	out = out.replace(/<[A-Za-z][^<>\n]*>/g, (m) => put(m));
 	out = out.replace(/<\/[A-Za-z][^<>\n]*>/g, (m) => put(m));
 	// Starlight admonitions: :::note[title] / ::: / :::tip
 	out = out.replace(/^:::([a-z]*)(?:\[[^\]]*\])?/gm, (m) => put(m));
-	for (const re of PROTECTED) out = out.replace(re, (m) => put(m));
 	for (const re of INLINE_PROTECTED) out = out.replace(re, (m) => put(m));
+	// Acronyms (HTTP, JSON, GET, POST, ID, ...) are not translated.
+	out = out.replace(/\b(?!zq\d+zq\b)[A-Z][A-Z0-9]{1,}\b/g, (m) => put(m));
 	return {text: out, keep};
 }
 
+/** True when a (protected) piece still has any Latin letter to translate. */
+function hasTranslatableText(piece: string): boolean {
+	return /[A-Za-z]/.test(piece.replace(/zq\d+zq/g, ' '));
+}
+
 function restore(text: string, keep: string[]): string {
-	// Placeholders are plain alphanumerics (ZQX<n>XQZ) so the machine
-	// translation leaves them alone; tolerate spaces inserted between letters.
-	return text.replace(/Z\s*Q\s*X\s*(\d+)\s*X\s*Q\s*Z/gi, (_m, i: string) => keep[Number(i)] ?? '');
+	// Placeholder is zq<n>zq. Tolerate spaces the engine may insert around it
+	// (zq12zq, zq 12 zq, ZQ 12 ZQ) but never inner spaces.
+	// Restoring can reveal nested placeholders (a protected inline code span
+	// containing a protected tag), so repeat until stable.
+	let out = text;
+	for (let round = 0; round < 6; round++) {
+		const next = out.replace(/z\s*q\s*(\d+)\s*z\s*q/gi, (m, i: string) => {
+			const value = keep[Number(i)];
+			return value !== undefined ? value : m;
+		});
+		if (next === out) break;
+		out = next;
+	}
+	return out;
 }
 
 /**
- * Undo the typographic damage the translation API does to Markdown:
+ * Count placeholder-like leftovers that could not be restored. Used by the
+ * caller to report translation failures instead of silently publishing a page
+ * containing "PH12PH".
+ */
+export function countBrokenPlaceholders(text: string): number {
+	return (text.match(/P\s*H\s*\d+\s*P\s*H/gi) ?? []).length;
+}
+
+/**
+ * Undo the typographic damage MT engines do to Markdown:
  *   - full-width punctuation in link targets: ]（/url） -> ](/url)
  *   - full-width colons in admonitions: ：：：note -> :::note
  *   - backticks turned into curly quotes: ‘ x ’ -> `x`
@@ -190,16 +230,16 @@ function restore(text: string, keep: string[]): string {
 function repairMarkdown(text: string): string {
 	return (
 		text
-			// links/images: ]（...） -> ](...)
-			.replace(/\]\s*[（(]\s*(ZQX\d+XQZ|\/[^）)]*?)\s*[）)]/g, (m, target: string) => `](${target.trim()})`)
-			// full-width parens around placeholders inside links
-			.replace(/\[\s*([^\]]+?)\s*\]\s*[（(]\s*(ZQX\d+XQZ)\s*[）)]/g, '[$1]($2)')
+			// links/images: ]（...） -> ](...) (placeholders may hold the target)
+			.replace(/\]\s*[（(]\s*(zq\d+zq|\/[^）)]*?)\s*[）)]/gi, (_m, target: string) => `](${target.trim()})`)
+			// full-width parens around a placeholder link target
+			.replace(/\[\s*([^\]]+?)\s*\]\s*[（(]\s*(zq\d+zq)\s*[）)]/gi, '[$1]($2)')
 			// admonitions :::note[title] / ::: warning
 			.replace(/[：:]\s*[：:]\s*[：:]\s*/g, ':::')
 			// heading marker: "##格式" -> "## 格式"
 			.replace(/^(#{2,4})(?!#)\s*(?=\S)/gm, '$1 ')
 			// backticks turned into curly quotes
-			.replace(/‘\s*(ZQX\d+XQZ)\s*’/g, '`$1`')
+			.replace(/‘\s*(zq\d+zq)\s*’/gi, '`$1`')
 			.replace(/‘([^’\n]+)’/g, '`$1`')
 	);
 }
@@ -209,7 +249,7 @@ function repairMarkdown(text: string): string {
 // ---------------------------------------------------------------------------
 
 let lastCallAt = 0;
-const MIN_INTERVAL_MS = Number(process.env.UAPIS_MIN_INTERVAL_MS ?? 900);
+const MIN_INTERVAL_MS = LOCAL ? 0 : Number(process.env.UAPIS_MIN_INTERVAL_MS ?? 900);
 
 async function sleep(ms: number): Promise<void> {
 	await new Promise((r) => setTimeout(r, ms));
@@ -217,7 +257,9 @@ async function sleep(ms: number): Promise<void> {
 
 /** Translate one chunk with retries; 429 (rate limit) backs off for a while. */
 async function translateChunk(text: string): Promise<string> {
-	const body = JSON.stringify({to_lang: 'zh', text});
+	const body = LOCAL
+		? JSON.stringify({q: text, source: 'en', target: 'zh', format: 'text'})
+		: JSON.stringify({to_lang: 'zh', text});
 	const headers: Record<string, string> = {'Content-Type': 'application/json'};
 	if (API_KEY) headers.Authorization = `Bearer ${API_KEY}`;
 	let lastError: unknown;
@@ -235,9 +277,10 @@ async function translateChunk(text: string): Promise<string> {
 				throw new Error('HTTP 429 Too Many Requests');
 			}
 			if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
-			const data = (await res.json()) as {translate?: string; text?: string};
-			if (typeof data.translate !== 'string') throw new Error(`unexpected response: ${JSON.stringify(data).slice(0, 120)}`);
-			return data.translate;
+			const data = (await res.json()) as {translate?: string; translatedText?: string; text?: string; error?: string};
+			const out = LOCAL ? data.translatedText : data.translate;
+			if (typeof out !== 'string') throw new Error(`unexpected response: ${JSON.stringify(data).slice(0, 120)}`);
+			return out;
 		} catch (err) {
 			lastError = err;
 			if (!String(err).includes('429')) await sleep(1200 * attempt);
@@ -293,28 +336,29 @@ function slugize(text: string): string {
 	return slugger.slug(text);
 }
 
-function headingSlugsOf(body: string): Map<number, string> {
-	// index -> slug for each heading line, mirrors scripts/HeadingSlugs.ts
-	const out = new Map<number, string>();
+function headingSlugsOf(body: string): string[] {
+	// Slugs of the headings in document order (same algorithm as
+	// scripts/HeadingSlugs.ts). Consumed as a queue while emitting anchors.
+	const out: string[] = [];
 	if (!GithubSluggerCtor) slugize('');
 	const slugger = new GithubSluggerCtor!();
 	let inFence = false;
-	body.split('\n').forEach((line, index) => {
+	for (const line of body.split('\n')) {
 		const trimmed = line.trim();
 		if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
 			inFence = !inFence;
-			return;
+			continue;
 		}
-		if (inFence) return;
+		if (inFence) continue;
 		const m = trimmed.match(/^(#{2,4})\s+(.*)$/);
-		if (!m) return;
+		if (!m) continue;
 		const text = m[2]!
 			.replace(/`([^`]*)`/g, '$1')
 			.replace(/<[^>]+>/g, '')
 			.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 			.trim();
-		out.set(index, slugger.slug(text));
-	});
+		out.push(slugger.slug(text));
+	}
 	return out;
 }
 
@@ -351,16 +395,20 @@ async function pushTableRow(
 			out.push(inner);
 			continue;
 		}
-		const translated = await translateCellWithLinks(inner, translate);
+		const translated = await translateCell(inner, translate);
 		out.push(translated.replace(/\|/g, '\\|'));
 	}
 	pieces.push(`| ${out.join(' | ')} |`);
 }
 
 async function translateCell(cell: string, translate: (text: string) => Promise<string>): Promise<string> {
-	// A cell that is only inline code / a literal stays as-is.
-	if (/^`[^`]*`$/.test(cell.trim())) return cell.trim();
-	return (await translate(cell.trim())).trim();
+	const trimmed = cell.trim();
+	// A cell that is only inline code / an identifier / a literal stays as-is.
+	if (/^`[^`]*`$/.test(trimmed)) return trimmed;
+	// Table field names (id, guild_id?, name?, ...) are identifiers.
+	if (/^\??[a-z][a-z0-9_]*\??$/.test(trimmed)) return trimmed;
+	if (/^[-+]?\d+(\.\d+)?$/.test(trimmed)) return trimmed;
+	return (await translate(trimmed)).trim();
 }
 
 
@@ -375,8 +423,11 @@ function joinPieces(pieces: string[]): string {
 			continue;
 		}
 		const prevLine = out.slice(out.lastIndexOf('\n') + 1);
-		const isTable = prevLine.trimStart().startsWith('|');
-		out += (isTable ? '\n' : '\n\n') + piece;
+		const isTable = prevLine.trimStart().startsWith('|') && piece.trimStart().startsWith('|');
+		// Consecutive list items stay on adjacent lines so they stay one list.
+		const listRe = /^\s*(?:[-*+]|\d+\.)\s+/;
+		const isList = listRe.test(prevLine) && listRe.test(piece);
+		out += (isTable || isList ? '\n' : '\n\n') + piece;
 	}
 	return out;
 }
@@ -398,48 +449,6 @@ function splitLinks(line: string): Part[] {
 	return parts;
 }
 
-/** Translate the text around links; link texts are translated on their own. */
-async function translateLineWithLinks(
-	line: string,
-	translate: (text: string) => Promise<string>,
-	translateLinkText: (text: string) => Promise<string>,
-): Promise<string> {
-	const parts = splitLinks(line);
-	let out = '';
-	for (const part of parts) {
-		if (part.kind === 'link') {
-			const text = await translateLinkText(part.text);
-			out += `[${text}](${part.target})`;
-		} else {
-			const text = part.text.trim();
-			if (text.length === 0) {
-				out += part.text;
-			} else {
-				const lead = part.text.startsWith(' ') ? ' ' : '';
-				const tail = part.text.endsWith(' ') ? ' ' : '';
-				out += lead + (await translate(text)) + tail;
-			}
-		}
-	}
-	return out;
-}
-
-async function translateCellWithLinks(
-	cell: string,
-	translate: (text: string) => Promise<string>,
-): Promise<string> {
-	// Cells may contain links as well: text and link text are translated one
-	// by one (the target is kept verbatim by translateLineWithLinks).
-	const parts = splitLinks(cell);
-	if (parts.length === 1 && parts[0]!.kind === 'text') return translate(cell);
-	let out = '';
-	for (const part of parts) {
-		if (part.kind === 'link') out += `[${await translate(part.text)}](${part.target})`;
-		else out += (await translate(part.text)).trim();
-	}
-	return out;
-}
-
 // ---------------------------------------------------------------------------
 // Per-file translation
 // ---------------------------------------------------------------------------
@@ -459,12 +468,39 @@ async function translateFile(rel: string): Promise<{chunks: number; failed: numb
 
 	const translate = async (text: string): Promise<string> => {
 		if (text.trim().length === 0) return text;
-		const {text: protectedText, keep} = protect(text);
+		// Translate markdown link texts before protecting the whole link, so the
+		// sentence stays continuous for the MT model. Links inside inline code
+		// (e.g. a code sample like `[text](url)`) are left for protect().
+		let prepared = text;
+		if (/\[[^\]\n]+\]\([^()\s]+\)/.test(text)) {
+			let rebuilt = '';
+			let last = 0;
+			const re = /\[([^\]\n]+)\]\(([^()\s]+)\)/g;
+			let m: RegExpExecArray | null;
+			while ((m = re.exec(text))) {
+				const before = text.slice(0, m.index);
+				const ticks = (before.match(/`/g) ?? []).length;
+				if (ticks % 2 === 1) continue; // inside an inline code span
+				rebuilt += text.slice(last, m.index);
+				const linkText = await translateLinkText(m[1]!);
+				rebuilt += `[${linkText}](${m[2]!})`;
+				last = m.index + m[0].length;
+			}
+			rebuilt += text.slice(last);
+			prepared = rebuilt;
+		}
+		const {text: protectedText, keep} = protect(prepared);
 		if (process.env.UAPIS_DEBUG === '1') console.error('[protected]', JSON.stringify(protectedText.slice(0, 400)));
 		const pieces = chunkText(protectedText);
 		if (pieces.length === 0) return text;
 		const out: string[] = [];
 		for (const piece of pieces) {
+			// Nothing left besides placeholders / numbers / punctuation: keep it
+			// verbatim, the MT model would output garbage for such input.
+			if (!hasTranslatableText(piece)) {
+				out.push(piece);
+				continue;
+			}
 			try {
 				out.push(DRY ? piece : await translateChunk(piece));
 				chunks++;
@@ -484,6 +520,7 @@ async function translateFile(rel: string): Promise<{chunks: number; failed: numb
 	const linkCache = new Map<string, string>();
 	const translateLinkText = async (linkText: string): Promise<string> => {
 		if (!/^[A-Za-z][A-Za-z0-9_ .'-]*$/.test(linkText) || linkText.split(' ').length > 6) return linkText;
+		if (!hasTranslatableText(linkText)) return linkText;
 		const hit = linkCache.get(linkText);
 		if (hit !== undefined) return hit;
 		try {
@@ -557,7 +594,7 @@ async function translateFile(rel: string): Promise<{chunks: number; failed: numb
 			const hm = !fence && line.match(/^(#{2,4})\s+(\S.*)$/);
 			if (hm) {
 				await flushProse();
-				const slug = headingSlugs.get(j);
+				const slug = headingSlugs.shift();
 				if (slug) pieces.push(`<a id="${slug}"></a>`);
 				// Translate the heading text only; keep the # markers.
 				const title = hm[2]!.replace(/\s+#+\s*$/, '');
@@ -572,11 +609,11 @@ async function translateFile(rel: string): Promise<{chunks: number; failed: numb
 				await pushTableRow(pieces, line, translate);
 				continue;
 			}
-			// A line with markdown links: translate the prose around the links,
-			// and the link text on its own; the brackets/targets stay exact.
-			if (!fence && /\[[^\]\n]+\]\([^()\s]+\)/.test(line)) {
+			// A list item is translated on its own so one item can't swallow the
+			// next one in the MT output.
+			if (!fence && /^\s*(?:[-*+]|\d+\.)\s+/.test(line)) {
 				await flushProse();
-				pieces.push(await translateLineWithLinks(line, translate, translateLinkText));
+				pieces.push(await translate(line));
 				continue;
 			}
 			proseBuf.push(line);
@@ -598,7 +635,7 @@ async function translateFile(rel: string): Promise<{chunks: number; failed: numb
 		front = front.replace(/^description:.*$/m, `description: ${d}`);
 	}
 	if (!front.includes(MARKER)) {
-		front = front.replace(/^---\r?\n/, `---\n# ${MARKER}（原文经 Uapis 翻译，供参考）\n`);
+		front = front.replace(/^---\r?\n/, `---\n# ${MARKER}（本地 Argos 模型翻译，待人工校对）\n`);
 	}
 
 	const final = `${front.trimEnd()}\n\n${outBlocks.join('\n\n')}\n`;
@@ -629,25 +666,41 @@ async function main(): Promise<void> {
 	console.log(`targets: ${targets.length} (dry=${DRY})`);
 	let totalChunks = 0;
 	let totalFailed = 0;
-	for (const rel of targets) {
-		const zhPath = path.join(docsDir, rel);
-		if (!existsSync(zhPath)) {
-			console.log(`  skip (no docs page): ${rel}`);
-			continue;
+	let manifestDirty = false;
+	const concurrency = Math.max(1, Number(process.env.UAPIS_CONCURRENCY ?? (LOCAL ? 3 : 1)));
+	const queue = [...targets];
+	const worker = async (): Promise<void> => {
+		for (;;) {
+			const rel = queue.shift();
+			if (rel === undefined) return;
+			const zhPath = path.join(docsDir, rel);
+			if (!existsSync(zhPath)) {
+				console.log(`  skip (no docs page): ${rel}`);
+				continue;
+			}
+			console.log(`  ${rel} ...`);
+			try {
+				const {chunks, failed} = await translateFile(rel);
+				totalChunks += chunks;
+				totalFailed += failed;
+				if (!DRY) {
+					manifest[rel] = {
+						status: failed === 0 ? 'translated' : 'partial',
+						translatedAt: new Date().toISOString(),
+						chunks,
+					};
+					manifestDirty = true;
+					saveManifest(manifest);
+					manifestDirty = false;
+				}
+			} catch (err) {
+				totalFailed++;
+				console.error(`  [ERROR] ${rel}: ${String(err).slice(0, 200)}`);
+			}
 		}
-		console.log(`  ${rel} ...`);
-		const {chunks, failed} = await translateFile(rel);
-		totalChunks += chunks;
-		totalFailed += failed;
-		if (!DRY) {
-			manifest[rel] = {
-				status: failed === 0 ? 'translated' : 'partial',
-				translatedAt: new Date().toISOString(),
-				chunks,
-			};
-			saveManifest(manifest);
-		}
-	}
+	};
+	await Promise.all(Array.from({length: concurrency}, () => worker()));
+	void manifestDirty;
 	console.log(`\nchunks translated: ${totalChunks}, failed chunks: ${totalFailed}`);
 	if (totalFailed > 0) process.exitCode = 2;
 }

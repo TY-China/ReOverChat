@@ -1,32 +1,42 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Relationships
-description: Friends, blocks and pending friend requests for the current user.
+title: 关系
+description: 当前用户的好友、屏蔽与待处理好友请求。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A relationship is a friendship, block or pending friend request, seen from one account. Only user tokens can call these routes, and bot and OAuth2 tokens get 403 `ACCESS_DENIED`.
+关系是一种友谊，块或待结的朋友请求，从一个账户中看到。只有用户代币才能调用这些路由，而bot和OAuth2代币则得到403 `ACCESS_DENIED`.
 
-Each account has its own record. A friendship is a `FRIEND` record on both accounts, a pending request is `OUTGOING_REQUEST` on the sender and `INCOMING_REQUEST` on the recipient, and a block is a `BLOCKED` record on the blocker only.
+每个账户都有自己的记录。友谊是两个账户上的`FRIEND`记录，一个待决请求是发送方的`OUTGOING_REQUEST`和接收方的`INCOMING_REQUEST`,一个块是仅阻塞器上的`BLOCKED`记录。
 
-## Relationship object
+<a id="relationship-object"></a>
 
-### Structure
+## 关系object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the related account |
-| type | integer | The [relationship type](#relationship-types) |
-| user | [partial user](/http-api/users/#partial-user-object) object | The related account |
-| since? | ISO8601 timestamp | When the record got its current type |
-| nickname | ?string | Your private nickname for the related account |
-| share_voice_activity | boolean | Whether you share voice activity with the related account |
-| friend_shares_voice_activity<sup>1</sup> | boolean | Whether the related account shares voice activity with you |
+| id | snowflake | 相关账户的ID |
+| type | integer | [关系类型](#relationship-types) 时速 |
+| user | [部分用户](/http-api/users/#partial-user-object)   object | 有关账户 |
+| since? | ISO8601 乘以时标 | 当记录获得当前类型时 |
+| nickname | ?string | 您对相关账户的私人昵称 |
+| share_voice_activity | boolean | 您是否与相关账户共享语音活动 |
+| friend_shares_voice_activity  <sup> 1 </sup> | boolean | 相关账户是否与您共享语音活动 |
 
-<sup>1</sup> Only [List relationships](#list-relationships) and the [Relationship Update](/gateway/events/#relationship-update) sent by [Modify voice activity sharing](/http-api/users/settings/#modify-voice-activity-sharing) return the real value, and every other route or event returns `true`.
+<sup> 1 </sup> 仅[列表关系](#list-relationships) 和 [修改语音活动共享](/http-api/users/settings/#modify-voice-activity-sharing) 发送的 [关系更新](/gateway/events/#relationship-update) 返回了真实值，所有其他路线或事件返回`true` .
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -40,212 +50,260 @@ Each account has its own record. A friendship is a `FRIEND` record on both accou
 }
 ```
 
-## Relationship types
+<a id="relationship-types"></a>
 
-| Value | Name | Description |
+## 关系类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 | FRIEND | The two accounts are friends |
-| 2 | BLOCKED | You have blocked the related account |
-| 3 | INCOMING_REQUEST | The related account has sent you a friend request |
-| 4 | OUTGOING_REQUEST | You have sent the related account a friend request |
+| 1 | FRIEND | 两个账户是朋友 |
+| 2 | BLOCKED | 您已经封锁了相关账户 |
+| 3 | INCOMING_REQUEST | 相关账户已经向您发送了朋友请求 |
+| 4 | OUTGOING_REQUEST | 您已经发送了相关账户一个朋友请求 |
 
-## Bulk ignore result object
+<a id="bulk-ignore-result-object"></a>
 
-### Structure
+## Bulk 忽略结果 object
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| ignored_count | integer | The number of incoming friend requests removed |
+| ignored_count | integer | 来友请求的数量已删除 |
 
-## Bulk ignore filters
+<a id="bulk-ignore-filters"></a>
 
-| Value | Name | Description |
+## Bulk 忽略过滤器
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| all | All | Matches every incoming friend request |
-| new_accounts | New accounts | Matches senders whose accounts are younger than `max_account_age_seconds`, or every request when it is left out |
+| all | 全体 | 匹配每个新来的朋友请求 |
+| new_accounts | 新账户 | 匹配账户小于 `max_account_age_seconds` 的发送者，或每个被忽略的请求 |
 
-## Relationship limit
+<a id="relationship-limit"></a>
 
-The `max_relationships` [limit](/http-api/instance/#limit-keys) caps the friendships, blocks and pending requests one account has, and defaults to 1000. Adding a record fails with 400 `MAX_FRIENDS` when either account is at the limit, and the error has a `max_relationships` field with the limit. Bot accounts have no limit, and blocking skips the check.
+## 关系限制
 
-## List relationships
+`max_relationships` [限制](/http-api/instance/#limit-keys) 将友谊、块和待决请求加盖一个账户，默认为 1000。添加一个记录在两个账户都处于限制时都会以400 `MAX_FRIENDS`失败，错误有一个有限制的`max_relationships`字段。瓶子账户没有限制，屏蔽会跳过支票。
+
+<a id="list-relationships"></a>
+
+## 列表关系
 
 <RouteHeader method="GET" path="/v1/users/@me/relationships" />
 
-Returns every [relationship](#relationship-object) you have, in no particular order.
+返回您拥有的每个 [关系](#relationship-object) , 没有特定的顺序。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[relationship](#relationship-object) object] | Relationships were returned |
+| 200 | array  [[relationship](#relationship-object)   object ] | 关系得到恢复 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:relationships:list` bucket.
+速率限制为每10秒40个请求，在`user:relationships:list`桶上。
 
-## Send friend request by tag
+<a id="send-friend-request-by-tag"></a>
+
+## 通过标签发送朋友请求
 
 <RouteHeader method="POST" path="/v1/users/@me/relationships" />
 
-Sends a friend request to the account with the given username and discriminator, under the rules of [Send friend request by user ID](#send-friend-request-by-user-id). Returns a [relationship](#relationship-object) object.
+根据[用户代号发送朋友请求](#send-friend-request-by-user-id)的规则，向指定用户名和歧视者账户发送朋友请求。返回一个 [关系](#relationship-object) object。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| username | string | The username of the target (1-32 characters) |
-| discriminator? | string \| integer | The discriminator of the target (1-4 digits) |
+| username | string | 目标用户名(1-32个字符) |
+| discriminator? | string  \\|  integer | 目标歧视者(1-4位数) |
 
-You can leave out the discriminator only when the instance tag style is `none`.
+您只能当实例标记样式为`none`时，才能忽略歧视者。
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [relationship](#relationship-object) object | The request or friendship was returned |
-| 400 | [error response](/http-api/#error-response) | `NO_USERS_WITH_FLUXERTAG_EXIST`, `DISCRIMINATOR_REQUIRED`, `ALREADY_FRIENDS`, or a code from [the user ID route](#send-friend-request-by-user-id) |
-| 403 | [error response](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_SEND_FRIEND_REQUESTS`, `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED`, `NEW_CONVERSATIONS_LIMITED`, or `ACCOUNT_LIMITED` when your account is [limited](/http-api/users/#account-limitation) |
+| 200 | [关系](#relationship-object)   object | 请求或友谊被退回 |
+| 400 | [错误回应](/http-api/#error-response) | `NO_USERS_WITH_FLUXERTAG_EXIST`., `DISCRIMINATOR_REQUIRED`., `ALREADY_FRIENDS`. 或从[用户标识路由](#send-friend-request-by-user-id)得到的代码 |
+| 403 | [错误回应](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_SEND_FRIEND_REQUESTS` , `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED` , `NEW_CONVERSATIONS_LIMITED` , 或当您的账户是 [有限](/http-api/users/#account-limitation) 时的 `ACCOUNT_LIMITED`。 |
 
-The rate limit is 10 requests per minute, on the `user:friend_request:send` bucket.
+速率限制是每分钟10个请求，在`user:friend_request:send`桶上。
 
-## Send friend request by user ID
+<a id="send-friend-request-by-user-id"></a>
+
+## 由用户 ID 发送朋友请求
 
 <RouteHeader method="POST" path="/v1/users/@me/relationships/{user_id}" />
 
-Sends a friend request to an account, or accepts the account's pending request to you. Returns a [relationship](#relationship-object) object.
+向一个账户发送朋友请求，或者接受账户中待处理的请求。返回一个 [关系](#relationship-object) object。
 
-### JSON body
+<a id="json-body-1"></a>
 
-The body is optional.
+### JSON 体积
 
-| Field | Type | Description |
+身体可选。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| staff_force_accept? | boolean | Whether to make the accounts friends directly, skipping blocks, friend source flags and the limit (`STAFF` only) |
+| staff_force_accept? | boolean | 是否直接让账户成为好友，跳过块，朋友源旗和限制( 只有 `STAFF`) |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [relationship](#relationship-object) object | The request or friendship was returned |
-| 400 | [error response](/http-api/#error-response) | One of the codes below |
-| 403 | [error response](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_SEND_FRIEND_REQUESTS`, `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED`, `NEW_CONVERSATIONS_LIMITED`, or `ACCOUNT_LIMITED` when your account is [limited](/http-api/users/#account-limitation) |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the account does not exist |
+| 200 | [关系](#relationship-object)   object | 请求或友谊被退回 |
+| 400 | [错误回应](/http-api/#error-response) | 下面的代码之一 |
+| 403 | [错误回应](/http-api/#error-response) | `UNCLAIMED_ACCOUNT_CANNOT_SEND_FRIEND_REQUESTS` , `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED` , `NEW_CONVERSATIONS_LIMITED` , 或当您的账户是 [有限](/http-api/users/#account-limitation) 时的 `ACCOUNT_LIMITED`。 |
+| 404 | [错误回应](/http-api/#error-response) | 账户不存在时的`UNKNOWN_USER` |
 
-A 400 has one of these codes.
+400有其中一种密码。
 
-| Code | Condition |
+| 代码 | 条件 |
 | --- | --- |
-| `FRIENDS_DISABLED` | The [community policy](/http-api/instance/#community-policy-object) sets `friends_disabled` |
-| `CANNOT_SEND_FRIEND_REQUEST_TO_SELF` | The target is you |
-| `CANNOT_SEND_FRIEND_REQUEST_TO_BLOCKED_USER` | You have blocked the target |
-| `FRIEND_REQUEST_BLOCKED` | The target is deleted, blocked you, is a bot without `FRIENDLY_BOT` or [excludes you](/http-api/users/#friend-source-flags) |
-| `MAX_FRIENDS` | You are at the [relationship limit](#relationship-limit) |
+| `FRIENDS_DISABLED` | [社区政策](/http-api/instance/#community-policy-object) 设置为`friends_disabled` |
+| `CANNOT_SEND_FRIEND_REQUEST_TO_SELF` | 目标就是你 |
+| `CANNOT_SEND_FRIEND_REQUEST_TO_BLOCKED_USER` | 你挡住了目标 |
+| `FRIEND_REQUEST_BLOCKED` | 目标被删除，被屏蔽，是没有 `FRIENDLY_BOT` 或 [把你排除在外](/http-api/users/#friend-source-flags) 的机器人 |
+| `MAX_FRIENDS` | 你在兹克克克克克 |
 
-If you already have a friendship or outgoing request with the account, it comes back unchanged, and a pending request from the account is accepted. A new request sends [Relationship Add](/gateway/events/#relationship-add) to both accounts, and an acceptance sends [Relationship Update](/gateway/events/#relationship-update) to both. A bot with `FRIENDLY_BOT` and without `FRIENDLY_BOT_MANUAL_APPROVAL` accepts at once, and the response is then the bot's record, with your account as `user`. Accepting through this route does not open a direct message.
+如果您已经与该账户有友情或对外请求，则该账户的回执不变，账户的待决请求被接受。新请求将[关系添加](/gateway/events/#relationship-add)发送给了两个账户，接收则将[关系更新](/gateway/events/#relationship-update)发送给两个账户。一个有`FRIENDLY_BOT`且没有`FRIENDLY_BOT_MANUAL_APPROVAL`的机器人会同时接受，然后回应是bot的纪录，你的账号是`user`. 通过此路径接受不会打开直接消息。
 
-The rate limit is 10 requests per minute, on the `user:friend_request:send` bucket.
+速率限制是每分钟10个请求，在`user:friend_request:send`桶上。
 
-## Accept request or block user
+<a id="accept-request-or-block-user"></a>
+
+## 接受请求或屏蔽用户
 
 <RouteHeader method="PUT" path="/v1/users/@me/relationships/{user_id}" />
 
-Accepts a pending incoming friend request, or blocks the account when `type` is `BLOCKED`. Returns a [relationship](#relationship-object) object.
+接受待决的来友请求，或当`type`为`BLOCKED`时封存账户。返回一个 [关系](#relationship-object) object。
 
-### JSON body
+<a id="json-body-2"></a>
 
-The body is optional. Any `type` other than `BLOCKED`, or no body, accepts a pending incoming request.
+### JSON 体积
 
-| Field | Type | Description |
+身体可选。除`BLOCKED`外的任何`type`,或者没有接受待处理的来函请求的机构。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type? | integer | The [relationship type](#relationship-types). Send `BLOCKED` to block the account |
+| type? | integer | [关系类型](#relationship-types)(英语：[关系类型](#relationship-types)). 发送 `BLOCKED` 以封锁账户 |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [relationship](#relationship-object) object | The friendship or the block was returned |
-| 400 | [error response](/http-api/#error-response) | One of the codes below |
-| 403 | [error response](/http-api/#error-response) | Your account is unclaimed, or unverified while [`interaction_tier`](/http-api/users/#account-tiers) is `enforced` |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the account does not exist, or when accepting and no incoming request exists |
+| 200 | [关系](#relationship-object)   object | 友情或块被还回去了 |
+| 400 | [错误回应](/http-api/#error-response) | 下面的代码之一 |
+| 403 | [错误回应](/http-api/#error-response) | 您的账户是无名的，或者未经验证的，而[`interaction_tier`](/http-api/users/#account-tiers) 是`enforced` |
+| 404 | [错误回应](/http-api/#error-response) | 当账户不存在时，或当接受且没有收到请求时，`UNKNOWN_USER` |
 
-A 400 has one of these codes.
+400有其中一种密码。
 
-| Code | Condition |
+| 代码 | 条件 |
 | --- | --- |
-| `FRIENDS_DISABLED` | The [community policy](/http-api/instance/#community-policy-object) sets `friends_disabled` and you are accepting |
-| `FRIEND_REQUEST_BLOCKED` | Either account is deleted |
-| `CANNOT_BLOCK_SYSTEM_USER` | The block target is the ReOverChat system account |
-| `MAX_FRIENDS` | You are at the [relationship limit](#relationship-limit) |
+| `FRIENDS_DISABLED` | [社区政策](/http-api/instance/#community-policy-object) 设置了`friends_disabled`,你接受 |
+| `FRIEND_REQUEST_BLOCKED` | 两个账户都删除 |
+| `CANNOT_BLOCK_SYSTEM_USER` | 块目标为 ReOverChat 系统账户 |
+| `MAX_FRIENDS` | 你在兹克克克克克 |
 
-A 403 has one of these codes:
+403有其中一种代码：
 
-- `UNCLAIMED_ACCOUNT_CANNOT_ACCEPT_FRIEND_REQUESTS`
-- `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED`
+-  `UNCLAIMED_ACCOUNT_CANNOT_ACCEPT_FRIEND_REQUESTS` 
+-  `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED` 
 
-Accepting sends [Relationship Update](/gateway/events/#relationship-update) to both accounts, opens your direct message with the account for both of you, and sends [Channel Create](/gateway/events/#channel-create) to each of you who didn't have that direct message open.
+接受发送[关系更新](/gateway/events/#relationship-update)到两个账户，打开您与两位账户的直接消息，并向没有打开直接消息的每个人发送[频道创建](/gateway/events/#channel-create).
 
-Blocking replaces any friendship or pending request with a `BLOCKED` record and sends [Relationship Add](/gateway/events/#relationship-add) to you. If the block ends a friendship or your outgoing request, the other account's record is deleted too and it gets [Relationship Remove](/gateway/events/#relationship-remove). Blocking works even when friends are disabled or your account is unclaimed, and it does not close the direct message.
+屏蔽用`BLOCKED`记录取代任何友谊或待决请求，并发送[关系添加](/gateway/events/#relationship-add)给您。如果块结束一个友谊或您的出局请求，则另一个账户的记录也被删除并获得[关系删除](/gateway/events/#relationship-remove). 即使朋友被禁用或您的账户无人认领，屏蔽也会起作用，不会关闭直接消息。
 
-The rate limit is 20 requests per 10 seconds, on the `user:friend_request:accept` bucket.
+速率限制为每10秒有20个请求，在`user:friend_request:accept`桶上。
 
-## Remove relationship
+<a id="remove-relationship"></a>
+
+## 删除关系
 
 <RouteHeader method="DELETE" path="/v1/users/@me/relationships/{user_id}" />
 
-Removes your friendship, pending request in either direction, or block with an account. Returns 204 with an empty body.
+取消您的友谊，等待任何方向的请求，或者用账户屏蔽。以空体返回 204。
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The relationship was removed |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when you have no relationship with the account |
+| 204 | empty | 关系被取消了 |
+| 404 | [错误回应](/http-api/#error-response) | 与账户无关系时的`UNKNOWN_USER` |
 
-Removing a friendship or outgoing request deletes both records and sends [Relationship Remove](/gateway/events/#relationship-remove) to both accounts. Removing a block or declining an incoming request deletes only your record and sends the event only to you, and the sender keeps its `OUTGOING_REQUEST` record.
+删除友情或发出请求会删除两个记录并发送[关系删除](/gateway/events/#relationship-remove)到两个账户。删除块或拒绝收到的请求只删除您的记录，并将事件发送到您，发送者保留其`OUTGOING_REQUEST`记录。
 
-The rate limit is 30 requests per 10 seconds, on the `user:relationship:delete` bucket.
+速率限制为每10秒30个请求，在`user:relationship:delete`桶上。
 
-## Modify relationship nickname
+<a id="modify-relationship-nickname"></a>
+
+## 修改关系昵称
 
 <RouteHeader method="PATCH" path="/v1/users/@me/relationships/{user_id}" />
 
-Sets or clears your private nickname for a friend, which the friend never sees. Returns the updated [relationship](#relationship-object) object and sends you a [Relationship Update](/gateway/events/#relationship-update).
+设置或清除您的私人昵称给朋友，朋友从未见过。返回更新的 [关系](#relationship-object) object 并发送一个 [关系更新](/gateway/events/#relationship-update)。
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| nickname | ?string | The nickname (up to 256 characters), or null to clear it |
+| nickname | ?string | 昵称( 最多为 256 个字符) , 或 null 以清除它 |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [relationship](#relationship-object) object | The updated relationship was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the account is not your friend |
+| 200 | [关系](#relationship-object)   object | 更新的关系已返回 |
+| 404 | [错误回应](/http-api/#error-response) | 当账户不是你的朋友时 |
 
-The rate limit is 30 requests per 10 seconds, on the `user:relationship:update` bucket.
+速率限制是每10秒30个请求，在`user:relationship:update`桶上。
 
-## Ignore pending requests in bulk
+<a id="ignore-pending-requests-in-bulk"></a>
+
+## 忽略批量等待处理的请求
 
 <RouteHeader method="POST" path="/v1/users/@me/relationships/bulk-ignore" />
 
-Removes your matching incoming friend requests. Returns a [bulk ignore result](#bulk-ignore-result-object) object.
+删除您的匹配朋友请求。返回一个 [批量忽略结果](#bulk-ignore-result-object) object。
 
-### JSON body
+<a id="json-body-4"></a>
 
-The body is optional.
+### JSON 体积
 
-| Field | Type | Description |
+身体可选。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| filter? | string | The [bulk ignore filter](#bulk-ignore-filters) (default `all`) |
-| max_account_age_seconds? | integer | With `new_accounts`, only match senders whose accounts are younger than this many seconds |
+| filter? | string | [批量忽略过滤器](#bulk-ignore-filters)( 默认为`all` ) |
+| max_account_age_seconds? | integer | 使用`new_accounts`,只匹配账户小于这多秒的发送者 |
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [bulk ignore result](#bulk-ignore-result-object) object | Matching requests were removed |
+| 200 | [批量忽略结果](#bulk-ignore-result-object)   object | 匹配请求被删除 |
 
-Each match deletes both records and sends [Relationship Remove](/gateway/events/#relationship-remove) to you and the sender.
+每个匹配都会删除两个记录并发送[关系删除](/gateway/events/#relationship-remove)给您和发件人。
 
-The rate limit is 5 requests per minute, on the `user:friend_request:bulk_ignore` bucket.
+速率限制是每分钟5个请求，在`user:friend_request:bulk_ignore`桶上。

@@ -1,62 +1,76 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Deployment availability
-description: The routes a self-hosted instance serves only while premium or billing is on, and the flags that decide them.
+title: 部署可用性
+description: 自托管实例仅在付费功能或计费开启时才提供的接口，以及决定这些接口的标志。
 ---
 
-A self-hosted instance serves the routes below only while its premium mode is `mirror`, and the billing routes also need Stripe. When the instance doesn't serve one, the API returns 404 `NOT_FOUND`, the same as for an unknown path.
+自托管实例仅服务于以下线路，其付费模式为`mirror`. 计费线路也需要花条。当实例不服务一个时，API返回了404个`NOT_FOUND`,与未知路径相同。
 
-## Flags
+<a id="flags"></a>
 
-Three flags in the [instance features object](/http-api/instance/#instance-features-object) of the unauthenticated [instance discovery document](/http-api/instance/#get-instance-discovery) decide which of these routes an instance serves. A change to them applies without a restart, and both Stripe flags also need `premium_enabled`.
+## 标志
 
-| Flag | True when |
+未经认证的[实例发现文档](/http-api/instance/#get-instance-discovery)的[实例特征对象](/http-api/instance/#instance-features-object)有三个标志帜，决定这些路线中哪条路能成为实例。对它们进行更改而不重启，两条Stripe也需要`premium_enabled`.
+
+| 标志 | 为真的条件 |
 | --- | --- |
-| `premium_enabled` | The instance [premium mode](/admin-api/instance/#premium-modes) is `mirror` |
-| `stripe_enabled` | Billing is switched on, a Stripe secret key is set and at least one currency has monthly and yearly prices |
-| `stripe_serviceable` | A Stripe secret key is set |
+| `premium_enabled` | 例为 [付费模式](/admin-api/instance/#premium-modes) 为 `mirror` |
+| `stripe_enabled` | 开出账单设置了Stripe密钥至少一种货币有月价和年价 |
+| `stripe_serviceable` | 设置了Stripe密钥 |
 
-When billing is switched off, `stripe_serviceable` stays true and people can still manage their existing subscriptions.
+收账关闭后，`stripe_serviceable`仍属真实，人们仍然可以管理他们现有的订阅。
 
-## Conditional routes
+<a id="conditional-routes"></a>
 
-### Served in the mirror premium mode
+## 有条件的路线
 
-These routes need `premium_enabled`.
+<a id="served-in-the-mirror-premium-mode"></a>
 
-| Method | Route | Operation |
+### 使用镜像付费模式
+
+这些路线需要`premium_enabled`.
+
+| 方法 | 路线 | 运行 |
 | --- | --- | --- |
-| GET | /v1/gifts/{code} | [Get gift](/http-api/gifts/#get-gift) |
-| POST | /v1/gifts/{code}/redeem | [Redeem gift](/http-api/gifts/#redeem-gift) |
-| GET | /v1/users/@me/gifts | [List current user gifts](/http-api/users/gifts/#list-current-user-gifts) |
+| GET | /v1/gifts/{code} | [拿到礼物](/http-api/gifts/#get-gift) |
+| POST | /v1/gifts/{code}/redeem | [重礼](/http-api/gifts/#redeem-gift) |
+| GET | /v1/users/@me/gifts | [列出当前用户赠送](/http-api/users/gifts/#list-current-user-gifts) |
 
-### Served while billing is active
+<a id="served-while-billing-is-active"></a>
 
-These routes need `stripe_enabled`.
+### 计费时已服务
 
-| Method | Route | Operation |
+这些路线需要`stripe_enabled`.
+
+| 方法 | 路线 | 运行 |
 | --- | --- | --- |
-| POST | /v1/stripe/checkout/subscription | [Create subscription checkout](/http-api/billing/#create-subscription-checkout) |
-| POST | /v1/stripe/checkout/gift | [Create gift checkout](/http-api/billing/#create-gift-checkout) |
-| GET | /v1/premium/price-ids | [Get price IDs](/http-api/premium/#get-price-ids) |
+| POST | /v1/stripe/checkout/subscription | [创建订阅取出](/http-api/billing/#create-subscription-checkout) |
+| POST | /v1/stripe/checkout/gift | [创建礼品检出](/http-api/billing/#create-gift-checkout) |
+| GET | /v1/premium/price-ids | [获取价格标识](/http-api/premium/#get-price-ids) |
 
-### Served while Stripe is serviceable
+<a id="served-while-stripe-is-serviceable"></a>
 
-These routes need `stripe_serviceable`. [Receive Stripe webhook](/http-api/billing/#receive-stripe-webhook) also needs a Stripe webhook secret.
+### 在花脸可用时服务
 
-| Method | Route | Operation |
+这些路线需要`stripe_serviceable`. [接收花纹网签](/http-api/billing/#receive-stripe-webhook) 还需要一个花纹网游秘诀。
+
+| 方法 | 路线 | 运行 |
 | --- | --- | --- |
-| POST | /v1/stripe/webhook | [Receive Stripe webhook](/http-api/billing/#receive-stripe-webhook) |
-| GET | /v1/premium/current-subscription-price | [Get current subscription price](/http-api/premium/#get-current-subscription-price) |
-| POST | /v1/premium/customer-portal | [Create customer portal](/http-api/premium/#create-customer-portal) |
-| POST | /v1/premium/grace/end | [End premium grace period](/http-api/premium/#end-premium-grace-period) |
-| POST | /v1/premium/cancel-subscription | [Cancel subscription](/http-api/premium/#cancel-subscription) |
-| POST | /v1/premium/reactivate-subscription | [Reactivate subscription](/http-api/premium/#reactivate-subscription) |
-| POST | /v1/premium/change-subscription | [Change subscription billing cycle](/http-api/premium/#change-subscription-billing-cycle) |
-| POST | /v1/premium/cancel-pending-subscription-change | [Cancel pending subscription change](/http-api/premium/#cancel-pending-subscription-change) |
+| POST | /v1/stripe/webhook | [接收花纹网签](/http-api/billing/#receive-stripe-webhook) |
+| GET | /v1/premium/current-subscription-price | [获得当前订阅价格](/http-api/premium/#get-current-subscription-price) |
+| POST | /v1/premium/customer-portal | [创建客户端门户](/http-api/premium/#create-customer-portal) |
+| POST | /v1/premium/grace/end | [保险费宽限期结束](/http-api/premium/#end-premium-grace-period) |
+| POST | /v1/premium/cancel-subscription | [取消订阅](/http-api/premium/#cancel-subscription) |
+| POST | /v1/premium/reactivate-subscription | [恢复订阅](/http-api/premium/#reactivate-subscription) |
+| POST | /v1/premium/change-subscription | [更改订阅收费周期](/http-api/premium/#change-subscription-billing-cycle) |
+| POST | /v1/premium/cancel-pending-subscription-change | [取消待定的订阅更改](/http-api/premium/#cancel-pending-subscription-change) |
 
-## Routes every instance serves
+<a id="routes-every-instance-serves"></a>
 
-Every instance serves [Get premium state](/http-api/premium/#get-premium-state) and [Set premium perks disabled](/http-api/premium/#set-premium-perks-disabled). In the `everyone` premium mode, every account on a self-hosted instance has premium, and `is_premium` stays true even when `premium_perks_disabled` is true.
+## 每一个实例的路线
 
-Other flags in instance discovery, such as `voice_enabled`, `emails_enabled` and `discovery_enabled`, don't remove routes.
+每个实例都服务于[获取溢价状态](/http-api/premium/#get-premium-state)和[设置已禁用的溢价](/http-api/premium/#set-premium-perks-disabled). 在`everyone`付费模式下，自托管实例上的每个账户都有溢价，而`is_premium`即使`premium_perks_disabled`是真实的，也依然真实。
+
+其它的标志，例如`voice_enabled` ,`emails_enabled` 和`discovery_enabled` 等发现，不要去除路线。

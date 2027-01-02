@@ -1,34 +1,44 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Guild moderation
-description: List, get, create and remove guild bans, including temporary bans.
+title: 服务器审核
+description: 列出、查看、创建和移除服务器封禁，包括临时封禁。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A guild ban keeps an account out of a guild until you remove the ban or it expires. Every route on this page needs [BAN_MEMBERS](/http-api/permissions/). In a guild with an elevated [MFA level](/http-api/guilds/#mfa-levels), everyone except the owner also needs two-factor authentication turned on. A caller without the permission gets 403 `MISSING_PERMISSIONS`, and one without two-factor authentication gets 400 `TWO_FACTOR_REQUIRED`.
+盾牌禁令在取消禁令或禁令到期之前，会保留一个账户。本页面的每条路线都需要[银行](/http-api/permissions/). 在有高分的[外交部一级](/http-api/guilds/#mfa-levels)的盾中，除了所有者之外，每个人都需要打开两个因素的认证。一个没有权限的呼叫者得到403 `MISSING_PERMISSIONS` ,一个没有两个要素认证的呼叫者得到400 `TWO_FACTOR_REQUIRED` .
 
-## Guild ban object
+<a id="guild-ban-object"></a>
 
-A guild ban object describes one ban.
+## 团体禁令 object
 
-A ban also blocks joins from the account's email address, and for 90 days from its last IP address. ReOverChat stores only keyed hashes of both. A join returns 403 `USER_BANNED_FROM_GUILD` for an account or email match and 403 `USER_IP_BANNED_FROM_GUILD` for an IP match. ReOverChat skips the IP match for an address on the instance's IP ban exemption list. Removing the ban lifts both blocks, and permanently deleting the banned account removes all its guild bans.
+一个盾牌的禁令object描述了一个禁令。
 
-### Structure
+一个被禁区也从账户的电子邮件地址加入，并且从最后一个IP地址开始90天。ReOverChat只存储了两样的按键散列。组合返回账户或电子邮件匹配的403 `USER_BANNED_FROM_GUILD` 和IP匹配的403 `USER_IP_BANNED_FROM_GUILD`。ReOverChat跳过 IP 匹配的地址，以查看实例的 IP 禁用列表。删除禁令可以解除两个块，永久删除被禁账户可以去除其所有盾牌禁令。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user | [partial user](/http-api/users/#partial-user-object) object | The banned account |
-| reason<sup>1</sup> | ?string | The ban reason |
-| moderator_id | snowflake | The account that issued or last replaced the ban, or `0` when an instance admin placed it through the Admin API |
-| banned_at | ISO8601 timestamp | Time the ban was issued or last replaced |
-| expires_at<sup>2</sup> | ?ISO8601 timestamp | Time a temporary ban ends, or null for a permanent ban |
+| user | [部分用户](/http-api/users/#partial-user-object)   object | 被禁账户 |
+| 原因 <sup> 1 </sup> | ?string | 禁止的理由 |
+| moderator_id | snowflake | 发布或最后一次替换禁用内容的账户，或当一个实例管理员通过 Admin API 将其放置时的 `0` |
+| banned_at | ISO8601 乘以时标 | 禁令发布或最后替换的时间 |
+| expires_at  <sup> 2 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 临时禁令结束的时间，或永久禁令的null |
 
-<sup>1</sup> The body `reason`, or the `X-Audit-Log-Reason` value when the body has none
+<sup> 1 </sup> 身体为 `reason` ,或身体无时为 `X-Audit-Log-Reason` 值
 
-<sup>2</sup> ReOverChat removes an expired ban and never returns it
+<sup> 2 </sup> ReOverChat 删除已过期的禁用并永不返回
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -40,76 +50,94 @@ A ban also blocks joins from the account's email address, and for 90 days from i
 }
 ```
 
-## List guild bans
+<a id="list-guild-bans"></a>
+
+## 列表盾禁令
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/bans" bot />
 
-Returns every [guild ban object](#guild-ban-object) in the guild. The list isn't paginated.
+返回行中每个[盾牌禁止对象](#guild-ban-object)。名单没有标注
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[guild ban](#guild-ban-object) object] | Bans were returned |
+| 200 | array  [[guild ban](#guild-ban-object)   object ] | 已归还禁令 |
 
-The rate limit is 40 requests per 10 seconds, on the shared `guild:members::guild_id` bucket.
+速率限制为每10秒40个请求，在共享的`guild:members::guild_id`桶上。
 
-## Get guild ban
+<a id="get-guild-ban"></a>
+
+## 获取盾牌禁止
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/bans/{user_id}" bot />
 
-Returns the [guild ban object](#guild-ban-object) for one account.
+返回一个账户的[盾牌禁止对象](#guild-ban-object)。
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild ban](#guild-ban-object) object | The ban was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_BAN` when the account isn't banned from the guild |
+| 200 | [盾牌禁令](#guild-ban-object)   object | 禁令被退回 |
+| 404 | [错误回应](/http-api/#error-response) | 当账户没有被禁入荷兰盾时 |
 
-The rate limit is 40 requests per 10 seconds, on the shared `guild:members::guild_id` bucket.
+速率限制为每10秒40个请求，在共享的`guild:members::guild_id`桶上。
 
-## Create or replace guild ban
+<a id="create-or-replace-guild-ban"></a>
+
+## 创建或替换盾牌封条
 
 <RouteHeader method="PUT" path="/v1/guilds/{guild_id}/bans/{user_id}" bot auditReason />
 
-Bans the account and returns 204. Banning an account that is already banned replaces the ban, which can make a permanent ban temporary or extend a temporary one. You can ban an account that isn't a member. To ban a member, your highest role must be above theirs. The owner can ban any member, and nobody can ban the owner.
+禁止账户并返回204。禁止已经被禁的账户取代了禁令，因为禁令可以使永久禁令变成临时禁令或延长临时禁令。你可以禁止一个不是会员的账户。为了禁止一个成员，你的最高角色必须凌驾于他们之上。主人可以禁止任何成员，没有人可以禁止主人。
 
-ReOverChat removes a banned member from the guild and its threads and records a [`MEMBER_BAN_ADD`](/http-api/guild-audit-logs/#audit-actions) audit entry. Sends [Guild Ban Add](/gateway/events/#guild-ban-add). The guild gets [Guild Member Remove](/gateway/events/#guild-member-remove) and the banned account gets [Guild Delete](/gateway/events/#guild-delete).
+ReOverChat将一个被禁成员从盾及其线程中去除，并记录了[`MEMBER_BAN_ADD`](/http-api/guild-audit-logs/#audit-actions)的审计条目。发送[关节封禁添加](/gateway/events/#guild-ban-add). 被禁账户得到[成员删除](/gateway/events/#guild-member-remove)。
 
-### JSON body
+<a id="json-body"></a>
 
-The body is optional. A request with no body creates a permanent ban and deletes no messages.
+### JSON 体积
 
-| Field | Type | Description |
+身体可选。无正文请求会设定永久禁令并删除任何消息。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| delete_message_seconds? | integer | Age of the target's guild messages to delete, in seconds (0-604800) |
-| delete_message_days? | integer | Same as `delete_message_seconds` in days (0-7), ignored when `delete_message_seconds` is set |
-| reason? | ?string | Reason stored on the ban (max 512 characters) |
-| ban_duration_seconds? | integer | Ban duration in seconds (0 or 60-63072000), where 0 is permanent |
+| delete_message_seconds? | integer | 要删除的目标盾消息的年龄，以秒为单位 (0-604800) |
+| delete_message_days? | integer | 与 `delete_message_seconds` 相同的天数 (0-7), 设置 `delete_message_seconds` 时忽略 |
+| reason? | ?string | 被禁用的原因( 最大 512 个字符) |
+| ban_duration_seconds? | integer | 禁用时间为秒(0或60-63072000),其中0为永久禁用时间 |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The ban was created or replaced |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` when a body field is out of range |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` when your highest role isn't above the member's, or `CONTENT_BLOCKED` when `reason` is blocked |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the account doesn't exist, or `UNKNOWN_MEMBER` when the target is you |
+| 204 | empty | 禁令已经创建或替换 |
+| 400 | [错误回应](/http-api/#error-response) | 身体场外时的`INVALID_FORM_BODY` |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 当您的最高角色不高于成员时，或`CONTENT_BLOCKED` 当`reason`被屏蔽时 |
+| 404 | [错误回应](/http-api/#error-response) | 当账户不存在时`UNKNOWN_USER`,当目标就是你时`UNKNOWN_MEMBER` |
 
-The rate limit is 20 requests per 10 seconds, on the `guild:member:remove::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:member:remove::guild_id`桶上。
 
-## Remove guild ban
+<a id="remove-guild-ban"></a>
+
+## 删除盾牌禁止
 
 <RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/bans/{user_id}" bot auditReason />
 
-Removes the ban and returns 204. The account can join again through an invite, and messages deleted by the ban stay deleted. Sends [Guild Ban Remove](/gateway/events/#guild-ban-remove) and records a [`MEMBER_BAN_REMOVE`](/http-api/guild-audit-logs/#audit-actions) audit entry.
+删除禁令并返回204。该账户可以通过邀请再次加入，被禁播所删除的消息被删除。发送[关节禁忌删除](/gateway/events/#guild-ban-remove)并记录一个[`MEMBER_BAN_REMOVE`](/http-api/guild-audit-logs/#audit-actions)审计条目。
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The ban was removed |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY`, with [`USER_IS_NOT_BANNED`](/http-api/errors/#validation-error-codes) on `user_id` |
+| 204 | empty | 禁令被取消 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_FORM_BODY` , 以 [`USER_IS_NOT_BANNED`](/http-api/errors/#validation-error-codes) 在 `user_id` 上 |
 
-The rate limit is 20 requests per 10 seconds, on the `guild:member:remove::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:member:remove::guild_id`桶上。

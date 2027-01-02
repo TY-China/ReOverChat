@@ -8,7 +8,7 @@ import {z} from 'astro/zod';
 export const collections = {
 	docs: defineCollection({
 		loader: docsLoader(),
-		schema: docsSchema({extend: z.object({tag: z.string().optional()})}),
+		schema: docsSchema({extend: z.object({tag: z.string().optional(), mtDraft: z.boolean().optional()})}),
 	}),
 	i18n: defineCollection({loader: i18nLoader(), schema: i18nSchema()}),
 };

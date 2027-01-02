@@ -1,18 +1,22 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Errors
-description: Error responses, status codes and every error code.
+title: 错误
+description: 错误响应、状态码以及所有错误码。
 ---
 
-A failed request returns a non-2xx status and a JSON body with `code` and `message`.
+一个失败的请求返回一个非-2xx状态和一个有`code`和`message`的JSON正文。
 
-## Error response
+<a id="error-response"></a>
 
-| Field | Type | Description |
+## 错误回应
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | string | The [error code](#api-error-codes), which never changes. Match on it |
-| message | string | Translated text for people, which you shouldn't parse |
-| errors? | array[[validation error](/http-api/#validation-error-object) object] | The fields that failed a check, on a [validation error](#validation-errors) |
+| code | string | [错误代码](#api-error-codes),它从未改变。和它比对 |
+| message | string | 翻译的文字给人们，你不应该分析 |
+| errors? | array  [[validation error](/http-api/#validation-error-object)   object ] | 检查失败的字段，在 [校验错误](#validation-errors) 上 |
 
 ```json
 {
@@ -21,29 +25,30 @@ A failed request returns a non-2xx status and a JSON body with `code` and `messa
 }
 ```
 
-- Some codes add [more top-level fields](#extra-fields). Ignore any field you don't recognise.
-- `message` uses the account's locale or the `Accept-Language` header and [falls back to English](/topics/locales/).
-- Every response has an `X-Request-ID` header. Include it when you report a problem.
-- [OAuth2](/http-api/oauth2/) protocol endpoints return the RFC 6749 `error` and `error_description` fields, with no `code` or `message`.
+- 一些代码添加了[更多顶级字段](#extra-fields). 忽略任何你不认识的字段。-`message`使用账户的地块或`Accept-Language`头和[回到英语](/topics/locales/). - 每一个回应都有一个`X-Request-ID`头。报告出问题时包括它。- [OAuth2 证书](/http-api/oauth2/) 协议端点返回RFC 6749 `error`和`error_description` 字段，没有`code`或`message`.
 
-## Status codes
+<a id="status-codes"></a>
 
-| Status | Meaning | What to do |
+## 状态代码
+
+| 状态 | 含义 | 怎么办 |
 | --- | --- | --- |
-| 400 | The request is invalid or failed a check | Fix the request before you send it again. On `SLOWMODE_RATE_LIMITED`, wait the seconds in `retry_after` |
-| 401 | The token is missing, invalid or expired, or a passkey sign-in failed | Get a new token and stop using the rejected one, unless `code` is `PASSKEY_AUTHENTICATION_FAILED` |
-| 403 | The account, token or network isn't allowed to make this request | Check `code` and your permissions, and don't send the same request again |
-| 404 | The resource or route doesn't exist, or you can't see it | Check the ID and the route |
-| 409 | The request conflicts with the current state | Fetch the current state and change the request to match it |
-| 423 | Another request holds a lock on the resource | Wait the number of seconds in the `Retry-After` header and try again |
-| 429 | You're rate limited, or another request is changing the same resource (`RESOURCE_LOCKED`) | Wait the number of seconds in `retry_after`, which can be a fraction, and [try again](/topics/rate-limits/) |
-| 500, 502, 503, 504 | Something failed on the instance | Wait the number of seconds in `Retry-After` if it's sent, or use exponential backoff. Give up after a few tries |
+| 400 | 请求无效或检查失败 | 在你再寄之前先处理好请求在 `SLOWMODE_RATE_LIMITED` 上，等待 `retry_after` 中的秒数 |
+| 401 | 缺少、无效或过期，或密码签入失败 | 获取新符号并停止使用被拒绝的符号，除非`code`是`PASSKEY_AUTHENTICATION_FAILED` |
+| 403 | 账户、信使或网络不允许提出这个请求 | 请检查`code`和您的权限，不要再发送同样的请求 |
+| 404 | 资源或路线不存在，或者你看不到 | 请检查ID 和路线 |
+| 409 | 请求与当前状态相冲突 | 获取当前状态并更改请求以匹配 |
+| 423 | 另一个请求对资源有锁 | 等待 `Retry-After` 页眉中的秒数，再试一次 |
+| 429 | 您的速率有限，或者另一个请求正在更改相同的资源( `RESOURCE_LOCKED` )。 | 等待以 `retry_after` 表示的秒数，可以是分数，和 [再试一次](/topics/rate-limits/) 表示的秒数 |
+| 500, 502, 503, 504 | 事情失败了 | 如果发送，等待 `Retry-After` 的秒数，或使用指数回放。几经尝试就放弃吧 |
 
-If your IP address is blocked for a while because of abusive traffic, requests return 403 `GLOBAL_IP_TEMPORARILY_BANNED`, and `expires_at` says when the block ends.
+如果您的IP地址由于滥用流量而被屏蔽了一段时间，则请求返回403 `GLOBAL_IP_TEMPORARILY_BANNED` ,`expires_at` 则说当块结束时。
 
-## Validation errors
+<a id="validation-errors"></a>
 
-When a field fails a check, the request returns 400 `INVALID_FORM_BODY` with an `errors` array. Each element is one failed check, with `path`, `message` and usually `code`.
+## 校验错误
+
+当一个字段不检查时，请求会用`errors` array 返回 400 `INVALID_FORM_BODY`。每个元素都是一个失败的检查，有`path` ,`message` 和通常为`code`.
 
 ```json
 {
@@ -59,729 +64,735 @@ When a field fails a check, the request returns 400 `INVALID_FORM_BODY` with an 
 }
 ```
 
-`path` joins field names and array indexes with dots, as in `embeds.0.title`. A `path` of `root` means the error is about the whole request.
+`path`加入字段名和array指数并有点，如`embeds.0.title`. 一个`path` of `root`表示错误是关于整个请求。
 
-On [Modify current user settings](/http-api/users/settings/#modify-current-user-settings), the trusted domain, sensitive content filter and synced preferences checks return 400 `VALIDATION_ERROR` with the same `errors` structure. Other field failures there return `INVALID_FORM_BODY`.
+在[修改当前用户设置](/http-api/users/settings/#modify-current-user-settings)上，可信任域，敏感内容过滤器和同步的首选项检查返回400个`VALIDATION_ERROR`,结构相同为`errors`. 其它的字段故障返回 `INVALID_FORM_BODY`。
 
-## Extra fields
+<a id="extra-fields"></a>
 
-These are the most common extra fields. Other extra fields come with the endpoint that returns them.
+## 额外字段
 
-| Field | Meaning |
+这些是最常见的外出领域。其它额外的字段带有返回它们的端点。
+
+| 字段 | 含义 |
 | --- | --- |
-| `retry_after`, `global` | On `RATE_LIMITED`, `SLOWMODE_RATE_LIMITED` and other cooldowns, the seconds to wait. `global` is only on `RATE_LIMITED` |
-| `required_scope` | On `MISSING_OAUTH_SCOPE`, the OAuth2 scope the token is missing |
-| `has_mfa`, `methods` | On `SUDO_MODE_REQUIRED`, the proofs the account can give for [sudo mode](/http-api/users/mfa/#sudo-mode) |
-| `captcha_provider`, `altcha_challenge` | On `CAPTCHA_REQUIRED` and `INVALID_CAPTCHA`, the [challenge to solve](/topics/captcha/) |
-| `step_index` | On `INVALID_REPORT_FLOW_ANSWERS`, the index of the first [report flow step](/http-api/reports/#report-flow-step-object) whose answer isn't valid |
-| `ticket`, `email`, `resend_available_in` | On `IP_AUTHORIZATION_REQUIRED`, the ticket for [authorising a new IP address](/http-api/authentication/#log-in-with-a-password), and `ip_authorization_required` is `true` |
-| `action`, `tier`, `need` | On `ACCOUNT_VERIFICATION_REQUIRED`, what was refused and [which step is missing](/http-api/users/#account-tiers) |
-| `ban_kind`, `expires_at`, `reason` | On `GLOBAL_IP_BANNED`, `GLOBAL_IP_TEMPORARILY_BANNED` and `GLOBAL_NETWORK_NOT_ALLOWED`, [details of the block](/http-api/authentication/#network-block-response) |
-| `notice` | On `ACCOUNT_SUSPENDED_TEMPORARILY` and `ACCOUNT_SUSPENDED_PERMANENTLY`, the [enforcement notice](/http-api/authentication/#enforcement-notice-object) for the account |
+| `retry_after` ,  `global` | 在`RATE_LIMITED`上，`SLOWMODE_RATE_LIMITED`和其他冷却，等待秒。`global` 只在 `RATE_LIMITED` 上运行 |
+| `required_scope` | 在 `MISSING_OAUTH_SCOPE` 上，OAuth2 范围缺少符号 |
+| `has_mfa` ,  `methods` | 在`SUDO_MODE_REQUIRED`上，该账户可以给出[sudo 模式](/http-api/users/mfa/#sudo-mode)的证明 |
+| `captcha_provider` ,  `altcha_challenge` | 在`CAPTCHA_REQUIRED`和`INVALID_CAPTCHA`上，[解决的挑战](/topics/captcha/)上， |
+| `step_index` | 在`INVALID_REPORT_FLOW_ANSWERS`上，首个答案无效的[报告流程步骤](/http-api/reports/#report-flow-step-object)的索引 |
+| `ticket` ,  `email` ,  `resend_available_in` | `IP_AUTHORIZATION_REQUIRED`上，[授权新的 IP 地址](/http-api/authentication/#log-in-with-a-password)的出站票为`true`. |
+| `action` ,  `tier` ,  `need` | 在`ACCOUNT_VERIFICATION_REQUIRED`上，被拒绝的是什么和[缺少哪个步骤](/http-api/users/#account-tiers) |
+| `ban_kind` ,  `expires_at` ,  `reason` | 在`GLOBAL_IP_BANNED`上，以`GLOBAL_IP_TEMPORARILY_BANNED`和`GLOBAL_NETWORK_NOT_ALLOWED`为单位，以[区块的细节](/http-api/authentication/#network-block-response)为单位。 |
+| `notice` | 在`ACCOUNT_SUSPENDED_TEMPORARILY`和`ACCOUNT_SUSPENDED_PERMANENTLY`上，用于账户的[执行通知](/http-api/authentication/#enforcement-notice-object) |
 
-## API error codes
+<a id="api-error-codes"></a>
 
-These are the values of the top-level `code`, the `APIErrorCode` schema in the [OpenAPI document](/http-api/instance/#get-openapi-document). The Message column shows the English text, with values to fill in shown in braces. The `message` you get back has those values filled in and can have an extra sentence at the end. Some messages change with the reason, and the table shows the general one.
+## API 错误代码
 
-| Code | Message |
+这些是顶级 `code` 的值，[OpenAPI 文档](/http-api/instance/#get-openapi-document) 中的 `APIErrorCode` schema。Message 栏显示英文文本，以括号显示要填写的值。返回的 `message` 有这些数值并可以在结尾处加一句。一些信息随原因而变化，表格显示的是一般信息。
+
+| 代码 | 消息 |
 | --- | --- |
-| `ACCESS_DENIED` | You don't have access to this resource or feature |
-| `ACCOUNT_ALREADY_CLAIMED` | This account is already set up to sign in from other devices |
-| `ACCOUNT_BELOW_MINIMUM_AGE` | You aren't old enough to have an account here |
-| `ACCOUNT_DELETION_UNAVAILABLE` | Your account or messages can't be deleted right now. Contact support |
-| `ACCOUNT_IDENTITY_LOCKED` | The sign-in method is already set and can't be changed |
-| `ACCOUNT_LIMITED` | Messaging is paused on your account |
-| `ACCOUNT_SUSPENDED_PERMANENTLY` | This account has been permanently suspended |
-| `ACCOUNT_SUSPENDED_TEMPORARILY` | This account has been temporarily suspended |
-| `ACCOUNT_TOO_NEW_FOR_GUILD` | Your account is too new to send messages in this community |
-| `ACCOUNT_VERIFICATION_REQUIRED` | Claim your account to do this |
-| `ACLS_MUST_BE_NON_EMPTY` | ACLs must be non-empty |
-| `ADMIN_API_KEY_NOT_FOUND` | Admin API key wasn't found |
-| `ALREADY_FRIENDS` | You're already friends with this user |
-| `ANNOUNCEMENT_CHANNEL_REQUIRED` | This action is only available in announcement channels |
-| `BAD_GATEWAY` | Bad gateway |
-| `BAD_REQUEST` | Bad request |
-| `BLUESKY_OAUTH_AUTHORIZATION_FAILED` | We couldn't resolve that Bluesky handle |
-| `BLUESKY_OAUTH_NOT_ENABLED` | Bluesky connections are not enabled on this instance |
-| `BOTS_CANNOT_CREATE_GUILDS` | Bots can't create communities |
-| `BOTS_CANNOT_SEND_FRIEND_REQUESTS` | Bots can't send friend requests |
-| `BOTS_CANNOT_VOTE` | Bots can't vote in polls |
-| `BOT_ALREADY_IN_GUILD` | This bot is already in the community |
-| `BOT_IS_PRIVATE` | This bot is private |
-| `BOT_USER_AUTH_ENDPOINT_ACCESS_DENIED` | Bot users can't use auth endpoints |
-| `BOT_USER_AUTH_SESSION_CREATION_DENIED` | Bot users can't create auth sessions |
-| `BOT_USER_GENERATION_FAILED` | Bot user generation failed |
-| `BOT_USER_NOT_FOUND` | Bot user wasn't found |
-| `CALL_ALREADY_EXISTS` | A call is already in progress in this channel |
-| `CANNOT_BLOCK_SYSTEM_USER` | You can't block the system user |
-| `CANNOT_CHANGE_CHANNEL_TYPE` | A voice channel can't become a stage channel, or the other way round |
-| `CANNOT_EDIT_OTHER_USER_MESSAGE` | You can't edit another user's message |
-| `CANNOT_EDIT_POLL_MESSAGE` | You can't edit a message that has a poll |
-| `CANNOT_END_OTHER_USERS_POLL` | Only the person who sent this poll can end it |
-| `CANNOT_EXECUTE_ON_DM` | This action can't be performed in a DM |
-| `CANNOT_FORWARD_POLL` | You can't forward a poll |
-| `CANNOT_MODIFY_SYSTEM_WEBHOOK` | You can't edit system messages |
-| `CANNOT_REDEEM_PLUTONIUM_WITH_VISIONARY` | You already have lifetime {premium_tier_name} |
-| `CANNOT_REPORT_GUILD` | You can't report this community |
-| `CANNOT_REPORT_OWN_GUILD` | You can't report your own community |
-| `CANNOT_REPORT_OWN_MESSAGE` | You can't report your own message |
-| `CANNOT_REPORT_YOURSELF` | You can't report yourself |
-| `CANNOT_SELECT_MULTIPLE_ANSWERS` | This poll only allows one answer |
-| `CANNOT_SEND_EMPTY_MESSAGE` | You can't send an empty message |
-| `CANNOT_SEND_FRIEND_REQUEST_TO_BLOCKED_USER` | You can't send a friend request to a blocked user |
-| `CANNOT_SEND_FRIEND_REQUEST_TO_SELF` | You can't send a friend request to yourself |
-| `CANNOT_SEND_MESSAGES_IN_NON_TEXT_CHANNEL` | You can't send messages in a non-text channel |
-| `CANNOT_SEND_MESSAGES_TO_USER` | You can't send messages to this user |
-| `CANNOT_SEND_POLL_IN_CHANNEL` | You can't send a poll in this channel |
-| `CANNOT_SEND_POLL_IN_PERSONAL_NOTES` | You can't send a poll in your personal notes |
-| `CANNOT_TRANSFER_OWNERSHIP_TO_BOT` | Community ownership can't be transferred to a bot |
-| `CAPTCHA_REQUIRED` | Verification required |
-| `CHANNEL_ALREADY_FOLLOWED` | This channel already receives updates from that announcement channel |
-| `CHANNEL_HAS_FOLLOWED_CHANNELS` | Remove the followed channels posting here before converting it to an announcement channel |
-| `CHANNEL_HAS_THREADS` | Channels with threads can't be converted to announcement channels |
-| `CHANNEL_MUST_BE_STAGE` | Channel must be a stage channel |
-| `CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED` | Only text and announcement channels can be converted into each other |
-| `CLIENT_UPDATE_REQUIRED` | This version of the ReOverChat app is out of date. Download the latest version from fluxer.com/download |
-| `COMMUNICATION_DISABLED` | Communication is disabled |
-| `COMMUNITY_MEMBER_DMS_DISABLED` | A community you share with this person has turned off direct messages between members who aren't friends |
-| `CONFLICT` | Conflict |
-| `CONNECTION_ALREADY_EXISTS` | A connection of this type with this identifier already exists |
-| `CONNECTION_INITIATION_TOKEN_INVALID` | The connection initiation token is invalid or has expired |
-| `CONNECTION_INVALID_TYPE` | The connection type is not supported |
-| `CONNECTION_LIMIT_REACHED` | You can't have more than {limit} connections |
-| `CONNECTION_NOT_FOUND` | Unknown connection |
-| `CONNECTION_VERIFICATION_FAILED` | Connection verification failed |
-| `CONTENT_BLOCKED` | This content was blocked by safety systems |
-| `DATE_OF_BIRTH_ALREADY_SET` | Your date of birth is already set |
-| `DATE_OF_BIRTH_REQUIRED` | Enter your date of birth to continue |
-| `DELETION_FAILED` | We couldn't delete the resource |
-| `DIRECT_MESSAGES_DISABLED` | Direct messages are disabled on this instance |
-| `DIRECT_MESSAGE_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `DISCOVERY_ALREADY_APPLIED` | This community has already applied to be listed in Explore |
-| `DISCOVERY_APPLICATION_ALREADY_REVIEWED` | This application to Explore has already been reviewed |
-| `DISCOVERY_APPLICATION_NOT_FOUND` | The application to Explore wasn't found |
-| `DISCOVERY_APPLICATIONS_PAUSED` | Applications to Explore are paused right now |
-| `DISCOVERY_DISABLED` | Explore isn't available on this instance |
-| `DISCOVERY_INSUFFICIENT_MEMBERS` | This community doesn't have enough members to be listed in Explore |
-| `DISCOVERY_NOT_DISCOVERABLE` | This community isn't listed in Explore |
-| `DISCRIMINATOR_REQUIRED` | Discriminator is required |
-| `EMAIL_CODES_UNAVAILABLE` | This instance can't send email codes |
-| `EMAIL_CODE_RESEND_COOLDOWN` | Wait a moment before asking for another code |
-| `EMAIL_DELIVERY_OFF` | This instance doesn't send email |
-| `EMAIL_SERVICE_NOT_TESTABLE` | Email service is temporarily unavailable |
-| `EMAIL_UNAVAILABLE_ON_INSTANCE` | This instance doesn't use email |
-| `EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `ENFORCEMENT_ACCOUNT_CLOSED` | This account is closed, so it can't be suspended |
-| `ENFORCEMENT_DECISION_ENDED` | This decision has already ended |
-| `ENFORCEMENT_DECISION_OWNS_STATE` | An enforcement decision owns this restriction |
-| `ENFORCEMENT_DECISION_REPLACED` | A later decision replaced this one, so it can no longer be ended |
-| `ENFORCEMENT_DELETION_STARTED` | The deletion of this account has already started, so the decision can no longer be ended |
-| `EXPLICIT_CONTENT_CANNOT_BE_SENT` | Explicit content can't be sent |
-| `FEATURE_NOT_AVAILABLE_SELF_HOSTED` | This feature isn't available on self-hosted instances |
-| `FEATURE_TEMPORARILY_DISABLED` | This feature is temporarily disabled |
-| `FILE_SIZE_TOO_LARGE` | File size is too large |
-| `FOLLOW_TARGET_CONTENT_WARNING_REQUIRED` | Updates from a channel with a content warning can only go to a mature channel or a channel with a content warning |
-| `FOLLOW_TARGET_NOT_AGE_RESTRICTED` | Updates from a mature channel can only go to a mature channel |
-| `FORBIDDEN` | Forbidden |
-| `FORUM_TAG_NAMES_MUST_BE_UNIQUE` | Tag names must be unique |
-| `FORUM_TAG_REQUIRED` | A tag is required to create a post in this channel |
-| `FRIENDS_DISABLED` | Friend requests are disabled on this instance |
-| `FRIEND_REQUEST_BLOCKED` | User does not accept friend requests at this time |
-| `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `GATEWAY_TIMEOUT` | Gateway timeout |
-| `GENERAL_ERROR` | Something went wrong |
-| `GIFT_CODE_ALREADY_REDEEMED` | Gift code is already redeemed |
-| `GIFT_CODE_COMMUNITY_MEMBERS_ONLY` | Only members of the community this gift is for can claim it |
-| `GIFT_CODE_NON_PREMIUM_ONLY` | This gift is for people who don't have {premium_tier_name} yet |
-| `GIFT_CODE_RECIPIENT_ONLY` | This gift is for someone else |
-| `GIFT_LINK_EXPIRED` | This gift link has expired |
-| `GLOBAL_IP_BANNED` | {product_name} blocked access from this network |
-| `GLOBAL_IP_TEMPORARILY_BANNED` | {product_name} blocked access from this network |
-| `GLOBAL_NETWORK_NOT_ALLOWED` | {product_name} doesn't allow sign-ups or sign-ins from this network |
-| `GONE` | Gone |
-| `GROUP_DM_MATURE_CONTENT_INELIGIBLE` | Not everyone in this group is eligible for mature content |
-| `GROUP_DM_RECIPIENTS_NOT_ADDABLE` | One or more selected users can't be added to this group DM |
-| `GUILD_CREATION_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `GUILD_CREATION_PERMISSION_REQUIRED` | You don't have permission to create communities on this instance |
-| `GUILD_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `GUILD_TEMPLATE_INVALID` | The community template data is invalid or malformed |
-| `GUILD_VERIFICATION_REQUIRED` | Claim your account to talk in this community |
-| `GUILD_VISITS_DISABLED` | This community asks people to join before previewing it |
-| `GUILD_VISIT_AGE_RESTRICTED` | This community is for adults only |
-| `GUILD_VISIT_NOT_FOUND` | You're not previewing this community anymore |
-| `HANDOFF_ATTEMPTS_EXCEEDED` | Too many sign-in attempts from your network |
-| `HANDOFF_CODE_ALREADY_USED` | This code was already used |
-| `HANDOFF_CODE_EXPIRED` | Handoff code expired |
-| `HARVEST_EXPIRED` | Your data export request has expired |
-| `HARVEST_FAILED` | Your data export request failed |
-| `HARVEST_NOT_READY` | Your data export is still being prepared |
-| `HIDE_MEDIA_DOWNLOAD_OPTION_MEDIA_ONLY` | Hiding media download options is only available in media channels |
-| `INSTANCE_POLICY_TRANSITION_NOT_ALLOWED` | This instance policy change is not allowed |
-| `INSTANT_ACCOUNTS_DISABLED` | Creating an account from just a display name isn't available right now |
-| `INTERNAL_SERVER_ERROR` | Internal server error |
-| `INVALID_ACCOUNT_HANDOFF_NONCE` | This sign-up link isn't valid |
-| `INVALID_ACLS_FORMAT` | Invalid ACL format |
-| `INVALID_API_ORIGIN` | Invalid API origin |
-| `INVALID_AUTH_TOKEN` | Invalid or expired authorization token |
-| `INVALID_BOT_FLAG` | Invalid bot flag |
-| `INVALID_CAPTCHA` | Verification failed |
-| `INVALID_CHANNEL_TYPE` | Invalid channel type |
-| `INVALID_CHANNEL_TYPE_FOR_CALL` | Calls can only be made in direct messages or group DMs |
-| `INVALID_DSA_REPORT_TARGET` | Invalid DSA report target |
-| `INVALID_DSA_TICKET` | Invalid DSA ticket |
-| `INVALID_DSA_VERIFICATION_CODE` | Invalid DSA verification code |
-| `INVALID_FLAGS_FORMAT` | Invalid flags format |
-| `INVALID_FOLLOW_TARGET_CHANNEL` | Followed channels can only post into text channels |
-| `INVALID_FORM_BODY` | Invalid form body |
-| `INVALID_HANDOFF_CODE` | Invalid handoff code |
-| `INVALID_ORIGIN_HANDOFF_NONCE` | This sign-in transfer doesn't match the one you started |
-| `INVALID_PERMISSIONS_INTEGER` | Permissions must be a valid integer |
-| `INVALID_PERMISSIONS_NEGATIVE` | Permissions must be non-negative |
-| `INVALID_REPORT_FLOW_ANSWERS` | These answers don't match the report form |
-| `INVALID_REQUEST` | Invalid request |
-| `INVALID_SIGN_IN_CODE` | That code isn't right |
-| `INVALID_STREAM_KEY_FORMAT` | Invalid stream key format |
-| `INVALID_STREAM_THUMBNAIL_PAYLOAD` | Invalid stream thumbnail payload |
-| `INVALID_SYSTEM_FLAG` | Invalid system flag |
-| `INVALID_THREAD_NOTIFICATION_SETTINGS` | Invalid thread notification settings |
-| `INVALID_TIMESTAMP` | Invalid timestamp |
-| `INVALID_TOKEN` | Invalid or expired authorization token |
-| `INVALID_WEBAUTHN_AUTHENTICATION_COUNTER` | Invalid WebAuthn authentication counter |
-| `INVALID_WEBAUTHN_CREDENTIAL` | Failed to verify WebAuthn credential |
-| `INVALID_WEBAUTHN_CREDENTIAL_COUNTER` | Invalid WebAuthn credential counter |
-| `INVALID_WEBAUTHN_PUBLIC_KEY_FORMAT` | Invalid WebAuthn public key format |
-| `INVITES_DISABLED` | Invites are disabled |
-| `IP_AUTHORIZATION_REQUIRED` | IP authorization is required |
-| `IP_AUTHORIZATION_RESEND_COOLDOWN` | IP authorization resend is on cooldown |
-| `IP_AUTHORIZATION_RESEND_LIMIT_EXCEEDED` | IP authorization resend limit exceeded |
-| `IP_BAN_DECLINED` | This IP address cannot be added to the blocklist |
-| `IP_BAN_LINKED_TO_DECISION` | This network block belongs to an enforcement decision |
-| `LOCAL_SIGN_IN_METHOD_REQUIRED` | Add another way to sign in, such as a password or passkey, before you disconnect single sign-on |
-| `MANAGED_ROLE_CANNOT_BE_ASSIGNED` | This role belongs to a bot. It can't be added to or removed from members by hand |
-| `MANAGED_ROLE_CANNOT_BE_DELETED` | This role belongs to a bot. Remove the bot from the community to delete it |
-| `MAX_ACTIVE_THREADS` | This community is at its active thread limit of {count} |
-| `MAX_APPLICATIONS` | You can't have more than {limit} applications |
-| `MAX_BADGES` | The limit is {count} badges |
-| `MAX_CATEGORY_CHANNELS` | You can't have more than {count} category channels |
-| `MAX_EMOJIS` | You can't have more than {count} emojis |
-| `MAX_FORUM_TAGS` | This channel is at its tag limit of {count} |
-| `MAX_FRIENDS` | You can't have more than {count} friends |
-| `MAX_GROUP_DMS` | You can't have more than {count} group DMs |
-| `MAX_GROUP_DM_RECIPIENTS` | You can't have more than {count} group DM recipients |
-| `MAX_GUILDS` | You can't have more than {count} communities |
-| `MAX_GUILD_CHANNELS` | You can't have more than {count} community channels |
-| `MAX_GUILD_MEMBERS` | You can't have more than {count} community members |
-| `MAX_GUILD_ROLES` | You can't have more than {count} community roles |
-| `MAX_GUILD_SOUNDBOARD_SOUNDS` | You can't have more than {count} soundboard sounds |
-| `MAX_INVITES` | You can't have more than {count} invites |
-| `MAX_PINNED_THREADS_IN_FORUM` | This channel is at its pinned post limit of {count} |
-| `MAX_POLL_VOTES` | This answer can't have more than {count} votes |
-| `MAX_REACTIONS` | You can't have more than {count} reactions |
-| `MAX_SELF_ASSIGNED_ROLES` | You can't have more than {count} roles from this section |
-| `MAX_STICKERS` | You can't have more than {count} stickers |
-| `MAX_THREAD_MEMBERS` | This thread is at its member limit of {count} |
-| `MAX_WEBHOOKS_PER_CHANNEL` | You can't have more than {count} webhooks per channel |
-| `MAX_WEBHOOKS_PER_GUILD` | You can't have more than {count} webhooks per community |
-| `MEDIA_METADATA_ERROR` | Media metadata error |
-| `MESSAGE_ALREADY_CROSSPOSTED` | This message has already been published |
-| `MESSAGE_CROSSPOST_RATE_LIMITED` | This channel is at its publishing limit |
-| `MESSAGE_NOT_CROSSPOSTABLE` | This message cannot be published |
-| `METHOD_NOT_ALLOWED` | Method not allowed |
-| `MFA_EMAIL_VERIFICATION_REQUIRED` | Confirm your email address to use two-factor authentication or passkeys |
-| `MISSING_ACCESS` | You don't have access to this resource or feature |
-| `MISSING_ACL` | Missing ACL |
-| `MISSING_AUTHORIZATION` | Missing or invalid authorization header |
-| `MISSING_OAUTH_SCOPE` | This token doesn't have the OAuth2 scope this request needs |
-| `MISSING_PERMISSIONS` | You don't have the permissions required to perform this action |
-| `NEW_CONVERSATIONS_LIMITED` | You can't start new conversations right now |
-| `NOT_A_BOT_APPLICATION` | This application isn't a bot |
-| `NOT_A_POLL_MESSAGE` | This message doesn't have a poll |
-| `NOT_FOUND` | Not found |
-| `NOT_FRIENDS_WITH_USER` | You're not friends with this user |
-| `NOT_IMPLEMENTED` | Not implemented |
-| `NO_ACTIVE_CALL` | No active call |
-| `NO_ACTIVE_SUBSCRIPTION` | No active subscription |
-| `NO_PASSKEYS_REGISTERED` | No passkeys are registered |
-| `NO_PENDING_DELETION` | Invalid request |
-| `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` | A tag is required, but only moderators can apply the tags in this channel |
-| `NO_USERS_WITH_FLUXERTAG_EXIST` | No user has that username and tag |
-| `NSFW_CONTENT_AGE_RESTRICTED` | This mature content isn't available to your account |
-| `PASSKEY_AUTHENTICATION_FAILED` | Passkey authentication failed |
-| `PASSKEY_CONFIRMATION_REQUIRED` | Use one of your passkeys to confirm it works before you turn on passkey two-factor authentication |
-| `PASSWORD_REQUIRED_TO_CLAIM` | Set a password to keep this account |
-| `PASSWORD_SIGN_IN_REQUIRED` | Sign in to this account with its password |
-| `PERSONAL_NOTES_DISABLED` | Personal notes are turned off on this instance |
-| `POLL_EXPIRED` | This poll has ended |
-| `POLL_VOTE_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `PREMIUM_PURCHASE_BLOCKED` | You can't make this purchase right now |
-| `PREVIEW_MUST_BE_JPEG` | Preview must be JPEG |
-| `PROCESSING_FAILED` | We couldn't process the request |
-| `PROFILE_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `PUBLISHED_MESSAGE_EDIT_RATE_LIMITED` | This published message is at its editing limit |
-| `PURCHASE_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `RATE_LIMITED` | You're being rate limited |
-| `REACTION_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `REGISTRATION_CLOSED` | Registration is closed on this instance |
-| `REGISTRATION_CREDENTIALS_REQUIRED` | This instance reviews new accounts |
-| `REGISTRATION_CREDENTIAL_REQUIRED` | Choose a password to sign up |
-| `REGISTRATION_PENDING_APPROVAL` | This registration is waiting for admin approval |
-| `REGISTRATION_REJECTED` | This registration request was rejected |
-| `REGISTRATION_URL_INVALID` | This registration link is invalid or has expired |
-| `REPORT_ALREADY_RESOLVED` | Report already resolved |
-| `REPORT_BANNED` | You've been banned from submitting reports |
-| `REPORT_EMAIL_VERIFICATION_REQUIRED` | Email verification is required for this action |
-| `REPORT_FLOW_OUTDATED` | The report form changed while you were filling it in |
-| `REPORT_UNDER_LEGAL_HOLD` | This report is under a legal hold and can't be deleted |
-| `REQUEST_TO_SPEAK_TIMESTAMP_INVALID` | Request to speak time must be within the next 7 days |
-| `RESOURCE_LOCKED` | This resource is being modified |
-| `RESPONSE_VALIDATION_ERROR` | Response validation failed: {errors} |
-| `SEARCH_INDEX_NOT_READY` | The search index isn't ready yet |
-| `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` | The Roles page isn't available in this community |
-| `SERVICE_UNAVAILABLE` | Service unavailable |
-| `SESSION_TOKEN_MISMATCH` | Session token mismatch |
-| `SIGN_IN_CODE_EXPIRED` | This code has expired |
-| `SINGLE_COMMUNITY_CANNOT_CREATE_GUILDS` | This instance is a single community, so additional communities cannot be created |
-| `SINGLE_COMMUNITY_CANNOT_DELETE` | The community for this instance cannot be deleted |
-| `SINGLE_COMMUNITY_CANNOT_LEAVE` | You cannot leave the community for this instance |
-| `SLOWMODE_RATE_LIMITED` | Slowmode rate limited |
-| `SSO_PROVIDER_UNAVAILABLE` | Your sign-in provider didn't respond. Try again in a moment |
-| `SSO_REQUIRED` | This instance requires single sign-on |
-| `STAGE_ALREADY_OPEN` | This stage has already started |
-| `STAGE_CHANNELS_UNAVAILABLE` | Stage channels aren't available in this community |
-| `STAGE_CLIENT_UNSUPPORTED` | Update your app to join stages |
-| `STAGE_FULL` | This stage is full |
-| `STAGE_PRIVACY_LEVEL_UNSUPPORTED` | Stages can only be open to community members |
-| `STAGE_REQUEST_QUEUE_FULL` | Too many people are asking to speak in this stage |
-| `STAGE_SPEAKERS_FULL` | This stage has the most speakers it can have |
-| `STAGE_UNAVAILABLE` | Stages are unavailable right now. Try again later |
-| `FAVORITE_ITEM_UNAVAILABLE` | The original of this favorite is no longer available |
-| `FAVORITE_FILE_MISMATCH` | That file isn't the one this favorite had |
-| `STREAM_KEY_CHANNEL_MISMATCH` | Stream key channel mismatch |
-| `STREAM_KEY_SCOPE_MISMATCH` | Stream key scope mismatch |
-| `STRIPE_BILLING_CYCLE_CHANGE_NEEDS_RESUBSCRIBE` | A Pix or UPI subscription can't switch between monthly and yearly |
-| `STRIPE_ERROR` | Payment processing encountered an error |
-| `STRIPE_GIFT_REDEMPTION_IN_PROGRESS` | Gift code redemption is in progress |
-| `STRIPE_INVALID_PRODUCT` | Invalid product selection |
-| `STRIPE_INVALID_PRODUCT_CONFIGURATION` | Invalid product configuration |
-| `STRIPE_NO_ACTIVE_SUBSCRIPTION` | No active subscription found |
-| `STRIPE_NO_PURCHASE_HISTORY` | No purchase history found |
-| `STRIPE_NO_SUBSCRIPTION` | No subscription found |
-| `STRIPE_PAYMENT_NOT_AVAILABLE` | Payment processing is temporarily unavailable |
-| `STRIPE_SUBSCRIPTION_ALREADY_CANCELING` | Subscription is already set to cancel at period end |
-| `STRIPE_SUBSCRIPTION_NOT_CANCELING` | Subscription isn't set to cancel |
-| `STRIPE_WEBHOOK_NOT_AVAILABLE` | Webhook processing isn't available |
-| `STRIPE_WEBHOOK_SIGNATURE_INVALID` | Stripe webhook signature is invalid |
-| `STRIPE_WEBHOOK_SIGNATURE_MISSING` | Stripe webhook signature is missing |
-| `SUDO_MODE_REQUIRED` | Sudo mode is required |
-| `SUDO_SECOND_FACTOR_REQUIRED` | Confirm it's you with your authenticator app, passkey or a backup code |
-| `SUPPORT_RESOURCES_BLOCKED` | This account can't get support messages. It's deleted, a bot or a system account, or direct messages are turned off on this instance |
-| `SUPPORT_RESOURCES_SEND_FAILED` | The support message couldn't be sent. Nothing was changed |
-| `SYNCED_PREFERENCES_CONFLICT` | Your preferences changed on another device |
-| `TAG_ALREADY_TAKEN` | This tag is already taken |
-| `TEMPORARY_INVITE_REQUIRES_PRESENCE` | Temporary invite requires presence |
-| `TEST_HARNESS_DISABLED` | Test harness is disabled |
-| `TEST_HARNESS_FORBIDDEN` | Test harness is forbidden |
-| `THREAD_ALREADY_CREATED_FOR_MESSAGE` | A thread has already been created for this message |
-| `THREAD_ARCHIVED` | This thread is archived |
-| `THREAD_LOCKED` | This thread is locked |
-| `TWO_FACTOR_REQUIRED` | Two-factor authentication is required |
-| `TWO_FA_ALREADY_ENABLED` | Two-factor authentication is already enabled |
-| `UNAUTHORIZED` | Unauthorized |
-| `UNCLAIMED_ACCOUNT_CANNOT_ACCEPT_FRIEND_REQUESTS` | Claim your account to accept friend requests |
-| `UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS` | Claim your account to add reactions |
-| `UNCLAIMED_ACCOUNT_CANNOT_CREATE_APPLICATIONS` | Claim your account to create applications |
-| `UNCLAIMED_ACCOUNT_CANNOT_CREATE_GUILDS` | Claim your account to create communities |
-| `UNCLAIMED_ACCOUNT_CANNOT_JOIN_GROUP_DMS` | Claim your account to join group chats |
-| `UNCLAIMED_ACCOUNT_CANNOT_JOIN_ONE_ON_ONE_VOICE_CALLS` | Claim your account to start or join calls |
-| `UNCLAIMED_ACCOUNT_CANNOT_JOIN_VOICE_CHANNELS` | Claim your account to join voice channels |
-| `UNCLAIMED_ACCOUNT_CANNOT_MAKE_PURCHASES` | Claim your account to make purchases |
-| `UNCLAIMED_ACCOUNT_CANNOT_SEND_DIRECT_MESSAGES` | Claim your account to send direct messages |
-| `UNCLAIMED_ACCOUNT_CANNOT_SEND_FRIEND_REQUESTS` | Claim your account to send friend requests |
-| `UNCLAIMED_ACCOUNT_CANNOT_SEND_MESSAGES` | Claim your account to send messages |
-| `UNCLAIMED_ACCOUNT_CANNOT_SUBMIT_REPORTS` | Claim your account to submit reports |
-| `UNCLAIMED_ACCOUNT_CANNOT_VOTE` | Claim your account to vote in polls |
-| `UNKNOWN_ACCOUNT_HANDOFF` | This sign-up link has expired or was already used |
-| `UNKNOWN_APPLICATION` | Unknown application |
-| `UNKNOWN_BADGE` | Badge wasn't found |
-| `UNKNOWN_BAN` | Ban wasn't found |
-| `UNKNOWN_CHANNEL` | Channel wasn't found |
-| `UNKNOWN_CONNECTION_PROVIDER` | This kind of connection isn't available on this instance |
-| `UNKNOWN_EMOJI` | Unknown emoji |
-| `UNKNOWN_ENFORCEMENT_DECISION` | Unknown enforcement decision |
-| `UNKNOWN_FAVORITE_MEME` | Unknown saved media |
-| `UNKNOWN_FORUM_TAG` | Tag wasn't found |
-| `UNKNOWN_GIFT_CODE` | Unknown gift code |
-| `UNKNOWN_GUILD` | Community wasn't found |
-| `UNKNOWN_GUILD_SCHEDULED_EVENT` | Unknown scheduled event |
-| `UNKNOWN_HARVEST` | Unknown data export |
-| `UNKNOWN_INVITE` | Invite wasn't found or is no longer valid |
-| `UNKNOWN_MEMBER` | Member wasn't found in this community |
-| `UNKNOWN_MESSAGE` | Message wasn't found |
-| `UNKNOWN_ORIGIN_HANDOFF` | This sign-in transfer has expired or was already used |
-| `UNKNOWN_POLL_ANSWER` | Poll answer wasn't found |
-| `UNKNOWN_REPORT` | Unknown report |
-| `UNKNOWN_ROLE` | Role wasn't found |
-| `UNKNOWN_SIGN_IN_TICKET` | This sign-in attempt has expired |
-| `UNKNOWN_SOUNDBOARD_SOUND` | Unknown soundboard sound |
-| `UNKNOWN_STAGE_INSTANCE` | Unknown stage instance |
-| `UNKNOWN_FAVORITE_ITEM` | That favorite wasn't found |
-| `UNKNOWN_STICKER` | Unknown sticker |
-| `UNKNOWN_THREAD_MEMBER` | Thread member wasn't found |
-| `UNKNOWN_USER` | User wasn't found |
-| `UNKNOWN_USER_FLAG` | The specified user flag isn't recognized |
-| `UNKNOWN_VOICE_OPS_JOB` | Unknown voice operations job |
-| `UNKNOWN_VOICE_OPS_PIN` | Unknown voice placement pin |
-| `UNKNOWN_VOICE_QOS_RULE` | Unknown voice quality rule |
-| `UNKNOWN_VOICE_REGION` | Unknown voice region |
-| `UNKNOWN_VOICE_SERVER` | Unknown voice server |
-| `UNKNOWN_VOICE_STATE` | Unknown voice state |
-| `UNKNOWN_WEBAUTHN_CREDENTIAL` | Unknown WebAuthn credential |
-| `UNKNOWN_WEBHOOK` | Unknown webhook |
-| `UPDATE_FAILED` | We couldn't update the resource |
-| `USERNAME_NOT_AVAILABLE` | This username is not available |
-| `USERNAME_SIGN_IN_ONLY` | This is only available on instances where people sign in with a username |
-| `USER_BANNED_FROM_GUILD` | This user is banned from this community |
-| `USER_IP_BANNED_FROM_GUILD` | This user's IP is banned from this community |
-| `USER_NOT_IN_STAGE` | This user isn't in the stage |
-| `USER_NOT_IN_VOICE` | This user isn't in voice |
-| `USER_OWNS_GUILDS` | This user owns communities |
-| `USE_CLAIM_ROUTE` | Add an email address to your account first |
-| `VALIDATION_ERROR` | Validation failed |
-| `VOICE_CHANNEL_FULL` | Voice channel is full |
-| `VOICE_JOIN_ENDPOINT_INVALID` | The voice server endpoint isn't allowed |
-| `VOICE_JOIN_ENDPOINT_UNREACHABLE` | ReOverChat couldn't connect to the voice server endpoint |
-| `VOICE_JOIN_KEY_MISMATCH` | The voice server rejected its API key and secret |
-| `VOICE_JOIN_TOKEN_BUSY` | Another voice server is joining with this token right now |
-| `VOICE_JOIN_TOKEN_INVALID` | The voice join token is not valid |
-| `VOICE_MIGRATION_API_NOT_READY` | Calls can't move until every API server runs a build that can move them |
-| `VOICE_MIGRATION_CONFLICT` | Every selected call is already being moved |
-| `VOICE_MOVES_DISABLED` | Moving calls between voice servers is turned off |
-| `VOICE_MOVE_P2P_CHANNEL` | Members can't be moved into a peer-to-peer channel. They have to join it themselves |
-| `VOICE_MOVE_TARGET_AGE_RESTRICTED` | This member isn't eligible for mature content, so they can't be moved into this channel |
-| `VOICE_MOVE_TARGET_UNSUPPORTED` | This member can't be moved there because their app can't join the voice system that channel uses |
-| `VOICE_NODE_SIGNATURE_INVALID` | The voice server's signature doesn't match its secret |
-| `VOICE_NODE_TOKEN_EXPIRED` | The voice server's request is expired or not valid yet. Check the clock on that machine |
-| `VOICE_NODE_UNKNOWN` | No voice server has this API key |
-| `VOICE_OPS_CANARY_NOT_RUNNING` | No canary is running |
-| `VOICE_OPS_JOB_STATE_CONFLICT` | The job can't do that in its current state |
-| `VOICE_OPS_PIN_VERSION_CONFLICT` | This placement pin changed since you read it. Read it again and retry |
-| `VOICE_OPS_STATE_TRANSITION_INVALID` | The voice server can't go to that state from the one it's in |
-| `VOICE_OPS_TABLES_MISSING` | The voice operations tables don't exist yet |
-| `VOICE_QOS_RULE_VERSION_CONFLICT` | This voice quality rule changed since you read it. Read it again and retry |
-| `VOICE_SERVER_API_KEY_IN_USE` | Another voice server already uses this API key |
-| `VOICE_SERVER_ID_IN_USE` | Another voice server already uses this ID |
-| `VOICE_SERVER_UNSUPPORTED_BACKEND` | This action isn't available for this type of voice server |
-| `WEBAUTHN_CREDENTIAL_LIMIT_REACHED` | You can't have more than {count} WebAuthn credentials |
-| `WEBHOOK_FORUM_TARGET_CONFLICT` | You can't specify both `thread_id` and `thread_name` |
-| `WEBHOOK_FORUM_TARGET_REQUIRED` | Webhooks posting to this channel need a `thread_id` or a `thread_name` |
-| `WEBHOOK_SERVICE_FORUM_UNSUPPORTED` | This webhook service can't post to a forum or media channel without a `thread_id` |
-| `WEBHOOK_THREAD_NAME_REQUIRES_FORUM` | `thread_name` and `applied_tags` only work in forum and media channels |
+| `ACCESS_DENIED` | 您无法访问此资源或功能 |
+| `ACCOUNT_ALREADY_CLAIMED` | 此账户已经从其他设备中注册 |
+| `ACCOUNT_BELOW_MINIMUM_AGE` | 你还没大到可以在这里开户 |
+| `ACCOUNT_DELETION_UNAVAILABLE` | 你的账户或消息现在不能删除。联系支助 |
+| `ACCOUNT_IDENTITY_LOCKED` | 登录方法已经设定，无法更改 |
+| `ACCOUNT_LIMITED` | 您的账户上已暂停了消息 |
+| `ACCOUNT_SUSPENDED_PERMANENTLY` | 此账户已永久中止 |
+| `ACCOUNT_SUSPENDED_TEMPORARILY` | 这个账户暂时中止了 |
+| `ACCOUNT_TOO_NEW_FOR_GUILD` | 您的账户太新了，无法在这个社区发送消息 |
+| `ACCOUNT_VERIFICATION_REQUIRED` | 开你的账户来做这个 |
+| `ACLS_MUST_BE_NON_EMPTY` | 空调必须是非空的 |
+| `ADMIN_API_KEY_NOT_FOUND` | 找不到管理 API 密钥 |
+| `ALREADY_FRIENDS` | 你已经是这个用户的朋友了 |
+| `ANNOUNCEMENT_CHANNEL_REQUIRED` | 此项行动仅在公告频道中提供 |
+| `BAD_GATEWAY` | 错误的网关 |
+| `BAD_REQUEST` | 错误的请求 |
+| `BLUESKY_OAUTH_AUTHORIZATION_FAILED` | 我们无法解决布鲁斯基的手 |
+| `BLUESKY_OAUTH_NOT_ENABLED` | 此实例未启用 Bluesky 连接 |
+| `BOTS_CANNOT_CREATE_GUILDS` | 波茨不能创建社区 |
+| `BOTS_CANNOT_SEND_FRIEND_REQUESTS` | 波茨不能发送朋友请求 |
+| `BOTS_CANNOT_VOTE` | 波茨不能在民调中投票 |
+| `BOT_ALREADY_IN_GUILD` | 这个机器人已经在社区里了 |
+| `BOT_IS_PRIVATE` | 这个机器人是私人的 |
+| `BOT_USER_AUTH_ENDPOINT_ACCESS_DENIED` | 瓶子用户不能使用认证端点 |
+| `BOT_USER_AUTH_SESSION_CREATION_DENIED` | Bot 用户无法创建 Auth 会话 |
+| `BOT_USER_GENERATION_FAILED` | Bot 用户生成失败 |
+| `BOT_USER_NOT_FOUND` | 找不到Bot 用户 |
+| `CALL_ALREADY_EXISTS` | 此频道的呼叫已启动 |
+| `CANNOT_BLOCK_SYSTEM_USER` | 您无法屏蔽系统用户 |
+| `CANNOT_CHANGE_CHANNEL_TYPE` | 语音频道不能变成舞台频道，或者相反 |
+| `CANNOT_EDIT_OTHER_USER_MESSAGE` | 您不能编辑另一个用户的消息 |
+| `CANNOT_EDIT_POLL_MESSAGE` | 你不能编辑一个有民意调查的信息 |
+| `CANNOT_END_OTHER_USERS_POLL` | 只有派出这次民意调查的人才能结束 |
+| `CANNOT_EXECUTE_ON_DM` | 此动作不能用 DM 执行 |
+| `CANNOT_FORWARD_POLL` | 民意调查不能传出去 |
+| `CANNOT_MODIFY_SYSTEM_WEBHOOK` | 您不能编辑系统消息 |
+| `CANNOT_REDEEM_PLUTONIUM_WITH_VISIONARY` | 你已经拥有一生 { premium_tier_name} |
+| `CANNOT_REPORT_GUILD` | 你不能报告这个社区 |
+| `CANNOT_REPORT_OWN_GUILD` | 你不能报告自己的社区 |
+| `CANNOT_REPORT_OWN_MESSAGE` | 你不能自告奋勇 |
+| `CANNOT_REPORT_YOURSELF` | 你不能自首，不能报到 |
+| `CANNOT_SELECT_MULTIPLE_ANSWERS` | 这次民意调查只允许一个答案 |
+| `CANNOT_SEND_EMPTY_MESSAGE` | 无法发送空信件 |
+| `CANNOT_SEND_FRIEND_REQUEST_TO_BLOCKED_USER` | 您不能向被封锁的用户发送朋友请求 |
+| `CANNOT_SEND_FRIEND_REQUEST_TO_SELF` | 你不能给自己寄朋友请求 |
+| `CANNOT_SEND_MESSAGES_IN_NON_TEXT_CHANNEL` | 您无法在非文本频道发送消息 |
+| `CANNOT_SEND_MESSAGES_TO_USER` | 您无法向此用户发送信件 |
+| `CANNOT_SEND_POLL_IN_CHANNEL` | 你不能在这个频道里发民调 |
+| `CANNOT_SEND_POLL_IN_PERSONAL_NOTES` | 你不能在私人笔记里发民意调查 |
+| `CANNOT_TRANSFER_OWNERSHIP_TO_BOT` | 社区所有权不能转让给机器人 |
+| `CAPTCHA_REQUIRED` | 需要核查 |
+| `CHANNEL_ALREADY_FOLLOWED` | 此频道已经收到该频道的更新 |
+| `CHANNEL_HAS_FOLLOWED_CHANNELS` | 删除在此发布之后的频道，然后再将其转换为公告频道 |
+| `CHANNEL_HAS_THREADS` | 有线程的频道不能转换为公告频道 |
+| `CHANNEL_MUST_BE_STAGE` | 频道必须是舞台频道 |
+| `CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED` | 只有文本和公告频道可以互相转换 |
+| `CLIENT_UPDATE_REQUIRED` | 这个版本的"ReOverChat"app已经过时了。从通量器。com/下載下下載最新版本 |
+| `COMMUNICATION_DISABLED` | 通讯功能被禁用 |
+| `COMMUNITY_MEMBER_DMS_DISABLED` | 你和这个人分享的社区关闭了直接的信息成员谁不是朋友 |
+| `CONFLICT` | 冲突 |
+| `CONNECTION_ALREADY_EXISTS` | 此类型与此标识符的连接已经存在 |
+| `CONNECTION_INITIATION_TOKEN_INVALID` | 连接启动令牌无效或过期 |
+| `CONNECTION_INVALID_TYPE` | 不支持连接类型 |
+| `CONNECTION_LIMIT_REACHED` | 您的连接不能超过 {限制} |
+| `CONNECTION_NOT_FOUND` | 未知的连接 |
+| `CONNECTION_VERIFICATION_FAILED` | 连接验证失败 |
+| `CONTENT_BLOCKED` | 这个内容被安全系统封锁了 |
+| `DATE_OF_BIRTH_ALREADY_SET` | 出生日期已经定好了 |
+| `DATE_OF_BIRTH_REQUIRED` | 输入您的出生日期以继续 |
+| `DELETION_FAILED` | 我们无法删除资源 |
+| `DIRECT_MESSAGES_DISABLED` | 直接信件在此情况下被禁用 |
+| `DIRECT_MESSAGE_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `DISCOVERY_ALREADY_APPLIED` | 此社区已申请在 Explore 中列出 |
+| `DISCOVERY_APPLICATION_ALREADY_REVIEWED` | 已审查过此申请，用于 Explore |
+| `DISCOVERY_APPLICATION_NOT_FOUND` | 没有找到 Explore 的应用程序 |
+| `DISCOVERY_APPLICATIONS_PAUSED` | 正在暂停用于探索的应用程序 |
+| `DISCOVERY_DISABLED` | 无法在此进行探索 |
+| `DISCOVERY_INSUFFICIENT_MEMBERS` | 这个社区没有足够的成员在 Explore 上市 |
+| `DISCOVERY_NOT_DISCOVERABLE` | 这个社区没有在探索中列出 |
+| `DISCRIMINATOR_REQUIRED` | 需要歧视者 |
+| `EMAIL_CODES_UNAVAILABLE` | 此实例无法发送电子邮件代码 |
+| `EMAIL_CODE_RESEND_COOLDOWN` | 等一会再问另一个密码 |
+| `EMAIL_DELIVERY_OFF` | 此实例不会发送电子邮件 |
+| `EMAIL_SERVICE_NOT_TESTABLE` | 电子邮件服务暂时无法使用 |
+| `EMAIL_UNAVAILABLE_ON_INSTANCE` | 这个实例不使用电子邮件 |
+| `EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `ENFORCEMENT_ACCOUNT_CLOSED` | 这个账户是关闭的，所以不能暂停 |
+| `ENFORCEMENT_DECISION_ENDED` | 这一决定已经结束 |
+| `ENFORCEMENT_DECISION_OWNS_STATE` | 强制执行决定拥有这一限制 |
+| `ENFORCEMENT_DECISION_REPLACED` | 后来的决定取代了这个决定，所以不能再结束了 |
+| `ENFORCEMENT_DELETION_STARTED` | 此账户的删除已经开始，因此决定无法终止 |
+| `EXPLICIT_CONTENT_CANNOT_BE_SENT` | 明确的内容无法发送 |
+| `FEATURE_NOT_AVAILABLE_SELF_HOSTED` | 在自托管的场合没有这个功能 |
+| `FEATURE_TEMPORARILY_DISABLED` | 此特性暂时禁用 |
+| `FILE_SIZE_TOO_LARGE` | 文件大小太大 |
+| `FOLLOW_TARGET_CONTENT_WARNING_REQUIRED` | 包含内容警告的频道的更新只能去一个成熟的频道或包含内容警告的频道 |
+| `FOLLOW_TARGET_NOT_AGE_RESTRICTED` | 从成熟频道更新只能去成熟频道 |
+| `FORBIDDEN` | 禁止 |
+| `FORUM_TAG_NAMES_MUST_BE_UNIQUE` | 标记名称必须是独有的 |
+| `FORUM_TAG_REQUIRED` | 在此频道中创建邮件需要标签 |
+| `FRIENDS_DISABLED` | 朋友请求在此情况下被禁用 |
+| `FRIEND_REQUEST_BLOCKED` | 用户此时不接受朋友请求 |
+| `FRIEND_REQUEST_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `GATEWAY_TIMEOUT` | 网关超时 |
+| `GENERAL_ERROR` | 出事了，你觉得呢？ |
+| `GIFT_CODE_ALREADY_REDEEMED` | 礼品代码已经赎回 |
+| `GIFT_CODE_COMMUNITY_MEMBERS_ONLY` | 只有社员才能申请这个礼物 |
+| `GIFT_CODE_NON_PREMIUM_ONLY` | 这个礼物是给那些还没有 {premium_tier_name}的人的 |
+| `GIFT_CODE_RECIPIENT_ONLY` | 这礼物是送给别人的 |
+| `GIFT_LINK_EXPIRED` | 这个礼物链接已经过期了 |
+| `GLOBAL_IP_BANNED` | { product_name} 已封锁此网络的访问 |
+| `GLOBAL_IP_TEMPORARILY_BANNED` | { product_name} 已封锁此网络的访问 |
+| `GLOBAL_NETWORK_NOT_ALLOWED` | { product_name} 不允许在这个网络上注册或签名。 |
+| `GONE` | 不见了 |
+| `GROUP_DM_MATURE_CONTENT_INELIGIBLE` | 并不是每个组都有资格获得成熟的内容 |
+| `GROUP_DM_RECIPIENTS_NOT_ADDABLE` | 无法在此组 DM 中添加一个或多个选定的用户 |
+| `GUILD_CREATION_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `GUILD_CREATION_PERMISSION_REQUIRED` | 这件事你没有权限创建社区 |
+| `GUILD_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `GUILD_TEMPLATE_INVALID` | 社区模板数据无效或格式错误 |
+| `GUILD_VERIFICATION_REQUIRED` | 申请你的账户在这个社区里说话 |
+| `GUILD_VISITS_DISABLED` | 这个社区在预览前请人们加入 |
+| `GUILD_VISIT_AGE_RESTRICTED` | 这个社区只供成年人使用 |
+| `GUILD_VISIT_NOT_FOUND` | 你不再预览这个社区了 |
+| `HANDOFF_ATTEMPTS_EXCEEDED` | 您的网络中太多的登录尝试 |
+| `HANDOFF_CODE_ALREADY_USED` | 此代码已经使用 |
+| `HANDOFF_CODE_EXPIRED` | Handoff 代码已过期 |
+| `HARVEST_EXPIRED` | 您的数据导出请求已过期 |
+| `HARVEST_FAILED` | 您的数据导出请求失败 |
+| `HARVEST_NOT_READY` | 您的数据导出仍在准备中 |
+| `HIDE_MEDIA_DOWNLOAD_OPTION_MEDIA_ONLY` | 隐藏媒体下载选项仅可在媒体频道使用 |
+| `INSTANCE_POLICY_TRANSITION_NOT_ALLOWED` | 不允许改变这种政策 |
+| `INSTANT_ACCOUNTS_DISABLED` | 现在无法从显示名创建账户 |
+| `INTERNAL_SERVER_ERROR` | 内部服务器出错 |
+| `INVALID_ACCOUNT_HANDOFF_NONCE` | 此注册链接无效 |
+| `INVALID_ACLS_FORMAT` | 无效的ACL格式 |
+| `INVALID_API_ORIGIN` | 无效的 API 来源 |
+| `INVALID_AUTH_TOKEN` | 无效或过期的授权符 |
+| `INVALID_BOT_FLAG` | 无效的机器人旗 |
+| `INVALID_CAPTCHA` | 验证失败 |
+| `INVALID_CHANNEL_TYPE` | 无效的频道类型 |
+| `INVALID_CHANNEL_TYPE_FOR_CALL` | 只能用直接信息或组合模式 |
+| `INVALID_DSA_REPORT_TARGET` | 无效的 DSA 报告目标 |
+| `INVALID_DSA_TICKET` | 无效的DSA票 |
+| `INVALID_DSA_VERIFICATION_CODE` | 无效的 DSA 核查代码 |
+| `INVALID_FLAGS_FORMAT` | 无效的标志格式 |
+| `INVALID_FOLLOW_TARGET_CHANNEL` | 遵循的频道只能发布到文本频道 |
+| `INVALID_FORM_BODY` | 无效的窗体 |
+| `INVALID_HANDOFF_CODE` | 无效的交接代码 |
+| `INVALID_ORIGIN_HANDOFF_NONCE` | 签到的转帐不符合你开始的 |
+| `INVALID_PERMISSIONS_INTEGER` | 权限必须是有效的 integer |
+| `INVALID_PERMISSIONS_NEGATIVE` | 权限必须是非负数 |
+| `INVALID_REPORT_FLOW_ANSWERS` | 这些答案与报表表不符 |
+| `INVALID_REQUEST` | 无效的请求 |
+| `INVALID_SIGN_IN_CODE` | 密码不对 |
+| `INVALID_STREAM_KEY_FORMAT` | 无效的流密钥格式 |
+| `INVALID_STREAM_THUMBNAIL_PAYLOAD` | 无效的流缩略图负载 |
+| `INVALID_SYSTEM_FLAG` | 无效的系统旗 |
+| `INVALID_THREAD_NOTIFICATION_SETTINGS` | 无效的子区通知设置 |
+| `INVALID_TIMESTAMP` | 无效的时间戳 |
+| `INVALID_TOKEN` | 无效或过期的授权符 |
+| `INVALID_WEBAUTHN_AUTHENTICATION_COUNTER` | 无效的 WebAuthn 认证计数器 |
+| `INVALID_WEBAUTHN_CREDENTIAL` | 校验 WebAuthn 证书失败 |
+| `INVALID_WEBAUTHN_CREDENTIAL_COUNTER` | 无效的 WebAuthn 证书计数器 |
+| `INVALID_WEBAUTHN_PUBLIC_KEY_FORMAT` | 无效的 WebAuthn 公钥格式 |
+| `INVITES_DISABLED` | 请求已禁用 |
+| `IP_AUTHORIZATION_REQUIRED` | 需要IP授权 |
+| `IP_AUTHORIZATION_RESEND_COOLDOWN` | IP 授权再发送在冷却中 |
+| `IP_AUTHORIZATION_RESEND_LIMIT_EXCEEDED` | IP 授权重传限制超过 |
+| `IP_BAN_DECLINED` | 无法将此 IP 地址添加到块列表 |
+| `IP_BAN_LINKED_TO_DECISION` | 这个网络块属于强制决定 |
+| `LOCAL_SIGN_IN_METHOD_REQUIRED` | 在断开单个签名前，添加另一种签名方式，如密码或密码 |
+| `MANAGED_ROLE_CANNOT_BE_ASSIGNED` | 这个角色属于一个机器人。不能用手来添加或去除成员 |
+| `MANAGED_ROLE_CANNOT_BE_DELETED` | 这个角色属于一个机器人。从社区取出机器人删除 |
+| `MAX_ACTIVE_THREADS` | 此社区处于 { counts} 的有效线程限制 |
+| `MAX_APPLICATIONS` | 您不能有超过 {limit} 的应用程序 |
+| `MAX_BADGES` | 限制为 {count} 徽章 |
+| `MAX_CATEGORY_CHANNELS` | 您不能有超过 { counts} 类频道 |
+| `MAX_EMOJIS` | 不可超过 {count} emojis 的 |
+| `MAX_FORUM_TAGS` | 此频道的标记限制为 { counts} |
+| `MAX_FRIENDS` | 你不能有超过 {算} 朋友 |
+| `MAX_GROUP_DMS` | 您不能拥有超过 {count} 组 DMs |
+| `MAX_GROUP_DM_RECIPIENTS` | 您不能超过 { counter} 组 DM 收件人 |
+| `MAX_GUILDS` | 您不能拥有超过 { counts} 社区 |
+| `MAX_GUILD_CHANNELS` | 您无法拥有超过 {counts} 社区频道 |
+| `MAX_GUILD_MEMBERS` | 您不能超过 {count} 社区成员。 |
+| `MAX_GUILD_ROLES` | 您不能有超过 {计算} 社区角色 |
+| `MAX_GUILD_SOUNDBOARD_SOUNDS` | 您不能有 {count} 音板的声音 |
+| `MAX_INVITES` | 您不能有超过 { counter} 请柬 |
+| `MAX_PINNED_THREADS_IN_FORUM` | 此频道的封口限制为 {count} |
+| `MAX_POLL_VOTES` | 此答案不能超过 {计算} 选票 |
+| `MAX_REACTIONS` | 您的回应不能超过 {计 } |
+| `MAX_SELF_ASSIGNED_ROLES` | 您不能有超过 {计算} 的角色来自此部分 |
+| `MAX_STICKERS` | 您不能有超过 {count} 标签 |
+| `MAX_THREAD_MEMBERS` | 此线程在 {count} 的成员限制值。 |
+| `MAX_WEBHOOKS_PER_CHANNEL` | 您不能超过 { counts} 每个频道的网点 |
+| `MAX_WEBHOOKS_PER_GUILD` | 每个社区都只有 {算} webhooks |
+| `MEDIA_METADATA_ERROR` | 媒体元数据出错 |
+| `MESSAGE_ALREADY_CROSSPOSTED` | 此信件已经发布 |
+| `MESSAGE_CROSSPOST_RATE_LIMITED` | 此频道已进入出版限制 |
+| `MESSAGE_NOT_CROSSPOSTABLE` | 此信件无法发布 |
+| `METHOD_NOT_ALLOWED` | 不允许使用的方法 |
+| `MFA_EMAIL_VERIFICATION_REQUIRED` | 确认您的电子邮件地址以使用双要素认证或密码 |
+| `MISSING_ACCESS` | 您无法访问此资源或功能 |
+| `MISSING_ACL` | 缺少ACL |
+| `MISSING_AUTHORIZATION` | 缺少或无效的授权页眉 |
+| `MISSING_OAUTH_SCOPE` | 此符号没有 OAuth2 范围。 |
+| `MISSING_PERMISSIONS` | 您没有执行此动作所需的权限 |
+| `NEW_CONVERSATIONS_LIMITED` | 你现在不能开始新的对话 |
+| `NOT_A_BOT_APPLICATION` | 这个应用程序不是机器人 |
+| `NOT_A_POLL_MESSAGE` | 这消息没有民意调查 |
+| `NOT_FOUND` | 未找到 |
+| `NOT_FRIENDS_WITH_USER` | 你和这个用户不是朋友 |
+| `NOT_IMPLEMENTED` | 未执行 |
+| `NO_ACTIVE_CALL` | 无活动呼叫 |
+| `NO_ACTIVE_SUBSCRIPTION` | 没有活动订阅 |
+| `NO_PASSKEYS_REGISTERED` | 没有密码注册 |
+| `NO_PENDING_DELETION` | 无效的请求 |
+| `NO_TAGS_AVAILABLE_TO_NON_MODERATORS` | 需要标签，但只有主持人可以在此频道应用标签 |
+| `NO_USERS_WITH_FLUXERTAG_EXIST` | 没有用户拥有该用户名和标签 |
+| `NSFW_CONTENT_AGE_RESTRICTED` | 这个成熟的内容是没有的 |
+| `PASSKEY_AUTHENTICATION_FAILED` | Passkey 认证失败 |
+| `PASSKEY_CONFIRMATION_REQUIRED` | 在打开密码两要素认证前，请使用您的密码确认它是否有效 |
+| `PASSWORD_REQUIRED_TO_CLAIM` | 设置保存此账户的密码 |
+| `PASSWORD_SIGN_IN_REQUIRED` | 用密码签名到此账户 |
+| `PERSONAL_NOTES_DISABLED` | 个人笔记被关了 |
+| `POLL_EXPIRED` | 这次民意调查已经结束 |
+| `POLL_VOTE_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `PREMIUM_PURCHASE_BLOCKED` | 你现在不能买这个 |
+| `PREVIEW_MUST_BE_JPEG` | 预览必须是JPEG |
+| `PROCESSING_FAILED` | 我们处理不了请求 |
+| `PROFILE_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `PUBLISHED_MESSAGE_EDIT_RATE_LIMITED` | 此已发布的消息处于其编辑限制 |
+| `PURCHASE_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `RATE_LIMITED` | 你被限制利率 |
+| `REACTION_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `REGISTRATION_CLOSED` | 此案的登记已结案 |
+| `REGISTRATION_CREDENTIALS_REQUIRED` | 这个例子审查新账户 |
+| `REGISTRATION_CREDENTIAL_REQUIRED` | 选择要注册的密码 |
+| `REGISTRATION_PENDING_APPROVAL` | 登记在等待行政批准 |
+| `REGISTRATION_REJECTED` | 该登记请求被否决 |
+| `REGISTRATION_URL_INVALID` | 此注册链接无效或已过期 |
+| `REPORT_ALREADY_RESOLVED` | 报告已经解决 |
+| `REPORT_BANNED` | 不准你提交报告 |
+| `REPORT_EMAIL_VERIFICATION_REQUIRED` | 此动作需要电子邮件验证 |
+| `REPORT_FLOW_OUTDATED` | 报告表在填表时有变化 |
+| `REPORT_UNDER_LEGAL_HOLD` | 这个报告被法律搁置，不能删除 |
+| `REQUEST_TO_SPEAK_TIMESTAMP_INVALID` | 发言时间必须在7天之内 |
+| `RESOURCE_LOCKED` | 此资源正在被修改 |
+| `RESPONSE_VALIDATION_ERROR` | 响应验证失败：{errors} |
+| `SEARCH_INDEX_NOT_READY` | 搜索索引还没有准备好 |
+| `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` | 这个社区没有角色页面 |
+| `SERVICE_UNAVAILABLE` | 无服务 |
+| `SESSION_TOKEN_MISMATCH` | 会话符号不匹配 |
+| `SIGN_IN_CODE_EXPIRED` | 此代码已过期 |
+| `SINGLE_COMMUNITY_CANNOT_CREATE_GUILDS` | 这个例子是一个单一的社区，所以无法创建更多的社区 |
+| `SINGLE_COMMUNITY_CANNOT_DELETE` | 无法删除此实例的社区 |
+| `SINGLE_COMMUNITY_CANNOT_LEAVE` | 你不能因为这个离开社区 |
+| `SLOWMODE_RATE_LIMITED` | 慢速率有限 |
+| `SSO_PROVIDER_UNAVAILABLE` | 你的注册供应商没有回应一会儿再试一次 |
+| `SSO_REQUIRED` | 这个实例需要单笔签名 |
+| `STAGE_ALREADY_OPEN` | 这个阶段已经开始了 |
+| `STAGE_CHANNELS_UNAVAILABLE` | 这个社区没有舞台频道 |
+| `STAGE_CLIENT_UNSUPPORTED` | 更新您的应用程序以加入阶段 |
+| `STAGE_FULL` | 这个阶段已经满了 |
+| `STAGE_PRIVACY_LEVEL_UNSUPPORTED` | 阶段只能向社区成员开放 |
+| `STAGE_REQUEST_QUEUE_FULL` | 太多人要求在这个阶段发言 |
+| `STAGE_SPEAKERS_FULL` | 这个阶段的演讲者最多 |
+| `STAGE_UNAVAILABLE` | 现在没有舞台以后再试 |
+| `FAVORITE_ITEM_UNAVAILABLE` | 这首歌的原作已经没有了 |
+| `FAVORITE_FILE_MISMATCH` | 那档案不是这个最爱的 |
+| `STREAM_KEY_CHANNEL_MISMATCH` | 流出密钥频道不匹配 |
+| `STREAM_KEY_SCOPE_MISMATCH` | 串流密钥范围错配 |
+| `STRIPE_BILLING_CYCLE_CHANGE_NEEDS_RESUBSCRIBE` | Pix 或 UPI 订阅不能在每月和每年之间切换 |
+| `STRIPE_ERROR` | 付款处理遇到错误 |
+| `STRIPE_GIFT_REDEMPTION_IN_PROGRESS` | 礼品代码正在修复中 |
+| `STRIPE_INVALID_PRODUCT` | 无效的产品选择 |
+| `STRIPE_INVALID_PRODUCT_CONFIGURATION` | 无效的产品配置 |
+| `STRIPE_NO_ACTIVE_SUBSCRIPTION` | 未找到活动订阅 |
+| `STRIPE_NO_PURCHASE_HISTORY` | 未找到购买历史 |
+| `STRIPE_NO_SUBSCRIPTION` | 找不到订阅 |
+| `STRIPE_PAYMENT_NOT_AVAILABLE` | 暂时无法进行付款处理 |
+| `STRIPE_SUBSCRIPTION_ALREADY_CANCELING` | 订阅已设定为期末取消 |
+| `STRIPE_SUBSCRIPTION_NOT_CANCELING` | 订阅未设定为取消 |
+| `STRIPE_WEBHOOK_NOT_AVAILABLE` | 无法使用 Webhook 处理 |
+| `STRIPE_WEBHOOK_SIGNATURE_INVALID` | Stripe Webhook 签名无效 |
+| `STRIPE_WEBHOOK_SIGNATURE_MISSING` | 缺少Stripe Webhook 签名 |
+| `SUDO_MODE_REQUIRED` | 需要苏多模式 |
+| `SUDO_SECOND_FACTOR_REQUIRED` | 确定是你用你的认证程序密码或备份密码 |
+| `SUPPORT_RESOURCES_BLOCKED` | 这个账户无法获得支持消息。它被删除，一个机器人或一个系统账户，或直接消息关闭在这个实例上 |
+| `SUPPORT_RESOURCES_SEND_FAILED` | 支持信息无法发送。什么都没有改变 |
+| `SYNCED_PREFERENCES_CONFLICT` | 您的首选项在另一个设备上更改 |
+| `TAG_ALREADY_TAKEN` | 此标签已经取下 |
+| `TEMPORARY_INVITE_REQUIRES_PRESENCE` | 需要临时邀请出席 |
+| `TEST_HARNESS_DISABLED` | 测试被禁用 |
+| `TEST_HARNESS_FORBIDDEN` | 禁用测试用具 |
+| `THREAD_ALREADY_CREATED_FOR_MESSAGE` | 此消息已创建子区 |
+| `THREAD_ARCHIVED` | 此子区已存档 |
+| `THREAD_LOCKED` | 此线程已锁定 |
+| `TWO_FACTOR_REQUIRED` | 需要双要素认证 |
+| `TWO_FA_ALREADY_ENABLED` | 已启用双要素认证 |
+| `UNAUTHORIZED` | 未经授权 |
+| `UNCLAIMED_ACCOUNT_CANNOT_ACCEPT_FRIEND_REQUESTS` | 申请你的账户接受朋友的要求 |
+| `UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS` | 申请你的账户添加回应 |
+| `UNCLAIMED_ACCOUNT_CANNOT_CREATE_APPLICATIONS` | 申请您的账户创建应用程序 |
+| `UNCLAIMED_ACCOUNT_CANNOT_CREATE_GUILDS` | 申请您的账户创建社区 |
+| `UNCLAIMED_ACCOUNT_CANNOT_JOIN_GROUP_DMS` | 申请您的账户加入分组聊天 |
+| `UNCLAIMED_ACCOUNT_CANNOT_JOIN_ONE_ON_ONE_VOICE_CALLS` | 申请开户或加入电话 |
+| `UNCLAIMED_ACCOUNT_CANNOT_JOIN_VOICE_CHANNELS` | 申请您的账户加入语音频道 |
+| `UNCLAIMED_ACCOUNT_CANNOT_MAKE_PURCHASES` | 申请你的账户购买 |
+| `UNCLAIMED_ACCOUNT_CANNOT_SEND_DIRECT_MESSAGES` | 申请您的账户直接发送信息 |
+| `UNCLAIMED_ACCOUNT_CANNOT_SEND_FRIEND_REQUESTS` | 申请你的账户寄朋友请求 |
+| `UNCLAIMED_ACCOUNT_CANNOT_SEND_MESSAGES` | 要求您的账户发送信件 |
+| `UNCLAIMED_ACCOUNT_CANNOT_SUBMIT_REPORTS` | 要求您的账户提交报告 |
+| `UNCLAIMED_ACCOUNT_CANNOT_VOTE` | 在民意测验中申请你的账户 |
+| `UNKNOWN_ACCOUNT_HANDOFF` | 此注册链接已过期或已经使用 |
+| `UNKNOWN_APPLICATION` | 未知应用程序 |
+| `UNKNOWN_BADGE` | 没有找到徽章 |
+| `UNKNOWN_BAN` | 没有找到BAN |
+| `UNKNOWN_CHANNEL` | 没有找到频道 |
+| `UNKNOWN_CONNECTION_PROVIDER` | 这种联系是没有的 |
+| `UNKNOWN_EMOJI` | 未知的爱莫吉 |
+| `UNKNOWN_ENFORCEMENT_DECISION` | 未知的执行决定 |
+| `UNKNOWN_FAVORITE_MEME` | 未知的已保存媒体 |
+| `UNKNOWN_FORUM_TAG` | 未找到标记 |
+| `UNKNOWN_GIFT_CODE` | 未知的礼品代码 |
+| `UNKNOWN_GUILD` | 没有找到社区 |
+| `UNKNOWN_GUILD_SCHEDULED_EVENT` | 未知的计划事件 |
+| `UNKNOWN_HARVEST` | 未知的数据导出 |
+| `UNKNOWN_INVITE` | 未找到邀请或不再有效 |
+| `UNKNOWN_MEMBER` | 这个社区里没有成员 |
+| `UNKNOWN_MESSAGE` | 未找到信件 |
+| `UNKNOWN_ORIGIN_HANDOFF` | 此登录传输已过期或已经使用 |
+| `UNKNOWN_POLL_ANSWER` | 未找到投票答案 |
+| `UNKNOWN_REPORT` | 未知的报告 |
+| `UNKNOWN_ROLE` | 没有找到角色 |
+| `UNKNOWN_SIGN_IN_TICKET` | 此登录尝试已过期 |
+| `UNKNOWN_SOUNDBOARD_SOUND` | 未知的声音板声音 |
+| `UNKNOWN_STAGE_INSTANCE` | 未知的阶段实例 |
+| `UNKNOWN_FAVORITE_ITEM` | 那首歌没找到 |
+| `UNKNOWN_STICKER` | 未知标签 |
+| `UNKNOWN_THREAD_MEMBER` | 子区成员没有找到 |
+| `UNKNOWN_USER` | 找不到用户 |
+| `UNKNOWN_USER_FLAG` | 指定的用户旗不被识别 |
+| `UNKNOWN_VOICE_OPS_JOB` | 未知语音操作任务 |
+| `UNKNOWN_VOICE_OPS_PIN` | 未知的语音定位夹 |
+| `UNKNOWN_VOICE_QOS_RULE` | 未知的语音质量规则 |
+| `UNKNOWN_VOICE_REGION` | 未知语音区域 |
+| `UNKNOWN_VOICE_SERVER` | 未知的语音服务器 |
+| `UNKNOWN_VOICE_STATE` | 未知语音状态 |
+| `UNKNOWN_WEBAUTHN_CREDENTIAL` | 未知的 Web Authn 证书 |
+| `UNKNOWN_WEBHOOK` | 未知的网点 |
+| `UPDATE_FAILED` | 我们无法更新资源 |
+| `USERNAME_NOT_AVAILABLE` | 此用户名不可用 |
+| `USERNAME_SIGN_IN_ONLY` | 仅当人们使用用户名签名时，此选项才可用 |
+| `USER_BANNED_FROM_GUILD` | 此用户被禁止进入此社区 |
+| `USER_IP_BANNED_FROM_GUILD` | 这个用户的 IP 被禁止进入这个社区 |
+| `USER_NOT_IN_STAGE` | 这个用户不在舞台上 |
+| `USER_NOT_IN_VOICE` | 这个用户没有声音 |
+| `USER_OWNS_GUILDS` | 这个用户拥有社区 |
+| `USE_CLAIM_ROUTE` | 先在您的账户中添加电子邮件地址 |
+| `VALIDATION_ERROR` | 验证失败 |
+| `VOICE_CHANNEL_FULL` | 语音频道满了 |
+| `VOICE_JOIN_ENDPOINT_INVALID` | 语音服务器端点不允许 |
+| `VOICE_JOIN_ENDPOINT_UNREACHABLE` | ReOverChat 无法连接到语音服务器端点 |
+| `VOICE_JOIN_KEY_MISMATCH` | 语音服务器拒绝了它的 API 密钥和密钥 |
+| `VOICE_JOIN_TOKEN_BUSY` | 另一台语音服务器正在加入这个符号 |
+| `VOICE_JOIN_TOKEN_INVALID` | 声音加盟符号无效 |
+| `VOICE_MIGRATION_API_NOT_READY` | 除非每个 API 服务器运行一个可以移动它们的架构，否则无法移动呼叫 |
+| `VOICE_MIGRATION_CONFLICT` | 每个选中的呼叫已经被移动 |
+| `VOICE_MOVES_DISABLED` | 语音服务器之间的调用关闭 |
+| `VOICE_MOVE_P2P_CHANNEL` | 成员不能被移动到对等频道。他们必须自己加入 |
+| `VOICE_MOVE_TARGET_AGE_RESTRICTED` | 这个成员不符合成熟内容的条件，所以不能移动到这个频道 |
+| `VOICE_MOVE_TARGET_UNSUPPORTED` | 这个成员不能被移动到那里，因为他们的应用不能加入频道使用的语音系统 |
+| `VOICE_NODE_SIGNATURE_INVALID` | 语音服务器的签名与它的秘密不符 |
+| `VOICE_NODE_TOKEN_EXPIRED` | 语音服务器的请求已过期或尚未有效。检查那台机器上的钟 |
+| `VOICE_NODE_UNKNOWN` | 没有语音服务器有此 API 密钥 |
+| `VOICE_OPS_CANARY_NOT_RUNNING` | 没有金丝雀在跑 |
+| `VOICE_OPS_JOB_STATE_CONFLICT` | 这份工作不能在现在这样 |
+| `VOICE_OPS_PIN_VERSION_CONFLICT` | 你读后，这个插针就变了再说一遍，再试一次 |
+| `VOICE_OPS_STATE_TRANSITION_INVALID` | 语音服务器不能从它所在的状态进入状态 |
+| `VOICE_OPS_TABLES_MISSING` | 语音操作表还不存在 |
+| `VOICE_QOS_RULE_VERSION_CONFLICT` | 这个语音质量规则自你读起就变了。再说一遍，再试一次 |
+| `VOICE_SERVER_API_KEY_IN_USE` | 另一个语音服务器已经使用此 API 密钥 |
+| `VOICE_SERVER_ID_IN_USE` | 另一个语音服务器已经使用此 ID |
+| `VOICE_SERVER_UNSUPPORTED_BACKEND` | 此动作不可用于此类型的语音服务器 |
+| `WEBAUTHN_CREDENTIAL_LIMIT_REACHED` | 您不能有 {count} WebAuthn 证书 |
+| `WEBHOOK_FORUM_TARGET_CONFLICT` | 您不能同时指定 `thread_id` 和 `thread_name` |
+| `WEBHOOK_FORUM_TARGET_REQUIRED` | 发布到此频道的 Webhooks 需要 `thread_id` 或 `thread_name` |
+| `WEBHOOK_SERVICE_FORUM_UNSUPPORTED` | 此 Webhook 服务没有 `thread_id` 无法发送到论坛或媒体频道 |
+| `WEBHOOK_THREAD_NAME_REQUIRES_FORUM` | `thread_name`和`applied_tags`只在论坛和媒体频道工作 |
 
-## Validation error codes
+<a id="validation-error-codes"></a>
 
-These are the values of `code` inside `errors`.
+## 校验错误代码
 
-| Code | Message |
+这些是`code`在`errors`内部的值。
+
+| 代码 | 消息 |
 | --- | --- |
-| `ACCENT_COLOR_CHANGED_TOO_MANY_TIMES` | You've changed your accent color too often recently |
-| `AFK_CHANNEL_MUST_BE_IN_GUILD` | AFK channel must be in this community |
-| `AFK_CHANNEL_MUST_BE_VOICE` | AFK channel must be a voice channel |
-| `AGE_RESTRICTED` | This sensitive content filter isn't available for your age group |
-| `ALL_CHANNELS_MUST_BELONG_TO_GUILD` | All channels must belong to this community |
-| `ANIMATED_AVATARS_REQUIRE_PREMIUM` | Animated avatars require Premium |
-| `ANIMATED_GUILD_BANNER_REQUIRES_FEATURE` | Animated community banner requires ANIMATED_BANNER feature |
-| `ANONYMOUS_POLL_IN_DM_NOT_ALLOWED` | A poll in a direct message with one person can't be anonymous |
-| `ATTACHMENTS_NOT_ALLOWED_FOR_MESSAGE` | Attachments aren't allowed for this message |
-| `ATTACHMENT_ID_NOT_FOUND_IN_MESSAGE` | Attachment with ID {attachmentId} wasn't found in the message |
-| `ATTACHMENT_MUST_BE_IMAGE` | Attachment "{filename}" must be an image file (png, jpg, jpeg, webp, or gif) |
-| `AVATAR_CHANGED_TOO_MANY_TIMES` | You've changed your avatar too often recently |
-| `BANNERS_REQUIRE_PREMIUM` | Banners require Premium |
-| `BANNER_CHANGED_TOO_MANY_TIMES` | You've changed your banner too often recently |
-| `BASE64_LENGTH_INVALID` | Base64 string length must be between {min} and {maxLength} characters |
-| `BIO_CHANGED_TOO_MANY_TIMES` | You've changed your bio too often recently |
-| `BOT_DISCRIMINATOR_CANNOT_BE_CHANGED` | Bot discriminator can't be changed |
-| `BOT_SEARCH_SCOPE_UNAVAILABLE` | Bots can only search within a single community or channel |
-| `CANNOT_ADD_YOURSELF_TO_GROUP_DM` | You can't add yourself to a group DM |
-| `CANNOT_DELETE_MORE_THAN_100_MESSAGES` | You can't delete more than {max} messages at once |
-| `CANNOT_DM_YOURSELF` | You can't DM yourself |
-| `CANNOT_EDIT_ATTACHMENT_METADATA` | Users with MANAGE_MESSAGES can only edit attachment descriptions, not other metadata |
-| `CANNOT_LEAVE_GUILD_AS_OWNER` | You can't leave a community as the owner |
-| `CANNOT_POSITION_CHANNEL_RELATIVE_TO_ITSELF` | You can't position a channel relative to itself or its descendants |
-| `CANNOT_PRELOAD_MORE_THAN_100_CHANNELS` | You can't preload more than {max} channels at once |
-| `CANNOT_REFERENCE_ATTACHMENTS_WITHOUT_ATTACHMENTS` | You can't reference attachments when no attachments are provided |
-| `CANNOT_REORDER_EVERYONE_ROLE` | You can't reorder the @everyone role |
-| `CANNOT_REPLY_TO_SYSTEM_MESSAGE` | You can't reply to a system message |
-| `CANNOT_SET_HOIST_FOR_EVERYONE_ROLE` | You can't set hoist position for the @everyone role |
-| `CANNOT_SET_ICON_ON_EVERYONE_ROLE` | The @everyone role can't have an icon |
-| `CANNOT_SPECIFY_BOTH_BEFORE_AND_AFTER` | You can't specify both `before` and `after` |
-| `CAPTCHA_REQUIRED_BY_INSTANT_ACCOUNTS` | Turn off instant accounts before turning off the captcha |
-| `CATEGORIES_CANNOT_HAVE_PARENTS` | Categories can't have parents |
-| `CATEGORIES_CANNOT_HAVE_PARENT_CHANNEL` | Categories can't have a parent channel |
-| `CHANGING_DISCRIMINATOR_REQUIRES_PREMIUM` | Changing your discriminator requires Premium |
-| `CHANNEL_DOES_NOT_EXIST` | Channel not found |
-| `CHANNEL_ID_IS_REQUIRED` | `channel_id` is required |
-| `CHANNEL_MUST_BE_DM_OR_GROUP_DM` | Channel must be a DM or a group DM |
-| `CHANNEL_MUST_BE_VOICE` | Channel must be a voice channel |
-| `CHANNEL_NOT_FOUND` | Channel not found |
-| `COLOR_VALUE_TOO_HIGH` | Color value must not exceed 0xffffff |
-| `COLOR_VALUE_TOO_LOW` | Color value must be at least 0x000000 |
-| `CONTENT_EXCEEDS_MAX_LENGTH` | Text must not exceed {maxLength} characters |
-| `CONTEXT_CHANNEL_OR_GUILD_ID_REQUIRED` | A context channel or community ID is required |
-| `CUSTOM_EMOJIS_REQUIRE_PREMIUM_OUTSIDE_SOURCE` | You can't use custom emojis outside their source communities without Premium |
-| `CUSTOM_EMOJI_NOT_FOUND` | Custom emoji wasn't found |
-| `CUSTOM_STICKERS_IN_DMS_REQUIRE_PREMIUM` | You can't use custom stickers in DMs without Premium |
-| `CUSTOM_STICKERS_REQUIRE_PREMIUM_OUTSIDE_SOURCE` | You can't use custom stickers outside their source communities without Premium |
-| `CUSTOM_STICKER_NOT_FOUND` | Custom sticker wasn't found |
-| `DISCOVERABLE_GUILD_VERIFICATION_LEVEL_TOO_LOW` | Communities listed in Explore must have a verification level of at least Low |
-| `DISCRIMINATOR_INVALID_FORMAT` | Discriminator must be {min} to {max} digits |
-| `DISCRIMINATOR_NOT_SUPPORTED_ON_INSTANCE` | This instance doesn't use tags |
-| `DISCRIMINATOR_OUT_OF_RANGE` | Discriminator must be between {min} and {max} |
-| `DUPLICATE_ATTACHMENT_IDS_NOT_ALLOWED` | Duplicate attachment IDs aren't allowed |
-| `DUPLICATE_FILE_INDEX` | Duplicate file index: {index} |
-| `DUPLICATE_POLL_ANSWER_IDS_NOT_ALLOWED` | You can't pick the same answer twice |
-| `DUPLICATE_RECIPIENTS_NOT_ALLOWED` | Duplicate recipients aren't allowed |
-| `DUPLICATE_SELF_ASSIGNABLE_ROLE` | {role} is already in another section. A role can be in one section |
-| `EMAIL_ALREADY_IN_USE` | Email is already in use |
-| `EMAIL_DELIVERY_REQUIRES_EMAIL_IDENTITY` | Email delivery only works when people sign in with an email |
-| `EMAIL_DOMAIN_CANNOT_RECEIVE_MAIL` | This email domain can't receive mail |
-| `EMAIL_DOMAIN_NOT_ALLOWED` | This instance only accepts email addresses from certain domains |
-| `EMAIL_DOMAIN_NOT_ALLOWED_FOR_SSO` | This email domain isn't allowed for single sign-on |
-| `EMAIL_IS_REQUIRED` | Email is required |
-| `EMAIL_LENGTH_INVALID` | Email address must be between {min} and {max} characters |
-| `EMAIL_MUST_BE_CHANGED_VIA_TOKEN` | Email must be changed via token |
-| `EMAIL_TOKEN_EXPIRED` | Email token expired |
-| `EMBEDS_EXCEED_MAX_CHARACTERS` | Embeds must not exceed {maxCharacters} characters in total |
-| `EMBED_INDEX_OUT_OF_BOUNDS` | Embed index {embedIndex} is out of bounds (message has {embedCount} embeds) |
-| `EMBED_SPLASH_REQUIRES_FEATURE` | Embed splash requires INVITE_SPLASH feature |
-| `ENFORCEMENT_AUTOMATION_NOT_ALLOWED` | Automated decisions can only be closures or feature limits |
-| `ENFORCEMENT_CONFIRMATIONS_REQUIRED` | Confirm that the evidence is preserved and that any required report is filed |
-| `ENFORCEMENT_EVIDENCE_DM_UNREPORTED` | Messages in direct messages can only be used as evidence when a linked report covers that conversation |
-| `ENFORCEMENT_EVIDENCE_NOT_ALLOWED` | The messages being removed are saved as evidence, so leave out separate evidence messages |
-| `ENFORCEMENT_EVIDENCE_NOT_FOUND` | One of the evidence messages wasn't found |
-| `ENFORCEMENT_EVIDENCE_NOT_SUBJECT` | Every evidence message must be from the account or community this decision is about |
-| `ENFORCEMENT_EVIDENCE_REQUIRED` | This decision needs at least one evidence message |
-| `ENFORCEMENT_FACTS_REQUIRED` | Add an evidence message or a note to the user |
-| `ENFORCEMENT_INTERNAL_NOTE_REQUIRED` | Add an internal note in the X-Audit-Log-Reason header |
-| `ENFORCEMENT_KIND_NOT_ALLOWED` | This reason can't be used for this action |
-| `ENFORCEMENT_LIMIT_END_INVALID` | Only a reports limit has an end date, and it must be within the next 365 days |
-| `ENFORCEMENT_LIMIT_NOT_ALLOWED` | This reason can't be used for this limit |
-| `ENFORCEMENT_NETWORK_BLOCK_NOT_ALLOWED` | Only a permanent suspension or a closure for a broken rule can block networks |
-| `ENFORCEMENT_NETWORK_SHARED` | Other accounts that aren't restricted were last active on this network, so it can't be blocked |
-| `ENFORCEMENT_NETWORK_UNKNOWN` | This account hasn't used this network in the last 30 days |
-| `ENFORCEMENT_OUTCOME_NOT_ALLOWED` | Only a reversal can end this kind of decision, because there is nothing to lift |
-| `ENFORCEMENT_PERMANENT_REQUIRED` | Suspensions for this reason must be permanent |
-| `ENFORCEMENT_REPORT_MISMATCH` | Every linked report must exist and be about the account or community this decision is about |
-| `ENFORCEMENT_REPORT_REQUIRED` | Link at least one report when the source is a report |
-| `ENFORCEMENT_RIGHTS_HOLDER_NOT_ALLOWED` | A rights holder can only be given for copyright decisions |
-| `ENFORCEMENT_RIGHTS_HOLDER_REQUIRED` | Copyright decisions need the rights holder or the right concerned |
-| `ENFORCEMENT_STATEMENT_NOT_ALLOWED` | Decisions for this reason can't include a note to the user |
-| `ENTRANCE_SOUND_DURATION_EXCEEDS_LIMIT` | Entrance sounds can be at most {max_ms}ms long |
-| `ENTRANCE_SOUND_INVALID_FORMAT` | Entrance sounds must be MP3, OGG, M4A, or WAV audio |
-| `ENTRANCE_SOUND_INVALID_SCOPE` | Invalid entrance sound scope |
-| `ENTRANCE_SOUND_NAME_LENGTH_INVALID` | Entrance sound names must be between 1 and {max} characters |
-| `ENTRANCE_SOUND_NOT_FOUND` | Entrance sound not found |
-| `ENTRANCE_SOUND_QUOTA_REACHED` | You can't save more than {max} entrance sounds |
-| `ENTRANCE_SOUND_SIZE_EXCEEDS_LIMIT` | Entrance sounds can be at most {max_bytes} bytes |
-| `FAILED_TO_FETCH_SSO_USER_INFO` | We couldn't fetch your SSO user info |
-| `FAILED_TO_PARSE_MULTIPART_FORM_DATA` | We couldn't parse the multipart form data |
-| `FAILED_TO_PARSE_SSO_USER_INFO` | We couldn't read the response from your SSO provider |
-| `FAILED_TO_UPLOAD_IMAGE` | We couldn't upload the image |
-| `FAVORITE_MEME_NAME_REQUIRED` | Saved media name is required |
-| `FAVORITE_MEME_NOT_FOUND` | Saved media wasn't found |
-| `FILENAME_LENGTH_INVALID` | Filename must be between {min} and {max} characters |
-| `FILE_INDEX_EXCEEDS_MAXIMUM` | File index {index} exceeds the maximum allowed index of {maxIndex} |
-| `FILE_NOT_FOUND` | File not found |
-| `FLAG_REQUIRES_ENFORCEMENT_ROUTE` | This flag is part of a restriction |
-| `FORWARD_MESSAGES_CANNOT_CONTAIN_CONTENT` | Forwarded messages can't include content, embeds, attachments, or stickers |
-| `FORWARD_REFERENCE_REQUIRES_CHANNEL_AND_MESSAGE` | Forward message reference must include `channel_id` and `message_id` |
-| `GLOBAL_NAME_CANNOT_CONTAIN_RESERVED_TERMS` | Display name can't contain "system message" |
-| `GLOBAL_NAME_LENGTH_INVALID` | Global name must be between {min} and {max} characters |
-| `GLOBAL_NAME_RESERVED_VALUE` | Global name can't be "everyone" or "here" |
-| `GUILD_BANNER_REQUIRES_FEATURE` | Community banner requires BANNER feature |
-| `GUILD_FEATURE_NOT_TOGGLEABLE` | This feature cannot be toggled |
-| `GUILD_ID_MUST_MATCH_REFERENCED_MESSAGE` | Community ID must match the community containing the channel the referenced message was fetched from |
-| `GUILD_ID_REQUIRED_FOR_SEARCH_INDEX` | Community ID is required for channel message and member search indexes |
-| `IDENTIFIER_FIRST_REQUIRES_EMAIL_IDENTITY` | Email-first sign-in only works when people sign in with an email |
-| `IMAGE_DIMENSIONS_OUT_OF_RANGE` | Image width and height must each be between {min} and {max} pixels |
-| `IMAGE_SIZE_EXCEEDS_LIMIT` | Image size exceeds {maxSize} bytes |
-| `IMPLAUSIBLE_DATE_OF_BIRTH` | That date of birth doesn't look right. Check the year |
-| `INSTANCE_ADDRESS_REQUIRED` | This instance uses usernames |
-| `INSTANT_ACCOUNTS_REQUIRE_CAPTCHA` | Turn on the captcha before allowing instant accounts |
-| `INTEGER_OUT_OF_INT64_RANGE` | Integer value is out of the valid int64 range |
-| `INVALID_ALLOWED_DOMAIN` | "{domain}" isn't a valid domain |
-| `INVALID_AUDIT_LOG_REASON` | Invalid audit log reason |
-| `INVALID_BASE64_FORMAT` | The provided value is in an invalid format |
-| `INVALID_CHANNEL_ID` | Invalid channel ID: {channelId} |
-| `INVALID_CODE` | Invalid code |
-| `INVALID_DATE_OF_BIRTH_FORMAT` | Enter your real date of birth |
-| `INVALID_EMAIL_ADDRESS` | Invalid email address format |
-| `INVALID_EMAIL_FORMAT` | Invalid email address format |
-| `INVALID_EMAIL_LOCAL_PART` | Invalid email address format |
-| `INVALID_EMAIL_OR_PASSWORD` | Check your email and password |
-| `INVALID_EMAIL_TOKEN` | Invalid email token |
-| `INVALID_FILE_FIELD_NAME` | Invalid file field name: {key} |
-| `INVALID_FORMAT` | The provided value is in an invalid format |
-| `INVALID_IMAGE_FORMAT` | Invalid image format |
-| `INVALID_INTEGER_FORMAT` | Invalid integer format |
-| `INVALID_ISO_TIMESTAMP` | Must be a valid ISO timestamp |
-| `INVALID_JSON_IN_PAYLOAD_JSON` | Invalid JSON in `payload_json` |
-| `INVALID_LOGIN_OR_PASSWORD` | Invalid username or password |
-| `INVALID_MESSAGE_DATA` | Invalid message data |
-| `INVALID_MFA_CODE` | Invalid MFA code |
-| `INVALID_OR_EXPIRED_AUTHORIZATION_TICKET` | Invalid or expired authorization ticket |
-| `INVALID_OR_EXPIRED_AUTHORIZATION_TOKEN` | Invalid or expired authorization token |
-| `INVALID_OR_EXPIRED_RESET_TOKEN` | Invalid or expired password reset token |
-| `INVALID_OR_EXPIRED_REVERT_TOKEN` | Invalid or expired revert token |
-| `INVALID_OR_EXPIRED_SSO_STATE` | Invalid or expired SSO state |
-| `INVALID_OR_EXPIRED_TICKET` | Invalid or expired ticket |
-| `INVALID_OR_EXPIRED_VERIFICATION_TOKEN` | Invalid or expired verification token |
-| `INVALID_OR_RESTRICTED_RTC_REGION` | Invalid or restricted RTC region: {region} |
-| `INVALID_PARENT_CHANNEL` | Invalid parent channel |
-| `INVALID_PASSWORD` | Check your email and password |
-| `INVALID_PROOF_TOKEN` | Invalid proof token |
-| `INVALID_RECOVERY_KEY` | Invalid username or recovery key |
-| `INVALID_ROLE_ID` | Invalid role ID: {roleId} |
-| `INVALID_RTC_REGION` | Invalid RTC region: {region} |
-| `INVALID_SNOWFLAKE` | Invalid snowflake |
-| `INVALID_SNOWFLAKE_FORMAT` | Invalid snowflake |
-| `INVALID_SSO_AUTHORIZATION_CODE` | Invalid SSO authorization code |
-| `INVALID_SSO_TOKEN` | Invalid SSO token |
-| `INVALID_TIMEOUT_VALUE` | Invalid timeout value |
-| `INVALID_TIMEZONE_IDENTIFIER` | Invalid time zone identifier |
-| `INVALID_TRUSTED_DOMAINS` | The wildcard (*) can't be combined with specific domains |
-| `INVALID_URL_FORMAT` | Invalid URL format |
-| `INVALID_URL_OR_ATTACHMENT_FORMAT` | Invalid URL format or attachment reference |
-| `INVALID_VERIFICATION_CODE` | Invalid verification code |
-| `INVITE_SPLASH_REQUIRES_FEATURE` | Invite splash requires INVITE_SPLASH feature |
-| `MAX_FAVORITE_MEME_TAGS_EXCEEDED` | You can only add up to {limit} tags per saved media item |
-| `MEDIA_ALREADY_IN_FAVORITE_MEMES` | This media is already in your saved media |
-| `MESSAGES_ARRAY_REQUIRED_AND_NOT_EMPTY` | `messages` array is required and must not be empty |
-| `MESSAGES_WITH_SNAPSHOTS_CANNOT_BE_EDITED` | Messages with snapshots can't be edited |
-| `MESSAGE_HISTORY_CUTOFF_BEFORE_GUILD_CREATION` | Message history cutoff can't be before the community was created |
-| `MESSAGE_HISTORY_CUTOFF_IN_FUTURE` | Message history cutoff can't be in the future |
-| `MESSAGE_IDS_CANNOT_BE_EMPTY` | `message_ids` can't be empty |
-| `MESSAGE_SHRED_PREVIEW_CHANGED` | These messages changed after the preview. Preview them again |
-| `MODERATION_BASIS_REQUIRED` | Give a basis to delete the messages |
-| `MULTIPLE_FILES_FOR_INDEX_NOT_ALLOWED` | Multiple files for index {index} aren't allowed |
-| `MUST_AGREE_TO_TOS_AND_PRIVACY_POLICY` | You need to accept the terms of service to create an account |
-| `MUST_BE_MINIMUM_AGE` | You must be at least {minAge} years old to create an account |
-| `MUST_ENABLE_2FA_BEFORE_REQUIRING_FOR_MODS` | You must enable 2FA on your account before requiring it for moderators |
-| `MUST_HAVE_EMAIL_TO_CHANGE_IT` | You must have an email address to change it |
-| `MUST_START_SESSION_BEFORE_SENDING` | You must start a session before sending messages |
-| `NAME_EMPTY_AFTER_NORMALIZATION` | Name can't be empty after normalization |
-| `NEW_EMAIL_MUST_BE_DIFFERENT` | New email must be different from your current email |
-| `NOT_A_VALID_UNICODE_EMOJI` | Not a valid Unicode emoji |
-| `NO_FILE_FOR_ATTACHMENT` | No file was uploaded for attachment with ID {attachmentId} |
-| `NO_FILE_FOR_ATTACHMENT_METADATA` | No file was uploaded for attachment metadata with ID {attachmentId} |
-| `NO_NEW_EMAIL_REQUESTED` | No new email was requested |
-| `NO_ORIGINAL_EMAIL_ON_RECORD` | No original email is on record |
-| `NO_UPLOADED_PARTS_TO_FINALIZE` | No uploaded parts are available to finalize |
-| `NO_VALID_MEDIA_IN_MESSAGE` | No valid media was found in the message |
-| `ORIGINAL_EMAIL_ALREADY_VERIFIED` | Original email is already verified |
-| `ORIGINAL_EMAIL_MUST_BE_VERIFIED_FIRST` | Original email must be verified first |
-| `ORIGINAL_VERIFICATION_NOT_REQUIRED` | Original verification isn't required for this flow |
-| `PARENT_CHANNEL_NOT_IN_GUILD` | Parent channel isn't present in the community |
-| `PARENT_MUST_BE_CATEGORY` | Parent must be a category |
-| `PARSE_AND_USERS_OR_ROLES_CANNOT_BE_USED_TOGETHER` | You can't use `parse` together with `allowed_mentions.users` or `allowed_mentions.roles` |
-| `PASSWORD_IS_TOO_COMMON` | Your password is too common |
-| `PASSWORD_LENGTH_INVALID` | String length must be between {min} and {max} characters |
-| `PASSWORD_NOT_SET` | Password isn't set |
-| `POLL_ANSWERS_REQUIRED` | A poll needs at least one answer |
-| `POLL_ANSWER_TOO_LONG` | A poll answer can't be longer than {maxLength} characters |
-| `POLL_DURATION_OUT_OF_RANGE` | A poll has to last between 1 and {maxHours} hours |
-| `POLL_LAYOUT_TYPE_INVALID` | This poll layout isn't supported |
-| `POLL_QUESTION_TOO_LONG` | A poll question can't be longer than {maxLength} characters |
-| `PRECEDING_CHANNEL_MUST_SHARE_PARENT` | Preceding channel must share the same parent as the moved channel |
-| `PRECEDING_CHANNEL_NOT_IN_GUILD` | Preceding channel isn't present in the community |
-| `PRONOUNS_CHANGED_TOO_MANY_TIMES` | You've changed your pronouns too often recently |
-| `RECIPIENT_IDS_CANNOT_BE_EMPTY` | Recipient IDs can't be empty |
-| `REFERENCED_ATTACHMENT_NOT_FOUND` | Referenced attachment "{filename}" wasn't found in message attachments |
-| `REPORT_OUTCOME_INVALID` | An actioned resolution needs an outcome other than no violation |
-| `ROLE_ICON_AND_EMOJI_EXCLUSIVE` | A role can have an image icon or an emoji, not both |
-| `ROLE_ICON_SOURCE_AND_ICON_EXCLUSIVE` | Set a role icon or copy one from another role, not both |
-| `SEARCH_FILTER_NEEDS_MEMBERSHIP` | Join this community to search by person or mention |
-| `SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` | You can't add {role} or show its section to more members. It's at or above your highest role |
-| `SELF_ASSIGNABLE_ROLE_MANAGED` | {role} belongs to a bot, so it can't be on the Roles page |
-| `SESSION_TIMEOUT` | Session timed out |
-| `SETUP_TOKEN_INVALID` | That setup token is not correct |
-| `SETUP_TOKEN_REQUIRED` | This instance is not set up yet |
-| `SMTP_HOST_REQUIRED` | Enter an SMTP server before turning on email delivery |
-| `SNOWFLAKE_OUT_OF_RANGE` | Invalid snowflake |
-| `SOUNDBOARD_SOUND_DURATION_EXCEEDS_LIMIT` | Soundboard sounds can be at most {max_seconds} seconds long |
-| `SOUNDBOARD_SOUND_INVALID_FORMAT` | Soundboard sounds must be MP3 or OGG audio |
-| `SOUNDBOARD_SOUND_SIZE_EXCEEDS_LIMIT` | Soundboard sounds can be at most {max_kib} KiB |
-| `SOUNDBOARD_SOUND_UPLOAD_FAILED` | We couldn't upload the sound |
-| `SSO_ACCOUNT_LINKED_TO_ANOTHER_IDENTITY` | This account is already linked to a different SSO identity |
-| `SSO_ACCOUNT_LINK_REQUIRES_SIGN_IN` | An account with this email already exists. Sign in to it another way, then connect single sign-on |
-| `SSO_DISCOVERY_FAILED` | Couldn't connect to the sign-in provider at its issuer URL |
-| `SSO_EMAIL_NOT_VERIFIED` | Your SSO provider has not verified your email address |
-| `SSO_IDENTITY_LINKED_TO_ANOTHER_ACCOUNT` | This SSO identity is already linked to a different account |
-| `SSO_IDENTITY_MISMATCH` | SSO identity mismatch between id_token and userinfo |
-| `SSO_ISSUER_CHANGE_HAS_IDENTITIES` | {count} accounts are linked to the old issuer. Choose whether to move those links to the new issuer |
-| `SSO_ISSUER_REQUIRED` | Enter the issuer URL of your sign-in provider |
-| `SSO_MISCONFIGURED` | SSO is misconfigured |
-| `SSO_PROVIDER_DID_NOT_RETURN_EMAIL` | Your SSO provider didn't return an email address |
-| `SSO_TEST_CODE_MISSING_EMAIL` | SSO test code is missing the email payload |
-| `SSO_UNABLE_TO_ALLOCATE_DISCRIMINATOR` | We couldn't allocate a discriminator for your SSO account |
-| `SSO_USER_INFO_SIGNED_RESPONSE_UNSUPPORTED` | Your sign-in provider sent your profile in a signed format that ReOverChat can't use |
-| `STRING_LENGTH_EXACT` | String must be exactly {length} characters |
-| `STRING_LENGTH_INVALID` | String length must be between {min} and {max} characters |
-| `SUPPORT_RESOURCES_HELPLINE_INVALID` | Choose helplines from the list for this topic and country |
-| `SUPPORT_RESOURCES_NOT_SENT` | Send the reported account a support message with Offer support first. Support offered only works for a day after one is sent |
-| `SUPPORT_RESOURCES_REASON_INVALID` | The message can only say someone was worried when it closes a report or starts from a reported message |
-| `SUPPORT_RESOURCES_REPORT_INVALID` | Only open reports about this account or its messages can be closed with a support message |
-| `SYSTEM_CHANNEL_MUST_BE_IN_GUILD` | System channel must be in this community |
-| `SYSTEM_CHANNEL_MUST_BE_TEXT` | System channel must be a text channel |
-| `TAG_ALREADY_TAKEN` | This tag is already taken |
-| `THIS_VANITY_URL_IS_ALREADY_TAKEN` | This vanity URL is already taken |
-| `TICKET_ALREADY_COMPLETED` | This ticket has already been completed |
-| `TIMEOUT_CANNOT_EXCEED_365_DAYS` | Timeout can't be longer than {maxDays} days from now |
-| `TOO_LARGE` | Synced preferences exceed {max_bytes} bytes |
-| `TOO_MANY_ALLOWED_DOMAINS` | This list can have up to {max} domains |
-| `TOO_MANY_EMBEDS` | Too many embeds |
-| `TOO_MANY_FILES` | Too many files |
-| `TOO_MANY_POLL_ANSWERS` | A poll can have up to {max} answers |
-| `TOO_MANY_USERS_WITH_THIS_USERNAME` | There are too many users with this username |
-| `TOO_MANY_USERS_WITH_USERNAME_TRY_DIFFERENT` | There are too many users with this username |
-| `TOTP_NOT_ENABLED` | Two-factor authentication using an authenticator app isn't enabled for this account |
-| `UNCLAIMED_ACCOUNTS_CAN_ONLY_SET_EMAIL_VIA_TOKEN` | Claim your account before changing your profile |
-| `UNRESOLVED_ATTACHMENT_URL` | Unresolved `attachment://` URL detected |
-| `UPLOADED_ATTACHMENT_NOT_FOUND` | Uploaded attachment {filename} wasn't found |
-| `UPLOADED_PARTS_MISSING` | Some parts of this upload are missing. Upload them again, then finish the upload |
-| `URL_HOSTNAME_NOT_RESOLVABLE` | ReOverChat couldn't look up the hostname in this URL |
-| `URL_LENGTH_INVALID` | URL must be between {min} and {max} characters |
-| `URL_MUST_USE_HTTPS` | URL must start with https:// |
-| `URL_NOT_PUBLICLY_ROUTABLE` | URL must resolve to a publicly routable address |
-| `USERNAME_ALREADY_TAKEN` | This username is already taken |
-| `USERNAME_CANNOT_CONTAIN_RESERVED_TERMS` | Username can't contain "fluxer" or "system message" |
-| `USERNAME_CHANGED_TOO_MANY_TIMES` | You've changed your username too often recently |
-| `USERNAME_INVALID_CHARACTERS` | Username can only contain Latin letters (a-z, A-Z), numbers (0-9), and underscores (_) |
-| `USERNAME_LENGTH_INVALID` | Username must be between {min} and {max} characters |
-| `USERNAME_RESERVED_VALUE` | Username can't be "everyone" or "here" |
-| `USER_DOES_NOT_HAVE_AN_EMAIL_ADDRESS` | This user doesn't have an email address |
-| `USER_IS_NOT_BANNED` | This user isn't banned |
-| `USER_MUST_BE_A_BOT_TO_BE_MARKED_AS_A_SYSTEM_USER` | User must be a bot to be marked as a system user |
-| `USER_NOT_IN_CHANNEL` | This user isn't in the channel |
-| `VALUE_MUST_BE_INTEGER_IN_RANGE` | The value for `{name}` must be an integer between {minValue} and {maxValue} |
-| `VANITY_URL_CODE_ALREADY_TAKEN` | Vanity URL code is already taken |
-| `VANITY_URL_CODE_CANNOT_CONTAIN_FLUXER` | Vanity URL code can't contain "fluxer" |
-| `VANITY_URL_CODE_LENGTH_INVALID` | Vanity URL code must be between {min} and {max} characters |
-| `VANITY_URL_INVALID_CHARACTERS` | Vanity URL can only contain lowercase letters (a-z), digits (0-9), and hyphens (-) |
-| `VANITY_URL_REQUIRES_FEATURE` | Vanity URL requires VANITY_URL feature |
-| `VERIFICATION_BASIS_REQUIRES_EMAIL_DELIVERY` | Accounts can only be verified by a confirmed email while email delivery is on |
-| `VERIFICATION_CODE_EXPIRED` | Verification code has expired |
-| `VERIFICATION_CODE_NOT_ISSUED` | No verification code has been issued |
-| `VISIONARY_REQUIRED_FOR_DISCRIMINATOR` | You must be on the Visionary lifetime plan to use that discriminator |
-| `VOICE_ACTIVITY_SHARING_ON_COOLDOWN` | You can only update your voice activity sharing default once every 24 hours |
-| `VOICE_CHANNELS_CANNOT_BE_ABOVE_TEXT_CHANNELS` | Voice channels can't be positioned above text channels within the same category |
-| `VOICE_MESSAGES_ATTACHMENT_DURATION_REQUIRED` | Voice message attachments must specify a duration |
-| `VOICE_MESSAGES_ATTACHMENT_MUST_BE_AUDIO` | Voice message attachments must be audio files |
-| `VOICE_MESSAGES_ATTACHMENT_WAVEFORM_REQUIRED` | Voice message attachments must include waveform data |
-| `VOICE_MESSAGES_CANNOT_HAVE_A_POLL` | Voice messages can't have a poll |
-| `VOICE_MESSAGES_CANNOT_HAVE_CONTENT` | Voice messages can't have text content |
-| `VOICE_MESSAGES_CANNOT_HAVE_EMBEDS` | Voice messages can't have embeds |
-| `VOICE_MESSAGES_CANNOT_HAVE_FAVORITE_MEMES` | Voice messages can't have saved media |
-| `VOICE_MESSAGES_CANNOT_HAVE_STICKERS` | Voice messages can't have stickers |
-| `VOICE_MESSAGES_DURATION_EXCEEDS_LIMIT` | Voice message duration can't exceed {maxDuration} seconds |
-| `VOICE_MESSAGES_REQUIRE_SINGLE_ATTACHMENT` | Voice messages must contain exactly one attachment |
-| `WEBHOOK_NAME_LENGTH_INVALID` | Webhook name must be between {min} and {max} characters |
+| `ACCENT_COLOR_CHANGED_TOO_MANY_TIMES` | 你最近经常变口音 |
+| `AFK_CHANNEL_MUST_BE_IN_GUILD` | AFK 频道必须在这个社区 |
+| `AFK_CHANNEL_MUST_BE_VOICE` | AFK 频道必须是语音频道 |
+| `AGE_RESTRICTED` | 这个敏感的内容过滤器对于您的年龄组不可用 |
+| `ALL_CHANNELS_MUST_BELONG_TO_GUILD` | 所有频道都必须属于这个社区 |
+| `ANIMATED_AVATARS_REQUIRE_PREMIUM` | 动画相机需要付费|
+| `ANIMATED_GUILD_BANNER_REQUIRES_FEATURE` | 动画社区旗需要ANIMATED_BANNER特性 |
+| `ANONYMOUS_POLL_IN_DM_NOT_ALLOWED` | 直接留言中的民意调查不能匿名 |
+| `ATTACHMENTS_NOT_ALLOWED_FOR_MESSAGE` | 此消息不允许附件 |
+| `ATTACHMENT_ID_NOT_FOUND_IN_MESSAGE` | 在信件中找不到带有 ID {attachmentId} 的附件 |
+| `ATTACHMENT_MUST_BE_IMAGE` | 附件"{文件名}"必须是图像文件(png, jpg, jpeg, webp, 或 gif) |
+| `AVATAR_CHANGED_TOO_MANY_TIMES` | 你最近经常换相貌 |
+| `BANNERS_REQUIRE_PREMIUM` | 横幅需要付费|
+| `BANNER_CHANGED_TOO_MANY_TIMES` | 你最近经常换旗子 |
+| `BASE64_LENGTH_INVALID` | Base64 string 长度必须在 {min} 和 {maxLength} 字符之间 |
+| `BIO_CHANGED_TOO_MANY_TIMES` | 你最近经常改变你的生物 |
+| `BOT_DISCRIMINATOR_CANNOT_BE_CHANGED` | 肉类歧视者不能改变 |
+| `BOT_SEARCH_SCOPE_UNAVAILABLE` | Bots只能在一个社区或频道内搜索 |
+| `CANNOT_ADD_YOURSELF_TO_GROUP_DM` | 你不能加入一个组合 DM |
+| `CANNOT_DELETE_MORE_THAN_100_MESSAGES` | 您一次不能删除超过 {max} 信件 |
+| `CANNOT_DM_YOURSELF` | 你无法自己DM |
+| `CANNOT_EDIT_ATTACHMENT_METADATA` | 有MANAGE_MESSAGES的用户只能编辑附件描述，不能编辑其他元数据 |
+| `CANNOT_LEAVE_GUILD_AS_OWNER` | 你不能离开一个社区当主人 |
+| `CANNOT_POSITION_CHANNEL_RELATIVE_TO_ITSELF` | 你无法定位一个频道相对于自己或它的后人 |
+| `CANNOT_PRELOAD_MORE_THAN_100_CHANNELS` | 您无法同时预装超过 {max} 频道 |
+| `CANNOT_REFERENCE_ATTACHMENTS_WITHOUT_ATTACHMENTS` | 在不提供附件时不能引用附件 |
+| `CANNOT_REORDER_EVERYONE_ROLE` | 您不能重排 @ 每个角色 |
+| `CANNOT_REPLY_TO_SYSTEM_MESSAGE` | 您无法回复系统消息 |
+| `CANNOT_SET_HOIST_FOR_EVERYONE_ROLE` | 你不能为@ 每个人的角色设置起起重位置 |
+| `CANNOT_SET_ICON_ON_EVERYONE_ROLE` | @ 每个人都不能有一个图标 |
+| `CANNOT_SPECIFY_BOTH_BEFORE_AND_AFTER` | 您不能同时指定 `before` 和 `after` |
+| `CAPTCHA_REQUIRED_BY_INSTANT_ACCOUNTS` | 关闭即时账户后再关闭卡布查 |
+| `CATEGORIES_CANNOT_HAVE_PARENTS` | 类别不能有父母 |
+| `CATEGORIES_CANNOT_HAVE_PARENT_CHANNEL` | 类别不能有父频道 |
+| `CHANGING_DISCRIMINATOR_REQUIRES_PREMIUM` | 改变歧视者需要Premium |
+| `CHANNEL_DOES_NOT_EXIST` | 未找到频道 |
+| `CHANNEL_ID_IS_REQUIRED` | 需要使用`channel_id`来表示 |
+| `CHANNEL_MUST_BE_DM_OR_GROUP_DM` | 频道必须是 DM 或组 DM |
+| `CHANNEL_MUST_BE_VOICE` | 频道必须是语音频道 |
+| `CHANNEL_NOT_FOUND` | 未找到频道 |
+| `COLOR_VALUE_TOO_HIGH` | 颜色值不得超过 0xffffff |
+| `COLOR_VALUE_TOO_LOW` | 颜色值必须至少为 0x000000 |
+| `CONTENT_EXCEEDS_MAX_LENGTH` | 文本不得超过 {maxLength} 字符 |
+| `CONTEXT_CHANNEL_OR_GUILD_ID_REQUIRED` | 需要一个上下文频道或社区 ID |
+| `CUSTOM_EMOJIS_REQUIRE_PREMIUM_OUTSIDE_SOURCE` | 没有Premium,就不能在源头社区之外使用自定义的emojis |
+| `CUSTOM_EMOJI_NOT_FOUND` | 还没有找到自定义的emoji |
+| `CUSTOM_STICKERS_IN_DMS_REQUIRE_PREMIUM` | 在DMs中不能使用自定义标签，没有Premium |
+| `CUSTOM_STICKERS_REQUIRE_PREMIUM_OUTSIDE_SOURCE` | 没有Premium,就不能在源头社区之外使用自定义标签 |
+| `CUSTOM_STICKER_NOT_FOUND` | 未找到自定义标签 |
+| `DISCOVERABLE_GUILD_VERIFICATION_LEVEL_TOO_LOW` | Explore所列社区必须至少有低水平的核查水平 |
+| `DISCRIMINATOR_INVALID_FORMAT` | 歧视者必须是{min} 到{max} 数字 |
+| `DISCRIMINATOR_NOT_SUPPORTED_ON_INSTANCE` | 此实例不使用标记 |
+| `DISCRIMINATOR_OUT_OF_RANGE` | 歧视者必须在 {min} 和{max} 之间 |
+| `DUPLICATE_ATTACHMENT_IDS_NOT_ALLOWED` | 不允许复制附件ID |
+| `DUPLICATE_FILE_INDEX` | 复制文件索引：{index} |
+| `DUPLICATE_POLL_ANSWER_IDS_NOT_ALLOWED` | 你不能选择相同的答案两次 |
+| `DUPLICATE_RECIPIENTS_NOT_ALLOWED` | 不允许复制收件人 |
+| `DUPLICATE_SELF_ASSIGNABLE_ROLE` | {作用}已经在另一节了。角色可以放在一个部分 |
+| `EMAIL_ALREADY_IN_USE` | 电子邮件已经使用 |
+| `EMAIL_DELIVERY_REQUIRES_EMAIL_IDENTITY` | 电子邮件发送只有在人们用电子邮件签名时才有效 |
+| `EMAIL_DOMAIN_CANNOT_RECEIVE_MAIL` | 此邮件域无法接收邮件 |
+| `EMAIL_DOMAIN_NOT_ALLOWED` | 此实例只接受某些域的电子邮件地址 |
+| `EMAIL_DOMAIN_NOT_ALLOWED_FOR_SSO` | 此电子邮件域名不允许单笔签名 |
+| `EMAIL_IS_REQUIRED` | 需要电子邮件 |
+| `EMAIL_LENGTH_INVALID` | 电子邮件地址必须在 {min} 和{max} 字符之间 |
+| `EMAIL_MUST_BE_CHANGED_VIA_TOKEN` | 电子邮件必须通过符号更改 |
+| `EMAIL_TOKEN_EXPIRED` | 电子邮件令牌已过期 |
+| `EMBEDS_EXCEED_MAX_CHARACTERS` | 嵌入字符总数不得超过 {maxCharacters} |
+| `EMBED_INDEX_OUT_OF_BOUNDS` | 嵌入索引 {embedIndex} 已超出界限( 信件已 {embedCount} 嵌入) |
+| `EMBED_SPLASH_REQUIRES_FEATURE` | 嵌入式溅出需要 INVITE_SPLASH 特性 |
+| `ENFORCEMENT_AUTOMATION_NOT_ALLOWED` | 自动决定只能是关闭或特征限制 |
+| `ENFORCEMENT_CONFIRMATIONS_REQUIRED` | 确认证据得到保存并提交任何必要的报告 |
+| `ENFORCEMENT_EVIDENCE_DM_UNREPORTED` | 直接信件中的信息只有在链接报告涵盖该对话时才能用作证据 |
+| `ENFORCEMENT_EVIDENCE_NOT_ALLOWED` | 被删除的信息是作为证据保存的，所以留下单独的证据信息 |
+| `ENFORCEMENT_EVIDENCE_NOT_FOUND` | 其中一个证据没有找到 |
+| `ENFORCEMENT_EVIDENCE_NOT_SUBJECT` | 每一个证据信息都必须来自账户或社区这一决定涉及 |
+| `ENFORCEMENT_EVIDENCE_REQUIRED` | 这一决定至少需要一条证据信息 |
+| `ENFORCEMENT_FACTS_REQUIRED` | 向用户添加证据信息或注释 |
+| `ENFORCEMENT_INTERNAL_NOTE_REQUIRED` | 在 X- Audit- Log- Reason 标题中添加内部注释 |
+| `ENFORCEMENT_KIND_NOT_ALLOWED` | 这个理由不能用来做这个动作 |
+| `ENFORCEMENT_LIMIT_END_INVALID` | 只有报告期限有结束日期，必须在今后365天内结束 |
+| `ENFORCEMENT_LIMIT_NOT_ALLOWED` | 这个理由不能用来限制 |
+| `ENFORCEMENT_NETWORK_BLOCK_NOT_ALLOWED` | 只有永久中止或关闭一个被破坏的规则才能封锁网络 |
+| `ENFORCEMENT_NETWORK_SHARED` | 其他不受限制的账户是最后一个活跃在这个网络上，所以不能被封禁 |
+| `ENFORCEMENT_NETWORK_UNKNOWN` | 这个帐户在过去30天里没有使用过这个网络 |
+| `ENFORCEMENT_OUTCOME_NOT_ALLOWED` | 只有逆转才能结束这种决定因为没有什么可以解除的 |
+| `ENFORCEMENT_PERMANENT_REQUIRED` | 为此原因的暂停必须是永久性的 |
+| `ENFORCEMENT_REPORT_MISMATCH` | 每项相关报告都必须存在，并涉及决定所涉及的账户或社区。 |
+| `ENFORCEMENT_REPORT_REQUIRED` | 当来源为报告时至少链接一个报告 |
+| `ENFORCEMENT_RIGHTS_HOLDER_NOT_ALLOWED` | 版权持有人只能被授予版权决定权 |
+| `ENFORCEMENT_RIGHTS_HOLDER_REQUIRED` | 版权决定需要权利持有人或有关权利 |
+| `ENFORCEMENT_STATEMENT_NOT_ALLOWED` | 因此决定不能包括给用户的便条 |
+| `ENTRANCE_SOUND_DURATION_EXCEEDS_LIMIT` | 输入声音最多可为 { max_ms } ms 长 |
+| `ENTRANCE_SOUND_INVALID_FORMAT` | 入声必须是MP3.,OGG.,M4A.或WAV. |
+| `ENTRANCE_SOUND_INVALID_SCOPE` | 无效的入场声音范围 |
+| `ENTRANCE_SOUND_NAME_LENGTH_INVALID` | 输入声音名称必须在 1 到 {max} 字符之间 |
+| `ENTRANCE_SOUND_NOT_FOUND` | 未找到入口声音 |
+| `ENTRANCE_SOUND_QUOTA_REACHED` | 您无法保存多于 {max} 入口声音 |
+| `ENTRANCE_SOUND_SIZE_EXCEEDS_LIMIT` | 输入声音最多可为 { max_bytes } 字节 |
+| `FAILED_TO_FETCH_SSO_USER_INFO` | 我们无法获取您的 SSO 用户信息 |
+| `FAILED_TO_PARSE_MULTIPART_FORM_DATA` | 我们无法解析多段形式数据 |
+| `FAILED_TO_PARSE_SSO_USER_INFO` | 我们无法读到你的 SSO 提供者的答复 |
+| `FAILED_TO_UPLOAD_IMAGE` | 我们不能上传图像 |
+| `FAVORITE_MEME_NAME_REQUIRED` | 需要保存媒体名称 |
+| `FAVORITE_MEME_NOT_FOUND` | 未找到已保存的媒体 |
+| `FILENAME_LENGTH_INVALID` | 文件名必须在 {min} 和{max} 字符之间 |
+| `FILE_INDEX_EXCEEDS_MAXIMUM` | 文件索引 {index} 超过 {maxIndex} 的最大允许索引 |
+| `FILE_NOT_FOUND` | 找不到文件 |
+| `FLAG_REQUIRES_ENFORCEMENT_ROUTE` | 这面标志是限制的一部分 |
+| `FORWARD_MESSAGES_CANNOT_CONTAIN_CONTENT` | 转发的信息不能包括内容、嵌入物、附件或标签 |
+| `FORWARD_REFERENCE_REQUIRES_CHANNEL_AND_MESSAGE` | 转发信件引用必须包括`channel_id`和`message_id` |
+| `GLOBAL_NAME_CANNOT_CONTAIN_RESERVED_TERMS` | 显示名称不能包含“ 系统消息 ” |
+| `GLOBAL_NAME_LENGTH_INVALID` | 全局名称必须在 {min} 和{max} 字符之间 |
+| `GLOBAL_NAME_RESERVED_VALUE` | 全球名称不能是"每个人"或"这里" |
+| `GUILD_BANNER_REQUIRES_FEATURE` | 社区横幅需要 BANNER 特性 |
+| `GUILD_FEATURE_NOT_TOGGLEABLE` | 无法切换此特性 |
+| `GUILD_ID_MUST_MATCH_REFERENCED_MESSAGE` | 社区 ID 必须匹配包含引用消息从中获取的频道的社区 |
+| `GUILD_ID_REQUIRED_FOR_SEARCH_INDEX` | 频道消息和成员搜索索引需要社区 ID |
+| `IDENTIFIER_FIRST_REQUIRES_EMAIL_IDENTITY` | 邮件首签只在人们用电子邮件签名时有效 |
+| `IMAGE_DIMENSIONS_OUT_OF_RANGE` | 图像宽度和高度必须在 {min} 和 {max} 像素之间 |
+| `IMAGE_SIZE_EXCEEDS_LIMIT` | 图像大小超过 {maxSize} 字节 |
+| `IMPLAUSIBLE_DATE_OF_BIRTH` | 那个出生日期看起来不太对劲检查年份 |
+| `INSTANCE_ADDRESS_REQUIRED` | 此实例使用用户名 |
+| `INSTANT_ACCOUNTS_REQUIRE_CAPTCHA` | 在允许即时账户前打开 Captcha |
+| `INTEGER_OUT_OF_INT64_RANGE` | 整数值超出有效的整数64范围 |
+| `INVALID_ALLOWED_DOMAIN` | "{域}}"不是一个有效的域 |
+| `INVALID_AUDIT_LOG_REASON` | 无效的审计日志理由 |
+| `INVALID_BASE64_FORMAT` | 提供的值为无效格式 |
+| `INVALID_CHANNEL_ID` | 无效的频道 ID : {channelId} |
+| `INVALID_CODE` | 无效的代码 |
+| `INVALID_DATE_OF_BIRTH_FORMAT` | 输入您的真实出生日期 |
+| `INVALID_EMAIL_ADDRESS` | 无效的电子邮件地址格式 |
+| `INVALID_EMAIL_FORMAT` | 无效的电子邮件地址格式 |
+| `INVALID_EMAIL_LOCAL_PART` | 无效的电子邮件地址格式 |
+| `INVALID_EMAIL_OR_PASSWORD` | 检查您的邮件和密码 |
+| `INVALID_EMAIL_TOKEN` | 无效的电子邮件令牌 |
+| `INVALID_FILE_FIELD_NAME` | 无效的文件字段名：{ key} |
+| `INVALID_FORMAT` | 提供的值为无效格式 |
+| `INVALID_IMAGE_FORMAT` | 无效的图像格式 |
+| `INVALID_INTEGER_FORMAT` | 无效的integer格式 |
+| `INVALID_ISO_TIMESTAMP` | 必须是有效的 ISO 乘以标记 |
+| `INVALID_JSON_IN_PAYLOAD_JSON` | 无效的JSON in `payload_json` |
+| `INVALID_LOGIN_OR_PASSWORD` | 无效的用户名或密码 |
+| `INVALID_MESSAGE_DATA` | 无效的消息数据 |
+| `INVALID_MFA_CODE` | 无效的 MFA 代码 |
+| `INVALID_OR_EXPIRED_AUTHORIZATION_TICKET` | 无效或过期的授权票 |
+| `INVALID_OR_EXPIRED_AUTHORIZATION_TOKEN` | 无效或过期的授权符 |
+| `INVALID_OR_EXPIRED_RESET_TOKEN` | 无效或已过期的密码重设符号 |
+| `INVALID_OR_EXPIRED_REVERT_TOKEN` | 无效或已过期的还原符 |
+| `INVALID_OR_EXPIRED_SSO_STATE` | 无效或过期的 SSO 状态 |
+| `INVALID_OR_EXPIRED_TICKET` | 无效或过期的票 |
+| `INVALID_OR_EXPIRED_VERIFICATION_TOKEN` | 无效或已过期的验证符 |
+| `INVALID_OR_RESTRICTED_RTC_REGION` | 无效或受限制的RTC区域：{ region} |
+| `INVALID_PARENT_CHANNEL` | 无效的父频道 |
+| `INVALID_PASSWORD` | 检查您的邮件和密码 |
+| `INVALID_PROOF_TOKEN` | 无效的证明符 |
+| `INVALID_RECOVERY_KEY` | 无效的用户名或恢复密钥 |
+| `INVALID_ROLE_ID` | 无效的角色 ID : {roleId} |
+| `INVALID_RTC_REGION` | 无效的 RTC 区域：{ region} |
+| `INVALID_SNOWFLAKE` | 无效的snowflake |
+| `INVALID_SNOWFLAKE_FORMAT` | 无效的snowflake |
+| `INVALID_SSO_AUTHORIZATION_CODE` | 无效的 SSO 授权代码 |
+| `INVALID_SSO_TOKEN` | 无效的 SSO 令牌 |
+| `INVALID_TIMEOUT_VALUE` | 无效的超时值 |
+| `INVALID_TIMEZONE_IDENTIFIER` | 无效的时区标识符 |
+| `INVALID_TRUSTED_DOMAINS` | 通配符 (*) 不能与特定域合并 |
+| `INVALID_URL_FORMAT` | 无效的URL格式 |
+| `INVALID_URL_OR_ATTACHMENT_FORMAT` | 无效的 URL 格式或附件引用 |
+| `INVALID_VERIFICATION_CODE` | 无效的校验代码 |
+| `INVITE_SPLASH_REQUIRES_FEATURE` | 请溅出需要 INVITE_SPLASH 特性 |
+| `MAX_FAVORITE_MEME_TAGS_EXCEEDED` | 每个已保存的媒体项目只能加到 {限制} 标记 |
+| `MEDIA_ALREADY_IN_FAVORITE_MEMES` | 这个媒体已经保存在您保存的媒体中 |
+| `MESSAGES_ARRAY_REQUIRED_AND_NOT_EMPTY` | 需要`messages` array,不能为空 |
+| `MESSAGES_WITH_SNAPSHOTS_CANNOT_BE_EDITED` | 无法编辑带有快照的信件 |
+| `MESSAGE_HISTORY_CUTOFF_BEFORE_GUILD_CREATION` | 在社区创建之前，信息历史不能中断 |
+| `MESSAGE_HISTORY_CUTOFF_IN_FUTURE` | 信息历史的断绝不能在未来 |
+| `MESSAGE_IDS_CANNOT_BE_EMPTY` | `message_ids` 不能为空 |
+| `MESSAGE_SHRED_PREVIEW_CHANGED` | 这些信件在预览后更改了。再预览一次 |
+| `MODERATION_BASIS_REQUIRED` | 为删除信件提供依据 |
+| `MULTIPLE_FILES_FOR_INDEX_NOT_ALLOWED` | 不允许用于索引 {index} 的多文件 |
+| `MUST_AGREE_TO_TOS_AND_PRIVACY_POLICY` | 您需要接受服务条件来创建账户 |
+| `MUST_BE_MINIMUM_AGE` | 您必须至少 {minAge} 年龄来创建账户 |
+| `MUST_ENABLE_2FA_BEFORE_REQUIRING_FOR_MODS` | 您必须启用 2FA , 然后再要求它为主持人。 |
+| `MUST_HAVE_EMAIL_TO_CHANGE_IT` | 您必须有电子邮件地址才能更改 |
+| `MUST_START_SESSION_BEFORE_SENDING` | 您必须在发送消息前启动会话 |
+| `NAME_EMPTY_AFTER_NORMALIZATION` | 正常化后，名字不能是空的 |
+| `NEW_EMAIL_MUST_BE_DIFFERENT` | 新邮件必须不同于您的当前邮件 |
+| `NOT_A_VALID_UNICODE_EMOJI` | 无效的 Unicode emoji |
+| `NO_FILE_FOR_ATTACHMENT` | 没有为附件上传到 ID {attachmentId} 文件 |
+| `NO_FILE_FOR_ATTACHMENT_METADATA` | 没有上传带有 ID {attachmentId} 的附件元数据的文件 |
+| `NO_NEW_EMAIL_REQUESTED` | 没有请求新的电子邮件 |
+| `NO_ORIGINAL_EMAIL_ON_RECORD` | 没有原始邮件记录 |
+| `NO_UPLOADED_PARTS_TO_FINALIZE` | 没有上传的部件可供定稿 |
+| `NO_VALID_MEDIA_IN_MESSAGE` | 消息中找不到有效的媒体 |
+| `ORIGINAL_EMAIL_ALREADY_VERIFIED` | 已校验原始邮件 |
+| `ORIGINAL_EMAIL_MUST_BE_VERIFIED_FIRST` | 必须先核实原件邮件 |
+| `ORIGINAL_VERIFICATION_NOT_REQUIRED` | 不需要原始的核查 |
+| `PARENT_CHANNEL_NOT_IN_GUILD` | 社区里没有家长频道 |
+| `PARENT_MUST_BE_CATEGORY` | 父母必须是一类 |
+| `PARSE_AND_USERS_OR_ROLES_CANNOT_BE_USED_TOGETHER` | 不能使用`parse`与`allowed_mentions.users`或`allowed_mentions.roles`一起使用。 |
+| `PASSWORD_IS_TOO_COMMON` | 您的密码太常见了 |
+| `PASSWORD_LENGTH_INVALID` | 字符串长度必须在 {min} 和{max} 字符之间 |
+| `PASSWORD_NOT_SET` | 密码没有设置 |
+| `POLL_ANSWERS_REQUIRED` | 民意调查至少需要一个答案 |
+| `POLL_ANSWER_TOO_LONG` | 民意测验答案不能超过{maxLength}字符 |
+| `POLL_DURATION_OUT_OF_RANGE` | 民意调查必须持续1到{maxHours}小时 |
+| `POLL_LAYOUT_TYPE_INVALID` | 这个民意调查布局不支持 |
+| `POLL_QUESTION_TOO_LONG` | 一个民调问题不能超过 {maxLength} 字符 |
+| `PRECEDING_CHANNEL_MUST_SHARE_PARENT` | 关闭频道必须和移动的频道共享相同的父频道 |
+| `PRECEDING_CHANNEL_NOT_IN_GUILD` | 社区里没有前台 |
+| `PRONOUNS_CHANGED_TOO_MANY_TIMES` | 最近你经常改名 |
+| `RECIPIENT_IDS_CANNOT_BE_EMPTY` | 收件人ID不能为空 |
+| `REFERENCED_ATTACHMENT_NOT_FOUND` | 在信件附件中找不到引用附件“ { filename} ” |
+| `REPORT_OUTCOME_INVALID` | 一项已采取行动的决议需要一项结果，而不是任何违反 |
+| `ROLE_ICON_AND_EMOJI_EXCLUSIVE` | 一个角色可以有一个图像图标或emoji,而不是两者兼有 |
+| `ROLE_ICON_SOURCE_AND_ICON_EXCLUSIVE` | 设置角色图标或从另一个角色复制一个，而不是两者 |
+| `SEARCH_FILTER_NEEDS_MEMBERSHIP` | 加入这个社区，逐个搜索或提及 |
+| `SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` | 不能添加 {作用} 或向更多成员显示其区域。它在你的最高地位或以上 |
+| `SELF_ASSIGNABLE_ROLE_MANAGED` | {作用}属于一个机器人，所以不能在角色页面上 |
+| `SESSION_TIMEOUT` | 会话超时 |
+| `SETUP_TOKEN_INVALID` | 那个设置的代号不对 |
+| `SETUP_TOKEN_REQUIRED` | 还没有建立这个实例 |
+| `SMTP_HOST_REQUIRED` | 在打开电子邮件发送前输入 SMTP 服务器 |
+| `SNOWFLAKE_OUT_OF_RANGE` | 无效的snowflake |
+| `SOUNDBOARD_SOUND_DURATION_EXCEEDS_LIMIT` | 音板音能最多为 {max_seconds} 秒长 |
+| `SOUNDBOARD_SOUND_INVALID_FORMAT` | 声音板声音必须是MP3或OGG音频 |
+| `SOUNDBOARD_SOUND_SIZE_EXCEEDS_LIMIT` | 声音板的声音最多可以 { max_kib } KiB |
+| `SOUNDBOARD_SOUND_UPLOAD_FAILED` | 我们无法上传声音 |
+| `SSO_ACCOUNT_LINKED_TO_ANOTHER_IDENTITY` | 此账户已链接到不同的 SSO 身份 |
+| `SSO_ACCOUNT_LINK_REQUIRES_SIGN_IN` | 已存在此邮件账户。签到另一个方式，然后连接单一的签名 |
+| `SSO_DISCOVERY_FAILED` | 无法连接到在 URL 的注册供应商 |
+| `SSO_EMAIL_NOT_VERIFIED` | 您的 SSO 提供者尚未校验您的电子邮件地址 |
+| `SSO_IDENTITY_LINKED_TO_ANOTHER_ACCOUNT` | 此 SSO 身份已经链接到不同的账户 |
+| `SSO_IDENTITY_MISMATCH` | SSO 身份不匹配于 id_token 和 userinfo |
+| `SSO_ISSUER_CHANGE_HAS_IDENTITIES` | {计算}账户与旧的发行者链接。选择是否将这些链接移动到新发行商 |
+| `SSO_ISSUER_REQUIRED` | 输入您的登录提供者的发件人 URL |
+| `SSO_MISCONFIGURED` | SSO 配置错误 |
+| `SSO_PROVIDER_DID_NOT_RETURN_EMAIL` | 您的 SSO 提供者没有返回电子邮件地址 |
+| `SSO_TEST_CODE_MISSING_EMAIL` | SSO 测试代码缺少电子邮件负载 |
+| `SSO_UNABLE_TO_ALLOCATE_DISCRIMINATOR` | 我们无法为您的SSO账户分配歧视者 |
+| `SSO_USER_INFO_SIGNED_RESPONSE_UNSUPPORTED` | 您的登录提供者以已签名的格式发送了您的配置文件，ReOverChat 无法使用 |
+| `STRING_LENGTH_EXACT` | 字符串必须是 {长} 字符 |
+| `STRING_LENGTH_INVALID` | 字符串长度必须在 {min} 和{max} 字符之间 |
+| `SUPPORT_RESOURCES_HELPLINE_INVALID` | 从列表中选择此主题和国家求助热线 |
+| `SUPPORT_RESOURCES_NOT_SENT` | 向报告账户发送支持信息，并首先提供支持。支持仅在发送后一天工作 |
+| `SUPPORT_RESOURCES_REASON_INVALID` | 留言只能说有人担心，当它关闭一个报告或从一个被报道的消息开始 |
+| `SUPPORT_RESOURCES_REPORT_INVALID` | 只有关于该账户或其消息的公开报告才能用支持信息关闭 |
+| `SYSTEM_CHANNEL_MUST_BE_IN_GUILD` | 系统频道必须在这个社区 |
+| `SYSTEM_CHANNEL_MUST_BE_TEXT` | 系统频道必须是文本频道 |
+| `TAG_ALREADY_TAKEN` | 此标签已经取下 |
+| `THIS_VANITY_URL_IS_ALREADY_TAKEN` | 这个虚荣的URL已经取走 |
+| `TICKET_ALREADY_COMPLETED` | 这张票已经写好了 |
+| `TIMEOUT_CANNOT_EXCEED_365_DAYS` | 超时不能超过 {max Days} 以后的日子 |
+| `TOO_LARGE` | 同步首选项超过 { max_bytes } 字节 |
+| `TOO_MANY_ALLOWED_DOMAINS` | 此列表最多可有 {max} 域 |
+| `TOO_MANY_EMBEDS` | 嵌入太多的内地 |
+| `TOO_MANY_FILES` | 过多的文件 |
+| `TOO_MANY_POLL_ANSWERS` | 民意调查可以有 {max} 答案 |
+| `TOO_MANY_USERS_WITH_THIS_USERNAME` | 这个用户名的用户太多了 |
+| `TOO_MANY_USERS_WITH_USERNAME_TRY_DIFFERENT` | 这个用户名的用户太多了 |
+| `TOTP_NOT_ENABLED` | 使用认证器应用程序的双因子认证不能用于此账户 |
+| `UNCLAIMED_ACCOUNTS_CAN_ONLY_SET_EMAIL_VIA_TOKEN` | 在更改你的资料之前填入你的帐户 |
+| `UNRESOLVED_ATTACHMENT_URL` | 检测出未解析的 `attachment://` URL |
+| `UPLOADED_ATTACHMENT_NOT_FOUND` | 上传的附件 {文件名} 未找到 |
+| `UPLOADED_PARTS_MISSING` | 此上传的部分缺失。再上传一次，然后完成上传 |
+| `URL_HOSTNAME_NOT_RESOLVABLE` | ReOverChat 无法在此 URL 中查找主机名 |
+| `URL_LENGTH_INVALID` | URL 必须在 {min} 和{max} 字符之间 |
+| `URL_MUST_USE_HTTPS` | URL 必须从https://开始 |
+| `URL_NOT_PUBLICLY_ROUTABLE` | URL 必须确定一个公开的路由地址 |
+| `USERNAME_ALREADY_TAKEN` | 此用户名已被取用 |
+| `USERNAME_CANNOT_CONTAIN_RESERVED_TERMS` | 用户名不能包含"豪华"或"系统消息" |
+| `USERNAME_CHANGED_TOO_MANY_TIMES` | 最近你经常改名 |
+| `USERNAME_INVALID_CHARACTERS` | 用户名只能包含拉丁字母(a-z, A-Z),数字(0-9)和下划线(_). |
+| `USERNAME_LENGTH_INVALID` | 用户名必须在 {min} 和{max} 字符之间 |
+| `USERNAME_RESERVED_VALUE` | 用户名不能是"每个人"或"这里" |
+| `USER_DOES_NOT_HAVE_AN_EMAIL_ADDRESS` | 这个用户没有电子邮件地址 |
+| `USER_IS_NOT_BANNED` | 这个用户不被禁止 |
+| `USER_MUST_BE_A_BOT_TO_BE_MARKED_AS_A_SYSTEM_USER` | 用户必须是被标记为系统用户的bot |
+| `USER_NOT_IN_CHANNEL` | 这个用户不在频道里 |
+| `VALUE_MUST_BE_INTEGER_IN_RANGE` | `{name}` 的值必须是 {minValue} 和 {maxValue} 之间的 integer。 |
+| `VANITY_URL_CODE_ALREADY_TAKEN` | 虚空 URL 代码已被取用 |
+| `VANITY_URL_CODE_CANNOT_CONTAIN_FLUXER` | 虚空 URL 代码不能包含"豪华" |
+| `VANITY_URL_CODE_LENGTH_INVALID` | 虚度 URL 代码必须在 {min} 和{max} 字符之间 |
+| `VANITY_URL_INVALID_CHARACTERS` | Vanity URL 只能包含小写字母 (a-z),数字字母 (0-9)和连字符 (-) |
+| `VANITY_URL_REQUIRES_FEATURE` | 虚度 URL 需要 VANITY_URL 特性 |
+| `VERIFICATION_BASIS_REQUIRES_EMAIL_DELIVERY` | 账户只能在电子邮件发送时通过确认的电子邮件进行核实 |
+| `VERIFICATION_CODE_EXPIRED` | 验证代码已过期 |
+| `VERIFICATION_CODE_NOT_ISSUED` | 没有发布核查代码 |
+| `VISIONARY_REQUIRED_FOR_DISCRIMINATOR` | 你一定在"幻相"的一生计划里用那个歧视者 |
+| `VOICE_ACTIVITY_SHARING_ON_COOLDOWN` | 您只能每24小时更新一次语音共享活动 |
+| `VOICE_CHANNELS_CANNOT_BE_ABOVE_TEXT_CHANNELS` | 语音频道不能位于文本频道之上，属于同一类别 |
+| `VOICE_MESSAGES_ATTACHMENT_DURATION_REQUIRED` | 语音消息附件必须指定持续时间 |
+| `VOICE_MESSAGES_ATTACHMENT_MUST_BE_AUDIO` | 语音消息附件必须是音频文件 |
+| `VOICE_MESSAGES_ATTACHMENT_WAVEFORM_REQUIRED` | 语音消息附件必须包括波形数据 |
+| `VOICE_MESSAGES_CANNOT_HAVE_A_POLL` | 语音信息不能有民调 |
+| `VOICE_MESSAGES_CANNOT_HAVE_CONTENT` | 语音信息不能有文本内容 |
+| `VOICE_MESSAGES_CANNOT_HAVE_EMBEDS` | 语音信息不能嵌入 |
+| `VOICE_MESSAGES_CANNOT_HAVE_FAVORITE_MEMES` | 语音信息不能保存媒体 |
+| `VOICE_MESSAGES_CANNOT_HAVE_STICKERS` | 语音信息不能有贴纸 |
+| `VOICE_MESSAGES_DURATION_EXCEEDS_LIMIT` | 语音信息持续时间不能超过 {maxDirection} 秒 |
+| `VOICE_MESSAGES_REQUIRE_SINGLE_ATTACHMENT` | 语音信息必须包含一个附件 |
+| `WEBHOOK_NAME_LENGTH_INVALID` | Webhook 名称必须在 {min} 和 {max} 字符之间 |

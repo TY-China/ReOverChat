@@ -1,28 +1,38 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Expressions
-description: Look up a custom emoji or sticker, and the guild that owns it, by the emoji or sticker ID.
+title: 表情与贴纸
+description: 通过表情或贴纸 ID 查询自定义表情或贴纸，以及它所属的服务器。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-An expression is a custom emoji or sticker that one guild owns. The metadata routes find one by its ID, even when you aren't in the guild that owns it. The source routes return that guild only when it is discoverable or you are a member. For the uploader, and for a sticker's description and tags, use the routes in [Guild emojis](/http-api/guild-emojis/) and [Guild stickers](/http-api/guild-stickers/).
+一种表达方式是自定义的emoji或贴纸，它是一个盾拥有的。元数据路由通过它的 ID 找到一个，即使你不在拥有它的盾。源路径返回该盾时，只有当它可以发现或您是成员。对于上传器，以及贴子的描述和标记，使用[同性恋](/http-api/guild-emojis/)和[普通贴纸](/http-api/guild-stickers/)中的路线。
 
-## Emoji metadata object
+<a id="emoji-metadata-object"></a>
 
-The basic fields of a custom emoji and the ID of the guild that owns it.
+## Emoji 元数据 object
 
-### Structure
+一个自定义的emoji的基本领域和拥有它的盾的ID.
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the emoji |
-| guild_id | snowflake | The ID of the guild that owns the emoji |
-| name | string | The name of the emoji (2-32 characters) |
-| animated | boolean | Whether the image is animated |
-| allow_cloning | boolean | Whether the guild lets people copy the emoji to their own guild ([CLONE_EMOJI_ENABLED](/http-api/guilds/#guild-features)) |
+| id | snowflake | emoji的ID 语言 |
+| guild_id | snowflake | 拥有emoji的盾的ID |
+| name | string | emoji (2-32个字符)的名称 |
+| animated | boolean | 图像是否为动画 |
+| allow_cloning | boolean | 盾牌是否让人们把 emoji 复制到自己的盾牌 ([(原始内容存档于2018-03-21) (英语). CLONE_EMOJI_ENBLED](/http-api/guilds/#guild-features) ) |
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -34,87 +44,111 @@ The basic fields of a custom emoji and the ID of the guild that owns it.
 }
 ```
 
-## Sticker metadata object
+<a id="sticker-metadata-object"></a>
 
-The basic fields of a sticker and the ID of the guild that owns it.
+## 粘贴元数据 object
 
-### Structure
+贴子的基本领域和拥有它的盾的ID.
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the sticker |
-| guild_id | snowflake | The ID of the guild that owns the sticker |
-| name | string | The name of the sticker (2-30 characters) |
-| animated | boolean | Whether the image is animated |
-| allow_cloning | boolean | Whether the guild lets people copy the sticker to their own guild ([CLONE_STICKER_ENABLED](/http-api/guilds/#guild-features)) |
+| id | snowflake | 贴纸上的ID |
+| guild_id | snowflake | 持有标签的盾牌的ID |
+| name | string | 贴纸名 (2- 30 个字符) |
+| animated | boolean | 图像是否为动画 |
+| allow_cloning | boolean | 盾牌是否让人们将标签复制到自己的盾牌上([独家电脑](/http-api/guilds/#guild-features) ) |
 
-## Expression source guild object
+<a id="expression-source-guild-object"></a>
 
-A short view of the guild that owns an emoji or sticker, with its name, icon and badge features.
+## 表达式来源：object
 
-### Structure
+短视出自自有"emoji"或"贴"的"盾",并有其名称，图标和徽章等特征。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the guild |
-| name | string | The name of the guild |
-| icon | ?string | The guild icon hash |
-| features | array[string] | Which of `VERIFIED`, `PARTNERED` and `DISCOVERABLE` the guild has, from its [guild features](/http-api/guilds/#guild-features) |
+| id | snowflake | 吉德的ID 符号 |
+| name | string | 盾牌名称 |
+| icon | ?string | 盾形图标散列 |
+| features | array [ string ] | 吉德的`VERIFIED`、`PARTNERED`和`DISCOVERABLE`的哪一个，从其[盾形特征](/http-api/guilds/#guild-features)开始 |
 
-## Get emoji metadata
+<a id="get-emoji-metadata"></a>
+
+## 获取 emoji 元数据
 
 <RouteHeader method="GET" path="/v1/emojis/{emoji_id}/metadata" bot />
 
-Returns the [emoji metadata object](#emoji-metadata-object) of any guild emoji. You don't need to be a member of the guild that owns it.
+返回任何盾的 [emoji 元数据对象](#emoji-metadata-object)。你不需要成为拥有它的国家盾的成员。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [emoji metadata](#emoji-metadata-object) object | Metadata was returned |
+| 200 | [emoji 元数据](#emoji-metadata-object)   object | 元数据已返回 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:emoji:metadata::user_id` bucket.
+速率限制为每10秒60个请求，在`guild:emoji:metadata::user_id`桶上。
 
-## Get sticker metadata
+<a id="get-sticker-metadata"></a>
+
+## 获取贴子元数据
 
 <RouteHeader method="GET" path="/v1/stickers/{sticker_id}/metadata" bot />
 
-Returns the [sticker metadata object](#sticker-metadata-object) of any guild sticker. You don't need to be a member of the guild that owns it.
+返回任何盾牌标签的[贴子元数据对象](#sticker-metadata-object)。你不需要成为拥有它的国家盾的成员。
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [sticker metadata](#sticker-metadata-object) object | Metadata was returned |
+| 200 | [标签元数据](#sticker-metadata-object)   object | 元数据已返回 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:sticker:metadata::user_id` bucket.
+速率限制为每10秒60个请求，在`guild:sticker:metadata::user_id`桶上。
 
-## Get emoji source guild
+<a id="get-emoji-source-guild"></a>
+
+## 获取 emoji 源代码：
 
 <RouteHeader method="GET" path="/v1/emojis/{emoji_id}/source" bot />
 
-Returns the [guild that owns the emoji](#expression-source-guild-object) when the guild is discoverable or you are in it.
+返回可发现盾牌时的 [拥有爱莫吉的盾](#expression-source-guild-object)。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [expression source guild](#expression-source-guild-object) object | You can see the owning guild |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_GUILD` when the guild isn't discoverable and you aren't a member |
+| 200 | [表达式源代码](#expression-source-guild-object)   object | 你可以看到自有的盾牌 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_GUILD` 当盾是无法发现的而你不是会员 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:emoji:source::user_id` bucket.
+速率限制为每10秒60个请求，在`guild:emoji:source::user_id`桶上。
 
-## Get sticker source guild
+<a id="get-sticker-source-guild"></a>
+
+## 获取贴纸来源盾
 
 <RouteHeader method="GET" path="/v1/stickers/{sticker_id}/source" bot />
 
-Returns the [guild that owns the sticker](#expression-source-guild-object) when the guild is discoverable or you are in it.
+返回可发现盾牌时的 [持有标签的盾](#expression-source-guild-object)。
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [expression source guild](#expression-source-guild-object) object | You can see the owning guild |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_GUILD` when the guild isn't discoverable and you aren't a member |
+| 200 | [表达式源代码](#expression-source-guild-object)   object | 你可以看到自有的盾牌 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_GUILD` 当盾是无法发现的而你不是会员 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:sticker:source::user_id` bucket.
+速率限制为每10秒60个请求，在`guild:sticker:source::user_id`桶上。

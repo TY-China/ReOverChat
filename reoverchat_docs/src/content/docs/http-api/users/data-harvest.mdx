@@ -1,224 +1,273 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Data exports
-description: Requesting a ZIP archive of the account's data and downloading it.
+title: 数据导出
+description: 申请账号数据的 ZIP 压缩包并下载。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A data export is a ZIP archive with a copy of the current account's data. ReOverChat builds it in the background while you poll its status, then you download it.
+一个数据导出是一个ZIP的存档，并附有一个经常账户数据的副本。ReOverChat在背景中构建它，同时你调查它的状况，然后下载它。
 
-Every route except [Download data export archive](#download-data-export-archive) needs a user token. Bot and OAuth2 tokens get 403.
+除了[下载数据导出归档](#download-data-export-archive)之外，每个路由都需要一个用户代号。Bot和OAuth2的活字符号得到403.
 
-You can download a completed archive until `download_url_expires_at`, seven days after it is written. After that, [Get data export download URL](#get-data-export-download-url) returns 400 `HARVEST_EXPIRED` and the status stays `completed`.
+您可以下载一个已完成的归档，直至 `download_url_expires_at` , 在它写出后七天。之后，[获取数据导出下载 URL](#get-data-export-download-url)返回400 `HARVEST_EXPIRED`,状态保留`completed`.
 
-## Archive contents
+<a id="archive-contents"></a>
 
-The archive has these files:
+## 归档内容
 
-- `user.json` with the account, its connections without credentials and its thread memberships
-- `channels/{channel_id}/messages.json` for each channel with a collected message, with the oldest first
-- `payments/payment_history.json`
-- `integrations/oauth.json` with the applications the account owns
-- `account/security.json`
-- the avatar and banner under `assets/user/`
+档案有这些文件：
 
-Each message lists its attachments with a [data package URL](/http-api/messages/#data-package-attachment-urls), and the archive doesn't include the files. When the export is ready, ReOverChat emails a download link if the account has an email address and the instance sends email.
+- `user.json` 与账户、无证书的连接及其线状成员 - `channels/{channel_id}/messages.json`,每个信道都有收集到的信息，其中第一个是最古老的 - `payments/payment_history.json`(英语：- `integrations/oauth.json` 与账户拥有的应用程序 - `account/security.json` (英语：- `assets/user/`旗下的阿凡达和标志
 
-## Export status values
+每个信件都列出其带有[数据包 URL](/http-api/messages/#data-package-attachment-urls)的附件，而档案不包括文件。当导出准备就绪时，ReOverChat 如果账户有电子邮件地址且实例发送电子邮件，则会发送下载链接。
 
-| Value | Description |
+<a id="export-status-values"></a>
+
+## 出口状况值
+
+| 数值 | 说明 |
 | --- | --- |
-| pending | Processing has not started |
-| processing | An attempt is running |
-| completed | The archive is ready for download |
-| failed | The latest attempt failed |
+| pending | 处理尚未开始 |
+| processing | 尝试正在运行 |
+| completed | 存档已准备下载 |
+| failed | 最近尝试失败 |
 
-When an attempt fails, ReOverChat retries it a limited number of times. The retry clears `failed_at` and `error_message`, resets progress to 0 and reports `processing`. After the last attempt fails, `progress_step` becomes `Failed` and the status stays `failed`.
+当尝试失败时，ReOverChat 重复次数有限。重试中清除了`failed_at`和`error_message`,将进度重排到0,并报告`processing`. 最后一次尝试失败后，`progress_step`变成`Failed`,状态会保持`failed`.
 
-## Export creation object
+<a id="export-creation-object"></a>
 
-### Structure
+## 导出创建 object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| harvest_id | snowflake | The ID of the created export |
-| status | string | The [export status](#export-status-values), always `pending` |
-| created_at | ISO8601 timestamp | When the export was requested |
+| harvest_id | snowflake | 创建导出的 ID |
+| status | string | [出口状况](#export-status-values), 总是`pending` |
+| created_at | ISO8601 乘以时标 | 当要求出口时 |
 
-## Export status object
+<a id="export-status-object"></a>
 
-### Structure
+## 导出状态 object
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| harvest_id | snowflake | The ID of the export |
-| status | string | The [export status](#export-status-values) |
-| created_at | ISO8601 timestamp | When the export was requested |
-| started_at | ?ISO8601 timestamp | When the current attempt began |
-| completed_at | ?ISO8601 timestamp | When the archive was written |
-| failed_at | ?ISO8601 timestamp | When the latest attempt failed |
-| file_size | ?string | The archive size in bytes as a decimal string |
-| progress_percent | number | Progress from 0 through 100 |
-| progress_step | ?string | The [export progress step](#export-progress-steps) |
-| error_message | ?string | The latest failure description, for logs only |
-| download_url_expires_at | ?ISO8601 timestamp | When the archive stops being downloadable |
-| expires_at | ?ISO8601 timestamp | Same as `download_url_expires_at` |
+| harvest_id | snowflake | 导出时的 ID |
+| status | string | [出口状况](#export-status-values) 时速 |
+| created_at | ISO8601 乘以时标 | 当要求出口时 |
+| started_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当当前尝试开始时 |
+| completed_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当归档被写入时 |
+| failed_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当最近的尝试失败时 |
+| file_size | ?string | 以字节表示的归档大小 |
+| progress_percent | number | 0至100个的进展 |
+| progress_step | ?string | [导出进度步骤](#export-progress-steps) 时速 |
+| error_message | ?string | 最新的失败描述，只针对日志 |
+| download_url_expires_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当归档停止下载时 |
+| expires_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 与`download_url_expires_at`相同。 |
 
-## Export progress steps
+<a id="export-progress-steps"></a>
 
-| Value | Description |
+## 导出进度步骤
+
+| 数值 | 说明 |
 | --- | --- |
-| Queued | The export was created |
-| Starting harvest | An attempt began, with progress 0 |
-| Harvesting messages | Message collection started, with progress 5 |
-| Harvested N messages | N messages were collected. This step is skipped when there are none |
-| Collecting user metadata | Account data is being collected, with progress 60 |
-| Downloading attachments and creating archive | The ZIP archive is being written, with progress 65 |
-| Completed | The archive is ready, with progress 100 |
-| Failed | The last attempt failed and ReOverChat stopped retrying |
+| 队列 | 导出已创建 |
+| 开始收成 | 尝试开始了，进展0 |
+| 收集信息 | 信件收藏开始，进度 5 |
+| 收获的 N 信息 | 收集了无信息。没有步骤时跳过 |
+| 收集用户元数据 | 正在收集账户数据，进展 |
+| 下载附件并创建归档 | ZIP 档案正在编写中，进展 65 |
+| 已完成 | 档案已经准备好了，进展100 |
+| 失败 | 上次尝试失败，重新尝试已停止 |
 
-## Export download object
+<a id="export-download-object"></a>
 
-### Structure
+## 导出下载 object
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| download_url | string | The temporary archive download URL (1-2048 characters) |
-| expires_at | ISO8601 timestamp | Seven days after the URL was issued |
+| download_url | string | 临时存档下载 URL (1-248个字符) |
+| expires_at | ISO8601 乘以时标 | URL发布后七天 |
 
-## Export message filter object
+<a id="export-message-filter-object"></a>
 
-The filter chooses which messages an export includes, and the rest of the archive is always included.
+## 导出信件过滤器 object
 
-### Structure
+过滤器会选择导出时包含哪些信件，其余的归档总是包含其中。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| scope? | string | `selected` (the default) or `inaccessible_only` |
-| include_dms? | boolean | Whether to include open one-to-one DMs (default true) |
-| include_dms_closed?<sup>1</sup> | boolean | Whether to include closed one-to-one DMs (default true) |
-| include_group_dms? | boolean | Whether to include group direct messages you are still in (default true) |
-| include_guilds? | boolean | Whether to include guilds you are still in (default true) |
-| guild_filter_mode? | string | Either `exclude` or `include_only` (default `exclude`) |
-| excluded_guild_ids? | array[snowflake] | The guilds to leave out in `exclude` mode (max 500) |
-| included_guild_ids? | array[snowflake] | The only guilds to include in `include_only` mode (max 500) |
-| start_date?<sup>2</sup> | ?ISO8601 timestamp | Inclusive lower bound on message time |
-| end_date?<sup>2</sup> | ?ISO8601 timestamp | Exclusive upper bound on message time |
+| scope? | string | `selected`(默认)或`inaccessible_only` |
+| include_dms? | boolean | 是否包含打开的一对一模式( 默认为真) |
+| include_dms_closed ? <sup> 1 </sup> | boolean | 是否包含已关闭的一对一模式( 默认为真) |
+| include_group_dms? | boolean | 是否包含组直接信件，您仍在其中( 默认为真) |
+| include_guilds? | boolean | 是否包含您仍在使用的盾( 默认为真) |
+| guild_filter_mode? | string | `exclude`或`include_only`(默认为`exclude`) |
+| excluded_guild_ids? | array [ snowflake ] | 要以 `exclude` 模式删除的盾( 最大 500) |
+| included_guild_ids? | array [ snowflake ] | `include_only`模式中唯一包含的盾 (最大500个) |
+| start_date ? <sup> 2 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 信件时间包含下限 |
+| end_date ? <sup> 2 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 消息时间独占上方约束 |
 
-<sup>1</sup> Independent of `include_dms`
+<sup> 1 </sup> 独立于 `include_dms` 独立
 
-<sup>2</sup> Compared with the message ID's [snowflake](/snowflakes/) timestamp. When both are set, `start_date` must be earlier than `end_date`.
+<sup> 2 </sup> 相较于消息 ID's [雪花雪花雪花雪花](/snowflakes/) timetamp. 两者设定时，`start_date`必须早于`end_date`.
 
-The `selected` scope needs at least one `include_*` field set to true. The `inaccessible_only` scope selects messages in guilds you left or were removed from and in group direct messages you left. It ignores the `include_*` fields, `guild_filter_mode` and both guild lists, and `start_date` and `end_date` still apply. Both scopes skip your personal notes channel.
+`selected`范围需要至少一个`include_*`字段设置为正。`inaccessible_only` 范围以您离开或被删除的盾表示选择您离开的和在组的直接信件中的信息。它忽略了`include_*`字段，`guild_filter_mode`和两个行走行走行走行走行的行走行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶行驶两个瞄准镜都跳过您的个人笔记频道。
 
-## Request data export
+<a id="request-data-export"></a>
+
+## 请求数据导出
 
 <RouteHeader method="POST" path="/v1/users/@me/harvest" />
 
-Creates an unfiltered export from a request with no body, and returns an [export creation](#export-creation-object) object.
+从一个没有正文的请求创建未过滤导出，并返回 [创建导出](#export-creation-object) object。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [export creation](#export-creation-object) object | The export was requested |
+| 200 | [创建导出](#export-creation-object)   object | 要求出口 |
 
-The rate limit is 5 requests per 30 minutes, on the `user:data:harvest` bucket, shared with [Request filtered data export](#request-filtered-data-export).
+速率限制是每30分钟5个请求，在`user:data:harvest`桶上，与[请求过滤后的数据导出](#request-filtered-data-export)共享。
 
-## Request filtered data export
+<a id="request-filtered-data-export"></a>
+
+## 请求过滤后的数据导出
 
 <RouteHeader method="POST" path="/v1/users/@me/harvest/filtered" />
 
-Creates an export that includes only the messages the filter selects and returns an [export creation](#export-creation-object) object. With every field at its default, it includes the same messages as [Request data export](#request-data-export) except those in guilds and group direct messages you have left.
+创建一个导出项，只包含过滤器选择并返回 [创建导出](#export-creation-object) object 的信件。默认的每个字段中，它包含与[请求数据导出](#request-data-export)相同的消息，除了您已经离开的行中和组中的直接消息。
 
-### JSON body
+<a id="json-body"></a>
 
-A [export message filter](#export-message-filter-object) object.
+### JSON 体积
 
-### Response
+一个[导出信件过滤器](#export-message-filter-object) object.
 
-| Status | Body | Condition |
+<a id="response-1"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [export creation](#export-creation-object) object | The export was requested |
-| 400 | [error response](/http-api/#error-response) | A field is invalid, `selected` has no `include_*` field set to true or `start_date` is not before `end_date` |
+| 200 | [创建导出](#export-creation-object)   object | 要求出口 |
+| 400 | [错误回应](/http-api/#error-response) | 一个字段无效，`selected` 没有设置为 true 的 `include_*` 字段，或 `start_date` 不在 `end_date` 之前 |
 
-The `user:data:harvest` bucket allows 5 requests per 30 minutes, and [Request data export](#request-data-export) shares it.
+`user:data:harvest`桶允许每30分钟5个请求，[请求数据导出](#request-data-export)共享。
 
-## Get latest data export
+<a id="get-latest-data-export"></a>
+
+## 获取最新数据导出
 
 <RouteHeader method="GET" path="/v1/users/@me/harvest/latest" />
 
-Returns the newest [export status](#export-status-object) object, or `null` when the account has no export.
+返回最新的 [出口状况](#export-status-object) object ,或当账户没有导出时返回 `null`。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [export status](#export-status-object) object \| null | The latest export was returned |
+| 200 | [出口状况](#export-status-object)   object  \\|  null | 返回了最近的导出 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:harvest:latest` bucket.
+速率限制为每10秒40个请求，在`user:harvest:latest`桶上。
 
-## Get data export status
+<a id="get-data-export-status"></a>
+
+## 获取数据导出状态
 
 <RouteHeader method="GET" path="/v1/users/@me/harvest/{harvest_id}" />
 
-Returns one [export status](#export-status-object) object owned by the current account.
+返回经常账户拥有的一个[出口状况](#export-status-object) object。
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [export status](#export-status-object) object | The export was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_HARVEST` when the export doesn't exist or isn't yours |
+| 200 | [出口状况](#export-status-object)   object | 导出被退回 |
+| 404 | [错误回应](/http-api/#error-response) | 当出口不存在或不是你的时 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:harvest:status` bucket.
+速率限制为每10秒40个请求，在`user:harvest:status`桶上。
 
-## Get data export download URL
+<a id="get-data-export-download-url"></a>
+
+## 获取数据导出下载 URL
 
 <RouteHeader method="GET" path="/v1/users/@me/harvest/{harvest_id}/download" />
 
-Issues a temporary download URL for a completed export and returns an [export download](#export-download-object) object. By default the URL is a presigned object storage URL. When `FLUXER_API_PRESIGNED_HARVEST_DOWNLOADS_ENABLED` is false, it links to [Download data export archive](#download-data-export-archive).
+为已完成的导出发布临时下载 URL 并返回 [导出下载](#export-download-object) object。默认URL是一个被预先签名的object存储URL. 当`FLUXER_API_PRESIGNED_HARVEST_DOWNLOADS_ENABLED`是虚假的，它链接到[下载数据导出归档](#download-data-export-archive).
 
-:::caution[Anyone with a download URL can download the archive]
-Issuing a new URL doesn't revoke earlier ones, and each one works until it expires.
-:::
+:::caution[Anyone with a download URL can download the archive] 时间轴发布一款新的URL不会取消先前的，并且每款都工作到到期。：: 时间轴
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [export download](#export-download-object) object | A URL was issued |
-| 400 | [error response](/http-api/#error-response) | `HARVEST_NOT_READY`, `HARVEST_FAILED` or `HARVEST_EXPIRED` |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_HARVEST` when the export doesn't exist or isn't yours |
+| 200 | [导出下载](#export-download-object)   object | 发布了URL |
+| 400 | [错误回应](/http-api/#error-response) | `HARVEST_NOT_READY` , `HARVEST_FAILED` 或 `HARVEST_EXPIRED` 的缩写 |
+| 404 | [错误回应](/http-api/#error-response) | 当出口不存在或不是你的时 |
 
-The rate limit is 10 requests per minute, on the `user:harvest:download` bucket.
+速率限制是每分钟10个请求，在`user:harvest:download`桶上。
 
-## Download data export archive
+<a id="download-data-export-archive"></a>
+
+## 下载数据导出归档
 
 <RouteHeader method="GET" path="/v1/harvest-downloads/{harvest_id}" unauthenticated />
 
-Streams the archive of a completed export. Use the full URL from [Get data export download URL](#get-data-export-download-url), whose `token` authorises the request. When presigned downloads are on, this route returns 404.
+流出已完成导出的归档。使用 [获取数据导出下载 URL](#get-data-export-download-url) 的完整 URL , 其 `token` 授权请求。预签名下载时，此路由返回404.
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| token | string | The signed download token (1-2048 characters) |
+| token | string | 签名下载符 (1-248个字符) |
 
-### Request headers
+<a id="request-headers"></a>
 
-| Field | Type | Description |
+### 请求头
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| Range? | string | A byte range, returned with 206 and `Content-Range` |
+| 范围？ | string | 一个字节范围，以 206 和 `Content-Range` 返回 |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | archive bytes | The archive was streamed as `application/zip` called `fluxer-data-{harvest_id}.zip` |
-| 206 | archive bytes | The requested byte range was streamed |
-| 404 | `Not Found` | The token is invalid or expired, or the export is not downloadable |
-| 416 | `Range Not Satisfiable` | The requested byte range is outside the archive |
+| 200 | 归档字节 | 存档被流出为 `application/zip` 称为 `fluxer-data-{harvest_id}.zip` |
+| 206 | 归档字节 | 请求的字节范围已流出 |
+| 404 | `Not Found` | 令牌无效或过期，或导出为不可下载 |
+| 416 | `Range Not Satisfiable` | 请求的字节范围在归档之外 |
 
-The rate limit is 60 requests per minute, on the `user:harvest:download_file` bucket.
+速率限制为每分钟60个请求，在`user:harvest:download_file`桶上。

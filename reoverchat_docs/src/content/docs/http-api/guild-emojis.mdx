@@ -1,29 +1,39 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Guild emojis
-description: Guild emoji objects and the routes to list, create, clone, rename and delete them.
+title: 服务器表情
+description: 服务器表情对象，以及列出、创建、克隆、重命名和删除它们的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A guild emoji is a custom image that one guild owns and its members use in messages and reactions. To look up one emoji without joining its guild, use [Get emoji metadata](/http-api/expressions/#get-emoji-metadata).
+一个"盾"(guild emoji)是一行"盾"(guild owns)及其成员在消息和回应中使用的定制图像。使用[获取 emoji 元数据](/http-api/expressions/#get-emoji-metadata)来寻找一个emoji,
 
-## Guild emoji object
+<a id="guild-emoji-object"></a>
 
-An emoji as the API returns it.
+## 教会的emoji object
 
-### Structure
+一个emoji,当API返回它。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the emoji |
-| name | string | The name of the emoji (2-32 characters) |
-| animated | boolean | Whether the image is animated |
-| user?<sup>1</sup> | [partial user](/http-api/users/#partial-user-object) object | The account that uploaded the emoji |
+| id | snowflake | emoji的ID 语言 |
+| name | string | emoji (2-32个字符)的名称 |
+| animated | boolean | 图像是否为动画 |
+| 用户？<sup> 1 个</sup> | [部分用户](/http-api/users/#partial-user-object)   object | 上传Emoji的账户 |
 
-<sup>1</sup> Only [List guild emojis](#list-guild-emojis) includes it
+<sup> 1 </sup> 只有[列出盾 emojis](#list-guild-emojis) 包含它
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -33,20 +43,26 @@ An emoji as the API returns it.
 }
 ```
 
-## Emoji create object
+<a id="emoji-create-object"></a>
 
-The name and image for one new emoji.
+## Emoji 创建 object
 
-### Structure
+一个新的爱莫吉的名字和形象。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the emoji (2-32 characters, ASCII letters, digits and underscore) |
-| image<sup>1</sup> | base64 string | The emoji image as base64 |
+| name | string | emoji(2-32个字符，ASCII字母，数字和下划线)的名称 |
+| 图像 <sup> 1 </sup> | 基数64 string | 作为基础的Emoji图像 64 |
 
-<sup>1</sup> You can include a data URL prefix. The decoded image can be at most the `emoji_max_size` [limit key](/http-api/instance/#limit-keys), 524288 bytes by default. The API accepts PNG, JPEG, WebP, GIF, APNG, AVIF, HEIC, HEIF, JXL and SVG
+<sup> 1 </sup> 您可以包括一个数据 URL 前缀。已解码的图像最多可以默认为`emoji_max_size` [限制密钥](/http-api/instance/#limit-keys) ,524288字节。API接受PNG.,JPEG.,WebP.,GIF.,APNG.,AVIF.,HEIC.,HEIF.,JXL.
 
-### Example
+<a id="example-1"></a>
+
+### 示例
 
 ```json
 {
@@ -55,162 +71,203 @@ The name and image for one new emoji.
 }
 ```
 
-## Emoji bulk create response object
+<a id="emoji-bulk-create-response-object"></a>
 
-The result of a bulk create, with each submitted item in either `success` or `failed`.
+## Emoji 批量创建响应 object
 
-### Structure
+批量创建的结果，每个项目以`success`或`failed`形式提交。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| success | array[[guild emoji](#guild-emoji-object) object] | The emojis this request created |
-| failed | array[[expression creation failure](#expression-creation-failure-object) object] | The items ReOverChat rejected |
+| success | array  [[guild emoji](#guild-emoji-object)   object ] | 创建此请求的 emojis |
+| failed | array  [[expression creation failure](#expression-creation-failure-object)   object ] | 拒绝的“重播”项目 |
 
-## Expression creation failure object
+<a id="expression-creation-failure-object"></a>
 
-One item a bulk creation rejected.
+## 表达式创建失败 object
 
-### Structure
+批量创建的一个项目被拒绝。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name submitted for the item |
-| error | string | The failure message, in the account's locale |
+| name | string | 为该项目提交的名称 |
+| error | string | 失败信息，在账户的地址 |
 
-## List guild emojis
+<a id="list-guild-emojis"></a>
+
+## 列出盾 emojis
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/emojis" bot />
 
-Returns the guild's [guild emoji objects](#guild-emoji-object), each with the `user` who uploaded it. An emoji whose uploader cannot be resolved is left out. You need to be a member of the guild.
+返回 guild 的 [Gild emoji 对象](#guild-emoji-object) , 每一个上传的 `user`。上传器无法解决的emoji被忽略。你得加入德国盾
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[guild emoji](#guild-emoji-object) object] | Emojis were returned |
+| 200 | array  [[guild emoji](#guild-emoji-object)   object ] | Emojis被送回来了 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:emojis:list::guild_id` bucket.
+速率限制为每10秒60个请求，在`guild:emojis:list::guild_id`桶上。
 
-## Create guild emoji
+<a id="create-guild-emoji"></a>
+
+## 创建盾 emoji
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/emojis" bot auditReason />
 
-Creates an emoji and returns its [guild emoji object](#guild-emoji-object). You need [CREATE_EXPRESSIONS](/http-api/permissions/). A guild can have 500 emojis, or the [max_guild_emojis](/http-api/instance/#limit-keys) limit if the instance sets one. A guild with [UNLIMITED_EMOJI](/http-api/guilds/#guild-features) can have 999999.
+创建 emoji 并返回其 [Gild emoji 对象](#guild-emoji-object)。你需要[评议_评议](/http-api/permissions/)(英语：[评议_评议](/http-api/permissions/)). 一个盾可以拥有500个emojis,或者如果实例设置了[最大值_ 盾_ emojis](/http-api/instance/#limit-keys)的上限。有[无法消除的情感](/http-api/guilds/#guild-features)的盾可以拥有999999.
 
-### JSON body
+<a id="json-body"></a>
 
-The body is an [emoji create object](#emoji-create-object).
+### JSON 体积
 
-### Response
+尸体是[emoji 创建对象](#emoji-create-object)的 (中文(简体) ).
 
-| Status | Body | Condition |
+<a id="response-1"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild emoji](#guild-emoji-object) object | The emoji was created |
-| 400 | [error response](/http-api/#error-response) | `MAX_EMOJIS` when the guild is full, or `INVALID_FORM_BODY` when the image is too large or in an unsupported format |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` when the name or image is blocked |
+| 200 | [有名无实的情感](#guild-emoji-object)   object | 情感是创造的 |
+| 400 | [错误回应](/http-api/#error-response) | 当行长满时为`MAX_EMOJIS`;当图像太大或格式不支持时为`INVALID_FORM_BODY` |
+| 403 | [错误回应](/http-api/#error-response) | 当名称或图像被屏蔽时 `CONTENT_BLOCKED` |
 
-ReOverChat sends a [Guild Emojis Update](/gateway/events/#guild-emojis-update) event and records an [`EMOJI_CREATE`](/http-api/guild-audit-logs/#audit-actions) audit entry.
+ReOverChat发送了[Guild Emojis 最新消息( 爱莫吉斯)](/gateway/events/#guild-emojis-update)事件并记录了[`EMOJI_CREATE`](/http-api/guild-audit-logs/#audit-actions)审计条目。
 
-The rate limit is 10 requests per 30 seconds, on the `guild:emoji:create::guild_id` bucket.
+速率限制是每30秒有10个请求，在`guild:emoji:create::guild_id`桶上。
 
-## Bulk create guild emojis
+<a id="bulk-create-guild-emojis"></a>
+
+## 块状创建 guild emojis
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/emojis/bulk" bot auditReason />
 
-Creates several emojis in one request and returns an [emoji bulk create response object](#emoji-bulk-create-response-object). You need [CREATE_EXPRESSIONS](/http-api/permissions/).
+在一个请求中创建数个emojis并返回 [emoji 批量创建响应对象](#emoji-bulk-create-response-object)。你需要[评议_评议](/http-api/permissions/)(英语：[评议_评议](/http-api/permissions/)).
 
-The response is 200 even when every item fails. An item goes into `failed` when the guild is full or the API can't use its image, and the rest of the batch still runs.
+即使每件物品都失败，回应也是200个。一件物品在盾已满或克克克克不能使用其图像时会进入`failed`,其余的批次仍然运行。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| emojis | array[[emoji create object](#emoji-create-object)] | The emojis to create (1-50) |
+| emojis | array  [[emoji create object](#emoji-create-object) ] | 创建的emojis (1-50) |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [emoji bulk create response](#emoji-bulk-create-response-object) object | ReOverChat attempted every item |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` when the list is empty or over 50 items, or an item has an invalid name |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` when any item name is blocked, and nothing is created |
+| 200 | [emoji 批量创建响应](#emoji-bulk-create-response-object)   object | ReOverChat 尝试了每个项目 |
+| 400 | [错误回应](/http-api/#error-response) | 当列表为空或超过50项，或项目名称无效时，`INVALID_FORM_BODY` |
+| 403 | [错误回应](/http-api/#error-response) | 当任何项目名称被屏蔽时，`CONTENT_BLOCKED` , 并且没有创建任何项目 |
 
-ReOverChat sends one [Guild Emojis Update](/gateway/events/#guild-emojis-update) event and records an [`EMOJI_CREATE`](/http-api/guild-audit-logs/#audit-actions) audit entry for each created emoji.
+ReOverChat发送了1个[Guild Emojis 最新消息( 爱莫吉斯)](/gateway/events/#guild-emojis-update)事件并记录了每个所创建的emoji的[`EMOJI_CREATE`](/http-api/guild-audit-logs/#audit-actions)审计条目。
 
-The rate limit is 6 requests per minute, on the `guild:emoji:bulk_create::guild_id` bucket.
+速率限制是每分钟6个请求，在`guild:emoji:bulk_create::guild_id`桶上。
 
-## Clone guild emoji
+<a id="clone-guild-emoji"></a>
+
+## 克隆盾 emoji
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/emojis/clone" bot auditReason />
 
-Copies an emoji from any guild into the guild in the path and returns the new [guild emoji object](#guild-emoji-object), which keeps the source emoji's name. You need [CREATE_EXPRESSIONS](/http-api/permissions/) in the target guild. The source guild needs [CLONE_EMOJI_ENABLED](/http-api/guilds/#guild-features).
+复制任何一行的 emoji , 并返回新 [Gild emoji 对象](#guild-emoji-object) , 它保留源 emoji 的名称。你需要[评议_评议](/http-api/permissions/)在目标盾。来源盾需要[(原始内容存档于2018-03-21) (英语). CLONE_EMOJI_ENBLED](/http-api/guilds/#guild-features) .
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| source_emoji_id | snowflake | The ID of the emoji to copy |
+| source_emoji_id | snowflake | emoji 的 ID 复制 |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild emoji](#guild-emoji-object) object | The emoji was cloned |
-| 400 | [error response](/http-api/#error-response) | `MAX_EMOJIS` when the target guild is full |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when the source guild does not allow cloning |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_EMOJI` when the source emoji does not exist |
+| 200 | [有名无实的情感](#guild-emoji-object)   object | 爱莫吉被克隆了 |
+| 400 | [错误回应](/http-api/#error-response) | 目标盾满后`MAX_EMOJIS` |
+| 403 | [错误回应](/http-api/#error-response) | 当源盾不允许克隆时`MISSING_ACCESS` |
+| 404 | [错误回应](/http-api/#error-response) | 当源 emoji 不存在时 `UNKNOWN_EMOJI` |
 
-ReOverChat sends a [Guild Emojis Update](/gateway/events/#guild-emojis-update) event in the target guild and records an [`EMOJI_CREATE`](/http-api/guild-audit-logs/#audit-actions) audit entry.
+ReOverChat在目标行中发送了[Guild Emojis 最新消息( 爱莫吉斯)](/gateway/events/#guild-emojis-update)事件并记录了[`EMOJI_CREATE`](/http-api/guild-audit-logs/#audit-actions)审计条目。
 
-The rate limit is 10 requests per 30 seconds, on the `guild:emoji:clone::guild_id` bucket.
+速率限制是每30秒有10个请求，在`guild:emoji:clone::guild_id`桶上。
 
-## Modify guild emoji
+<a id="modify-guild-emoji"></a>
+
+## 修改盾 emoji
 
 <RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/emojis/{emoji_id}" bot auditReason />
 
-Renames an emoji and returns its [guild emoji object](#guild-emoji-object). The uploader needs [CREATE_EXPRESSIONS](/http-api/permissions/) and anyone else needs [MANAGE_EXPRESSIONS](/http-api/permissions/).
+重命名一个 emoji并返回它的 [Gild emoji 对象](#guild-emoji-object)。上传器需要[评议_评议](/http-api/permissions/),其他人也需要[管理办法](/http-api/permissions/).
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The new name of the emoji (2-32 characters, ASCII letters, digits and underscore) |
+| name | string | emoji (2-32个字符，ASCII字母，数字和下划线)的新名称 |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild emoji](#guild-emoji-object) object | The emoji was renamed |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` when the name is blocked |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_EMOJI` when the emoji is not in this guild |
+| 200 | [有名无实的情感](#guild-emoji-object)   object | 爱莫吉被重新命名了 |
+| 403 | [错误回应](/http-api/#error-response) | 名称被屏蔽时的`CONTENT_BLOCKED` |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_EMOJI`,当emoji 不在这盾 |
 
-ReOverChat sends a [Guild Emojis Update](/gateway/events/#guild-emojis-update) event and records an [`EMOJI_UPDATE`](/http-api/guild-audit-logs/#audit-actions) audit entry.
+ReOverChat发送了[Guild Emojis 最新消息( 爱莫吉斯)](/gateway/events/#guild-emojis-update)事件并记录了[`EMOJI_UPDATE`](/http-api/guild-audit-logs/#audit-actions)审计条目。
 
-The rate limit is 20 requests per 10 seconds, on the `guild:emoji:update::guild_id` bucket.
+速率限制是每10秒有20个请求，在`guild:emoji:update::guild_id`桶上。
 
-## Delete guild emoji
+<a id="delete-guild-emoji"></a>
+
+## 删除 guild emoji 语句
 
 <RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/emojis/{emoji_id}" bot auditReason />
 
-Deletes an emoji. The uploader needs [CREATE_EXPRESSIONS](/http-api/permissions/) and anyone else needs [MANAGE_EXPRESSIONS](/http-api/permissions/).
-### Query parameters
+删除一个emoji。上传者需要[评议_评议](/http-api/permissions/),其他人也需要[管理办法](/http-api/permissions/).
 
-| Field | Type | Description |
+<a id="query-parameters"></a>
+
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| purge? | boolean | Whether to delete the image file too (default false) |
+| purge? | boolean | 是否也删除图像文件( 默认为假) |
 
-:::caution[Purging cannot be undone]
-With `purge`, ReOverChat deletes the image file and you can't get it back. Without it, the image stays available through the [Media Proxy](/media-proxy/routes/#image-asset-contract) for anyone with its URL.
-:::
+zq1 ⁇ 使用`purge`,ReOverChat删除了图像文件，无法取回。没有它，图像仍然通过[媒体代理](/media-proxy/routes/#image-asset-contract)提供给任何拥有URL的人。：: 时间轴
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The emoji was deleted |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when `purge` is true without [EXPRESSION_PURGE_ALLOWED](/http-api/guilds/#guild-features) on the guild |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_EMOJI` when the emoji is not in this guild |
+| 204 | empty | 爱莫吉被删除了 |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_ACCESS` 当`purge`是真实的，在盾上没有[释放_ 释放_ 允许](/http-api/guilds/#guild-features) |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_EMOJI`,当emoji 不在这盾 |
 
-ReOverChat sends a [Guild Emojis Update](/gateway/events/#guild-emojis-update) event and records an [`EMOJI_DELETE`](/http-api/guild-audit-logs/#audit-actions) audit entry.
+ReOverChat发送了[Guild Emojis 最新消息( 爱莫吉斯)](/gateway/events/#guild-emojis-update)事件并记录了[`EMOJI_DELETE`](/http-api/guild-audit-logs/#audit-actions)审计条目。
 
-The `guild:emoji:delete::guild_id` bucket allows 10 requests per 30 seconds. The `guild:emoji:delete:daily::guild_id` bucket also allows 300 requests per day.
+`guild:emoji:delete::guild_id`桶允许每30秒有10个请求。`guild:emoji:delete:daily::guild_id`桶也允许每天有300个请求。

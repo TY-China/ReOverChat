@@ -1,38 +1,48 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Users
-description: User objects, profiles, the user settings object and the routes that look up other users.
+title: 用户
+description: 用户对象、个人资料、用户设置对象，以及查询其他用户的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A user is a ReOverChat account, which other accounts see as a [partial user object](#partial-user-object) and its owner sees as a [user object](#user-object). You change your own account through [Current user](/http-api/users/current-user/).
+用户是ReOverChat账户，其他账户视其为[部分用户对象](#partial-user-object),其所有者视其为[用户对象](#user-object). 你通过[当前用户](/http-api/users/current-user/)改变自己的账户。
 
-The routes on this page accept a user session token or a bot token, and an OAuth2 bearer token gets 403 `ACCESS_DENIED`.
+本页面的路由接受用户会话令牌或bot令牌，而OAuth2无记名令牌则得到403 `ACCESS_DENIED`.
 
-## Partial user object
+<a id="partial-user-object"></a>
 
-The public account object inside messages, relationships, guild members and applications.
+## 部分用户 object
 
-### Structure
+公共账户object在消息，关系，行会会员和应用程序中。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the account |
-| username | string | The username (1-32 ASCII letters, digits or underscores) |
-| discriminator | string | The discriminator, four digits with leading zeroes |
-| global_name | ?string | The display name, or null |
-| avatar<sup>1</sup> | ?string | The avatar hash, or null |
-| avatar_color | ?integer | The 24-bit RGB colour taken from the avatar, or null |
-| bot? | boolean | Whether the account is a bot, omitted when false |
-| system? | boolean | Whether the account is a ReOverChat system account, omitted when false |
-| flags | integer | [Public user flags](#public-user-flags) |
-| mention_flags? | integer | [Reply mention preference](#reply-mention-preferences) masked to `& 3`, omitted when there is none |
-| mention_reply_flags? | integer | Full [reply mention preference](#reply-mention-preferences) bitfield, omitted when there is none |
+| id | snowflake | 账户的ID |
+| username | string | 用户名 (1-32 ASCII 字母，数字或下划线) |
+| discriminator | string | 歧视者，四位数，领先零 |
+| global_name | ?string | 显示名称，或 null |
+| avatar <sup> 1 </sup> 时间轴： | ?string | 活泼的花草，或null |
+| avatar_color | ?integer | 24 位 RGB 颜色取自相机，或 null |
+| bot? | boolean | 账户是否为bot, 虚构时省略 |
+| system? | boolean | 账户是否为 ReOverChat 系统账户，当错误时省略 |
+| flags | integer | [公共用户旗](#public-user-flags) |
+| mention_flags? | integer | [答复提到优先性](#reply-mention-preferences) 被掩码为`& 3`, 无时省略 |
+| mention_reply_flags? | integer | 完整 [答复中提及偏好](#reply-mention-preferences) 比特菲尔德，无时省略 |
 
-<sup>1</sup> An animated avatar hash starts with `a_`
+<sup> 1 </sup> 动画动画相干散列从`a_`开始
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -46,293 +56,315 @@ The public account object inside messages, relationships, guild members and appl
 }
 ```
 
-While an account's `profile_restricted` is true, other accounts get null `global_name` and `avatar` for it. A deleted account has the username `DeletedUser`, the discriminator `0000`, the global name `Deleted User`, `flags` of `0`, and a null `avatar` and `avatar_color` for the account.
+虽然一个账户的`profile_restricted`是真实的，但其他账户为此得到null `global_name`和`avatar`. 一个被删除的账户有用户名`DeletedUser` ,歧视者`0000` ,全局名称`Deleted User` ,`0`的`flags` ,以及用于该账户的null `avatar`和`avatar_color`.
 
-On an instance whose `tag_style` [feature](/http-api/instance/#instance-features-object) is `none`, usernames are unique on their own and every account that isn't a bot has the discriminator `0000`.
+在`tag_style` [特性](/http-api/instance/#instance-features-object)为`none`的一例中，用户名是独有的，每个不是机器人的账户都有歧视者`0000`.
 
-## Public user flags
+<a id="public-user-flags"></a>
 
-These are the values in the `flags` field. `STAFF` is left out while the account hides it.
+## 公共用户旗
 
-| Value | Name | Description |
+这些是`flags`字段中的值。`STAFF`被忽略，而账户却隐藏了它。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | STAFF | Account is a staff member |
-| 1 &lt;&lt; 2 | PARTNER | Account is a partner |
-| 1 &lt;&lt; 3 | BUG_HUNTER | Account is a bug hunter |
-| 1 &lt;&lt; 4 | FRIENDLY_BOT | Bot accepts friend requests |
-| 1 &lt;&lt; 5 | FRIENDLY_BOT_MANUAL_APPROVAL | Bot approves friend requests by hand |
-| 1 &lt;&lt; 6 | SPAMMER | Account is flagged as a spammer |
-| 1 &lt;&lt; 7 | PROFILE_HIDDEN | Profile details are hidden from other users |
+| 1(lt;) &lt; 0 | STAFF | 账户是工作人员 |
+| 1(lt;) &lt; 2 | PARTNER | 账户是合伙人 |
+| 1 &lt; &lt; 3 数据 | BUG_HUNTER | 账户是猎虫人 |
+| 1(lt;) &lt; 4 | FRIENDLY_BOT | Bot 接受朋友的请求 |
+| 1(lt;) &lt; 5 | FRIENDLY_BOT_MANUAL_APPROVAL | 博特通过朋友的亲手请求 |
+| 1(lt;) &lt; 6 | SPAMMER | 账户被标记为垃圾邮件 |
+| 1 &lt; &lt; 7 语句 | PROFILE_HIDDEN | 对其它用户隐藏配置细节 |
 
-## Reply mention preferences
+<a id="reply-mention-preferences"></a>
 
-The reply mention preference is a bitfield that says whether replies to the account's messages mention it by default, and whether the sender is warned when they change that. A guild member has its own value, where 0 falls back to the account value.
+## 答复中提及偏好
 
-| Value | Name | Description |
+答复中提及偏好是位域，表示对账户消息的回复是否默认提及，以及发送者在更改时是否被警告。一个盾成员有自己的价值，即0回落到账户价值。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | PREFER_MENTION | Replies mention the account by default |
-| 1 &lt;&lt; 1 | PREFER_NO_MENTION | Replies don't mention the account by default |
-| 1 &lt;&lt; 2 | NO_WARNING | The sender can change the default without a warning |
+| 1(lt;) &lt; 0 | PREFER_MENTION | 默认答复中提及账户 |
+| 1(lt;) &lt; 1 | PREFER_NO_MENTION | 答复中没有提到默认的账户 |
+| 1(lt;) &lt; 2 | NO_WARNING | 发件人可以在不设警告的情况下更改默认 |
 
-`PREFER_MENTION` and `PREFER_NO_MENTION` can't be set together, and `NO_WARNING` needs one of them. That leaves these values.
+`PREFER_MENTION`和`PREFER_NO_MENTION`不能被设置在一起，`NO_WARNING`需要其中之一。留下这些价值。
 
-| Value | Meaning |
+| 数值 | 含义 |
 | --- | --- |
-| 0 | No preference, the sender chooses with no warning |
-| 1 | Replies mention the account, and the sender is warned when they turn the mention off |
-| 2 | Replies don't mention the account, and the sender is warned when they turn the mention on |
-| 5 | Replies mention the account, and the sender can turn the mention off without a warning |
-| 6 | Replies don't mention the account, and the sender can turn the mention on without a warning |
+| 0 | 没有首选，发件人选择时没有警告 |
+| 1 | 答复中提及账户，发送者被警告，当他们停止提及 |
+| 2 | 答复不提账户，发送者在打开提示时会受到警告 |
+| 5 | 答复中提到账户，发送人可以不提前关闭提法 |
+| 6 | 答复不提账户，发件人可以不提就开 |
 
-`mention_reply_flags` holds the full value. `mention_flags` holds the same value masked to `& 3`, so it never has the `NO_WARNING` bit and stays 0, 1 or 2 for clients that predate it. Both fields are sent together on users and guild members. To change the preference, send the full value in `mention_flags`. Other values, such as 3 or 4, return a validation error.
+`mention_reply_flags` 持有全部值。`mention_flags`持有同值被遮住为`& 3` ,因此它从来没有`NO_WARNING`位并保留了0,1或2对早于它的客户。两个字段都一起被发送到用户和行会成员上。要改变偏好，请以 `mention_flags` 发送全部值。其他值，例如3或4,返回一个验证错误。
 
-## User object
+<a id="user-object"></a>
 
-The current account as its owner sees it, returned by [Get current user](/http-api/users/current-user/#get-current-user) and by every route that changes the account. It extends the [partial user object](#partial-user-object).
+## 用户 object
 
-### Structure
+经常账户如其所有者所见，由[获取当前用户](/http-api/users/current-user/#get-current-user)和改变账户的每个路径返回。它扩展了[部分用户对象](#partial-user-object).
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| is_staff<sup>1</sup> | boolean | Whether the account has the staff flag, even when it is hidden from `flags` |
-| acls<sup>1</sup> | array[string] | The [Admin API](/admin-api/users/#set-user-acls) access entries, empty for most accounts |
-| traits<sup>1</sup> | array[string] | The account traits, sorted |
-| email<sup>2</sup> | ?string | The email address, or null |
-| email_bounced?<sup>1</sup> | boolean | Whether mail to the email address bounced |
-| has_verified_phone | boolean | Deprecated. Always false |
-| bio | ?string | The profile biography, or null |
-| pronouns | ?string | The profile pronouns, or null |
-| accent_color | ?integer | The profile accent colour as 24-bit RGB, or null |
-| timezone?<sup>1</sup> | ?string | The IANA timezone, or null |
-| timezone_privacy_flags?<sup>1</sup> | integer | [Profile field privacy flags](#profile-field-privacy-flags) for the timezone |
-| banner | ?string | The profile banner hash, or null |
-| banner_color | ?integer | The 24-bit RGB colour taken from the banner, or null |
-| mfa_enabled<sup>1</sup> | boolean | Whether any authenticator is set up |
-| authenticator_types?<sup>1</sup> | array[integer] | [Authenticator types](#authenticator-types) set up for the account |
-| verified<sup>2</sup> | boolean | Whether the email address is confirmed |
-| account_limited?<sup>1</sup> | boolean | Whether the account is [limited](#account-limitation) |
-| premium_type<sup>1</sup> | ?integer | [Premium type](#premium-types), `0` while premium is not active |
-| premium_since<sup>1</sup> | ?ISO8601 timestamp | When premium started, or null while premium is not active |
-| premium_until<sup>1</sup> | ?ISO8601 timestamp | When the current premium period ends, or null |
-| premium_will_cancel<sup>1</sup> | boolean | Whether the premium subscription cancels at the end of the period |
-| premium_billing_cycle<sup>1</sup> | ?string | The premium billing cycle, or null |
-| premium_lifetime_sequence<sup>1</sup> | ?integer | The lifetime premium sequence number, or null |
-| premium_grace_ends_at<sup>1</sup> | ?ISO8601 timestamp | When premium access ends after `premium_until` passes, or null |
-| premium_discriminator<sup>1</sup> <sup>4</sup> | boolean | Whether the discriminator was picked with premium |
-| hidden_profile_badges<sup>1</sup> | array[string] | The [badge keys](#hiding-badges) hidden from other people, sorted |
-| premium_badge_hidden<sup>1</sup> | boolean | Deprecated. Whether the premium badge the account has is in the hidden list |
-| premium_badge_masked<sup>1</sup> | boolean | Whether a lifetime badge shows as a subscription badge |
-| premium_badge_timestamp_hidden<sup>1</sup> | boolean | Whether the premium start date is hidden from the profile |
-| premium_badge_sequence_hidden<sup>1</sup> | boolean | Deprecated. Whether the Visionary ID is in the hidden list |
-| premium_purchase_disabled<sup>1</sup> | boolean | Whether buying premium is turned off for the account |
-| premium_enabled_override<sup>1</sup> | boolean | Whether an admin override grants premium |
-| premium_perks_disabled<sup>1</sup> | boolean | Whether premium is suspended for the account |
-| password_last_changed_at<sup>1</sup> | ?ISO8601 timestamp | When the password last changed, or null |
-| last_voice_activity_sharing_change_at<sup>1</sup> | ?ISO8601 timestamp | When voice activity sharing last changed for all friends (24-hour cooldown), or null |
-| required_actions<sup>1</sup> | array[string] | Deprecated. Always empty |
-| nsfw_allowed<sup>1</sup> | boolean | Whether the account can see mature content |
-| has_dismissed_premium_onboarding<sup>1</sup> | boolean | Whether premium onboarding was dismissed, false while premium is not active |
-| has_ever_purchased<sup>1</sup> | boolean | Whether the account has bought anything |
-| has_unread_gift_inventory<sup>1</sup> | boolean | Whether the gift inventory has unread items |
-| unread_gift_inventory_count<sup>1</sup> | integer | The number of unread gift inventory items |
-| pending_bulk_message_deletion<sup>1</sup> | ?[pending bulk message deletion](#pending-bulk-message-deletion-object) object | The scheduled deletion of all the account's messages, or null |
-| mature_content_unlocked?<sup>1</sup> <sup>5</sup> | boolean | Whether media in 18+ channels shows without blur in places where it is blurred by default |
-| has_age_range?<sup>1</sup> <sup>5</sup> | boolean | Whether the iOS or Android app confirmed the account's age. What the Apple or Google account shared is not included |
-| terms_agreed_at<sup>1</sup> | ?ISO8601 timestamp | When the account last accepted the terms, or null |
-| privacy_agreed_at<sup>1</sup> | ?ISO8601 timestamp | When the account was last shown the current privacy policy, or null |
-| claimed?<sup>1</sup> | boolean | Whether the account can sign in on another device with an email, a password or a passkey |
-| account_tier?<sup>1</sup> | string | The [account tier](#account-tiers), `unclaimed`, `unverified` or `verified` |
-| verification_need?<sup>1</sup> | ?string | `add_email`, `confirm_email` or `password` until the account is verified, then null |
-| has_password?<sup>1</sup> | boolean | Whether the account has a password |
-| date_of_birth_required?<sup>1</sup> <sup>3</sup> | boolean | Whether the account has to [set its date of birth](/http-api/users/current-user/#set-date-of-birth) first |
-| date_of_birth_skippable?<sup>1</sup> | boolean | Whether the account is asked for its date of birth and can [skip it](/http-api/users/current-user/#skip-date-of-birth) |
-| profile_restricted?<sup>1</sup> | boolean | Whether other accounts see only the username and discriminator |
+| is_staff  <sup> 1 </sup> | boolean | 账户是否有工作人员旗，即使它隐藏在`flags` |
+| acls <sup> 1 </sup> 齐克 | array [ string ] | [管理 API](/admin-api/users/#set-user-acls) 访问条目，大多数账户为空 |
+| 特征 <sup> 1 </sup> | array [ string ] | 账户特征，排序 |
+| 电子邮件：<sup> 2 </sup> | ?string | 电子邮件地址，或 null |
+| email_bounced ? <sup> 1 </sup> | boolean | 邮件是否弹出到电子邮件地址 |
+| has_verified_phone | boolean | 堕地。总是虚假 |
+| bio | ?string | 剖面传记，或null |
+| pronouns | ?string | 配置文件代名词，或 null |
+| accent_color | ?integer | 配置重音颜色为 24 位 RGB , 或 null |
+| 时区？<sup> 1 个</sup> | ?string | IANA 时区，或 null |
+| timezone_privacy_flags ? <sup> 1 </sup> | integer | 时区使用[配置字段隐私旗](#profile-field-privacy-flags) |
+| banner | ?string | 剖面标志散列，或 null |
+| banner_color | ?integer | 旗下24位的RGB颜色，或null |
+| mfa_enabled  <sup> 1 </sup> | boolean | 是否设置了认证器 |
+| authenticator_types ? <sup> 1 </sup> | array [ integer ] | 为账户设置的[认证类型](#authenticator-types) |
+| 已核实的<sup> 2 </sup> | boolean | 电子邮件地址是否被确认 |
+| account_limited ? <sup> 1 </sup> | boolean | 账户是否为 [有限](#account-limitation) |
+| premium_type  <sup> 1 </sup> | ?integer | 溢价不活跃时，[高分类型](#premium-types) , `0` |
+| premium_since  <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当溢价开始时，或当溢价不活跃时，null |
+| premium_until  <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当当前付费期结束时，或null |
+| premium_will_cancel  <sup> 1 </sup> | boolean | 付费认购是否在期末取消 |
+| premium_billing_cycle  <sup> 1 </sup> | ?string | 溢价计费周期，或 null |
+| premium_lifetime_sequence  <sup> 1 </sup> | ?integer | 终身溢价序列号，或 null |
+| premium_grace_ends_at  <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当溢价访问结束于`premium_until`通过后，或null |
+| premium_discriminator  <sup> 1 </sup>   <sup> 4 </sup> | boolean | 歧视者是否被选为溢价 |
+| hidden_profile_badges  <sup> 1 </sup> | array [ string ] | [徽标密钥](#hiding-badges) 隐藏在别人身上，排序 |
+| premium_badge_hidden  <sup> 1 </sup> | boolean | 堕地。账户的溢价徽章是否在隐藏列表中 |
+| premium_badge_masked  <sup> 1 </sup> | boolean | 终身徽章是否显示为订阅徽章 |
+| premium_badge_timestamp_hidden  <sup> 1 </sup> | boolean | 付费起始日期是否隐藏于配置文件 |
+| premium_badge_sequence_hidden  <sup> 1 </sup> | boolean | 堕地。视野 ID 是否在隐藏列表中 |
+| premium_purchase_disabled  <sup> 1 </sup> | boolean | 是否为账户关闭购买溢价 |
+| premium_enabled_override  <sup> 1 </sup> | boolean | 管理员是否超过给付付费 |
+| premium_perks_disabled  <sup> 1 </sup> | boolean | 账户是否暂停付费 |
+| password_last_changed_at  <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当密码上次更改时，或 null |
+| last_voice_activity_sharing_change_at  <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当所有朋友的语音活动共享最后一次改变( 24小时冷却), 或null |
+| required_actions  <sup> 1 </sup> | array [ string ] | 堕地。总是空 |
+| nsfw_allowed  <sup> 1 </sup> | boolean | 账户能否看到成熟的内容 |
+| has_dismissed_premium_onboarding  <sup> 1 </sup> | boolean | 上岗付费是否被取消，虚假，而付费不活跃 |
+| has_ever_purchased  <sup> 1 </sup> | boolean | 账户是否购买了任何东西 |
+| has_unread_gift_inventory  <sup> 1 </sup> | boolean | 礼品目录是否有未读项 |
+| unread_gift_inventory_count  <sup> 1 </sup> | integer | 未读礼品库存物品的数量 |
+| pending_bulk_message_deletion  <sup> 1 </sup> | ? [待删除的批量信件](#pending-bulk-message-deletion-object)   object | 预定删除账户中的所有信件，或 null |
+| mature_content_unlocked ? <sup> 1 </sup>   <sup> 5 </sup> | boolean | 18+频道的媒体在默认模糊的地方是否不模糊显示 |
+| has_age_range ? <sup> 1 </sup>   <sup> 5 </sup> | boolean | iOS或Android应用程序是否确认账户年龄。共享的苹果或谷歌账户不包含 |
+| terms_agreed_at  <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当账户最后一次接受条件时，或null |
+| privacy_agreed_at  <sup> 1 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当账户最后一次显示当前隐私政策时，或null |
+| 声称？<sup> 1 个</sup> | boolean | 账户是否可以用电子邮件、密码或密码在另一个设备上签名 |
+| account_tier ? <sup> 1 </sup> | string | [账户层级](#account-tiers) , `unclaimed` , `unverified` 或 `verified` |
+| verification_need ? <sup> 1 </sup> | ?string | `add_email` , `confirm_email` 或 `password` 直至账户被验证，然后 null |
+| has_password ? <sup> 1 </sup> | boolean | 账户是否有密码 |
+| date_of_birth_required ? <sup> 1 </sup>   <sup> 3 </sup> | boolean | 账户是否必须先为 [确定出生日期](/http-api/users/current-user/#set-date-of-birth) |
+| date_of_birth_skippable ? <sup> 1 </sup> | boolean | 账户是否被问及其出生日期，是否可以 [跳过它](/http-api/users/current-user/#skip-date-of-birth) |
+| profile_restricted ? <sup> 1 </sup> | boolean | 其他账户是否只看到用户名和歧义 |
 
-<sup>1</sup> With an OAuth2 bearer token on [Get current user](/http-api/users/current-user/#get-current-user), arrays are empty, optional fields are left out, booleans are false, nullable fields are null and `unread_gift_inventory_count` is `0`
+<sup> 1 </sup> 在[获取当前用户](/http-api/users/current-user/#get-current-user)上有一个 OAuth2 无记名符号，数组为空，可选字段被忽略，布林为假，无效字段为null, `unread_gift_inventory_count`为`0`
 
-<sup>2</sup> With an OAuth2 bearer token that lacks the `email` [scope](/http-api/oauth2/#oauth2-scopes), `email` is null and `verified` is always false
+<sup> 2 </sup> 带有一个OAuth2无记名符号，缺少`email` [范围](/http-api/oauth2/#oauth2-scopes) ,`email`为null,`verified`总是虚假的。
 
-<sup>3</sup> When the [accounts configuration](/admin-api/instance/#accounts-configuration-object) enforces it, most routes return 403 `DATE_OF_BIRTH_REQUIRED` until the date is set
+<sup> 3 </sup> 当 [账户配置](/admin-api/instance/#accounts-configuration-object) 执行时，大多数路线返回 403 `DATE_OF_BIRTH_REQUIRED` 直至确定日期
 
-<sup>4</sup> After premium ends, a `random` tag-style instance gives the account a new discriminator at its next Gateway session
+<sup> 4 </sup> 溢价结束后，`random` 标签样式实例在下届 Gateway 会话中给账户提供了一个新的歧视者。
 
-<sup>5</sup> The iOS and Android apps can confirm the account's age when the Apple or Google account confirms that the person is an adult. `has_age_range` is true after that, and `mature_content_unlocked` is true after it, when staff set it, or when the account had it before. A self-hosted instance never confirms an age this way
+<sup> 5 </sup> iOS和Android应用软件可以在苹果或Google账户确认该人是成年人时确认账户的年龄。兹克20zq后为真；而兹克21zq后为真；当工作人员设置后为真；或当账户之前为真。自办案从未如此确认过年龄
 
-## Pending bulk message deletion object
+<a id="pending-bulk-message-deletion-object"></a>
 
-A deletion you scheduled through [Request bulk message deletion](/http-api/users/content/#request-bulk-message-deletion) that hasn't run yet.
+## 待批量信件删除object
 
-### Structure
+尚未运行的 [请求删除批量信件](/http-api/users/content/#request-bulk-message-deletion) 中您排程的删除。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| scheduled_at | ISO8601 timestamp | When the deletion runs |
-| channel_count | integer | The number of channels with messages to delete, counted when it was scheduled |
-| message_count | integer | The number of messages to delete, counted when it was scheduled |
+| scheduled_at | ISO8601 乘以时标 | 删除运行时 |
+| channel_count | integer | 有要删除的信件的频道数，计时 |
+| message_count | integer | 要删除的信件数量，计时 |
 
-## Authenticator types
+<a id="authenticator-types"></a>
 
-These are the values in `authenticator_types`. `WEBAUTHN` appears only after [Set WebAuthn two-factor authentication](/http-api/users/mfa/#set-webauthn-two-factor-authentication) turns on passkeys as a second factor, and registering a passkey alone doesn't add it.
+## 认证类型
 
-| Value | Name | Description |
+这些是用`authenticator_types`表示的值。`WEBAUTHN`仅在[设置 WebAuthn 二要素认证](/http-api/users/mfa/#set-webauthn-two-factor-authentication)打开密码作为第二个因子后出现，单注册一个密码不会加。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | TOTP | Time-based one-time password authenticator |
-| 2 | WEBAUTHN | WebAuthn authenticator |
+| 0 | TOTP | 基于时间的一次性密码认证器 |
+| 2 | WEBAUTHN | WebAuthn 认证器 |
 
-## Premium types
+<a id="premium-types"></a>
 
-| Value | Name | Description |
+## ⁇ 类型
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | NONE | No premium |
-| 1 | SUBSCRIPTION | Premium subscription |
-| 2 | LIFETIME | Lifetime premium |
+| 0 | NONE | 无付费 |
+| 1 | SUBSCRIPTION | 订阅 |
+| 2 | LIFETIME | 终身保险费 |
 
-## Account limitation
+<a id="account-limitation"></a>
 
-An account is limited while `account_limited` is true. It can still read, join voice, change its own settings and manage its sessions, but these routes return 403 `ACCOUNT_LIMITED`:
+## 账户限制
 
-- [Create message](/http-api/messages/#create-message) and [Modify message](/http-api/messages/#modify-message), except in personal notes
-- [Start thread from message](/http-api/threads/#start-thread-from-message) and [Start thread](/http-api/threads/#start-thread)
-- [Crosspost message](/http-api/messages/#crosspost-message)
-- [Add own reaction](/http-api/messages/#add-own-reaction)
-- [Create webhook](/http-api/webhooks/#create-webhook)
-- [Accept invite](/http-api/invites/#accept-invite) and [Join discovery guild](/http-api/discovery/#join-discovery-guild), unless the account is already a member
-- [Create guild](/http-api/guilds/#create-guild)
-- Sending a new friend request with [Send friend request by tag](/http-api/users/relationships/#send-friend-request-by-tag) or [Send friend request by user ID](/http-api/users/relationships/#send-friend-request-by-user-id). Accepting a request someone else sent still works.
-- Creating a group direct message with [Create private channel](/http-api/users/private-channels/#create-private-channel), and [Add group direct message recipient](/http-api/channels/#add-group-direct-message-recipient)
-- Changing a profile field with [Modify current user](/http-api/users/current-user/#modify-current-user) or [Modify current guild member](/http-api/guild-members/#modify-current-guild-member)
-- Setting a custom status with [Modify current user settings](/http-api/users/settings/#modify-current-user-settings) or a [presence update](/gateway/commands/#presence-update)
-- [Initiate connection](/http-api/connections/#initiate-connection), [Verify and create connection](/http-api/connections/#verify-and-create-connection) and [Start Bluesky authorisation](/http-api/connections/#start-bluesky-authorization)
-- [Upload entrance sound](/http-api/entrance-sounds/#upload-entrance-sound) and [Set entrance sound selection](/http-api/entrance-sounds/#set-entrance-sound-selection)
+一个账户是有限的，而`account_limited`是真实的。它仍然可以读取，加入语音，改变自己的设置和管理会话，但这些路线返回了403 `ACCOUNT_LIMITED` :
 
-## Account tiers
+- [创建信件](/http-api/messages/#create-message)和[修改信件](/http-api/messages/#modify-message),除个人笔记 - [从信件开始子区](/http-api/threads/#start-thread-from-message)和[开始线程](/http-api/threads/#start-thread)(双子) - [交叉张贴消息](/http-api/messages/#crosspost-message)(英语：- [添加自己的回应](/http-api/messages/#add-own-reaction) (英语：- [创建网点](/http-api/webhooks/#create-webhook)(英语：- [接受邀请](/http-api/invites/#accept-invite)和[加入发现盾](/http-api/discovery/#join-discovery-guild),除非账户已经是成员 - 兹克9兹克 - 与[通过标签发送朋友请求](/http-api/users/relationships/#send-friend-request-by-tag)或[用户代号发送朋友请求](/http-api/users/relationships/#send-friend-request-by-user-id)发出新朋友请求。接受别人寄来的请求还行 - 创建 [创建私有频道](/http-api/users/private-channels/#create-private-channel) 和 [添加组直接信件收件人](/http-api/channels/#add-group-direct-message-recipient) 的小组直接消息 - 更改配置字段为[修改当前用户](/http-api/users/current-user/#modify-current-user)或[修改当前盾牌成员](/http-api/guild-members/#modify-current-guild-member) - 设置有[修改当前用户设置](/http-api/users/settings/#modify-current-user-settings)或[存在更新](/gateway/commands/#presence-update)的自定义状态 - [启动连接](/http-api/connections/#initiate-connection)、[验证和创建连接](/http-api/connections/#verify-and-create-connection)和[启动 Bluesky 授权](/http-api/connections/#start-bluesky-authorization) - [上传入口声音](/http-api/entrance-sounds/#upload-entrance-sound)和[设置入口声音选择](/http-api/entrance-sounds/#set-entrance-sound-selection) 数据
 
-Every account is in one of three tiers.
+<a id="account-tiers"></a>
 
-| Tier | When |
+## 账户层级
+
+每个账户分为三级之一。
+
+| 等级 | 何时 |
 | --- | --- |
-| Unclaimed | The account has no email address |
-| Unverified | The account's email address isn't confirmed |
-| Verified | Otherwise |
+| 未获得 | 该账户没有电子邮件地址 |
+| 未核实 | 账户的电子邮件地址没有确认 |
+| 已验证 | 否则 |
 
-- When the `account_identity` [feature](/http-api/instance/#instance-features-object) is `username`, an account with a password or a passkey is verified and one without is unclaimed.
-- On an instance that sends no email, or whose `verification_basis` is `local_credential`, an account with an email address follows the same rule.
-- Bots, system accounts and single sign-on accounts are always verified.
+- 当`account_identity` [特性](/http-api/instance/#instance-features-object)是`username`时，一个有密码或密码的账户得到核实，一个没有的账户则无人认领。- 在不发送电子邮件的情况下，或者在`verification_basis`是`local_credential`的情况下，一个有电子邮件地址的账户遵循同样的规则。- 账户、系统账户和单一签注账户总是得到核实。
 
-### What the tiers allow
+<a id="what-the-tiers-allow"></a>
 
-`interaction_tier` in the [accounts configuration](/admin-api/instance/#accounts-configuration-object) sets how strict the tiers are. When it is `enforced`, an account that isn't verified can read, edit its own profile and settings, write personal notes and join communities, but it can't set a new [community avatar](/http-api/guild-members/#modify-current-guild-member). It can't do most things that involve other people.
+### 等级允许什么
 
-### Denials
+[账户配置](/admin-api/instance/#accounts-configuration-object)中的`interaction_tier`设定了分级的严格程度。当它是`enforced`时，一个未经核实的账户可以读取，编辑自己的配置和设置，写出个人笔记并加入社区，但不能设置新的[社区形象](/http-api/guild-members/#modify-current-guild-member). 它不能做大多数涉及其他人的事情。
 
-A denial that has its own code returns it, such as `UNCLAIMED_ACCOUNT_CANNOT_SEND_MESSAGES` or `EMAIL_VERIFICATION_REQUIRED`. Every other denial returns 403 `ACCOUNT_VERIFICATION_REQUIRED`, and so does every denial for an account whose `verification_need` is `password`.
+<a id="denials"></a>
 
-That [error response](/http-api/#error-response) has `action`, `tier` and `need`, and `action` is one of the values below.
+### 拒绝
 
-| Action | Operations |
+拥有自有代码的否定返回它，例如`UNCLAIMED_ACCOUNT_CANNOT_SEND_MESSAGES`或`EMAIL_VERIFICATION_REQUIRED`. 每个其它的拒绝返回403 `ACCOUNT_VERIFICATION_REQUIRED` , 对于一个`verification_need`是`password`的账户，每个拒绝也一样。
+
+[错误回应](/http-api/#error-response)有`action` ,`tier`和`need`,`action`是以下数值之一。
+
+| 行动 | 业务 |
 | --- | --- |
-| `message` | Create, modify or crosspost a message, or start a thread |
-| `typing` | Trigger the typing indicator |
-| `reaction` | Add a reaction |
-| `direct_message` | Send a DM |
-| `direct_message_open` | Open a DM |
-| `group_dm` | Create or join a group direct message |
-| `friend_request` | Send a friend request |
-| `friend_accept` | Accept a friend request |
-| `invite_create` | Create an invite |
-| `guild_join` | Accept an invite or join a discovery guild |
-| `guild_create` | Create a guild |
-| `voice` | Join a voice channel |
-| `call` | Start or ring a call in a DM |
-| `group_call` | Start or join a call in a group direct message |
-| `thread_join` | Join a thread |
-| `channel_follow` | Follow an announcement channel |
-| `ownership_transfer` | Receive guild ownership |
-| `application_create` | Create an application |
-| `gift_redeem` | Redeem a gift, for unclaimed accounts only |
-| `profile_customize` | Change a profile field |
-| `report` | Submit a report |
-| `mfa` | Turn on two-factor authentication or regenerate backup codes |
-| `guild_verification` | Talk in a guild that requires a verified email |
+| `message` | 创建、修改或交叉张贴信件，或启动子区 |
+| `typing` | 触发打字指标 |
+| `reaction` | 添加回应 |
+| `direct_message` | 发送 DM |
+| `direct_message_open` | 打开一个 DM |
+| `group_dm` | 创建或加入组直接信件 |
+| `friend_request` | 发送朋友请求 |
+| `friend_accept` | 接受朋友的请求 |
+| `invite_create` | 创建邀请 |
+| `guild_join` | 接受邀请或加入发现盾 |
+| `guild_create` | 创建盾牌 |
+| `voice` | 加入语音频道 |
+| `call` | 以 DM 启动或按铃 |
+| `group_call` | 在组直接信件中启动或加入呼叫 |
+| `thread_join` | 加入子区 |
+| `channel_follow` | 跟着一个公告频道 |
+| `ownership_transfer` | 接收盾所有者 |
+| `application_create` | 创建应用程序 |
+| `gift_redeem` | 重取礼物，只供无人认领 |
+| `profile_customize` | 更改配置字段 |
+| `report` | 提交报告 |
+| `mfa` | 打开两要素认证或再生成备份代码 |
+| `guild_verification` | 用一个需要验证邮件的盾说话 |
 
-`guild_join` applies only to accounts assigned [guild visits](/admin-api/instance/#guild-visits-configuration-object), and never while the instance sets `guild_join_gate` to `off`. With `visits_capable`, it applies only to clients whose `X-Fluxer-Capabilities` header has `guild_visits`.
+`guild_join`只适用于指定为[荷兰盾访问](/admin-api/instance/#guild-visits-configuration-object)的账户，在实例设置为`guild_join_gate`到`off`时，永远不要。以`visits_capable` 表示，它只适用于其`X-Fluxer-Capabilities`头部有`guild_visits`的客户。
 
-## Profile field privacy flags
+<a id="profile-field-privacy-flags"></a>
 
-These are the values in `timezone_privacy_flags`, and a field with flags `0` is hidden from everyone, including the owner.
+## 配置字段隐私旗
 
-| Value | Name | Description |
+这些是用`timezone_privacy_flags`表示的值，一个有`0`标志的字段被隐藏在每个人，包括所有者身上。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | EVERYONE | Anyone who can see the full profile can see the field |
-| 1 &lt;&lt; 1 | FRIENDS | Friends can see the field |
-| 1 &lt;&lt; 2 | MUTUAL_GUILDS | Members of a mutual guild can see the field |
+| 1(lt;) &lt; 0 | EVERYONE | 任何能看清全貌的人都能看清现场 |
+| 1(lt;) &lt; 1 | FRIENDS | 朋友可以看见球场 |
+| 1(lt;) &lt; 2 | MUTUAL_GUILDS | 共同盾的成员可以看到球场 |
 
-## User settings object
+<a id="user-settings-object"></a>
 
-The account-wide settings, returned by [Get current user settings](/http-api/users/settings/) and [Modify current user settings](/http-api/users/settings/#modify-current-user-settings) and sent in the [Ready](/gateway/events/#ready-object) and [User Settings Update](/gateway/events/#user-settings-update) events. Every field is always present.
+## 用户设置 object
 
-### Structure
+全账户设置，由[获取当前用户设置](/http-api/users/settings/)和[修改当前用户设置](/http-api/users/settings/#modify-current-user-settings)返回，并发送到[准备](/gateway/events/#ready-object)和[用户设置更新](/gateway/events/#user-settings-update)事件。每一地常有出处。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| status | string | [Presence status](/http-api/users/settings/#presence-status-values) |
-| status_resets_at | ?ISO8601 timestamp | When the status resets, or null |
-| status_resets_to | ?string | The [presence status](/http-api/users/settings/#presence-status-values) to reset to, or null |
-| theme | string | [Theme value](/http-api/users/settings/#theme-values) |
-| locale | string | The interface [locale](/topics/locales/#supported-locales) |
-| regional_format | ?string | The [regional format](#regional-formats) for dates, times and numbers, or null to follow `locale` |
-| restricted_guilds | array[snowflake] | The guilds where DMs from members are restricted |
-| bot_restricted_guilds | array[snowflake] | The guilds where DMs from bots are restricted |
-| default_guilds_restricted | boolean | Whether newly joined guilds restrict DMs from members |
-| bot_default_guilds_restricted | boolean | Whether newly joined guilds restrict DMs from bots |
-| inline_attachment_media | boolean | Whether attachment media shows inline |
-| inline_embed_media | boolean | Whether embed media shows inline |
-| gif_auto_play | boolean | Whether GIFs play automatically |
-| render_embeds | boolean | Whether embeds show |
-| render_reactions | boolean | Whether reactions show |
-| animate_emoji | boolean | Whether custom emoji animate |
-| animate_stickers | integer | [Sticker animation setting](#sticker-animation-settings) |
-| render_spoilers | integer | [Spoiler rendering setting](#spoiler-rendering-settings) |
-| message_display_compact | boolean | Whether messages use compact display |
-| friend_source_flags | integer | [Friend source flags](#friend-source-flags) |
-| incoming_call_flags | integer | [Incoming call flags](#incoming-call-flags) |
-| group_dm_add_permission_flags | integer | [Group DM add permission flags](#group-dm-add-permission-flags) |
-| guild_folders | array[[guild folder](#guild-folder-object) object] | The guild sidebar layout |
-| custom_status | ?[custom status](#custom-status-object) object | The custom status, or null |
-| afk_timeout | integer | Idle seconds before the account shows as away |
-| time_format | integer | [Time format setting](#time-format-settings) |
-| timestamp_format | integer | [Timestamp format setting](#timestamp-format-settings) |
-| developer_mode | boolean | Whether developer mode is on |
-| trusted_domains | array[string] | The trusted link domains, or `*` alone to trust all |
-| default_hide_muted_channels | boolean | Whether newly joined guilds hide muted channels |
-| sensitive_content_friend_dm_filter | integer | [Sensitive media filter](#sensitive-media-filters) for DMs from friends |
-| sensitive_content_non_friend_dm_filter | integer | [Sensitive media filter](#sensitive-media-filters) for DMs from others |
-| sensitive_content_guild_filter | integer | [Guild sensitive media filter](#guild-sensitive-media-filters) |
-| allow_mature_content_on_ios | boolean | Whether the iOS app allows 18+ communities, channels and the "Show" media option. Only adults can turn it on |
-| staff_dm_access_user_ids<sup>1</sup> | array[snowflake] | The users granted staff DM access |
-| synced_preferences | string | Base64 [synced preferences](/http-api/users/settings-protobuf/) for clients (512 KiB decoded), empty if never synced |
-| profile_privacy | integer | [Profile privacy level](#profile-privacy-levels) |
-| default_share_voice_activity | boolean | Whether new friends start with voice activity sharing on, set through [Modify voice activity sharing](/http-api/users/settings/#modify-voice-activity-sharing) |
-| privacy_setup_version | integer | The latest privacy setup version the account reviewed, or 0 |
-| privacy_setup_completed_at | ?ISO8601 timestamp | When the account last finished the privacy setup, or null |
+| status | string | [出席情况](/http-api/users/settings/#presence-status-values) |
+| status_resets_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当状态重排时，或 null |
+| status_resets_to | ?string | 重置为或 null 的 [存在状况](/http-api/users/settings/#presence-status-values) |
+| theme | string | [主题值](/http-api/users/settings/#theme-values) |
+| locale | string | 接口 [语言](/topics/locales/#supported-locales) |
+| regional_format | ?string | 日期、时间和数字的[区域格式](#regional-formats), 或 null 以跟随 `locale` |
+| restricted_guilds | array [ snowflake ] | 限制成员参加模式草案的盾 |
+| bot_restricted_guilds | array [ snowflake ] | 限制来自 bots 的货币 |
+| default_guilds_restricted | boolean | 新加入的盾是否限制成员参加模式 |
+| bot_default_guilds_restricted | boolean | 新加入的盾是否限制来自 bots 的模式 |
+| inline_attachment_media | boolean | 附件媒体是否显示内含 |
+| inline_embed_media | boolean | 是否嵌入媒体显示内含 |
+| gif_auto_play | boolean | GIFs 是否自动播放 |
+| render_embeds | boolean | 嵌入是否显示 |
+| render_reactions | boolean | 回应是否显示 |
+| animate_emoji | boolean | 是否自定义 emoji 动画 |
+| animate_stickers | integer | [粘贴动画设置](#sticker-animation-settings) |
+| render_spoilers | integer | [破坏器渲染设置](#spoiler-rendering-settings) |
+| message_display_compact | boolean | 信件是否使用紧凑显示 |
+| friend_source_flags | integer | [朋友来源旗](#friend-source-flags) |
+| incoming_call_flags | integer | [来电信号旗](#incoming-call-flags) |
+| group_dm_add_permission_flags | integer | [组 DM 添加权限旗](#group-dm-add-permission-flags) |
+| guild_folders | array  [[guild folder](#guild-folder-object)   object ] | 盾牌侧边栏布局 |
+| custom_status | ? [自定义状态](#custom-status-object)   object | 自定义状态，或 null |
+| afk_timeout | integer | 在账户显示前的几秒钟 |
+| time_format | integer | [时间格式设置](#time-format-settings) |
+| timestamp_format | integer | [时间戳格式设置](#timestamp-format-settings) |
+| developer_mode | boolean | 开发者模式是否打开 |
+| trusted_domains | array [ string ] | 信任的链接域，或只信任 `*` |
+| default_hide_muted_channels | boolean | 新加入的盾是否隐藏变声频道 |
+| sensitive_content_friend_dm_filter | integer | 从朋友那里获得的 $[敏感媒体过滤器](#sensitive-media-filters) 用于 DMs |
+| sensitive_content_non_friend_dm_filter | integer | 用于其他模式的[敏感媒体过滤器](#sensitive-media-filters) |
+| sensitive_content_guild_filter | integer | [关节敏感媒体过滤器](#guild-sensitive-media-filters) |
+| allow_mature_content_on_ios | boolean | iOS应用程序是否允许18+社区，频道和"显示"媒体选项。只有大人才能打开 |
+| staff_dm_access_user_ids  <sup> 1 </sup> | array [ snowflake ] | 用户允许工作人员DM进入 |
+| synced_preferences | string | 客户端的 Base64 [同步首选项](/http-api/users/settings-protobuf/) (512 KiB 解码), 如果从未同步则为空 |
+| profile_privacy | integer | [配置隐私级别](#profile-privacy-levels) |
+| default_share_voice_activity | boolean | 新朋友是否从语音活动共享开始，设置在 [修改语音活动共享](/http-api/users/settings/#modify-voice-activity-sharing) |
+| privacy_setup_version | integer | 账户所审查的最新隐私设置版本，或 0 |
+| privacy_setup_completed_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当账户上次完成隐私设置时，或null |
 
-<sup>1</sup> Only staff accounts can set it. A settings update from any other account sets it to false or leaves it empty
+<sup> 1 </sup> 只有工作人员账户可以设置它。设置从其他账户更新到虚假或留空
 
-## Custom status object
+<a id="custom-status-object"></a>
 
-The text and emoji set as the account's status.
+## 自定义状态 object
 
-### Structure
+文字和emoji设定为账户状态。
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text | ?string | The status text (1-128 characters), or null |
-| expires_at? | ISO8601 timestamp | When the status expires, omitted when it doesn't |
-| emoji_id? | snowflake | The ID of the custom emoji, omitted for none |
-| emoji_name | ?string | The custom emoji name, a Unicode emoji, or null |
-| emoji_animated | boolean | Whether the custom emoji is animated |
+| text | ?string | 状态文本 (1- 128 个字符), 或 null |
+| expires_at? | ISO8601 乘以时标 | 当状态到期时，当它不时省略 |
+| emoji_id? | snowflake | 定制的 emoji 中的 ID 省略为无 |
+| emoji_name | ?string | 自定义的 emoji 名称，一个 Unicode emoji, 或 null |
+| emoji_animated | boolean | 定制的emoji是否为动画 |
 
-### Example
+<a id="example-1"></a>
+
+### 示例
 
 ```json
 {
@@ -344,22 +376,28 @@ The text and emoji set as the account's status.
 }
 ```
 
-## Guild folder object
+<a id="guild-folder-object"></a>
 
-A folder in the guild sidebar. When you join a guild, ReOverChat adds it to the start of the uncategorised folder, and when you leave one, ReOverChat removes it and deletes any other folder it leaves empty.
+## 关节文件夹 object
 
-### Structure
+盾牌侧边栏中的文件夹。当您加入一个盾牌时，ReOverChat 将它添加到未分类文件夹的起始位置，当您离开一个时，ReOverChat 将它去掉并删除它留下的所有其他文件夹。
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | ?integer | The ID of the folder, `-1` for the uncategorised folder |
-| name | ?string | The folder name, or null |
-| color | ?integer | The folder colour as 24-bit RGB, or null |
-| flags | integer | [Guild folder flags](#guild-folder-flags) |
-| icon | string | [Guild folder icon](#guild-folder-icons) |
-| guild_ids | array[snowflake] | The guild IDs in sidebar order. A guild can appear in only one folder |
+| id | ?integer | 文件夹的 ID, 未分类文件夹的 `-1` |
+| name | ?string | 文件夹名称，或 null |
+| color | ?integer | 文件夹颜色为 24 位 RGB , 或 null |
+| flags | integer | [关节文件夹旗](#guild-folder-flags) |
+| icon | string | [关节文件夹图标](#guild-folder-icons) |
+| guild_ids | array [ snowflake ] | 盾牌的ID按侧边栏顺序排列。一个盾只能出现在一个文件夹中 |
 
-### Example
+<a id="example-2"></a>
+
+### 示例
 
 ```json
 {
@@ -372,320 +410,390 @@ A folder in the guild sidebar. When you join a guild, ReOverChat adds it to the 
 }
 ```
 
-## Guild folder flags
+<a id="guild-folder-flags"></a>
 
-| Value | Name | Description |
+## 关节文件夹旗
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | SHOW_ICON_WHEN_COLLAPSED | Show the icon instead of guild previews while collapsed |
+| 1(lt;) &lt; 0 | SHOW_ICON_WHEN_COLLAPSED | 崩溃时显示图标而不是盾形预览 |
 
-## Guild folder icons
+<a id="guild-folder-icons"></a>
 
-| Value | Description |
+## 关节文件夹图标
+
+| 数值 | 说明 |
 | --- | --- |
-| folder | Folder icon, the default |
-| star | Star icon |
-| heart | Heart icon |
-| bookmark | Bookmark icon |
-| game_controller | Game controller icon |
-| shield | Shield icon |
-| music_note | Music note icon |
+| folder | 文件夹图标，默认值 |
+| star | 恒星图标 |
+| heart | 心脏图标 |
+| bookmark | 书签图标 |
+| game_controller | 游戏控制器图标 |
+| shield | 盾牌图标 |
+| music_note | 音乐音符图标 |
 
-## Sticker animation settings
+<a id="sticker-animation-settings"></a>
 
-| Value | Name | Description |
+## 粘贴动画设置
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | ALWAYS_ANIMATE | Always animate stickers |
-| 1 | ANIMATE_ON_INTERACTION | Animate stickers on interaction |
-| 2 | NEVER_ANIMATE | Never animate stickers |
+| 0 | ALWAYS_ANIMATE | 总是动画贴纸 |
+| 1 | ANIMATE_ON_INTERACTION | 互动的动画标签 |
+| 2 | NEVER_ANIMATE | 从不动画贴纸 |
 
-## Spoiler rendering settings
+<a id="spoiler-rendering-settings"></a>
 
-| Value | Name | Description |
+## 破坏器渲染设置
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | ALWAYS | Always show spoilers |
-| 1 | ON_CLICK | Show spoilers on click |
-| 2 | IF_MODERATOR | Show spoilers to moderators |
+| 0 | ALWAYS | 总是显示破坏者 |
+| 1 | ON_CLICK | 点击显示破坏者 |
+| 2 | IF_MODERATOR | 向主持人显示破坏者 |
 
-## Time format settings
+<a id="time-format-settings"></a>
 
-| Value | Name | Description |
+## 时间格式设置
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | AUTO | Use the locale's time format |
-| 1 | TWELVE_HOUR | Use a 12-hour clock |
-| 2 | TWENTY_FOUR_HOUR | Use a 24-hour clock |
+| 0 | AUTO | 使用 locale 的时间格式 |
+| 1 | TWELVE_HOUR | 用12小时的钟表 |
+| 2 | TWENTY_FOUR_HOUR | 用24小时的时钟 |
 
-## Regional formats
+<a id="regional-formats"></a>
 
-A regional format is a language and region pair such as `de-DE`, `en-GB` or `es-419`, or `system` for the locale of the device. Clients write dates, times and numbers with it and keep `locale` for the words in the interface. Prices keep the currency of the billing country whatever the regional format is.
+## 区域格式
 
-## Timestamp format settings
+一个区域格式是一对语言和地区，如`de-DE` ,`en-GB` 或`es-419` ,或`system` 用于设备的地块。客户端用它写出日期，时间和数字，并为界面中的单词保留`locale`. 价格保持计费国的货币，无论区域格式如何。
 
-| Value | Name | Description |
+<a id="timestamp-format-settings"></a>
+
+## 时间戳格式设置
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | AUTO | Write dates the way the regional format does |
-| 1 | ISO_8601 | Write dates as year-month-day, such as 2026-11-06 21:23 |
-| 2 | DAY_MONTH_YEAR | Write dates as day/month/year, such as 06/11/2026 |
-| 3 | MONTH_DAY_YEAR | Write dates as month/day/year, such as 11/06/2026 |
+| 0 | AUTO | 以区域格式写出日期 |
+| 1 | ISO_8601 | 写作日期为一年一月一日，如2026-11-06 21:23 |
+| 2 | DAY_MONTH_YEAR | 写出日期为日/月/年，例如2013年11月6日 |
+| 3 | MONTH_DAY_YEAR | 写出日期为月/日/年，如2026年6月11日 |
 
-## Sensitive media filters
+<a id="sensitive-media-filters"></a>
 
-| Value | Name | Description |
+## 敏感介质过滤器
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | SHOW | Show sensitive media |
-| 1 | BLUR | Blur sensitive media until revealed |
-| 2 | BLOCK | Hide sensitive media |
+| 0 | SHOW | 显示敏感媒体 |
+| 1 | BLUR | 模糊的敏感介质直到曝光 |
+| 2 | BLOCK | 隐藏敏感介质 |
 
-## Guild sensitive media filters
+<a id="guild-sensitive-media-filters"></a>
 
-| Value | Name | Description |
+## 关节敏感媒体过滤器
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | SHOW | Show sensitive media |
-| 1 | BLUR | Blur sensitive media until revealed |
+| 0 | SHOW | 显示敏感媒体 |
+| 1 | BLUR | 模糊的敏感介质直到曝光 |
 
-## Profile privacy levels
+<a id="profile-privacy-levels"></a>
 
-Profile privacy never applies to bots or to your own profile.
+## 配置隐私级别
 
-| Value | Name | Description |
+配置隐私从来不适用于bots或自己的配置。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | ALL_GUILDS | Friends and members of any mutual guild can see the full profile |
-| 1 | SMALL_GUILDS_ONLY | Friends and members of a mutual guild with at most 200 members can see the full profile |
-| 2 | FRIENDS_ONLY | Only friends can see the full profile |
+| 0 | ALL_GUILDS | 朋友和任何共济会成员都可以看到完整的简介 |
+| 1 | SMALL_GUILDS_ONLY | 拥有最多200名成员的互助会朋友和成员可以看到完整的简介 |
+| 2 | FRIENDS_ONLY | 只有朋友才能看完整的资料 |
 
-## Friend source flags
+<a id="friend-source-flags"></a>
 
-| Value | Name | Description |
+## 朋友来源旗
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | MUTUAL_FRIENDS | Accept requests from users with mutual friends |
-| 1 &lt;&lt; 1 | MUTUAL_GUILDS | Accept requests from users in mutual guilds |
-| 1 &lt;&lt; 2 | NO_RELATION | Accept requests from anyone |
+| 1(lt;) &lt; 0 | MUTUAL_FRIENDS | 接受用户和朋友的请求 |
+| 1(lt;) &lt; 1 | MUTUAL_GUILDS | 接受用户以相互盾表示的请求 |
+| 1(lt;) &lt; 2 | NO_RELATION | 接受任何人的请求 |
 
-## Incoming call flags
+<a id="incoming-call-flags"></a>
 
-When both `FRIENDS_ONLY` and `NOBODY` are set, `FRIENDS_ONLY` applies.
+## 来电信号旗
 
-| Value | Name | Description |
+当`FRIENDS_ONLY`和`NOBODY`同时被设定时，`FRIENDS_ONLY`适用。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | FRIENDS_OF_FRIENDS | Allow calls from friends of friends |
-| 1 &lt;&lt; 1 | GUILD_MEMBERS | Allow calls from guild members |
-| 1 &lt;&lt; 2 | EVERYONE | Allow calls from everyone |
-| 1 &lt;&lt; 3 | FRIENDS_ONLY | Allow calls only from friends |
-| 1 &lt;&lt; 4 | NOBODY | Reject all incoming calls |
-| 1 &lt;&lt; 5 | SILENT_EVERYONE | Receive allowed calls silently |
+| 1(lt;) &lt; 0 | FRIENDS_OF_FRIENDS | 允许朋友的电话 |
+| 1(lt;) &lt; 1 | GUILD_MEMBERS | 允许 guild 成员打电话 |
+| 1(lt;) &lt; 2 | EVERYONE | 允许每个人打电话 |
+| 1 &lt; &lt; 3 数据 | FRIENDS_ONLY | 只允许朋友打电话 |
+| 1(lt;) &lt; 4 | NOBODY | 拒绝所有来电 |
+| 1(lt;) &lt; 5 | SILENT_EVERYONE | 默默接收允许的呼叫 |
 
-## Group DM add permission flags
+<a id="group-dm-add-permission-flags"></a>
 
-When `FRIENDS_ONLY` is set it applies over `NOBODY`, and `NOBODY` applies over `EVERYONE`.
+## 组 DM 添加权限旗
 
-| Value | Name | Description |
+当`FRIENDS_ONLY`被设定时，它适用于`NOBODY`,而`NOBODY`则适用于`EVERYONE`.
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | FRIENDS_OF_FRIENDS | Friends of friends can add the user |
-| 1 &lt;&lt; 1 | GUILD_MEMBERS | Guild members can add the user |
-| 1 &lt;&lt; 2 | EVERYONE | Everyone can add the user |
-| 1 &lt;&lt; 3 | FRIENDS_ONLY | Only friends can add the user |
-| 1 &lt;&lt; 4 | NOBODY | Nobody can add the user |
+| 1(lt;) &lt; 0 | FRIENDS_OF_FRIENDS | 朋友朋友可以添加用户 |
+| 1(lt;) &lt; 1 | GUILD_MEMBERS | 会员可以添加用户 |
+| 1(lt;) &lt; 2 | EVERYONE | 每个人都可以添加用户 |
+| 1 &lt; &lt; 3 数据 | FRIENDS_ONLY | 只有朋友可以添加用户 |
+| 1(lt;) &lt; 4 | NOBODY | 没有人可以添加用户 |
 
-## User profile object
+<a id="user-profile-object"></a>
 
-The account-wide profile inside a [full user profile object](#full-user-profile-object). Every field is null when the target's profile is hidden, or when you aren't the target and its `profile_restricted` is true.
+## 用户配置文件 object
 
-### Structure
+[完整用户配置对象](#full-user-profile-object)内部的全账户简介。每个字段都是null,当目标剖面被隐藏时，或者当你不是目标，并且它的`profile_restricted`是真实的。
 
-| Field | Type | Description |
+<a id="structure-6"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| bio | ?string | The biography, or null |
-| pronouns | ?string | The pronouns, or null |
-| banner | ?string | The profile banner hash, or null |
-| banner_color | ?integer | The 24-bit RGB colour taken from the banner, or null |
-| accent_color | ?integer | The accent colour as 24-bit RGB, or null |
+| bio | ?string | 传记，或null |
+| pronouns | ?string | 代名词，或null |
+| banner | ?string | 剖面标志散列，或 null |
+| banner_color | ?integer | 旗下24位的RGB颜色，或null |
+| accent_color | ?integer | 口音颜色为 24 位 RGB , 或 null |
 
-## Guild member profile object
+<a id="guild-member-profile-object"></a>
 
-The target's profile in the guild from the `guild_id` query parameter.
+## 会员简介 object
 
-### Structure
+目标在从`guild_id` 查询参数得到的盾形图中的剖面。
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| bio | ?string | The guild biography, or null |
-| pronouns | ?string | The guild pronouns, or null |
-| banner | ?string | The guild banner hash, or null |
-| accent_color | ?integer | The guild accent colour as 24-bit RGB, or null |
+| bio | ?string | 吉德传记，或null |
+| pronouns | ?string | 盾的代名词，或null |
+| banner | ?string | 盾旗StripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripeStripe花 |
+| accent_color | ?integer | 以 24 位 RGB 或 null 表示的 guild 口音颜色 |
 
-## Mutual guild object
+<a id="mutual-guild-object"></a>
 
-A guild that both you and the target are in.
+## 相互盾 object
 
-### Structure
+你和目标都在里面
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the guild |
-| nick | ?string | The target's nickname in the guild, or null |
+| id | snowflake | 吉德的ID 符号 |
+| nick | ?string | 目标在盾中的昵称，或null |
 
-## Full user profile object
+<a id="full-user-profile-object"></a>
 
-Returned by [Get user profile](#get-user-profile). When profile privacy restricts you, `profile_limited` is true and `bio` and `pronouns` are null in both profile objects.
+## 完整用户配置 object
 
-### Structure
+由[获取用户配置](#get-user-profile)返回。当配置隐私限制您时，`profile_limited`是真实的，而`bio`和`pronouns`都是两个配置对象中的null.
 
-| Field | Type | Description |
+<a id="structure-9"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| user | [partial user](#partial-user-object) object | The target account |
-| user_profile | [user profile](#user-profile-object) object | The account-wide profile |
-| guild_member?<sup>1</sup> | [guild member](/http-api/guild-members/#guild-member-object) object | The target's membership in the requested guild |
-| guild_member_profile?<sup>1</sup> | [guild member profile](#guild-member-profile-object) object | The target's profile in the requested guild |
-| premium_type?<sup>2</sup> | integer | The target's [premium type](#premium-types) |
-| premium_since?<sup>2</sup> | ISO8601 timestamp | When the target's premium started |
-| premium_lifetime_sequence?<sup>2</sup> | integer | The target's lifetime premium sequence number |
-| profile_badges | array[[profile badge](#profile-badge-object) object] | The badges to show, in order |
-| hidden_profile_badge_count?<sup>5</sup> | integer | How many badges you have that are [hidden](#hiding-badges) |
-| mutual_friends?<sup>3</sup> | array[[partial user](#partial-user-object) object] | Your mutual friends with the target |
-| mutual_guilds?<sup>3</sup> | array[[mutual guild](#mutual-guild-object) object] | The guilds you and the target share |
-| connected_accounts<sup>4</sup> | array[[connection](/http-api/connections/#connection-object) object] | The target's verified connections you can see |
-| timezone_offset<sup>4</sup> | ?integer | The target's timezone offset from UTC in minutes, or null |
-| profile_limited? | boolean | Present and true when profile privacy restricts you |
+| user | [部分用户](#partial-user-object)   object | 目标账户 |
+| user_profile | [用户配置](#user-profile-object)   object | 整个账户概况 |
+| guild_member ? <sup> 1 </sup> | [盾成员](/http-api/guild-members/#guild-member-object)   object | 目标在请求的盾中的成员 |
+| guild_member_profile ? <sup> 1 </sup> | [盾成员简介](#guild-member-profile-object)   object | 目标在请求的盾中的配置 |
+| premium_type ? <sup> 2 </sup> | integer | 目标是[溢价类型](#premium-types) |
+| premium_since ? <sup> 2 </sup> | ISO8601 乘以时标 | 当目标保险金开始 |
+| premium_lifetime_sequence ? <sup> 2 </sup> | integer | 目标终身付费序列号 |
+| profile_badges | array  [[profile badge](#profile-badge-object)   object ] | 要显示的徽章，顺序 |
+| hidden_profile_badge_count ? <sup> 5 </sup> | integer | 你有多少个徽章是[隐藏](#hiding-badges) |
+| mutual_friends ? <sup> 3 </sup> | array  [[partial user](#partial-user-object)   object ] | 你和目标的共同朋友 |
+| mutual_guilds ? <sup> 3 </sup> | array  [[mutual guild](#mutual-guild-object)   object ] | 盾您和目标共享 |
+| connected_accounts  <sup> 4 </sup> | array  [[connection](/http-api/connections/#connection-object)   object ] | 目标已经验证了，你可以看到 |
+| timezone_offset  <sup> 4 </sup> | ?integer | 目标时区在分钟后从UTC相抵消，或用null |
+| profile_limited? | boolean | 当配置隐私限制您时，时局和真实 |
 
-<sup>1</sup> Only with `guild_id` when both you and the target are members of that guild
+<sup> 1 </sup> 只在你和目标都是该盾成员时使用 `guild_id`
 
-<sup>2</sup> Left out when the profile is restricted or the target hides the badge, date or sequence. Use `profile_badges` to show badges
+<sup> 2 </sup> 当配置文件被限制或目标隐藏徽章，日期或序列时会离开。使用 `profile_badges` 显示徽章
 
-<sup>3</sup> Only when the matching `with_` query parameter is true, and never for your own profile
+<sup> 3 </sup> 仅在匹配的 `with_` 查询参数为真实时，且绝不为您自己的配置文件
 
-<sup>4</sup> Empty or null when the profile is restricted or the target's [profile field privacy flags](#profile-field-privacy-flags) don't include you as a viewer
+<sup> 4 </sup> 空取或null 当配置文件被限制或目标[配置字段隐私标记](#profile-field-privacy-flags) 不包括您为查看器时
 
-<sup>5</sup> Only on your own profile
+<sup> 5 </sup> 仅在您自己的配置中
 
-## Profile badge object
+<a id="profile-badge-object"></a>
 
-One badge on a [full user profile](#full-user-profile-object). The API picks the badges, their order and their text, and clients show the list as it comes.
+## 简介徽章 object
 
-### Structure
+一个徽章在[完整用户配置](#full-user-profile-object)上。API选择了徽章，顺序和文字，客户端随即显示名单。
 
-| Field | Type | Description |
+<a id="structure-10"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| key | string | The badge's identity, equal to `kind` for built-in badges and `custom:{id}` for a custom badge. Use it as the list key |
-| kind<sup>1</sup> | string | The badge type |
-| label | string | The badge description in your locale, for the tooltip and alt text. A custom badge uses its name |
-| asset<sup>2</sup> | ?string | The hex hash of the badge image, or null for a text badge, a custom badge or a replaced built-in image |
-| asset_url<sup>3</sup> | ?string | The image URL of a custom badge or a built-in badge with a replaced image, or null for other badges |
-| aspect_ratio | ?number | Image width divided by height, or null for a square badge |
-| caption | ?string | Short text the badge stands for, shown in place of the image when `asset` is null |
-| href | ?string | The URL a click opens, or null |
-| small_asset? | string | The image hash to use at 20 pixels and smaller |
-| count? | ?integer | A number shown with the badge, or null |
-| accessible_label? | ?string | The label for screen readers, used in place of `label` |
-| details?<sup>4</sup> | ?[badge details](#badge-details-object) object | A richer tooltip with the badge art, `title` and `lines`. Without it, `label` is the tooltip |
+| key | string | 徽章的身份，相当于内置徽章的`kind`和自定义徽章的`custom:{id}`. 将其作为列表密钥 |
+| 类型为<sup> 1;</sup> | string | 徽章类型 |
+| label | string | 用于工具提示和替代文本的徽章描述。自定义徽章使用它的名字 |
+| 资产 <sup> 2 </sup> | ?string | 徽章图像的六分之一散列，或文本徽章的null,自定义徽章或被替换的内置图像 |
+| asset_url  <sup> 3 </sup> | ?string | 自定义徽章或内置徽章的图像为URL并带有被替换的图像，或者其他徽章的null |
+| aspect_ratio | ?number | 图像宽度除以高，或为平方徽章的null |
+| caption | ?string | 徽章代表的短文本，以`asset`为null时的图像代替显示 |
+| href | ?string | 点击 URL 打开，或 null |
+| small_asset? | string | 20 像素和较小的图像散列 |
+| count? | ?integer | 带有徽章的编号，或 null |
+| accessible_label? | ?string | 屏幕阅读器的标签，用于 `label` |
+| 细节？<sup> 4 </sup> 时间轴： | ? [徽章细节](#badge-details-object)   object | 一个更丰富的工具提示，与徽章艺术，`title`和`lines`. 没有它，`label`就是工具提示 |
 
-<sup>1</sup> Known values are `staff`, `premium` and `custom`. Render any other kind from its remaining fields
+<sup> 1 </sup> 已知值为`staff` ,`premium` 和`custom` . 从其所剩的地段中提取出任何其他种类
 
-<sup>2</sup> The image is at `{static_cdn}/badges/{asset}.webp`, with `static_cdn` from [instance discovery](/http-api/instance/), and square badges also have a `.png`. Hashed files never change
+<sup> 2 </sup> 图像位于 `{static_cdn}/badges/{asset}.webp` ,由 [实例发现](/http-api/instance/) 所取出 `static_cdn` ,正方形徽章也有一个 `.png` . 隐藏文件不会改变
 
-<sup>3</sup> A WebP image from the media proxy. Add a `size` query parameter to get it at the size you show it at
+由媒体代理的<sup> 3 </sup> A WebP图像。添加一个 `size` 查询参数，以显示大小。
 
-<sup>4</sup> A custom badge with a description has one, with the name as `title` and the description as its only line
+<sup> 4 </sup> A 有描述的自定义徽章有1个，名称为`title`并被描述为唯一的一行
 
-### Badge details object
+<a id="badge-details-object"></a>
 
-| Field | Type | Description |
+### 徽章细节 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| title | string | The first line under the badge art |
-| lines | array[string] | The other lines, in order |
+| title | string | 警徽艺术下的一行 |
+| lines | array [ string ] | 其他的线条，顺序 |
 
-### Visibility
+<a id="visibility"></a>
 
-Your own profile follows the same rules and shows what other people see. `label` uses your stored locale, then `Accept-Language`, then `en-US`.
+### 可见度
 
-| Condition | Effect |
+你自己的档案也遵循同样的规则，并显示其他人所看到的。`label`使用您存储的地块，然后为`Accept-Language` ,再为`en-US` .
+
+| 条件 | 效果 |
 | --- | --- |
-| The target is hidden or under enforcement | The list is empty |
-| The profile is restricted for you | Only `staff` and custom badges remain |
-| The target [hides a badge](#hiding-badges) | That badge is dropped |
-| The target hides the premium start date | The premium label has no date |
+| 目标被隐藏或执行中 | 列表为空 |
+| 配置文件是限您使用的 | 仅保留`staff`和自定义徽章 |
+| 目标 [隐藏徽章](#hiding-badges) | 警徽被丢掉 |
+| 目标隐藏付费起始日期 | 溢价标签没有日期 |
 
-### Hiding badges
+<a id="hiding-badges"></a>
 
-Every badge an account has can be hidden from other people. The account's `hidden_profile_badges` lists the keys of the hidden badges, using the same values as `key`, and [Modify current user](/http-api/users/current-user/#modify-current-user) replaces it. A built-in badge's key is its `kind`, and a custom badge's key is `custom:{id}`.
+### 隐藏徽章
 
-| Key | Badge |
+每一个账户的徽章都可以隐藏在别人的身上。该账户的`hidden_profile_badges`列出了隐藏徽章的密钥，使用与`key` 相同的值，[修改当前用户](/http-api/users/current-user/#modify-current-user)替换。一个内置的徽章的钥匙是它的`kind`,一个自定义的徽章的钥匙是`custom:{id}`.
+
+| 键 | 徽标 |
 | --- | --- |
-| `staff` | Staff |
-| `partner` | Partner |
-| `bug_hunter` | Bug Hunter |
-| `operator_pass` | Operator Pass |
-| `visionary` | Visionary |
-| `visionary_number` | Visionary ID, which also needs `visionary` shown |
-| `plutonium` | Plutonium subscription |
-| `premium` | Premium on a self-hosted instance |
-| `custom:{id}` | A custom badge |
+| `staff` | 工作人员 |
+| `partner` | 合伙人 |
+| `bug_hunter` | 猎虫人 |
+| `operator_pass` | 运算符传出 |
+| `visionary` | 愿景 |
+| `visionary_number` | 愿景 ID , 也需要 `visionary` 显示 |
+| `plutonium` | 钚订阅 |
+| `premium` | 自我托管实例的优待 |
+| `custom:{id}` | 定制徽章 |
 
-A hidden badge is dropped from `profile_badges`. Hiding `staff`, `partner` or `bug_hunter` also clears that bit from the account's `flags` in every user object other people get. Hiding the key of the premium badge the account has drops that badge even when a Visionary badge is masked as a subscription, and leaves the premium fields out of the full profile.
+一个隐藏的徽章从`profile_badges`被丢弃。hiding `staff` , `partner` 或 `bug_hunter` 也澄清了每个用户 object 中，账户中的 `flags` 的位点会从其它人得到。隐藏溢价徽章的密钥，即使一个Visionary徽章被伪装成订阅，账户也会降低该徽章，并且将溢价字段从全貌上留出。
 
-Staff in the [Admin API](/admin-api/users/#admin-profile-badge-object) still see every badge, with hidden ones marked.
+[管理 API](/admin-api/users/#admin-profile-badge-object)的工作人员仍然看到每个徽章，并标有隐藏的徽章。
 
-## Get user
+<a id="get-user"></a>
+
+## 获取用户
 
 <RouteHeader method="GET" path="/v1/users/{user_id}" bot />
 
-Returns a [partial user](#partial-user-object) object for any account, with no relationship needed. A deleted account comes back in its [deleted form](#partial-user-object).
+返回任何账户的[部分用户](#partial-user-object) object,不需要关系。一个被删除的账户在 [删除窗体](#partial-user-object) 中出现。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [partial user](#partial-user-object) object | The user was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the ID was never used |
+| 200 | [部分用户](#partial-user-object)   object | 用户已返回 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_USER` 当 ID 从未使用时 |
 
-The rate limit is 100 requests per 10 seconds, on the `user:read::user_id` bucket.
+速率限制是每10秒100个请求，在`user:read::user_id`桶上。
 
-## Get user profile
+<a id="get-user-profile"></a>
+
+## 获取用户配置
 
 <RouteHeader method="GET" path="/v1/users/{target_id}/profile" bot />
 
-Returns a [full user profile](#full-user-profile-object) object. To get the profile of another account that isn't a bot, you need a friendship, a pending friend request, a shared guild or a shared group direct message with it. Profile privacy can still [restrict the fields](#full-user-profile-object) you get.
+返回一个 [完整用户配置](#full-user-profile-object) object。要获得另一个不是"机器人"的账户的概况，你需要友情，待交朋友请求，共享盾或共享组直接与之共享消息。配置隐私仍然可以 [限制字段](#full-user-profile-object) 您得到。
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id? | snowflake | The guild to include member and guild profile objects for |
-| with_mutual_friends? | boolean | Whether to include mutual friends (default false) |
-| with_mutual_guilds? | boolean | Whether to include mutual guilds (default false) |
+| guild_id? | snowflake | 包含成员对象和图形对象的盾形 |
+| with_mutual_friends? | boolean | 是否包括相互朋友( 默认假) |
+| with_mutual_guilds? | boolean | 是否包含相互盾( 默认假) |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [full user profile](#full-user-profile-object) object | The profile was returned |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when you share no relationship with the target |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_USER` when the target doesn't exist |
+| 200 | [完整用户配置](#full-user-profile-object)   object | 配置文件已返回 |
+| 403 | [错误回应](/http-api/#error-response) | 与目标没有关系时的`MISSING_ACCESS` |
+| 404 | [错误回应](/http-api/#error-response) | 目标不存在时的`UNKNOWN_USER` |
 
-The rate limit is 100 requests per 10 seconds, on the `user:profile::target_id` bucket.
+速率限制是每10秒100个请求，在`user:profile::target_id`桶上。
 
-## Check user tag
+<a id="check-user-tag"></a>
+
+## 检查用户标签
 
 <RouteHeader method="GET" path="/v1/users/check-tag" bot />
 
-Returns whether another account already uses a username and discriminator. Usernames compare without case and discriminators compare as numbers, with `7` matching `0007`, and your own tag returns `false`. When the `tag_style` [feature](/http-api/instance/#instance-features-object) is `none`, the discriminator is ignored unless you are a bot.
+返回另一个账户是否已经使用用户名和歧视符。用户名在无大小写和有歧义者的情况下进行比较作为数字，与`7`匹配`0007`,而您自己的标记返回`false`. 当`tag_style` [特性](/http-api/instance/#instance-features-object)是`none`时，除非你是一个机器人，否则歧视者会被忽略。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| username | string | The username (1-32 ASCII letters, digits or underscores) |
-| discriminator | string | The discriminator (1-4 digits) |
+| username | string | 用户名 (1-32 ASCII 字母，数字或下划线) |
+| discriminator | string | 歧视者(1-4个数字) |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| taken | boolean | Whether the tag is taken |
+| taken | boolean | 标记是否被取出 |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The result was returned |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` when `username` is reserved (`USERNAME_RESERVED_VALUE` or `USERNAME_CANNOT_CONTAIN_RESERVED_TERMS`) |
+| 200 | 回应机构 | 结果已退回 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_FORM_BODY` 当 `username` 保留 (`USERNAME_RESERVED_VALUE` 或 `USERNAME_CANNOT_CONTAIN_RESERVED_TERMS` ) |
 
-The rate limit is 60 requests per 10 seconds, on the `user:check_tag` bucket.
+速率限制为每10秒60个请求，在`user:check_tag`桶上。

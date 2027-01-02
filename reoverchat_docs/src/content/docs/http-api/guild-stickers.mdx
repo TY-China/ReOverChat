@@ -1,27 +1,37 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Guild stickers
-description: Guild sticker objects and the routes to list, create, clone, update and delete them.
+title: 服务器贴纸
+description: 服务器贴纸对象，以及列出、创建、克隆、更新和删除它们的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A sticker is an image a guild stores for its members to send with a message. Names, descriptions, tags and images must pass the instance's content policy, and blocked content returns `CONTENT_BLOCKED`. To look up a sticker without being in its guild, use [Get sticker metadata](/http-api/expressions/#get-sticker-metadata).
+贴纸是盾为会员发送的一则信息所储存的图像。名称，描述，标记和图像必须传递实例的内容政策，被屏蔽的内容返回`CONTENT_BLOCKED`. 使用[获取贴子元数据](/http-api/expressions/#get-sticker-metadata)。
 
-## Guild sticker object
+<a id="guild-sticker-object"></a>
 
-### Structure
+## 普通贴纸 object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the sticker |
-| name | string | The name of the sticker (2-30 characters) |
-| description | string | The sticker description, or an empty string when it has none |
-| tags | array[string] | The sticker tags |
-| animated | boolean | Whether the image is animated |
-| user? | [partial user](/http-api/users/#partial-user-object) object | The account that uploaded the sticker, only on [List guild stickers](#list-guild-stickers) |
+| id | snowflake | 贴纸上的ID |
+| name | string | 贴纸名 (2- 30 个字符) |
+| description | string | 贴纸描述，或空的 string 当它没有时 |
+| tags | array [ string ] | 贴纸标签 |
+| animated | boolean | 图像是否为动画 |
+| user? | [部分用户](/http-api/users/#partial-user-object)   object | 上传贴纸的账户，只在[列出盾牌标签](#list-guild-stickers)上 |
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -33,173 +43,215 @@ A sticker is an image a guild stores for its members to send with a message. Nam
 }
 ```
 
-## Sticker create object
+<a id="sticker-create-object"></a>
 
-The body of [Create guild sticker](#create-guild-sticker) and each entry of [Bulk create guild stickers](#bulk-create-guild-stickers).
+## 粘贴器创建 object
 
-### Structure
+[创建盾牌标签](#create-guild-sticker)的躯体和[块状创建盾形标签](#bulk-create-guild-stickers)的每个条目。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the sticker (2-30 characters) |
-| description? | ?string | The sticker description (1-500 characters) |
-| tags? | array[string] | The sticker tags (at most 10, 1-30 characters each) |
-| image | base64 string | The image data, up to the [`sticker_max_size`](/http-api/instance/#limit-keys) limit (524288 bytes by default) |
+| name | string | 贴纸名 (2- 30 个字符) |
+| description? | ?string | 贴纸描述 (1-500 个字符) |
+| tags? | array [ string ] | 标签标签(最多10个，每个字符1-30个) |
+| image | 基数64 string | 图像数据，最多为 [`sticker_max_size`](/http-api/instance/#limit-keys) 限制( 默认为 524288 字节) |
 
-ReOverChat accepts PNG, JPEG, APNG, GIF, WebP, AVIF and SVG, animated or static, as base64 or a data URL. A larger image returns `IMAGE_SIZE_EXCEEDS_LIMIT`, and an image in another format or one ReOverChat can't decode returns `INVALID_IMAGE_FORMAT`.
+ReOverChat接受PNG.,JPEG.,APNG.,GIF.,WebP.,AVIF和SVG.,为动画或静态，为基点64或数据URL. 一个更大的图像返回`IMAGE_SIZE_EXCEEDS_LIMIT` ,而另一个格式的图像或一个ReOverChat不能解码返回`INVALID_IMAGE_FORMAT` .
 
-## Sticker bulk create response object
+<a id="sticker-bulk-create-response-object"></a>
 
-The outcome of one [Bulk create guild stickers](#bulk-create-guild-stickers) call.
+## 粘贴散装创建响应 object
 
-### Structure
+一次[块状创建盾形标签](#bulk-create-guild-stickers)呼叫的结果。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| success | array[[guild sticker](#guild-sticker-object) object] | The stickers that were created |
-| failed | array[[sticker creation failure](#sticker-creation-failure-object) object] | The items that were rejected |
+| success | array  [[guild sticker](#guild-sticker-object)   object ] | 制作的贴纸 |
+| failed | array  [[sticker creation failure](#sticker-creation-failure-object)   object ] | 被拒绝的项目 |
 
-## Sticker creation failure object
+<a id="sticker-creation-failure-object"></a>
 
-One rejected item from a bulk create call.
+## 粘贴器创建失败 object
 
-### Structure
+一个被拒绝的批量创建呼叫。
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The requested sticker name |
-| error | string | The failure message, in the language of the account that sent the request |
+| name | string | 请求的贴纸名称 |
+| error | string | 以发送请求的账户语言发送的失败信息 |
 
-## List guild stickers
+<a id="list-guild-stickers"></a>
+
+## 列出盾牌标签
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/stickers" bot />
 
-Returns the guild's stickers. You need to be a member of the guild.
+返回盾的贴纸。你得加入德国盾
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[guild sticker](#guild-sticker-object) object] | The stickers were returned |
+| 200 | array  [[guild sticker](#guild-sticker-object)   object ] | 贴纸还了 |
 
-The rate limit is 60 requests per 10 seconds, on the `guild:sticker:list::guild_id` bucket.
+速率限制为每10秒60个请求，在`guild:sticker:list::guild_id`桶上。
 
-## Create guild sticker
+<a id="create-guild-sticker"></a>
+
+## 创建盾牌标签
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/stickers" bot auditReason />
 
-Creates a sticker and returns it. You need [CREATE_EXPRESSIONS](/http-api/permissions/). ReOverChat sends a [Guild Stickers Update](/gateway/events/#guild-stickers-update) event.
+创建标签并返回。你需要[评议_评议](/http-api/permissions/)(英语：[评议_评议](/http-api/permissions/)). ReOverChat发送了[关节贴纸更新](/gateway/events/#guild-stickers-update)事件。
 
-A guild can have 500 stickers by default, set by the `max_guild_stickers` [limit key](/http-api/instance/#limit-keys), and [UNLIMITED_STICKERS](/http-api/guilds/#guild-features) raises it to 999999.
+一个盾可以默认拥有500个贴纸，由`max_guild_stickers` [限制密钥](/http-api/instance/#limit-keys) 所设置，[未经认证的](/http-api/guilds/#guild-features)将其提升到999999.
 
-### JSON body
+<a id="json-body"></a>
 
-The body is one [sticker create object](#sticker-create-object).
+### JSON 体积
 
-### Response
+尸体是一兹克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克
 
-| Status | Body | Condition |
+<a id="response-1"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild sticker](#guild-sticker-object) object | The sticker was created |
-| 400 | [error response](/http-api/#error-response) | `MAX_STICKERS` when the guild is at its sticker limit, or a field or the [image](#sticker-create-object) is invalid |
+| 200 | [盾牌贴纸](#guild-sticker-object)   object | 贴纸是创建的 |
+| 400 | [错误回应](/http-api/#error-response) | 当盾牌被粘贴到极限时，或一个字段或[图像](#sticker-create-object)无效时，`MAX_STICKERS` |
 
-The rate limit is 10 requests per 30 seconds, on the `guild:sticker:create::guild_id` bucket.
+速率限制为每30秒有10个请求，在`guild:sticker:create::guild_id`桶上。
 
-## Bulk create guild stickers
+<a id="bulk-create-guild-stickers"></a>
+
+## 块状创建盾形标签
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/stickers/bulk" bot auditReason />
 
-Creates several stickers in one request and returns a [sticker bulk create response](#sticker-bulk-create-response-object) object. You need [CREATE_EXPRESSIONS](/http-api/permissions/). ReOverChat sends one [Guild Stickers Update](/gateway/events/#guild-stickers-update) event when at least one sticker was created.
+在一个请求中创建多个标签并返回 [标签批量创建响应](#sticker-bulk-create-response-object) object。你需要[评议_评议](/http-api/permissions/)(英语：[评议_评议](/http-api/permissions/)). ReOverChat在创建至少一个贴纸时发送一个[关节贴纸更新](/gateway/events/#guild-stickers-update)事件。
 
-ReOverChat creates the items in order, and each one succeeds or fails on its own. The request returns 200 even when every item fails, and `failed` lists the items that weren't created.
+ReOverChat按顺序创建项目，每个项目自行成功或失败。请求即使每个项目失败，也要返回200个，`failed`列出没有创建的项目。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| stickers | array[[sticker create object](#sticker-create-object)] | The stickers to create (1-50) |
+| stickers | array  [[sticker create object](#sticker-create-object) ] | 创建标签( 1- 50) |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [sticker bulk create response](#sticker-bulk-create-response-object) object | Every item was attempted |
-| 400 | [error response](/http-api/#error-response) | The body, the item count or any item's fields fail validation |
+| 200 | [标签批量创建响应](#sticker-bulk-create-response-object)   object | 每件物品都尝试过 |
+| 400 | [错误回应](/http-api/#error-response) | 机构、项目数或任何项目字段的验证失败 |
 
-The `guild:sticker:bulk_create::guild_id` bucket allows 6 requests per minute.
+`guild:sticker:bulk_create::guild_id`桶允许每分钟6个请求。
 
-## Clone guild sticker
+<a id="clone-guild-sticker"></a>
+
+## 克隆盾贴纸
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/stickers/clone" bot auditReason />
 
-Copies a sticker from any guild into this guild and returns it. You need [CREATE_EXPRESSIONS](/http-api/permissions/) in this guild, and you don't need to be a member of the source guild. The source guild needs [CLONE_STICKER_ENABLED](/http-api/guilds/#guild-features). ReOverChat sends a [Guild Stickers Update](/gateway/events/#guild-stickers-update) event in the target guild.
+把任何盾牌的贴纸复制到这盾牌上，然后还回去。您需要 [评议_评议](/http-api/permissions/) 在这个盾，您不需要成为源盾的成员。源码行需要[独家电脑](/http-api/guilds/#guild-features) . ReOverChat在目标盾中发送了[关节贴纸更新](/gateway/events/#guild-stickers-update)事件。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| source_sticker_id | snowflake | The ID of the sticker to copy |
+| source_sticker_id | snowflake | 贴纸上的ID 复制 |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild sticker](#guild-sticker-object) object | The sticker was cloned |
-| 400 | [error response](/http-api/#error-response) | `MAX_STICKERS` when the target guild is at its sticker limit |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when the source guild is gone or doesn't allow cloning |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_STICKER` when the source sticker doesn't exist |
+| 200 | [盾牌贴纸](#guild-sticker-object)   object | 贴纸是克隆的 |
+| 400 | [错误回应](/http-api/#error-response) | 当目标盾被贴上时，`MAX_STICKERS` |
+| 403 | [错误回应](/http-api/#error-response) | 当源盾消失或不允许克隆时`MISSING_ACCESS` |
+| 404 | [错误回应](/http-api/#error-response) | 源标签不存在时的`UNKNOWN_STICKER` |
 
-The rate limit is 10 requests per 30 seconds, on the `guild:sticker:clone::guild_id` bucket.
+速率限制为每30秒有10个请求，在`guild:sticker:clone::guild_id`桶上。
 
-## Modify guild sticker
+<a id="modify-guild-sticker"></a>
+
+## 修改盾牌标签
 
 <RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/stickers/{sticker_id}" bot auditReason />
 
-Updates the name, description and tags of a sticker and returns it. To replace the image, create a new sticker. The uploader needs [CREATE_EXPRESSIONS](/http-api/permissions/) and anyone else needs [MANAGE_EXPRESSIONS](/http-api/permissions/). ReOverChat sends a [Guild Stickers Update](/gateway/events/#guild-stickers-update) event.
+更新标签的名称，描述和标签并返回。要更换图像，要制作出新的贴纸。上传者需要[评议_评议](/http-api/permissions/),其他人也需要[管理办法](/http-api/permissions/). ReOverChat 发送一个[关节贴纸更新](/gateway/events/#guild-stickers-update)事件。
 
-:::caution[Every request writes `description` and `tags`]
-Omitting `description` or `tags` clears the stored value. Send the current value of both when you change only one.
-:::
+:::caution[Every request writes `description` and `tags`] 时间轴 Omiting `description` 或 `tags` 清除存储值。当您只更改一个时，发送两者的当前值。q4zq 单数
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | The name of the sticker (2-30 characters) |
-| description? | ?string | The sticker description (1-500 characters) |
-| tags? | array[string] | The sticker tags (at most 10, 1-30 characters each) |
+| name | string | 贴纸名 (2- 30 个字符) |
+| description? | ?string | 贴纸描述 (1-500 个字符) |
+| tags? | array [ string ] | 标签标签(最多10个，每个字符1-30个) |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild sticker](#guild-sticker-object) object | The sticker was updated |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_STICKER` when the sticker isn't in the guild |
+| 200 | [盾牌贴纸](#guild-sticker-object)   object | 贴纸更新了 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_STICKER` 当贴子不在荷兰盾 |
 
-The rate limit is 20 requests per 10 seconds, on the `guild:sticker:update::guild_id` bucket.
+速率限制为每10秒有20个请求，在`guild:sticker:update::guild_id`桶上。
 
-## Delete guild sticker
+<a id="delete-guild-sticker"></a>
+
+## 删除盾牌标签
 
 <RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/stickers/{sticker_id}" bot auditReason />
 
-Deletes a sticker and returns 204. The uploader needs [CREATE_EXPRESSIONS](/http-api/permissions/) and anyone else needs [MANAGE_EXPRESSIONS](/http-api/permissions/). ReOverChat sends a [Guild Stickers Update](/gateway/events/#guild-stickers-update) event.
+删除标签并返回204。上传者需要[评议_评议](/http-api/permissions/),其他人也需要[管理办法](/http-api/permissions/). ReOverChat 发送一个[关节贴纸更新](/gateway/events/#guild-stickers-update)事件。
 
-:::caution[Purging the image cannot be undone]
-Without `purge`, the image stays available through the [Media Proxy](/media-proxy/routes/#image-asset-contract). With `purge`, ReOverChat schedules the image for permanent deletion, and the guild needs [EXPRESSION_PURGE_ALLOWED](/http-api/guilds/#guild-features).
-:::
+:::caution[Purging the image cannot be undone] 时间轴没有`purge`,图像通过[媒体代理](/media-proxy/routes/#image-asset-contract)保留可用。使用 `purge` , ReOverChat 计划永久删除的图像，和 guild 需要 [释放_ 释放_ 允许](/http-api/guilds/#guild-features)。：: 单曲
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| purge? | boolean | Whether to permanently delete the stored image (default false) |
+| purge? | boolean | 是否永久删除所存储的图像( 默认为假) |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The sticker was deleted |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when `purge` is set and the guild lacks `EXPRESSION_PURGE_ALLOWED` |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_STICKER` when the sticker isn't in the guild |
+| 204 | empty | 贴纸被删除了 |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_ACCESS` 当 `purge` 设置时，并缺少 `EXPRESSION_PURGE_ALLOWED` |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_STICKER` 当贴子不在荷兰盾 |
 
-The rate limit is 10 requests per 30 seconds, on the `guild:sticker:delete::guild_id` bucket. The `guild:sticker:delete:daily::guild_id` bucket allows 300 requests per day for each guild.
+速率限制为每30秒有10个请求，在`guild:sticker:delete::guild_id`桶上。`guild:sticker:delete:daily::guild_id`桶允许每个行会每天有300个请求。

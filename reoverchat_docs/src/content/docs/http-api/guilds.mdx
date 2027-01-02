@@ -1,76 +1,86 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Guilds
-description: Guild objects, creation templates, visits and the endpoints that create, change and delete guilds.
+title: 服务器
+description: 服务器对象、创建模板、访问记录，以及创建、修改和删除服务器的端点。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A guild is a community with its own channels, roles, members and settings. [Manage members and ownership](/http-api/guild-members/) and [channels](/http-api/guild-channels/) with their own routes. An OAuth2 bearer token with the [`guilds` scope](/http-api/oauth2/#oauth2-scopes) can call only [List current user guilds](#list-current-user-guilds) and [Get guild](#get-guild). A guild that doesn't exist returns 404 `UNKNOWN_GUILD`, and a route that needs membership returns 403 `MISSING_PERMISSIONS` to a non-member.
+一个盾是一个社区，有自己的频道，角色，成员和设置。[管理成员和所有权](/http-api/guild-members/)和[频道](/http-api/guild-channels/)都有自己的路线。OAuth2无记名符号用[`guilds` scope](/http-api/oauth2/#oauth2-scopes)只能调用[列出当前用户盾](#list-current-user-guilds)和[获取盾牌](#get-guild). 一个不存在的盾返回了404 `UNKNOWN_GUILD`,一个需要会员的路由返回了403 `MISSING_PERMISSIONS`给一个非会员。
 
-## <span id="guildresponse"></span>Guild object
+<a id="guild-object"></a>
 
-### Structure
+## 克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克。
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the guild |
-| name | string | The name of the guild (1-100 characters) |
-| icon<sup>1</sup> | ?string | Guild icon hash |
-| banner<sup>1</sup> | ?string | Guild banner hash |
-| banner_width<sup>2</sup> | ?integer | Banner width in pixels |
-| banner_height<sup>2</sup> | ?integer | Banner height in pixels |
-| splash<sup>1</sup> | ?string | Invite splash hash |
-| splash_width<sup>2</sup> | ?integer | Invite splash width in pixels |
-| splash_height<sup>2</sup> | ?integer | Invite splash height in pixels |
-| splash_card_alignment | integer | [Splash card alignment](#splash-card-alignments) |
-| embed_splash<sup>1</sup> | ?string | Embedded invite splash hash |
-| embed_splash_width<sup>2</sup> | ?integer | Embedded invite splash width in pixels |
-| embed_splash_height<sup>2</sup> | ?integer | Embedded invite splash height in pixels |
-| vanity_url_code | ?string | Custom invite code |
-| owner_id | snowflake | The ID of the guild owner |
-| system_channel_id | ?snowflake | Text or announcement channel that gets system messages |
-| system_channel_flags | integer | [System channel flags](#system-channel-flags) |
-| rules_channel_id | ?snowflake | The ID of the rules channel |
-| afk_channel_id | ?snowflake | Voice channel that inactive members are moved to |
-| afk_timeout | integer | AFK timeout in seconds (60-3600) |
-| max_stage_video_channel_users | integer | The most participants a [stage](/voice/#stage-channels) can have while speakers share video (300 by default, set by instance staff) |
-| features | array[string] | [Guild features](#guild-features), in no fixed order |
-| badge_ids | array[string] | [Badge](/http-api/instance/#guild-badge-object) IDs, in no fixed order. Look them up with [List guild badges](/http-api/instance/#list-guild-badges) (at most 200) |
-| verification_level | integer | [Verification level](#verification-levels) |
-| mfa_level | integer | [MFA level](#mfa-levels) |
-| nsfw_level | integer | [NSFW level](#nsfw-levels) |
-| nsfw | boolean | Whether the guild is marked as adult content |
-| content_warning_level | integer | [Guild content warning level](#guild-content-warning-levels) |
-| content_warning_text | ?string | Content warning text (max 200 characters), or null for the default text |
-| explicit_content_filter | integer | [Guild explicit content filter level](#guild-explicit-content-filter-levels) |
-| default_message_notifications | integer | [Default message notification level](#default-message-notification-levels) |
-| disabled_operations | integer | [Disabled guild operations](#disabled-guild-operations) |
-| message_history_cutoff<sup>3</sup> | ?ISO8601 timestamp | Earliest message a member without `READ_MESSAGE_HISTORY` can see |
-| self_assignable_role_sections | array[[self-assignable role section](#self-assignable-role-section-object) object] | Sections of roles that members can give themselves, in display order (at most 10) |
-| permissions?<sup>4</sup> | decimal string | Your permissions in the guild |
-| roles?<sup>5</sup> | array[[guild role](/http-api/permissions/#guild-role-object) object] | Guild roles |
-| emojis?<sup>5</sup> | array[[guild emoji](/http-api/guild-emojis/#guild-emoji-object) object] | Guild emojis |
-| stickers?<sup>5</sup> | array[[guild sticker](/http-api/guild-stickers/#guild-sticker-object) object] | Guild stickers |
-| channels?<sup>5</sup> | array[[channel](/http-api/channels/#channel-object) object] | Guild channels you can view, without threads |
-| member_count?<sup>5</sup> | integer | Member count |
-| online_count?<sup>5</sup> | integer | Online member count |
-| approximate_member_count?<sup>4</sup> | integer | Approximate member count |
-| approximate_presence_count?<sup>4</sup> | integer | Approximate online member count |
-| threads_active?<sup>4</sup> | boolean | Always `true`, and says you can use threads, forum channels and media channels |
-| visiting?<sup>5</sup> | boolean | `true` when you are [visiting](#visiting-guilds) the guild without being a member |
+| id | snowflake | 吉德的ID 符号 |
+| name | string | 盾名(1-100个字符) |
+| 图标 <sup> 1 </sup> | ?string | 关节图标散列 |
+| 横幅 | ?string | 旗下散列 |
+| banner_width  <sup> 2 </sup> | ?integer | 宽度，像素 |
+| banner_height  <sup> 2 </sup> | ?integer | 以像素为单位的宽度 |
+| 喷出 <sup> 1 </sup> 喷出 | ?string | 请喷出散列 |
+| splash_width  <sup> 2 </sup> | ?integer | 邀请以像素为单位的溅出宽度 |
+| splash_height  <sup> 2 </sup> | ?integer | 邀请以像素计的溅出高度 |
+| splash_card_alignment | integer | [喷出卡对齐](#splash-card-alignments) |
+| embed_splash  <sup> 1 </sup> | ?string | 嵌入式活泼散列 |
+| embed_splash_width  <sup> 2 </sup> | ?integer | 嵌入式邀请的溅出宽度，以像素为单位 |
+| embed_splash_height  <sup> 2 </sup> | ?integer | 嵌入式邀请以像素为单位的溅出高度 |
+| vanity_url_code | ?string | 自定义邀请码 |
+| owner_id | snowflake | 盾牌所有者的 ID |
+| system_channel_id | ?snowflake | 获得系统消息的文本或通知通道 |
+| system_channel_flags | integer | [系统频道标志](#system-channel-flags) |
+| rules_channel_id | ?snowflake | 规则频道的ID |
+| afk_channel_id | ?snowflake | 将不活动成员移动到的声音频道 |
+| afk_timeout | integer | 以秒计的AFK超时( 60-3600) |
+| max_stage_video_channel_users | integer | [阶段](/voice/#stage-channels)可以拥有的参与者最多，而演讲者分享视频(默认300人，按实例设置工作人员) |
+| features | array [ string ] | [关节功能](#guild-features), 无固定顺序 |
+| badge_ids | array [ string ] | [徽标](/http-api/instance/#guild-badge-object) ID,没有固定的顺序。用 [列出盾牌](/http-api/instance/#list-guild-badges) (最多200个) 查查它们 |
+| verification_level | integer | [核查级别](#verification-levels) |
+| mfa_level | integer | [外交部一级](#mfa-levels) |
+| nsfw_level | integer | [NSFW 级别](#nsfw-levels) |
+| nsfw | boolean | 盾是否标为成人内容 |
+| content_warning_level | integer | [关节内容警告级别](#guild-content-warning-levels) |
+| content_warning_text | ?string | 内容警告文本( 最大 200 个字符), 或默认文本的null |
+| explicit_content_filter | integer | [Guild 明文内容过滤级别](#guild-explicit-content-filter-levels) |
+| default_message_notifications | integer | [默认信件通知级别](#default-message-notification-levels) |
+| disabled_operations | integer | [禁用盾牌操作](#disabled-guild-operations) |
+| message_history_cutoff  <sup> 3 </sup> | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 没有`READ_MESSAGE_HISTORY`的会员可以看到最厄尔最难听的消息 |
+| self_assignable_role_sections | array  [[self-assignable role section](#self-assignable-role-section-object)   object ] | 成员可以按显示顺序(最多10个)给自己的角色的章节 |
+| 权限？<sup> 4 </sup> 时间轴： | decimal string | 您在盾牌上的权限 |
+| 角色吗？<sup> 5 </sup> 时间轴： | array  [[guild role](/http-api/permissions/#guild-role-object)   object ] | 普通角色 |
+| 爱莫吉斯？<sup> 5 </sup> 时间轴： | array  [[guild emoji](/http-api/guild-emojis/#guild-emoji-object)   object ] | 同性恋 |
+| 贴纸？<sup> 5 </sup> 时间轴： | array  [[guild sticker](/http-api/guild-stickers/#guild-sticker-object)   object ] | 普通贴纸 |
+| 频道？<sup> 5 </sup> 时间轴： | array  [[channel](/http-api/channels/#channel-object)   object ] | 您可以查看的普通频道，没有线程 |
+| member_count ? <sup> 5 </sup> | integer | 成员数 |
+| online_count ? <sup> 5 </sup> | integer | 在线成员数 |
+| approximate_member_count ? <sup> 4 </sup> | integer | 大约成员数 |
+| approximate_presence_count ? <sup> 4 </sup> | integer | 大约在线成员数 |
+| threads_active ? <sup> 4 </sup> | boolean | 总是`true`,并说您可以使用线程，论坛频道和媒体频道 |
+| 来拜访？<sup> 5 </sup> 时间轴： | boolean | `true` 当您是[来访](#visiting-guilds) 时，不是成员的荷兰盾 |
 
-<sup>1</sup> Null when the guild doesn't have `BANNER` (banner) or `INVITE_SPLASH` (splash and embed_splash). An animated hash loses its `a_` prefix when the guild doesn't have `ANIMATED_ICON` or `ANIMATED_BANNER`
+当盾没有`BANNER`(banner)或`INVITE_SPLASH`(splash and embed_splash.)时，可得到<sup> 1 </sup> Null. 动画散列在盾没有`ANIMATED_ICON`或`ANIMATED_BANNER`时会失去`a_`前缀
 
-<sup>2</sup> Null when the matching hash is null
+匹配的散列为<sup> 2 时为 </sup> Null
 
-<sup>3</sup> Null means a member without `READ_MESSAGE_HISTORY` can't see any earlier messages
+<sup> 3 </sup> Null 指没有`READ_MESSAGE_HISTORY`的成员无法看到任何更早的消息
 
-<sup>4</sup> Only [List current user guilds](#list-current-user-guilds) returns this field. The approximate counts need `with_counts`, and `threads_active` needs a bot or a session with the [`channel_threads` capability](/http-api/threads/#client-capability). Without that capability, a user session gets `permissions` and role `permissions` with the [thread permission bits](/http-api/threads/#thread-permissions) removed
+<sup> 4 </sup> 只有[列出当前用户盾](#list-current-user-guilds)返回此字段。大约的计数需要`with_counts` ,而`threads_active`需要一个bot或一个与[`channel_threads` capability](/http-api/threads/#client-capability)的会话。没有这种能力，用户会话会得到`permissions`,角色`permissions`与[线程权限位](/http-api/threads/#thread-permissions)一起被移除
 
-<sup>5</sup> Only [Get guild](#get-guild) returns this field. For a visitor, each channel has only its @everyone overwrite
+<sup> 5 </sup> 只有[获取盾牌](#get-guild)返回此字段。对于访客来说，每个频道都只有它@每个频道都覆盖
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -100,52 +110,62 @@ A guild is a community with its own channels, roles, members and settings. [Mana
 }
 ```
 
-## Partial guild object
+<a id="partial-guild-object"></a>
 
-Invites return this smaller guild object, and its asset fields follow the same feature rules as the [guild object](#guild-object).
+## 部分盾 object
 
-### Structure
+请返回这个较小的 object , 它的资产域遵循与 [盾形对象](#guild-object) 相同的特性规则。
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the guild |
-| name | string | The name of the guild |
-| icon | ?string | Guild icon hash |
-| banner | ?string | Guild banner hash |
-| banner_width | ?integer | Banner width in pixels |
-| banner_height | ?integer | Banner height in pixels |
-| splash | ?string | Invite splash hash |
-| splash_width | ?integer | Invite splash width in pixels |
-| splash_height | ?integer | Invite splash height in pixels |
-| splash_card_alignment | integer | [Splash card alignment](#splash-card-alignments) |
-| embed_splash | ?string | Embedded invite splash hash |
-| embed_splash_width | ?integer | Embedded invite splash width in pixels |
-| embed_splash_height | ?integer | Embedded invite splash height in pixels |
-| features | array[string] | [Guild features](#guild-features) |
-| badge_ids | array[string] | [Badge](/http-api/instance/#guild-badge-object) IDs, in no fixed order. Look them up with [List guild badges](/http-api/instance/#list-guild-badges) (at most 200) |
-| visits_enabled?<sup>1</sup> | boolean | Whether you can [visit](#visiting-guilds) the guild from this invite |
+| id | snowflake | 吉德的ID 符号 |
+| name | string | 盾牌名称 |
+| icon | ?string | 关节图标散列 |
+| banner | ?string | 旗下散列 |
+| banner_width | ?integer | 宽度，像素 |
+| banner_height | ?integer | 以像素为单位的宽度 |
+| splash | ?string | 请喷出散列 |
+| splash_width | ?integer | 邀请以像素为单位的溅出宽度 |
+| splash_height | ?integer | 邀请以像素计的溅出高度 |
+| splash_card_alignment | integer | [喷出卡对齐](#splash-card-alignments) |
+| embed_splash | ?string | 嵌入式活泼散列 |
+| embed_splash_width | ?integer | 嵌入式邀请的溅出宽度，以像素为单位 |
+| embed_splash_height | ?integer | 嵌入式邀请以像素为单位的溅出高度 |
+| features | array [ string ] | [关节功能](#guild-features) |
+| badge_ids | array [ string ] | [徽标](/http-api/instance/#guild-badge-object) ID,没有固定的顺序。用 [列出盾牌](/http-api/instance/#list-guild-badges) (最多200个) 查查它们 |
+| visits_enabled ? <sup> 1 </sup> | boolean | 您是否可以从此邀请中找到 [访问](#visiting-guilds) 盾。 |
 
-<sup>1</sup> Only [Get invite](/http-api/invites/#get-invite) returns this field, and only with the `guild_visits` assignment
+<sup> 1 </sup> 只有 [得到邀请](/http-api/invites/#get-invite) 返回此字段，并且只有 `guild_visits` 任务
 
-## Self-assignable role section object
+<a id="self-assignable-role-section-object"></a>
 
-A section is some text and the roles that members can give themselves with [Add current member role](/http-api/guild-members/#add-current-member-role) while the guild has `SELF_ASSIGNABLE_ROLES_ENABLED`. [Modify guild self-assignable roles](#modify-guild-self-assignable-roles) changes them.
+## 可自行分配的角色一节object
 
-### Structure
+一节是一些文本，以及成员在[添加当前成员角色](/http-api/guild-members/#add-current-member-role)的同时可以给自己的角色；而"盾"则有`SELF_ASSIGNABLE_ROLES_ENABLED`. [修改盾形自指派的角色](#modify-guild-self-assignable-roles)改变它们。
 
-| Field | Type | Description |
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the section |
-| content | string | Markdown text shown above the roles (at most 1000 characters). Empty when the section has no text |
-| roles<sup>1</sup> | array[[self-assignable role](#self-assignable-role-object) object] | The roles in the section, in display order (at most 25) |
-| max_roles | ?integer | The most roles a member can choose from the section, or null for no limit. With 1, choosing another role swaps it for the one they have |
-| required_role_ids<sup>2</sup> | array[snowflake] | IDs of roles a member needs one of to add or remove the section's roles. Empty when everyone can |
+| id | snowflake | 区块的ID |
+| content | string | 在角色上方显示的标记下文本(最多为1000个字符). 当区域没有文本时空出 |
+| 角色 <sup> 1 </sup> | array  [[self-assignable role](#self-assignable-role-object)   object ] | 节中的角色，按显示顺序排列(最多25个) |
+| max_roles | ?integer | 一个成员可以从该节中选择最多的角色，或者null,无限制。1,选择另一个角色换成他们拥有的那个 |
+| required_role_ids  <sup> 2 </sup> | array [ snowflake ] | 成员角色的标识需要其中之一来添加或去除该部分的角色。每个人可以时空出 |
 
-<sup>1</sup> A role is in at most one section. Deleting a role takes it out of its section, and a section can end up with no roles
+<sup> 1 </sup> A角色最多在一节。删掉一个角色会把它从它的章节中取出，一个段落最终会没有角色
 
-<sup>2</sup> Deleting a role takes it out of `required_role_ids` unless it is the last one there. The last one stays, and since nobody can have it, nobody can use the section until someone removes it. Apps hide a section from members without a required role, but every member gets it as part of the guild object, so don't put anything private in it
+<sup> 2 </sup> 删除一个角色将其取出`required_role_ids`,除非它是那里最后一个。最后一个留下，由于没有人可以拥有它，没有人可以使用这个部分直到有人把它取出。Apps向成员隐藏一节，没有规定的角色，但每个成员都得到它作为"盾"object的一部分，所以不要在其中放出任何私事。
 
-### Example
+<a id="example-1"></a>
+
+### 示例
 
 ```json
 {
@@ -160,700 +180,834 @@ A section is some text and the roles that members can give themselves with [Add 
 }
 ```
 
-### Self-assignable role object
+<a id="self-assignable-role-object"></a>
 
-#### Structure
+### 自指派角色 object
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the role |
-| description | string | Plain text shown with the role when members choose it (at most 100 characters). Empty when the role has none |
+| id | snowflake | 该角色的ID |
+| description | string | 当成员选择时(最多100个字符)随角色显示的平面文字。当角色无时空出 |
 
-## Guild creation template object
+<a id="guild-creation-template-object"></a>
 
-A template lists the roles and channels that [Create guild](#create-guild) creates. Its IDs are local to the template, as integers or decimal strings, and ReOverChat gives each role and channel a new snowflake.
+## 团体创建模板 object
 
-### Structure
+一个模板列出了[创建盾牌](#create-guild)创建的角色和频道。它的ID是本地到模板的，作为整数或小数字符串，而ReOverChat给予每个角色并传送出一个新的snowflake.
 
-| Field | Type | Description |
+<a id="structure-4"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name<sup>1</sup> | string | Template name |
-| description?<sup>1</sup> | ?string | Template description |
-| verification_level?<sup>2</sup> | integer | [Verification level](#verification-levels) (default 0) |
-| default_message_notifications?<sup>2</sup> | integer | [Default message notification level](#default-message-notification-levels) (default 0) |
-| explicit_content_filter?<sup>2</sup> | integer | [Guild explicit content filter level](#guild-explicit-content-filter-levels) (default 0) |
-| system_channel_id?<sup>3</sup> | ?decimal string \| integer | Template ID of the text or announcement channel for system messages |
-| afk_timeout?<sup>2</sup> | integer | AFK timeout in seconds (60-3600, default 300) |
-| system_channel_flags? | integer | [System channel flags](#system-channel-flags) (default 0) |
-| roles | array[[guild template role](#guild-template-role-object) object] | Template roles (max 250) |
-| channels | array[[guild template channel](#guild-template-channel-object) object] | Template channels (max 500) |
+| 名称 <sup> 1 </sup> | string | 模板名称 |
+| 说明？<sup> 1 个</sup> | ?string | 模板描述 |
+| verification_level ? <sup> 2 </sup> | integer | [核查级别](#verification-levels) (默认为 0) |
+| default_message_notifications ? <sup> 2 </sup> | integer | [默认信件通知级别](#default-message-notification-levels) (默认为 0) |
+| explicit_content_filter ? <sup> 2 </sup> | integer | [Guild 明文内容过滤级别](#guild-explicit-content-filter-levels) (默认为 0) |
+| system_channel_id ? <sup> 3 </sup> | ? decimal string  \\|  integer | 系统消息的文本或通知通道的模板 ID |
+| afk_timeout ? <sup> 2 </sup> | integer | AFK 超时秒( 60-3600, 默认为 300) |
+| system_channel_flags? | integer | [系统频道标志](#system-channel-flags) (默认为 0) |
+| roles | array  [[guild template role](#guild-template-role-object)   object ] | 模板角色(最多250个) |
+| channels | array  [[guild template channel](#guild-template-channel-object)   object ] | 模板频道(最多500个) |
 
-<sup>1</sup> ReOverChat ignores this field and uses `name` from the [Create guild](#create-guild) body
+<sup> 1 </sup> ReOverChat 忽略了这个字段，使用从[创建盾牌](#create-guild)正文中的`name`
 
-<sup>2</sup> A value out of range is clamped into it
+<sup> 2 </sup> A值超出范围被夹入其中
 
-<sup>3</sup> When this isn't a text or announcement channel in the template, the first one becomes the system channel. A template with none gets a text channel called `general`
+<sup> 3 </sup> 当这不是模板中的文本或公告频道时，第一个成为系统频道。无模板的模板获得名为`general`的文本通道
 
-### Guild template role object
+<a id="guild-template-role-object"></a>
 
-#### Structure
+### 关节模板角色 object
 
-| Field | Type | Description |
+<a id="structure-5"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | decimal string \| integer | Template role ID, unique in the template |
-| name?<sup>1</sup> | ?string | Role name (default empty) |
-| permissions? | decimal string \| integer | Legacy role permission bitfield |
-| permissions_new? | decimal string \| integer | Role permission bitfield, which wins over `permissions` when you send both |
-| color? | integer | Role colour (default 0) |
-| hoist? | boolean | Whether the role is shown separately in the member list (default false) |
-| mentionable? | boolean | Whether anyone can mention the role (default false) |
-| unicode_emoji? | ?string | Role Unicode emoji, stored as null when it isn't a single Unicode emoji. Templates can't set an image icon |
+| id | decimal string  \\|  integer | 模板角色 ID , 模板中独一无二 |
+| 名字吗？<sup> 1 个</sup> | ?string | 角色名( 默认为空) |
+| permissions? | decimal string  \\|  integer | 遗留角色权限位域 |
+| permissions_new? | decimal string  \\|  integer | 角色权限比特字段，当您同时发送时，它胜过 `permissions` |
+| color? | integer | 角色颜色( 默认 0) |
+| hoist? | boolean | 角色是否在成员列表中单独显示( 默认虚假) |
+| mentionable? | boolean | 是否有人可以提及角色( 默认假) |
+| unicode_emoji? | ?string | 角色Unicode emoji,在不是单个Unicode emoji时以null的形式被存储。模板不能设置图像图标 |
 
-<sup>1</sup> The role called `@everyone`, or the role with ID `0` when none has that name, sets the permissions of the everyone role. The other roles are created in array order
+<sup> 1 </sup> 角色称为`@everyone` ,或者在无此名时使用ID `0` 的角色，设置每个人角色的权限。其他角色按照array顺序创建
 
-### Guild template channel object
+<a id="guild-template-channel-object"></a>
 
-#### Structure
+### 普通模板频道 object
 
-| Field | Type | Description |
+<a id="structure-6"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | decimal string \| integer | Template channel ID, unique in the template |
-| type<sup>1</sup> | integer | [Channel type](/http-api/channels/#channel-types) |
-| name? | ?string | Channel name (default empty) |
-| topic? | ?string | Channel topic, or forum guidelines on a forum or media channel |
-| position | integer | The sort position of the channel |
-| parent_id? | ?decimal string \| integer | Template ID of the parent category |
-| bitrate? | ?integer | Voice bitrate (default 64000, max 96000) |
-| user_limit? | ?integer | Voice occupancy limit (default 0) |
-| voice_connection_limit? | ?integer | Per-user voice connection limit (default 5) |
-| nsfw? | ?boolean | Whether the channel is marked 18+ (default false) |
-| rate_limit_per_user? | ?integer | Slowmode interval in seconds (default 0) |
-| permission_overwrites?<sup>2</sup> | ?array[[guild template role permission overwrite](#guild-template-role-permission-overwrite-object) object] | Role permission overwrites |
-| available_tags? | ?array[[guild template forum tag](#guild-template-forum-tag-object) object] | Tags for a forum or media channel (max 20) |
-| default_reaction_emoji? | ?[guild template default reaction](#guild-template-default-reaction-object) object | Default reaction on posts in a forum or media channel |
-| default_sort_order? | ?integer | Default [forum sort order](/http-api/forums/#forum-sort-orders) of a forum or media channel |
-| default_forum_layout? | ?integer | Default [forum layout](/http-api/forums/#forum-layouts) of a forum channel |
-| default_tag_setting? | ?string | Default [forum tag setting](/http-api/forums/#forum-tag-settings) of a forum or media channel |
-| default_thread_rate_limit_per_user? | ?integer | Slowmode interval in seconds for new threads (max 21600) |
-| default_auto_archive_duration? | ?integer | Default [auto archive duration](/http-api/threads/#auto-archive-durations) in minutes for new threads |
-| flags? | ?integer | [Channel flags](/http-api/forums/#channel-flags) of a forum or media channel |
+| id | decimal string  \\|  integer | 模板频道 ID , 模板中独有 |
+| 类型 <sup> 1 </sup> | integer | [频道类型](/http-api/channels/#channel-types) |
+| name? | ?string | 频道名称( 默认为空) |
+| topic? | ?string | 频道主题，或论坛或媒体频道的论坛指南 |
+| position | integer | 频道的排序位置 |
+| parent_id? | ? decimal string  \\|  integer | 父类的模板 ID |
+| bitrate? | ?integer | 语音比特率( 默认 64000, 最大96000) |
+| user_limit? | ?integer | 语音占用限制(默认为0) |
+| voice_connection_limit? | ?integer | 用户语音连接限制( 默认 5) |
+| nsfw? | ?boolean | 频道是否标记为 18+( 默认假) |
+| rate_limit_per_user? | ?integer | 以秒计的慢化间隔( 默认 0) |
+| permission_overwrites ? <sup> 2 </sup> | ? array  [[guild template role permission overwrite](#guild-template-role-permission-overwrite-object)   object ] | 角色权限覆盖 |
+| available_tags? | ? array  [[guild template forum tag](#guild-template-forum-tag-object)   object ] | 论坛或媒体频道的标记( 最多 20个) |
+| default_reaction_emoji? | ? [盾牌模板默认回应](#guild-template-default-reaction-object)   object | 在论坛或媒体频道的帖子上默认的回应 |
+| default_sort_order? | ?integer | 论坛或媒体频道的默认 [论坛排序顺序](/http-api/forums/#forum-sort-orders) |
+| default_forum_layout? | ?integer | 论坛频道的默认 [论坛布局](/http-api/forums/#forum-layouts) |
+| default_tag_setting? | ?string | 论坛或媒体频道的默认 [论坛标签设置](/http-api/forums/#forum-tag-settings) |
+| default_thread_rate_limit_per_user? | ?integer | 新线程以秒计的慢模式间隔( 最大 2600) |
+| default_auto_archive_duration? | ?integer | 新线程的默认 [自动归档持续时间](/http-api/threads/#auto-archive-durations) 分钟 |
+| flags? | ?integer | 论坛或媒体频道的[频道标志](/http-api/forums/#channel-flags) |
 
-<sup>1</sup> 0 creates a text channel, 2 a voice channel, 13 a stage channel when the guild can use [stage channels](/voice/#stage-channels) and a voice channel otherwise, 4 a category, 5 an announcement channel, 15 a forum channel and 16 a media channel. ReOverChat skips any other type
+<sup> 1 </sup> 0 创建了文本频道，2个语音频道，13个舞台频道，当行会可以使用[舞台频道](/voice/#stage-channels)和其他语音频道时，4个类别，5个公告频道，15个论坛频道和16个媒体频道。ReOverChat 跳过其他类型
 
-<sup>2</sup> ReOverChat applies only role overwrites whose `id` is a role in the template, and ID `0` is the everyone role
+<sup> 2 </sup> ReOverChat 仅应用角色覆盖，其`id`是模板中的角色，而ID是每个人的角色。
 
-### Guild template forum tag object
+<a id="guild-template-forum-tag-object"></a>
 
-#### Structure
+### 普通模板论坛标签 object
 
-| Field | Type | Description |
+<a id="structure-7"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | Tag name |
-| moderated? | ?boolean | Whether only moderators can apply the tag |
-| emoji_id? | ?string \| integer | Custom emoji of the tag, which ReOverChat ignores |
-| emoji_name? | ?string | Unicode emoji of the tag |
+| name | string | 标签名称 |
+| moderated? | ?boolean | 是否只有主持人可以应用标签 |
+| emoji_id? | ? string  \\|  integer | 自定义标签的 emoji, ReOverChat 忽略了它 |
+| emoji_name? | ?string | 标签的 Unicode emoji |
 
-### Guild template default reaction object
+<a id="guild-template-default-reaction-object"></a>
 
-#### Structure
+### Guild 模板默认回应 object
 
-| Field | Type | Description |
+<a id="structure-8"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| emoji_id? | ?string \| integer | Custom emoji of the reaction, which ReOverChat ignores |
-| emoji_name? | ?string | Unicode emoji of the reaction |
+| emoji_id? | ? string  \\|  integer | 自定义回应的emoji, ReOverChat 忽略 |
+| emoji_name? | ?string | 回应的 Unicode emoji |
 
-### Guild template role permission overwrite object
+<a id="guild-template-role-permission-overwrite-object"></a>
 
-#### Structure
+### 粗略模板角色权限覆盖 object
 
-| Field | Type | Description |
+<a id="structure-9"></a>
+
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | decimal string \| integer | Template role ID |
-| type | integer \| string | Overwrite type, `0` or `role` for a role |
-| allow | decimal string \| integer | Allowed permission bitfield |
-| deny | decimal string \| integer | Denied permission bitfield |
+| id | decimal string  \\|  integer | 模板角色 ID |
+| type | integer  \\|  string | 为角色覆盖类型，`0`或`role` |
+| allow | decimal string  \\|  integer | 允许的位域 |
+| deny | decimal string  \\|  integer | 拒绝权限位域 |
 
-## Verification levels
+<a id="verification-levels"></a>
 
-The verification level decides who can send messages in the guild and pick its self-assignable roles. The owner, bots and members with at least one role that isn't in a self-assignable role section skip the check.
+## 核查水平
 
-| Value | Name | Description |
+核查级别决定谁可以在盾中发送消息，并选择其可自指派的角色。拥有者，bots和成员至少有一个角色，但不能在自指派的角色部分跳过检查。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | NONE | No verification requirement |
-| 1 | LOW<sup>1</sup> | The account is claimed and its email address verified |
-| 2 | MEDIUM | The LOW requirement, and the account is at least 5 minutes old |
-| 3 | HIGH | The MEDIUM requirement, and the membership is at least 10 minutes old |
+| 0 | NONE | 无核查要求 |
+| 1 | LOW  <sup> 1 </sup> | 账户被索赔，其电子邮件地址被核实 |
+| 2 | MEDIUM | LOW 要求，账户至少5分钟 |
+| 3 | HIGH | MEDIUM要求，会员年龄至少10分钟 |
 
-<sup>1</sup> A guild with `DISCOVERABLE` is always at least LOW, and [Modify guild](#modify-guild) rejects a lower value with the field code `DISCOVERABLE_GUILD_VERIFICATION_LEVEL_TOO_LOW`
+<sup>1</sup> 标记为 `DISCOVERABLE` 的服务器至少为 LOW；[修改服务器](#modify-guild) 会拒绝更低的值，并返回字段错误码 `DISCOVERABLE_GUILD_VERIFICATION_LEVEL_TOO_LOW`。
 
-A member who fails the check gets 403 with `ACCOUNT_TOO_NEW_FOR_GUILD`, `GUILD_VERIFICATION_REQUIRED` or `GUILD_EMAIL_VERIFICATION_REQUIRED`.
+未能通过检查的成员会得到403个与`ACCOUNT_TOO_NEW_FOR_GUILD` ,`GUILD_VERIFICATION_REQUIRED`或`GUILD_EMAIL_VERIFICATION_REQUIRED`.
 
-## MFA levels
+<a id="mfa-levels"></a>
 
-| Value | Name | Description |
+## MFA 级别
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | NONE | MFA is not required for moderation actions |
-| 1 | ELEVATED | MFA is required for moderation actions |
+| 0 | NONE | 节制行动不需要MFA |
+| 1 | ELEVATED | 节制行动需要MFA |
 
-At ELEVATED, a member other than the owner can use the [elevated permissions](/http-api/permissions/#elevated-permissions) only with an authenticator set up, and gets 400 `TWO_FACTOR_REQUIRED` without one. A bot needs its application owner to have an authenticator.
+在ELEVATED 中，除拥有者外的其他成员只能使用[提升权限](/http-api/permissions/#elevated-permissions) ,并设置了认证器，在无认证器的情况下可以得到400 `TWO_FACTOR_REQUIRED`. 一个机器人需要它的应用程序拥有者来拥有认证器。
 
-## Splash card alignments
+<a id="splash-card-alignments"></a>
 
-| Value | Name | Description |
+## 喷出牌对齐
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | CENTER | Centre the splash card |
-| 1 | LEFT | Align the splash card to the left |
-| 2 | RIGHT | Align the splash card to the right |
+| 0 | CENTER | 将喷出卡居中 |
+| 1 | LEFT | 将喷出卡向左对齐 |
+| 2 | RIGHT | 将喷出卡向右对齐 |
 
-## Guild explicit content filter levels
+<a id="guild-explicit-content-filter-levels"></a>
 
-The account setting is on the [user settings object](/http-api/users/settings/).
+## Guild 明确内容过滤级别
 
-| Value | Name | Description |
+账号设置在[用户设置对象](/http-api/users/settings/)上。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | DISABLED | Do not apply the guild explicit content filter |
-| 1 | MEMBERS_WITHOUT_ROLES | Apply the filter to members without roles |
-| 2 | ALL_MEMBERS | Apply the filter to all members |
+| 0 | DISABLED | 不应用盾形显式内容过滤器 |
+| 1 | MEMBERS_WITHOUT_ROLES | 将过滤器应用到没有角色的成员 |
+| 2 | ALL_MEMBERS | 将过滤器应用到所有成员 |
 
-## Default message notification levels
+<a id="default-message-notification-levels"></a>
 
-| Value | Name | Description |
+## 默认信件通知级别
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | ALL_MESSAGES | Notify for all messages by default |
-| 1 | ONLY_MENTIONS | Notify only for mentions by default |
+| 0 | ALL_MESSAGES | 默认情况下通知所有信件 |
+| 1 | ONLY_MENTIONS | 仅通知默认引用 |
 
-## NSFW levels
+<a id="nsfw-levels"></a>
 
-ReOverChat sets the level from the guild's `nsfw` field.
+## NSFW 级别
 
-| Value | Name | Description |
+ReOverChat 设置从 guild 的 `nsfw` 字段的关卡。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | SAFE | Guild is not marked 18+ |
-| 3 | AGE_RESTRICTED | Guild is marked 18+ |
+| 0 | SAFE | 关节没有标出18+ |
+| 3 | AGE_RESTRICTED | 结业标志是18+ |
 
-## Guild content warning levels
+<a id="guild-content-warning-levels"></a>
 
-A channel set to [inherit](/http-api/channels/#content-warning-levels) uses the guild level.
+## 关节内容警告级别
 
-| Value | Name | Description |
+[继承](/http-api/channels/#content-warning-levels) 的频道集使用 guild 关卡。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 0 | INHERIT | A channel that inherits shows no content warning |
-| 1 | CONTENT_WARNING | A channel that inherits shows the guild content warning |
+| 0 | INHERIT | 继承的频道没有显示内容警告 |
+| 1 | CONTENT_WARNING | 继承的频道会显示盾形内容警告 |
 
-## System channel flags
+<a id="system-channel-flags"></a>
 
-| Value | Name | Description |
+## 系统频道标志
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | SUPPRESS_JOIN_NOTIFICATIONS | Suppress member join system messages |
+| 1(lt;) &lt; 0 | SUPPRESS_JOIN_NOTIFICATIONS | 禁止成员加入系统消息 |
 
-## Disabled guild operations
+<a id="disabled-guild-operations"></a>
 
-Only the [Admin API](/admin-api/guilds/) sets these bits.
+## 禁用盾牌操作
 
-| Value | Name | Description |
+只有[管理 API](/admin-api/guilds/)设置这些位。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | PUSH_NOTIFICATIONS | Disable push notifications |
-| 1 &lt;&lt; 1 | EVERYONE_MENTIONS | Disable mentions of the everyone role |
-| 1 &lt;&lt; 2 | TYPING_EVENTS | Disable typing events |
-| 1 &lt;&lt; 3 | INSTANT_INVITES | Disable instant invites |
-| 1 &lt;&lt; 4 | SEND_MESSAGE | Disable message sending |
-| 1 &lt;&lt; 5 | REACTIONS | Disable reactions |
-| 1 &lt;&lt; 6 | MEMBER_LIST_UPDATES | Disable member list updates |
-| 1 &lt;&lt; 7 | POLLS | Disable voting on polls |
+| 1(lt;) &lt; 0 | PUSH_NOTIFICATIONS | 禁用按键通知 |
+| 1(lt;) &lt; 1 | EVERYONE_MENTIONS | 禁提每个人的角色 |
+| 1(lt;) &lt; 2 | TYPING_EVENTS | 禁用打字事件 |
+| 1 &lt; &lt; 3 数据 | INSTANT_INVITES | 禁用即时邀请 |
+| 1(lt;) &lt; 4 | SEND_MESSAGE | 禁用信件发送 |
+| 1(lt;) &lt; 5 | REACTIONS | 禁用回应 |
+| 1(lt;) &lt; 6 | MEMBER_LIST_UPDATES | 禁用成员列表更新 |
+| 1 &lt; &lt; 7 语句 | POLLS | 禁用民调投票 |
 
-## Guild features
+<a id="guild-features"></a>
 
-| Value | Description |
+## 关节功能
+
+| 数值 | 说明 |
 | --- | --- |
-| ANIMATED_BANNER | Guild can use an animated banner |
-| ANIMATED_ICON | Guild can use an animated icon |
-| ANNOUNCEMENT_CHANNELS_DISABLED<sup>1</sup> | Publishing from and following the guild's announcement channels is disabled |
-| AUDIO_BITRATE_128_KBPS<sup>2</sup> | Voice channel bitrate limit is 128000 |
-| AUDIO_BITRATE_256_KBPS<sup>2</sup> | Voice channel bitrate limit is 256000 |
-| AUDIO_BITRATE_384_KBPS<sup>2</sup> | Voice channel bitrate limit is 384000 |
-| BANNER | Guild can use a banner |
-| CLONE_EMOJI_DISABLED | Deprecated and has no effect |
-| CLONE_EMOJI_ENABLED<sup>3</sup> | Other guilds can clone this guild's emojis |
-| CLONE_STICKER_DISABLED | Deprecated and has no effect |
-| CLONE_STICKER_ENABLED<sup>3</sup> | Other guilds can clone this guild's stickers |
-| DETACHED_BANNER<sup>3</sup> | Guild banner is independent from its splash |
-| DISCOVERABLE | Guild is listed in discovery |
-| EXPRESSION_PURGE_ALLOWED | [Emoji](/http-api/guild-emojis/#delete-guild-emoji) and [sticker](/http-api/guild-stickers/#delete-guild-sticker) deletes can use `purge` |
-| FLUXER_VOICE | Staff-granted. While the instance setting `fluxer_voice.enabled` is true, new calls in every voice channel of the guild start on the [ReOverChat voice server](/voice/#fluxer-voice), except channels with `rtc_p2p`, and peer-to-peer calls while `fluxer_voice.scope_p2p` is false |
-| HIDE_OWNER_CROWN<sup>3</sup> | Guild owner crown is hidden |
-| INVITE_SPLASH | Guild can use invite splash assets |
-| INVITES_DISABLED<sup>3</sup> | Guild invites can't be used |
-| LARGE_GUILD_OVERRIDE<sup>4</sup> | Guild is marked as a large guild |
-| MEMBER_DMS_DISABLED<sup>3</sup> | Members who aren't friends can't [message each other](/http-api/users/private-channels/#direct-messages) through this guild |
-| MORE_EMOJI<sup>4</sup> | Raises the emoji limit |
-| MORE_SOUNDBOARD | Staff-granted. The soundboard sound limit is `max_guild_soundboard_sounds_more` (96) instead of `max_guild_soundboard_sounds` (8) |
-| MORE_STICKERS<sup>4</sup> | Raises the sticker limit |
-| PARTNERED | Guild has partnered status |
-| PLANNED_JOIN_WAVES | Guild expects large planned waves of new members. Invites aren't paused after a raid |
-| POLLS | Deprecated and has no effect. [Polls](/http-api/polls/) are available in every guild |
-| SOUNDBOARD | Guild has at least one soundboard sound |
-| STAGE_CHANNELS | Deprecated and has no effect. Every guild without `STAGE_CHANNELS_DISABLED` has [stage channels](/voice/#stage-channels) |
-| STAGE_CHANNELS_DISABLED<sup>6</sup> | Guild can't create or use [stage channels](/voice/#stage-channels) |
-| RAID_DETECTED | Set together with `INVITES_DISABLED` while invites are paused after a raid |
-| SELF_ASSIGNABLE_ROLES | Anyone who manages the guild can set up [self-assignable role sections](#self-assignable-role-section-object) and turn on `SELF_ASSIGNABLE_ROLES_ENABLED`, even when the [self-assignable roles experiment](/http-api/experiments/#self-assignable-roles-assignment-object) leaves them out, as long as the experiment is on |
-| SELF_ASSIGNABLE_ROLES_ENABLED<sup>3</sup> | Members can give themselves the roles in the guild's self-assignable role sections |
-| TEXT_CHANNEL_FLEXIBLE_NAMES<sup>3</sup> | Text, announcement, forum and media channel names keep uppercase letters, spaces and punctuation |
-| UNAVAILABLE_FOR_EVERYONE<sup>5</sup> | Guild is unavailable to every account, including the owner |
-| UNAVAILABLE_FOR_EVERYONE_BUT_STAFF<sup>5</sup> | Guild is unavailable to every account without the instance staff flag |
-| UNAVAILABLE_HIDDEN | The Gateway sends the unavailable guild, with `unavailable_hidden` set to `true` |
-| UNLIMITED_EMOJI | Guild has 999999 emoji slots |
-| UNLIMITED_STICKERS | Guild has 999999 sticker slots |
-| VANITY_URL | Guild can have a custom invite code |
-| VERIFIED | Guild has verified status |
-| VERY_LARGE_GUILD | Member limit is 10000000 (default 1000000) |
-| VIP_VOICE | Guild can use voice regions limited to VIP guilds |
-| VISITS_ENABLED<sup>3</sup> | People can [visit](#visiting-guilds) the guild before joining |
-| VOICE_E2EE | Guild voice channels encrypt call media with a room key that the server issues. This isn't end-to-end encryption |
+| ANIMATED_BANNER | Guild可以使用动画的横幅 |
+| ANIMATED_ICON | Guild 可以使用动画图标 |
+| ANNOUNCEMENT_CHANNELS_DISABLED  <sup> 1 </sup> | 禁用 guild 的宣布频道。 |
+| AUDIO_BITRATE_128_KBPS  <sup> 2 </sup> | 语音频道比特率限制为128,000 |
+| AUDIO_BITRATE_256_KBPS  <sup> 2 </sup> | 语音频道比特率限制为256 000 |
+| AUDIO_BITRATE_384_KBPS  <sup> 2 </sup> | 语音频道比特率限制为384 000 |
+| BANNER | 帮会可以用一面标志 |
+| CLONE_EMOJI_DISABLED | 已贬值且没有效果 |
+| CLONE_EMOJI_ENABLED  <sup> 3 </sup> | 其他盾可以克隆这个盾的emojis |
+| CLONE_STICKER_DISABLED | 已贬值且没有效果 |
+| CLONE_STICKER_ENABLED  <sup> 3 </sup> | 其他盾牌可以复制这盾牌的标签 |
+| DETACHED_BANNER  <sup> 3 </sup> | GULD 旗子独立于它的喷出 |
+| DISCOVERABLE | 发现时列出社团 |
+| EXPRESSION_PURGE_ALLOWED | [爱莫吉](/http-api/guild-emojis/#delete-guild-emoji)和[标签](/http-api/guild-stickers/#delete-guild-sticker)删除可以使用`purge` |
+| FLUXER_VOICE | 工作人员授予。虽然实例设置为`fluxer_voice.enabled`是真实的，但是在[ReOverChat 语音服务器](/voice/#fluxer-voice)上，每个行会的语音频道都会有新的呼叫开始，除了有`rtc_p2p`的频道，还有对等调用，而`fluxer_voice.scope_p2p`则是虚假的。 |
+| HIDE_OWNER_CROWN  <sup> 3 </sup> | 服务器老板王冠藏了起来 |
+| INVITE_SPLASH | Guild 可以使用邀请喷出资产 |
+| INVITES_DISABLED  <sup> 3 </sup> | 关节邀请不能用 |
+| LARGE_GUILD_OVERRIDE  <sup> 4 </sup> | 服务器是大服务器 |
+| MEMBER_DMS_DISABLED  <sup> 3 </sup> | 不是朋友的成员不能通过这支队伍 |
+| MORE_EMOJI  <sup> 4 </sup> | 提高情感限制 |
+| MORE_SOUNDBOARD | 工作人员授予。音板音限为`max_guild_soundboard_sounds_more` (96) 而不是`max_guild_soundboard_sounds` (8) |
+| MORE_STICKERS  <sup> 4 </sup> | 提高贴纸限制 |
+| PARTNERED | 社团有合伙人地位 |
+| PLANNED_JOIN_WAVES | 服务器期望有大批计划的新会员。突袭之后，请柬不会被暂停 |
+| POLLS | 堕地而无所取。[票价](/http-api/polls/) 可在每盾中找到 |
+| SOUNDBOARD | Guild 至少有一个音板声音 |
+| STAGE_CHANNELS | 堕地而无所取。每个没有`STAGE_CHANNELS_DISABLED`的盾有[舞台频道](/voice/#stage-channels) |
+| STAGE_CHANNELS_DISABLED  <sup> 6 </sup> | 团体不能创建或使用[舞台频道](/voice/#stage-channels) |
+| RAID_DETECTED | 在突袭后暂停邀请时，与 `INVITES_DISABLED` 一起设置 |
+| SELF_ASSIGNABLE_ROLES | 任何管理盾牌的人都可以设置[自分配角色科](#self-assignable-role-section-object)并打开`SELF_ASSIGNABLE_ROLES_ENABLED`. 即使是[自我分配的角色实验](/http-api/experiments/#self-assignable-roles-assignment-object)把它们抛出，只要实验开始。 |
+| SELF_ASSIGNABLE_ROLES_ENABLED  <sup> 3 </sup> | 成员可以让自己在荷兰盾的可自我分配的角色中扮演角色 |
+| TEXT_CHANNEL_FLEXIBLE_NAMES  <sup> 3 </sup> | 文本、公告、论坛和媒体频道名称保留大写字母、空格和标点 |
+| UNAVAILABLE_FOR_EVERYONE  <sup> 5 </sup> | 包括所有者在内的每个账户都不存在关联 |
+| UNAVAILABLE_FOR_EVERYONE_BUT_STAFF  <sup> 5 </sup> | 没有员工标志，每个账户都无法成立 |
+| UNAVAILABLE_HIDDEN | 网关发送无法使用的盾牌，并设置为 `unavailable_hidden`。 |
+| UNLIMITED_EMOJI | 服务器有99999个情感空间 |
+| UNLIMITED_STICKERS | 服务器有99999个贴口 |
+| VANITY_URL | Guild可以有自定义邀请码 |
+| VERIFIED | 集团已经核实了状况 |
+| VERY_LARGE_GUILD | 成员限制为100000(默认为10000000) |
+| VIP_VOICE | Guild 可以使用限定为VIP 盾的语音区域 |
+| VISITS_ENABLED  <sup> 3 </sup> | 人们在加入前可以使用 [访问](#visiting-guilds) 盾 |
+| VOICE_E2EE | GULD语音频道加密呼叫媒体带有服务器发行的房间密钥。这不是端到端加密 |
 
-<sup>1</sup> [Crosspost message](/http-api/messages/#crosspost-message) and [Follow announcement channel](/http-api/channels/#follow-announcement-channel) return 403 with `FEATURE_TEMPORARILY_DISABLED` in this guild
+<sup> 1 </sup> [交叉张贴消息](/http-api/messages/#crosspost-message) 和 [跟随公告频道](/http-api/channels/#follow-announcement-channel) 返回 403 与 `FEATURE_TEMPORARILY_DISABLED` 在同一行行
 
-<sup>2</sup> Without one of these, the limit is 96000. A higher `bitrate` is stored at the limit
+<sup> 2 </sup> 没有其中之一，限制为96000. 更高一分的 `bitrate` 存储在极限
 
-<sup>3</sup> You can add or remove this feature with [Modify guild](#modify-guild)
+<sup> 3 </sup> 您可以用 [修改盾牌](#modify-guild) 添加或去除此特性
 
-<sup>4</sup> Has no effect unless an instance [limit rule](/http-api/instance/#limit-keys) uses it
+<sup> 4 </sup> 没有效果，除非一个实例 [限制规则](/http-api/instance/#limit-keys) 使用它
 
-<sup>5</sup> Guild and channel routes return 403 `MISSING_ACCESS`
+<sup> 5 </sup> Guild和频道线路返回 403 `MISSING_ACCESS`
 
-<sup>6</sup> Set by instance staff. Stage routes and joins in the guild return `STAGE_CHANNELS_UNAVAILABLE`
+<sup> 6 </sup> Set 以个案方式工作人员。阶段路线并加入 guild 返回 `STAGE_CHANNELS_UNAVAILABLE`
 
+<a id="visiting-guilds"></a>
 
-## Visiting guilds
+## 访问荷兰盾
 
-A visit lets someone read a guild before joining. A visitor sees the channels the @everyone role can read, with only the @everyone overwrite applied, and can't post, react, type, join voice or see the member list. Visits need the `guild_visits` [experiment assignment](/http-api/experiments/#guild-visits-assignment-object), and a session gets its visited guilds only when it identifies with the [session flag](/gateway/commands/#session-flags) `GUILD_VISITS` set.
+访问让某人在加入前读出一个盾。访问者看到@每个人的角色都能读取的频道，只有@每个人的覆盖应用，无法张贴，回应，打字，加入语音或看到成员名单。访问需要`guild_visits` [实验任务](/http-api/experiments/#guild-visits-assignment-object) ,而一个会话只有在与 [会话旗](/gateway/commands/#session-flags) `GUILD_VISITS` 集进行识别时才能得到访问的盾。
 
-A guild takes visitors while it has `VISITS_ENABLED`. A visit starts from [Visit invite guild](/http-api/invites/#visit-invite-guild), [Visit discovery guild](/http-api/discovery/#visit-discovery-guild) or the instance's single community after sign up. Visitors can't see private threads, and adult channels stay hidden from people who may not see adult content. Without a verified email, a visitor sees only the last `guild_visit_history_days_unverified` days of messages (30 by default). Search by author or mention returns 400 `SEARCH_FILTER_NEEDS_MEMBERSHIP`.
+一个行会吸引游客，访问开始于[访问邀请符](/http-api/invites/#visit-invite-guild) ,[访问发现盾](/http-api/discovery/#visit-discovery-guild) 或实例注册后的单一社区。访客无法看到私人的线条，而成人的频道会隐藏在可能看不到成人内容的人的身上。没有经过核实的电子邮件，访客只看到最后一个`guild_visit_history_days_unverified`天的信件(默认为30天). 按作者搜索或提及返回 400 `SEARCH_FILTER_NEEDS_MEMBERSHIP`。
 
-You can visit `max_guild_visits` guilds at once (10 by default, half without a verified email), and starting another ends the oldest. A visit ends in these cases, and each one sends a [Guild Delete](/gateway/events/#guild-delete) event:
+您可以同时访问 `max_guild_visits` 盾( 默认为 10 个，半个没有经过核实的电子邮件) , 并开始另一个最古老的结束。访问结束后，
 
-- 14 days pass without you opening it
-- Its invite is deleted or expires
-- You're banned
-- The guild turns off `VISITS_ENABLED`
+- 14天没开它了 - 其邀请被删除或过期 - 你被禁赛了 - 盾关了`VISITS_ENABLED`
 
-Joining the guild ends the visit and sends [Guild Create](/gateway/events/#guild-create).
+加入荷兰盾结束访问，
 
-### Guild visit object
+<a id="guild-visit-object"></a>
 
-| Field | Type | Description |
+### 团体访问object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id | snowflake | The ID of the guild being visited |
-| source | integer | [Guild visit source](#guild-visit-sources) |
-| started_at | ISO8601 timestamp | When the visit started |
-| opened_at | ISO8601 timestamp | When the visit was last opened |
+| guild_id | snowflake | 正在访问的盾的 ID |
+| source | integer | [团体访问来源](#guild-visit-sources) |
+| started_at | ISO8601 乘以时标 | 访问开始时 |
+| opened_at | ISO8601 乘以时标 | 上次访问时 |
 
-### Guild visit sources
+<a id="guild-visit-sources"></a>
 
-| Value | Name | Description |
+### 团体访问来源
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 | INVITE | The visit started from an invite |
-| 2 | VANITY_URL | The visit started from a custom invite URL |
-| 3 | DISCOVERY | The visit started from a discovery listing |
-| 4 | OPERATOR | The visit started from the instance's single community after sign up |
+| 1 | INVITE | 访问从邀请开始 |
+| 2 | VANITY_URL | 访问始于自定义邀请 URL |
+| 3 | DISCOVERY | 访问始于一份发现清单 |
+| 4 | OPERATOR | 这次访问是在案件注册后从单一社区开始的 |
 
-### Guild visit start object
+<a id="guild-visit-start-object"></a>
 
-[Visit invite guild](/http-api/invites/#visit-invite-guild) and [Visit discovery guild](/http-api/discovery/#visit-discovery-guild) return this object.
+### 团体访问开始 object
 
-| Field | Type | Description |
+[访问邀请符](/http-api/invites/#visit-invite-guild)和[访问发现盾](/http-api/discovery/#visit-discovery-guild)返回这个object.
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id | snowflake | The ID of the guild |
-| member | boolean | Whether you are already a member, in which case no visit starts |
-| visit | ?[guild visit](#guild-visit-object) object | The visit, or null when `member` is true |
+| guild_id | snowflake | 吉德的ID 符号 |
+| member | boolean | 你是否已经是会员，在这种情况下，不开始访问 |
+| visit | ? [访问荷兰盾](#guild-visit-object)   object | 访问，或`member`为真时的null |
 
-## Custom invite URL object
+<a id="custom-invite-url-object"></a>
 
-Returned by [Get guild custom invite URL](#get-guild-custom-invite-url).
+## 自定义邀请 URL object
 
-### Structure
+由[获取自定义邀请 URL](#get-guild-custom-invite-url)返回。
 
-| Field | Type | Description |
+<a id="structure-10"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | ?string | Current custom invite code |
-| uses | integer | How many times the code was used, or 0 when there is no code |
+| code | ?string | 当前自定义邀请代码 |
+| uses | integer | 代码被使用多少次，或者没有代码时使用 0 |
 
-## Custom invite URL selection object
+<a id="custom-invite-url-selection-object"></a>
 
-Returned by [Modify guild custom invite URL](#modify-guild-custom-invite-url).
+## 自定义邀请 URL 选择 object
 
-### Structure
+由[修改自定义邀请 URL](#modify-guild-custom-invite-url)返回。
 
-| Field | Type | Description |
+<a id="structure-11"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | ?string | Custom invite code the guild has after the request (2-32 characters) |
+| code | ?string | 自定义邀请码( 2- 32个字符) |
 
-## Sudo verification fields
+<a id="sudo-verification-fields"></a>
 
-Routes that need [sudo mode](/http-api/users/mfa/#sudo-mode) take these fields in the JSON body. You can send an earlier proof in the `X-Fluxer-Sudo-Mode-JWT` header instead, and a successful response can return a new one in that header.
+## Sudo 核查字段
 
-### Structure
+需要[sudo 模式](/http-api/users/mfa/#sudo-mode)的路由在JSON体中取取这些地段。您可以在 `X-Fluxer-Sudo-Mode-JWT` 页眉中发送更早的证明，而成功的响应可以返回该页眉中的新证据。
 
-| Field | Type | Description |
+<a id="structure-12"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| password?<sup>1</sup> | string | Current account password |
-| mfa_method? | string | MFA method, one of `totp`, `webauthn` or `email_code` |
-| mfa_code? | string | Authenticator or backup code when the method is `totp` (1-32 characters) |
-| webauthn_response? | [WebAuthn assertion](/http-api/authentication/#webauthn-assertion) object | Assertion when the method is `webauthn` |
-| webauthn_challenge? | string | Challenge bound to the WebAuthn assertion |
-| email_code_ticket? | string | The ticket from [send a sudo email code](/http-api/users/mfa/#send-a-sudo-email-code) (1-128 characters) |
-| email_code? | string | The 6-digit code from that email |
+| 密码？<sup> 1 个</sup> | string | 经常账户密码 |
+| mfa_method? | string | MFA 方法，为 `totp` , `webauthn` 或 `email_code` 的一种。 |
+| mfa_code? | string | 当方法为`totp`(1-32个字符)时，认证器或备份代码 |
+| webauthn_response? | [WebAuthn 主张](/http-api/authentication/#webauthn-assertion)   object | 方法为 `webauthn` 时的请求 |
+| webauthn_challenge? | string | 与WebAuthn主张相联的挑战 |
+| email_code_ticket? | string | [发送 sudo 电子邮件代码](/http-api/users/mfa/#send-a-sudo-email-code) (1-128个字符)的票价 |
+| email_code? | string | 那封邮件的六位数代码 |
 
-<sup>1</sup> Accepted only when the account has no authenticator app or passkey
+只有当账户没有认证程序或密码时，<sup> 1 </sup> 才接受
 
-A request without a proof gets 403 `SUDO_MODE_REQUIRED`, except from a bot or an account with no password, email address, authenticator or passkey.
+没有证据的请求得到403 `SUDO_MODE_REQUIRED` ,除非来自一个bot或一个账户，没有密码，电子邮件地址，认证器或密码。
 
-## Create guild
+<a id="create-guild"></a>
+
+## 创建盾牌
 
 <RouteHeader method="POST" path="/v1/guilds" />
 
-Creates a guild that you own and returns the [guild object](#guild-object) without roles, channels or counts. You need a user account with a verified email address.
+创建您拥有的盾并返回 [盾形对象](#guild-object) , 而无需角色、频道或计数。您需要一个用户账户，并有经过核实的电子邮件地址。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name | string | Guild name (1-100 characters) |
-| icon?<sup>1</sup> | ?base64 string | Guild icon |
-| empty_features?<sup>2</sup> | boolean | Whether to create the guild with no features (default false) |
-| template? | [guild creation template object](#guild-creation-template-object) | Roles and channels to create |
+| name | string | 关节名 (1-100 个字符) |
+| 图标？<sup> 1 个</sup> | 基数64 string | 关节图标 |
+| empty_features ? <sup> 2 </sup> | boolean | 是否创建没有特性的盾( 默认假) |
+| template? | [盾创建模板对象](#guild-creation-template-object) | 创建的作用和频道 |
 
-<sup>1</sup> Raw base64 or a data URL, up to the instance `avatar_max_size` limit
+<sup> 1 </sup> Raw base64 或一数据 URL ,最高为例 `avatar_max_size` 限制
 
-<sup>2</sup> When false, the guild starts with `ANIMATED_ICON`, `ANIMATED_BANNER`, `BANNER`, `INVITE_SPLASH` and `VISITS_ENABLED`
+<sup> 2 </sup> 假时，行字以 `ANIMATED_ICON` 起取；`ANIMATED_BANNER` 起取；`BANNER`起取；`INVITE_SPLASH`起取；`VISITS_ENABLED`起取；`ANIMATED_ICON`起取；`ANIMATED_BANNER`起取；`BANNER`起取；`BANNER`起取；`BANNER`起取；zq8z克起取；zq5z起取；`BANNER`起取；`BANNER`起取出；zq8z起取取出；zq9q起取出。
 
-Without a template, the guild gets a `general` text channel, a `General` voice channel and an everyone role with the default permissions.
+没有模板，行会得到`general`文本通道，`General`语音通道和默认权限的每个人角色。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild object](#guild-object) | The guild was created |
-| 400 | [error response](/http-api/#error-response) | `MAX_GUILDS`, `GUILD_TEMPLATE_INVALID`, `BOTS_CANNOT_CREATE_GUILDS` or `UNCLAIMED_ACCOUNT_CANNOT_CREATE_GUILDS` |
-| 400 | [error response](/http-api/#error-response) | `SINGLE_COMMUNITY_CANNOT_CREATE_GUILDS` while the instance runs a single community |
-| 403 | [error response](/http-api/#error-response) | `GUILD_CREATION_EMAIL_VERIFICATION_REQUIRED`, `CONTENT_BLOCKED` or `ACCOUNT_LIMITED` |
+| 200 | [盾形对象](#guild-object) | 盾牌是创建的 |
+| 400 | [错误回应](/http-api/#error-response) | `MAX_GUILDS` , `GUILD_TEMPLATE_INVALID` , `BOTS_CANNOT_CREATE_GUILDS` 或 `UNCLAIMED_ACCOUNT_CANNOT_CREATE_GUILDS` |
+| 400 | [错误回应](/http-api/#error-response) | `SINGLE_COMMUNITY_CANNOT_CREATE_GUILDS` 当实例运行于单一社区时 |
+| 403 | [错误回应](/http-api/#error-response) | `GUILD_CREATION_EMAIL_VERIFICATION_REQUIRED` , `CONTENT_BLOCKED` 或 `ACCOUNT_LIMITED` 的缩写 |
 
-You get [Guild Create](/gateway/events/#guild-create) and [User Settings Update](/gateway/events/#user-settings-update) with the new guild in your folders.
+您的文件夹中含有新盾的[关联创建](/gateway/events/#guild-create)和[用户设置更新](/gateway/events/#user-settings-update)。
 
-The rate limit is 10 requests per minute, on the `guild:create` bucket.
+速率限制是每分钟10个请求，在`guild:create`桶上。
 
-## List current user guilds
+<a id="list-current-user-guilds"></a>
+
+## 列出当前用户盾
 
 <RouteHeader method="GET" path="/v1/users/@me/guilds" bot oauth2="guilds" />
 
-Returns a [guild object](#guild-object) for each guild you are a member of, in ascending ID order.
+以升格的 ID 顺序返回您所属的 [盾形对象](#guild-object)。
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| before? | snowflake | Return guilds with a lower ID than this guild ID |
-| after? | snowflake | Return guilds with a higher ID than this guild ID |
-| limit?<sup>1</sup> | integer | Maximum number returned (1-200, default 200) |
-| with_counts? | boolean | Include approximate member and presence counts (default false) |
+| before? | snowflake | 返回 ID 的盾牌比这个 ID 低。 |
+| after? | snowflake | 返回 ID 高于此 ID |
+| 限制？<sup> 1 个</sup> | integer | 返回最大数字( 1- 200, 默认为 200) |
+| with_counts? | boolean | 包含大致成员和存在计数( 默认虚假) |
 
-<sup>1</sup> Above 100, the guilds have no `permissions`
+<sup> 1 </sup> 超过 100,盾没有`permissions`
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[guild](#guild-object) object] | Guilds were returned |
-| 403 | [error response](/http-api/#error-response) | `MISSING_OAUTH_SCOPE` when the bearer credential lacks `guilds` |
+| 200 | array  [[guild](#guild-object)   object ] | 结了婚的人还了 |
+| 403 | [错误回应](/http-api/#error-response) | 当持证人证书缺少`guilds`时的`MISSING_OAUTH_SCOPE` |
 
-The rate limit is 40 requests per 10 seconds, on the `guild:list` bucket.
+速率限制为每10秒40个请求，在`guild:list`桶上。
 
-## Get guild
+<a id="get-guild"></a>
+
+## 获取盾牌
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}" bot oauth2="guilds" />
 
-Returns the [guild object](#guild-object) with its roles, emojis, stickers, the channels you can view and member counts. You need to be a member or a visitor.
+返回 [盾形对象](#guild-object) 并带有其角色，emojis , 贴纸，您可以查看的频道和成员数。你需要成为会员或访客。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild object](#guild-object) | The guild was returned |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when the guild is unavailable |
+| 200 | [盾形对象](#guild-object) | 盾牌还了 |
+| 403 | [错误回应](/http-api/#error-response) | 当盾不可用时 `MISSING_ACCESS` |
 
-The rate limit is 100 requests per 10 seconds, on the `guild:read::guild_id` bucket.
+速率限制是每10秒100个请求，在`guild:read::guild_id`桶上。
 
-## Modify guild
+<a id="modify-guild"></a>
+
+## 修改盾牌
 
 <RouteHeader method="PATCH" path="/v1/guilds/{guild_id}" bot auditReason mfa />
 
-Changes guild settings and returns the updated [guild object](#guild-object). You need `MANAGE_GUILD`, which is an [elevated permission](/http-api/permissions/#elevated-permissions). Only the owner can change `mfa_level`, and that change needs [sudo mode](#sudo-verification-fields).
+更改盾牌设置并返回已更新的 [盾形对象](#guild-object)。你需要`MANAGE_GUILD`, 这是一个[提升权限](/http-api/permissions/#elevated-permissions)。只有所有者才能更改 `mfa_level` , 更改需要 [sudo 模式](#sudo-verification-fields)。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| name? | string | Guild name (1-100 characters) |
-| icon? | ?base64 string | Guild icon, or null to clear it |
-| system_channel_id? | ?snowflake | Text or announcement channel for system messages, or null to clear it |
-| system_channel_flags? | integer | [System channel flags](#system-channel-flags) |
-| afk_channel_id? | ?snowflake | AFK voice channel ID, which can't be a stage channel, or null to clear it |
-| afk_timeout? | integer | AFK timeout in seconds (60-3600) |
-| default_message_notifications? | integer | [Default message notification level](#default-message-notification-levels) |
-| verification_level? | integer | [Verification level](#verification-levels) |
-| mfa_level?<sup>1</sup> | integer | [MFA level](#mfa-levels) |
-| nsfw_level?<sup>2</sup> | integer | Legacy [NSFW level](#nsfw-levels), 0 or 3 |
-| nsfw? | boolean | Whether the guild is marked as adult content |
-| content_warning_level? | integer | [Guild content warning level](#guild-content-warning-levels) |
-| content_warning_text? | ?string | Content warning text (max 200 characters), or null for the default text |
-| explicit_content_filter? | integer | [Guild explicit content filter level](#guild-explicit-content-filter-levels) |
-| banner?<sup>3</sup> | ?base64 string | Guild banner, or null to clear it |
-| splash?<sup>4</sup> | ?base64 string | Static invite splash, or null to clear it |
-| embed_splash?<sup>4</sup> | ?base64 string | Static embedded invite splash, or null to clear it |
-| splash_card_alignment? | integer | [Splash card alignment](#splash-card-alignments) |
-| features?<sup>5</sup> | array[string] | The full [guild feature](#guild-features) set you want (max 100 entries) |
-| message_history_cutoff? | ?ISO8601 timestamp | Earliest history visible without `READ_MESSAGE_HISTORY`, or null to hide all of it |
-| password? | string | [Sudo verification](#sudo-verification-fields) password |
-| mfa_method? | string | [Sudo verification](#sudo-verification-fields) method, one of `totp`, `webauthn` or `email_code` |
-| mfa_code? | string | [Sudo verification](#sudo-verification-fields) authenticator code |
-| webauthn_response? | [WebAuthn assertion](/http-api/authentication/#webauthn-assertion) object | [Sudo verification](#sudo-verification-fields) assertion |
-| webauthn_challenge? | string | Challenge bound to the WebAuthn assertion |
-| email_code_ticket? | string | The ticket from [send a sudo email code](/http-api/users/mfa/#send-a-sudo-email-code) (1-128 characters) |
-| email_code? | string | The 6-digit code from that email |
+| name? | string | 关节名 (1-100 个字符) |
+| icon? | 基数64 string | Guild 图标，或 null 来清除它 |
+| system_channel_id? | ?snowflake | 系统消息的文本或通知通道，或 null 以清除它 |
+| system_channel_flags? | integer | [系统频道标志](#system-channel-flags) |
+| afk_channel_id? | ?snowflake | AFK 语音频道 ID ,不能是舞台频道，也可以是null来清除它。 |
+| afk_timeout? | integer | 以秒计的AFK超时( 60-3600) |
+| default_message_notifications? | integer | [默认信件通知级别](#default-message-notification-levels) |
+| verification_level? | integer | [核查级别](#verification-levels) |
+| mfa_level ? <sup> 1 </sup> | integer | [外交部一级](#mfa-levels) |
+| nsfw_level ? <sup> 2 </sup> | integer | 遗产 [NSFW 级别](#nsfw-levels) , 0 或 3 |
+| nsfw? | boolean | 盾是否标为成人内容 |
+| content_warning_level? | integer | [关节内容警告级别](#guild-content-warning-levels) |
+| content_warning_text? | ?string | 内容警告文本( 最大 200 个字符), 或默认文本的null |
+| explicit_content_filter? | integer | [Guild 明文内容过滤级别](#guild-explicit-content-filter-levels) |
+| 横幅？<sup> 3个</sup> 时间轴： | 基数64 string | 旗子，或null来清理它 |
+| 喷出？<sup> 4 </sup> 时间轴： | 基数64 string | 静静地邀请喷出，或null来清除它 |
+| embed_splash ? <sup> 4 </sup> | 基数64 string | 静态嵌入式邀请喷出，或 null 来清除它 |
+| splash_card_alignment? | integer | [喷出卡对齐](#splash-card-alignments) |
+| 特征？<sup> 5 </sup> 时间轴： | array [ string ] | 需要的完整 [盾形特性](#guild-features) 设置( 最多 100个条目) |
+| message_history_cutoff? | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 以隐藏全部历史 |
+| password? | string | [Sudo 校验](#sudo-verification-fields) 密码 |
+| mfa_method? | string | [Sudo 校验](#sudo-verification-fields) 方法，为`totp` ,`webauthn` 或 `email_code` 的一种。 |
+| mfa_code? | string | [Sudo 校验](#sudo-verification-fields) 认证码 |
+| webauthn_response? | [WebAuthn 主张](/http-api/authentication/#webauthn-assertion)   object | [Sudo 校验](#sudo-verification-fields)断言 |
+| webauthn_challenge? | string | 与WebAuthn主张相联的挑战 |
+| email_code_ticket? | string | [发送 sudo 电子邮件代码](/http-api/users/mfa/#send-a-sudo-email-code) (1-128个字符)的票价 |
+| email_code? | string | 那封邮件的六位数代码 |
 
-<sup>1</sup> Fails with the field code `MUST_ENABLE_2FA_BEFORE_REQUIRING_FOR_MODS` when the owner has no authenticator
+<sup> 1 </sup> 当所有者没有认证器时，与字段代码 `MUST_ENABLE_2FA_BEFORE_REQUIRING_FOR_MODS` 的失败
 
-<sup>2</sup> `nsfw` wins when you send both
+<sup> 2 </sup> `nsfw` 双发时胜出
 
-<sup>3</sup> Needs `BANNER`, and an animated banner also needs `ANIMATED_BANNER`
+<sup> 3 </sup> 需要`BANNER`,动画旗也需`ANIMATED_BANNER` .
 
-<sup>4</sup> Needs `INVITE_SPLASH`
+<sup> 4 </sup> 需要 `INVITE_SPLASH` 时间轴：
 
-<sup>5</sup> You can only add or remove `INVITES_DISABLED`, `TEXT_CHANNEL_FLEXIBLE_NAMES`, `DETACHED_BANNER`, `CLONE_EMOJI_ENABLED`, `CLONE_STICKER_ENABLED`, `HIDE_OWNER_CROWN`, `VISITS_ENABLED`, `MEMBER_DMS_DISABLED` and `SELF_ASSIGNABLE_ROLES_ENABLED`, and ReOverChat keeps every other feature the guild has. Adding or removing `SELF_ASSIGNABLE_ROLES_ENABLED` also needs `MANAGE_ROLES`, and adding it needs `SELF_ASSIGNABLE_ROLES` or the [self-assignable roles experiment](/http-api/experiments/#self-assignable-roles-assignment-object) for you
+<sup> 5 </sup> 您只能添加或去除 `INVITES_DISABLED` , `TEXT_CHANNEL_FLEXIBLE_NAMES` , `DETACHED_BANNER` , `CLONE_EMOJI_ENABLED` , `CLONE_STICKER_ENABLED` , `HIDE_OWNER_CROWN` , `VISITS_ENABLED` , `MEMBER_DMS_DISABLED` 和 `SELF_ASSIGNABLE_ROLES_ENABLED` , 并保留了 guild 的所有其他特性。添加或去除 `SELF_ASSIGNABLE_ROLES_ENABLED` 也需要 `MANAGE_ROLES` , 并添加它需要 `SELF_ASSIGNABLE_ROLES` 或您需要 [自我分配的角色实验](/http-api/experiments/#self-assignable-roles-assignment-object)。
 
-:::caution[Leaving out a feature you can change removes it]
-Send the current `features` array with your changes applied.
-:::
+:::caution[Leaving out a feature you can change removes it] 时间轴随您的更改一起发送当前 `features` array。：: 时间轴
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild object](#guild-object) | The guild was updated |
-| 400 | [error response](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` when the guild has the [ELEVATED MFA level](#mfa-levels) and you have no authenticator |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` when changing `mfa_level` without a proof |
-| 403 | [error response](/http-api/#error-response) | `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` when adding `SELF_ASSIGNABLE_ROLES_ENABLED` without `SELF_ASSIGNABLE_ROLES` or the experiment |
+| 200 | [盾形对象](#guild-object) | 已更新盾牌 |
+| 400 | [错误回应](/http-api/#error-response) | 当盾拥有了[外交部](#mfa-levels)而你没有认证器时，`TWO_FACTOR_REQUIRED` |
+| 403 | [错误回应](/http-api/#error-response) | 在没有证据的情况下更改`mfa_level`时的`SUDO_MODE_REQUIRED` |
+| 403 | [错误回应](/http-api/#error-response) | `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` 添加 `SELF_ASSIGNABLE_ROLES_ENABLED` 时不添加 `SELF_ASSIGNABLE_ROLES` 或实验 |
 
-Every successful request sends [Guild Update](/gateway/events/#guild-update), and a request that changes something also records a [`GUILD_UPDATE`](/http-api/guild-audit-logs/#audit-actions) audit entry.
+每个成功的请求都会发送[关节更新](/gateway/events/#guild-update) ,并且一个更改某物的请求也会记录[`GUILD_UPDATE`](/http-api/guild-audit-logs/#audit-actions)的审计条目。
 
-The rate limit is 20 requests per 10 seconds, on the `guild:update::guild_id` bucket.
+速率限制是每10秒有20个请求，在`guild:update::guild_id`桶上。
 
-## Modify guild self-assignable roles
+<a id="modify-guild-self-assignable-roles"></a>
+
+## 修改盾形自指派的角色
 
 <RouteHeader method="PUT" path="/v1/guilds/{guild_id}/self-assignable-roles" bot auditReason mfa />
 
-Replaces the guild's [self-assignable role sections](#self-assignable-role-section-object) and returns them. The guild needs `SELF_ASSIGNABLE_ROLES` or the [self-assignable roles experiment](/http-api/experiments/#self-assignable-roles-assignment-object) has to include you, and you need `MANAGE_GUILD` and `MANAGE_ROLES`, which are [elevated permissions](/http-api/permissions/#elevated-permissions). Unless you own the guild, a role you add must be below your highest role, and so must a listed role that your change opens to more members. Roles with moderation or management permissions, in the guild or in any channel, can't be in a section, and every role in a section must be below every role with moderation permissions.
+替换 guild 的 [自分配角色科](#self-assignable-role-section-object) 并返回它们。吉德需要`SELF_ASSIGNABLE_ROLES`或[自我分配的角色实验](/http-api/experiments/#self-assignable-roles-assignment-object)必须包含你，而你需要`MANAGE_GUILD`和`MANAGE_ROLES`,这两个是[提升权限](/http-api/permissions/#elevated-permissions). 除非您拥有盾牌，否则您添加的角色必须低于您的最高角色，同样也必须有一个列出的角色，您的变化可以向更多的成员开放。带有节制或管理权限的角色，在盾或任何频道中，不能在一栏中，一栏中的每一栏中的角色都必须在有节制权限的每一个角色下方。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| sections | array[[self-assignable role section request](#self-assignable-role-section-request-object) object] | Every section in display order (at most 10). An empty array removes them all |
+| sections | array  [[self-assignable role section request](#self-assignable-role-section-request-object)   object ] | 每个区域按显示顺序排列(最多10个). 空的 array 将其全部删除 |
 
-### Self-assignable role section request object
+<a id="self-assignable-role-section-request-object"></a>
 
-| Field | Type | Description |
+### 自分配角色部分请求 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id?<sup>1</sup> | snowflake | The ID of an existing section to keep |
-| content? | string | Markdown text shown above the roles (at most 1000 characters). Defaults to empty |
-| roles<sup>2</sup> | array[[self-assignable role request](#self-assignable-role-request-object) object] | The roles, in display order (1-25) |
-| max_roles? | ?integer | The most roles a member can choose from the section (1-25). Leave it out or null for no limit |
-| required_role_ids?<sup>3</sup> | array[snowflake] | IDs of roles a member needs one of to add or remove the section's roles (at most 25). Leave it out or empty to open the section to everyone |
+| 雪花 ID? <sup> 1 个</sup> | snowflake | 要保存的现有区域中的ID |
+| content? | string | 在角色上方显示的标记下文本(最多为1000个字符). 默认为空 |
+| 角色 <sup> 2 </sup> | array  [[self-assignable role request](#self-assignable-role-request-object)   object ] | 角色，按显示顺序(1-25) |
+| max_roles? | ?integer | 成员可以从该节(1-25)中选择最多的角色。离开它或null 没有限制 |
+| required_role_ids ? <sup> 3 </sup> | array [ snowflake ] | 成员角色的标识需要其中之一来添加或去除该科的角色(最多25个). 留出或空去，让大家看看 |
 
-<sup>1</sup> A section without an `id`, or with one that doesn't match an existing section, gets a new ID
+<sup> 1 </sup> A 区段没有`id`,或与已存在的区段不相匹配的区段，则获得新的ID.
 
-<sup>2</sup> A role can only be in one section, and @everyone can't be in any. Fails with the field code `INVALID_ROLE_ID` for @everyone or a role that isn't in the guild, `DUPLICATE_SELF_ASSIGNABLE_ROLE` for a role that is listed twice, `SELF_ASSIGNABLE_ROLE_MANAGED` for a role that belongs to a bot, and `SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` for a role at or above your highest role that the request adds or shows to more members
+<sup> 2 </sup> A角色只能在一个区段，而@每个人都不能在任何区段。@ 每个人或一个没有在盾牌中的角色的字段代码 `INVALID_ROLE_ID` 失败，`DUPLICATE_SELF_ASSIGNABLE_ROLE` 失败，`SELF_ASSIGNABLE_ROLE_MANAGED` 失败，`SELF_ASSIGNABLE_ROLE_MANAGED` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR` 失败，`SELF_ASSIGNABLE_ROLE_ABOVE_EDITOR`
 
-<sup>3</sup> Fails with the field code `INVALID_ROLE_ID` for @everyone or a role that isn't in the guild, unless the same section already required that deleted role
+<sup> 3 </sup> 失败，使用字段代码 `INVALID_ROLE_ID` 表示 @ everyone 或一个没有在 guild 中的角色，除非同一部分已经要求删除该角色。
 
-### Self-assignable role request object
+<a id="self-assignable-role-request-object"></a>
 
-| Field | Type | Description |
+### 自定义角色请求 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the role |
-| description? | string | Plain text shown with the role when members choose it (at most 100 characters). Defaults to empty |
+| id | snowflake | 该角色的ID |
+| description? | string | 当成员选择时(最多100个字符)随角色显示的平面文字。默认为空 |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[self-assignable role section](#self-assignable-role-section-object) object] | The sections were saved |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` without both permissions, or when a role you add or open to more members isn't below your highest role |
-| 403 | [error response](/http-api/#error-response) | `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` when the guild doesn't have `SELF_ASSIGNABLE_ROLES` and the experiment leaves you out |
+| 200 | array  [[self-assignable role section](#self-assignable-role-section-object)   object ] | 保存了部分 |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 既无权限，也无权限，或者当您添加或开放给更多成员的角色不低于您最高的角色时 |
+| 403 | [错误回应](/http-api/#error-response) | `SELF_ASSIGNABLE_ROLES_UNAVAILABLE` 当盾没有`SELF_ASSIGNABLE_ROLES`时，实验就把你排除在外 |
 
-Every successful request sends [Guild Update](/gateway/events/#guild-update). A request that changes the sections also records a [`GUILD_UPDATE`](/http-api/guild-audit-logs/#audit-actions) audit entry with the `self_assignable_role_ids`, `self_assignable_role_descriptions`, `self_assignable_role_section_contents`, `self_assignable_role_section_max_roles` and `self_assignable_required_role_ids` keys.
+每个成功的请求都会发出[关节更新](/gateway/events/#guild-update). 更改各节的请求还记录了[`GUILD_UPDATE`](/http-api/guild-audit-logs/#audit-actions)审计条目，其中有`self_assignable_role_ids`.,`self_assignable_role_descriptions`.,`self_assignable_role_section_contents`.,`self_assignable_role_section_max_roles`和`self_assignable_required_role_ids`键。
 
-The rate limit is 10 requests per minute, on the `guild:self_assignable_roles:update::guild_id` bucket.
+速率限制是每分钟10个请求，在`guild:self_assignable_roles:update::guild_id`桶上。
 
-## Delete guild
+<a id="delete-guild"></a>
+
+## 删除盾
 
 <RouteHeader method="POST" path="/v1/guilds/{guild_id}/delete" mfa />
 
-Deletes the guild with its channels, messages, attachments, roles and invites, and returns 204. You need to be the owner and in sudo mode.
+删除包含其频道，消息，附件，角色和邀请的盾并返回204. 你需要成为主人和在sudo模式。
 
-:::danger[Deleting a guild can't be undone]
-There is no grace period and no way to restore the guild.
-:::
+:::danger[Deleting a guild can't be undone] 齐克没有宽限期，也没有办法恢复盾牌。zq1 ⁇
 
-### JSON body
+<a id="json-body-3"></a>
 
-Takes the [sudo verification fields](#sudo-verification-fields), all optional.
+### JSON 体积
 
-### Response
+使用[sudo 校验字段](#sudo-verification-fields), 全部可选。
 
-| Status | Body | Condition |
+<a id="response-5"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The guild was deleted |
-| 400 | [error response](/http-api/#error-response) | `SINGLE_COMMUNITY_CANNOT_DELETE` for the instance's single community |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` without a proof |
+| 204 | empty | 盾被删除 |
+| 400 | [错误回应](/http-api/#error-response) | 该案例的单一社区 |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` 没有证据 |
 
-Every member gets [Guild Delete](/gateway/events/#guild-delete).
+每个成员都会得到[关节删除](/gateway/events/#guild-delete).
 
-The rate limit is 10 requests per minute, on the `guild:delete::guild_id` bucket.
+速率限制是每分钟10个请求，在`guild:delete::guild_id`桶上。
 
-## Leave guild
+<a id="leave-guild"></a>
+
+## 离开盾牌
 
 <RouteHeader method="DELETE" path="/v1/users/@me/guilds/{guild_id}" bot />
 
-Removes your membership and returns 204.
+取消你的会员资格并返回204。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| delete_messages? | boolean | Delete every message you wrote in the guild first, which needs sudo mode (default false) |
+| delete_messages? | boolean | 删除您在盾牌上写的每一封信，这需要sudo模式( 默认假) |
 
-### JSON body
+<a id="json-body-4"></a>
 
-Takes the [sudo verification fields](#sudo-verification-fields) when `delete_messages` is true.
+### JSON 体积
 
-### Response
+当`delete_messages`属实时取用[sudo 校验字段](#sudo-verification-fields).
 
-| Status | Body | Condition |
+<a id="response-6"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | You left the guild |
-| 400 | [error response](/http-api/#error-response) | Field code `CANNOT_LEAVE_GUILD_AS_OWNER` when you own the guild |
-| 400 | [error response](/http-api/#error-response) | `SINGLE_COMMUNITY_CANNOT_LEAVE` for the instance's single community |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` when `delete_messages` is true without a proof |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MEMBER` when you aren't a member |
+| 204 | empty | 你离开了盾牌 |
+| 400 | [错误回应](/http-api/#error-response) | 当您拥有盾时，字段代码为 `CANNOT_LEAVE_GUILD_AS_OWNER` |
+| 400 | [错误回应](/http-api/#error-response) | 该案例的单一社区 |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` 当 `delete_messages` 是真实的，没有证据 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_MEMBER` 当你不是会员时 |
 
-Other members get [Guild Member Remove](/gateway/events/#guild-member-remove) and your sessions get [Guild Delete](/gateway/events/#guild-delete).
+其他成员得到[成员删除](/gateway/events/#guild-member-remove),你的会议得到[关节删除](/gateway/events/#guild-delete).
 
-The rate limit is 10 requests per 10 seconds, on the `guild:leave::guild_id` bucket.
+速率限制是每10秒有10个请求，在`guild:leave::guild_id`桶上。
 
-## Bulk delete current user's guild messages
+<a id="bulk-delete-current-users-guild-messages"></a>
+
+## 散列删除当前用户的盾形信件
 
 <RouteHeader method="POST" path="/v1/users/@me/guilds/{guild_id}/messages/bulk-delete-mine" bot mfa />
 
-Deletes every message you wrote in the guild and returns 202 when all are gone. You stay a member, and you need sudo mode.
+删除您在盾中写的每封信，当全部消失时返回 202。你留一个成员，你需要sudo模式。
 
-### JSON body
+<a id="json-body-5"></a>
 
-Takes the [sudo verification fields](#sudo-verification-fields), all optional.
+### JSON 体积
 
-### Response
+使用[sudo 校验字段](#sudo-verification-fields), 全部可选。
 
-| Status | Body | Condition |
+<a id="response-7"></a>
+
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 202 | empty | The messages were deleted |
-| 403 | [error response](/http-api/#error-response) | `SUDO_MODE_REQUIRED` without a proof |
+| 202 | empty | 信件被删除 |
+| 403 | [错误回应](/http-api/#error-response) | `SUDO_MODE_REQUIRED` 没有证据 |
 
-Each channel gets [Message Delete Bulk](/gateway/events/#message-delete-bulk) events.
+每个频道都获得[信件删除批量](/gateway/events/#message-delete-bulk)事件。
 
-The rate limit is 10 requests per 10 seconds, on the shared `guild:leave::guild_id` bucket.
+速率限制为每10秒有10个请求，在共享的`guild:leave::guild_id`桶上。
 
-## Get guild custom invite URL
+<a id="get-guild-custom-invite-url"></a>
+
+## 获取自定义邀请 URL
 
 <RouteHeader method="GET" path="/v1/guilds/{guild_id}/vanity-url" bot />
 
-Returns the [custom invite URL object](#custom-invite-url-object). You need `MANAGE_GUILD`.
+返回 [自定义邀请 URL 对象](#custom-invite-url-object)。你需要`MANAGE_GUILD`(英语：`MANAGE_GUILD`).
 
-### Response
+<a id="response-8"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [custom invite URL object](#custom-invite-url-object) | The custom invite URL was returned |
-| 400 | [error response](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` when the guild has the [ELEVATED MFA level](#mfa-levels) and you have no authenticator |
+| 200 | [自定义邀请 URL 对象](#custom-invite-url-object) | 已返回自定义邀请的 URL |
+| 400 | [错误回应](/http-api/#error-response) | 当盾拥有了[外交部](#mfa-levels)而你没有认证器时，`TWO_FACTOR_REQUIRED` |
 
-The rate limit is 100 requests per 10 seconds, on the `guild:vanity_url:get::guild_id` bucket.
+速率限制是每10秒100个请求，在`guild:vanity_url:get::guild_id`桶上。
 
-## Modify guild custom invite URL
+<a id="modify-guild-custom-invite-url"></a>
+
+## 修改自定义邀请 URL
 
 <RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/vanity-url" bot auditReason mfa />
 
-Sets or removes the custom invite code and returns the [custom invite URL selection object](#custom-invite-url-selection-object). You need `MANAGE_GUILD`, and setting a code needs the `VANITY_URL` feature.
+设置或删除自定义邀请代码并返回 [自定义邀请 URL 选择对象](#custom-invite-url-selection-object)。你需要`MANAGE_GUILD`,设置代码需要`VANITY_URL`的特性。
 
-### JSON body
+<a id="json-body-6"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code?<sup>1</sup> | ?string | Custom invite code, or null to remove it |
+| 密码？<sup> 1 个</sup> | ?string | 自定义邀请代码，或 null 以删除它 |
 
-<sup>1</sup> ReOverChat lowercases the code and turns spaces into hyphens. It must be 2-32 characters of `a-z`, `0-9` and inner hyphens and can't contain `fluxer`
+<sup> 1 </sup> ReOverChat 小写代码，将空格变为连字符。它必须是`a-z`的2-32个字符，`0-9`和内连字符，不能包含`fluxer`.
 
-### Response
+<a id="response-9"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [custom invite URL selection object](#custom-invite-url-selection-object) | The code was set, removed or already matched |
-| 400 | [error response](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` when the guild has the [ELEVATED MFA level](#mfa-levels) and you have no authenticator |
-| 400 | [error response](/http-api/#error-response) | Field code `VANITY_URL_CODE_ALREADY_TAKEN` when another invite uses the code |
+| 200 | [自定义邀请 URL 选择对象](#custom-invite-url-selection-object) | 代码已经设置、删除或已经匹配 |
+| 400 | [错误回应](/http-api/#error-response) | 当盾拥有了[外交部](#mfa-levels)而你没有认证器时，`TWO_FACTOR_REQUIRED` |
+| 400 | [错误回应](/http-api/#error-response) | 当另一个邀请使用代码时，字段代码为 `VANITY_URL_CODE_ALREADY_TAKEN` |
 
-A change sends [Guild Update](/gateway/events/#guild-update) and records a [`GUILD_UPDATE`](/http-api/guild-audit-logs/#audit-actions) audit entry.
+更改发送[关节更新](/gateway/events/#guild-update)并记录了[`GUILD_UPDATE`](/http-api/guild-audit-logs/#audit-actions)的审计条目。
 
-The rate limit is 10 requests per minute, on the `guild:vanity_url:patch::guild_id` bucket.
+速率限制是每分钟10个请求，在`guild:vanity_url:patch::guild_id`桶上。
 
-## List guild visits
+<a id="list-guild-visits"></a>
+
+## 列表盾访问
 
 <RouteHeader method="GET" path="/v1/users/@me/guild-visits" />
 
-Returns the guilds you are visiting, most recently opened first.
+返回您正在访问的盾，最近先打开。
 
-### Response
+<a id="response-10"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[guild visit](#guild-visit-object) object] | Visits were returned |
+| 200 | array  [[guild visit](#guild-visit-object)   object ] | 访问返回 |
 
-The rate limit is 30 requests per 10 seconds, on the `user:guild_visits` bucket.
+速率限制是每10秒30个请求，在`user:guild_visits`桶上。
 
-## Stop visiting guild
+<a id="stop-visiting-guild"></a>
+
+## 别再去拜访荷兰了
 
 <RouteHeader method="DELETE" path="/v1/users/@me/guild-visits/{guild_id}" />
 
-Ends your visit to a guild and returns 204. Your sessions get [Guild Delete](/gateway/events/#guild-delete).
+结束你对荷兰盾的访问，返回204。你的课会得到[关节删除](/gateway/events/#guild-delete)。
 
-### Response
+<a id="response-11"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The visit ended, or there was none |
+| 204 | empty | 访问结束，或者没有 |
 
-The rate limit is 30 requests per 10 seconds, on the `user:guild_visits` bucket.
+速率限制是每10秒30个请求，在`user:guild_visits`桶上。
 
-## Join visited guild
+<a id="join-visited-guild"></a>
+
+## 加入访问过的盾牌
 
 <RouteHeader method="POST" path="/v1/users/@me/guild-visits/{guild_id}/join" />
 
-Turns your visit into membership and returns the [guild object](#guild-object). The join runs the same checks as the invite or discovery listing that started the visit. ReOverChat sends [Guild Create](/gateway/events/#guild-create) to your sessions.
+将你的访问变成会员并返回[盾形对象](#guild-object)。参赛者进行与开始访问的邀请或发现名单相同的检查。ReOverChat 向您的会话发送 [关联创建](/gateway/events/#guild-create)。
 
-### Response
+<a id="response-12"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [guild object](#guild-object) | You joined the guild, or were already a member |
-| 400 | [error response](/http-api/#error-response) | `MAX_GUILDS` or `MAX_GUILD_MEMBERS` |
-| 403 | [error response](/http-api/#error-response) | `ACCOUNT_VERIFICATION_REQUIRED`, `INVITES_DISABLED`, `USER_BANNED_FROM_GUILD` or `USER_IP_BANNED_FROM_GUILD` |
-| 404 | [error response](/http-api/#error-response) | `GUILD_VISIT_NOT_FOUND`, or `UNKNOWN_INVITE` when the invite that started the visit is gone |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_GUILD` when the discovery listing that started the visit is no longer approved |
+| 200 | [盾形对象](#guild-object) | 你加入德国盾，或者已经是会员了 |
+| 400 | [错误回应](/http-api/#error-response) | `MAX_GUILDS` 或 `MAX_GUILD_MEMBERS` 键 |
+| 403 | [错误回应](/http-api/#error-response) | `ACCOUNT_VERIFICATION_REQUIRED` , `INVITES_DISABLED` , `USER_BANNED_FROM_GUILD` 或 `USER_IP_BANNED_FROM_GUILD` |
+| 404 | [错误回应](/http-api/#error-response) | `GUILD_VISIT_NOT_FOUND` , 或`UNKNOWN_INVITE` 当邀请开始访问的消失 |
+| 404 | [错误回应](/http-api/#error-response) | `UNKNOWN_GUILD` 当开始访问的发现清单不再获得批准时 |
 
-The rate limit is 10 requests per 10 seconds, on the `invite:accept` bucket.
+速率限制为每10秒10个请求，在`invite:accept`桶上。

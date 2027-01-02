@@ -1,59 +1,68 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Snowflakes
-description: The 64-bit IDs ReOverChat gives every resource, how to get their creation time and how to send and page with them.
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 雪花 ID
+description: ReOverChat 为每个资源分配的 64 位 ID，以及如何获取其创建时间、如何用它进行分页。
 ---
 
-A snowflake is the 64-bit ID of a ReOverChat resource, such as a user, guild, channel, message or role. The HTTP API, the Admin API and the Gateway all use the same IDs, and an ID is unique only within the instance that issued it.
+雪花 ID（snowflake）是 ReOverChat 资源的 64 位 ID，例如用户、服务器、频道、消息或角色。HTTP API、管理 API 与网关都使用同一套 ID，并且一个 ID 只在签发它的实例内唯一。
 
-:::caution[Never parse a snowflake as a JSON number]
-ReOverChat sends every snowflake as a string of decimal digits, because a JSON number can't represent every one exactly. Parse each one into a 64-bit integer before you compare two snowflakes or sort a list of snowflakes.
+:::caution[切勿把雪花 ID 解析为 JSON 数字]
+ReOverChat 将所有雪花 ID 作为十进制数字字符串发送，因为 JSON 数字无法精确表示每一个 64 位整数。在比较两个雪花 ID 或对列表排序之前，先把它们解析为 64 位整数。
 :::
 
-## Format
+<a id="format"></a>
 
-A snowflake packs a timestamp, a worker ID and a sequence into 64 bits. Bit 63 is always 0.
+## 格式
 
-| Field | Bits | Description |
+雪花 ID 将时间戳、工作节点 ID 与序列号打包进 64 位。第 63 位始终为 0。
+
+| 字段 | 位 | 说明 |
 | --- | --- | --- |
-| Timestamp | 62 to 22 | Milliseconds since the ReOverChat epoch, `2015-01-01T00:00:00.000Z` |
-| Worker ID | 21 to 12 | The worker that issued the ID, from `0` through `1023` |
-| Sequence | 11 to 0 | A per-worker counter, from `0` through `4095` |
+| 时间戳 | 62 至 22 | 自 ReOverChat 纪元 `2015-01-01T00:00:00.000Z` 起的毫秒数 |
+| 工作节点 ID | 21 至 12 | 签发该 ID 的工作节点，取值 `0` 到 `1023` |
+| 序列号 | 11 至 0 | 每个工作节点的计数器，取值 `0` 到 `4095` |
 
-Every instance uses the same epoch. Don't rely on the worker ID or sequence.
+所有实例使用同一纪元。不要依赖工作节点 ID 或序列号。
 
-## Timestamps
+<a id="timestamps"></a>
 
-To get the creation time in Unix milliseconds, shift the snowflake right by 22 bits and add the epoch. To build a cursor for a given time, reverse that to get its smallest snowflake.
+## 时间戳
+
+要获取创建时间的 Unix 毫秒数，把雪花 ID 右移 22 位并加上纪元。要为某个时间构造游标，反推即可得到该时间对应的最小雪花 ID。
 
 ```text
 timestamp_ms = (snowflake >> 22) + 1420070400000
 snowflake = (timestamp_ms - 1420070400000) << 22
 ```
 
-Snowflakes cover `2015-01-01T00:00:00.000Z` through `2084-09-06T15:47:35.551Z`.
+雪花 ID 覆盖的时间范围为 `2015-01-01T00:00:00.000Z` 至 `2084-09-06T15:47:35.551Z`。
 
-A thread started from a message has that message's ID, so its timestamp is the message's. The thread's own creation time is `create_timestamp` in its [thread metadata](/http-api/threads/#thread-metadata-object).
+从消息创建的子区沿用该消息的 ID，因此它的时间戳就是该消息的时间戳。子区自身的创建时间是其[子区元数据](/zh-cn/http-api/threads/#thread-metadata-object)中的 `create_timestamp`。
 
-## Wire format
+<a id="wire-format"></a>
 
-Send snowflakes as strings too. The HTTP API and Gateway also take a JSON integer.
+## 传输格式
 
-| Surface | Accepts |
+发送雪花 ID 时也使用字符串。HTTP API 与网关同时也接受 JSON 整数。
+
+| 接口 | 接受 |
 | --- | --- |
-| HTTP request | A string or JSON integer from `0` through `9223372036854775807`, with no leading zero |
-| Gateway command | The same, except `0` is rejected |
+| HTTP 请求 | `0` 到 `9223372036854775807` 的字符串或 JSON 整数，且无前导零 |
+| 网关命令 | 同上，但拒绝 `0` |
 
-The HTTP API reports a malformed value as [`INVALID_SNOWFLAKE_FORMAT`](/http-api/errors/#validation-error-codes) and a value that is too large as [`SNOWFLAKE_OUT_OF_RANGE`](/http-api/errors/#validation-error-codes).
+HTTP API 会把格式错误的值报告为 [`INVALID_SNOWFLAKE_FORMAT`](/zh-cn/http-api/errors/#validation-error-codes)，把过大的值报告为 [`SNOWFLAKE_OUT_OF_RANGE`](/zh-cn/http-api/errors/#validation-error-codes)。
 
-## Pagination
+<a id="pagination"></a>
 
-Snowflakes sorted as integers are in creation order, and list endpoints use them as cursors. You can also [build a cursor from a timestamp](#timestamps).
+## 分页
 
-| Cursor | Selects |
+按整数排序的雪花 ID 即创建顺序，列表端点用它们作游标。你也可以[用时间戳构造游标](#timestamps)。
+
+| 游标 | 选择 |
 | --- | --- |
-| `before` | IDs lower than the cursor |
-| `after` | IDs higher than the cursor |
-| `around` | A window centred on the cursor, including it |
+| `before` | 小于游标的 ID |
+| `after` | 大于游标的 ID |
+| `around` | 以游标为中心（含游标）的窗口 |
 
-Only [List channel messages](/http-api/messages/#list-channel-messages) and [List messages from multiple channels](/http-api/messages/#list-messages-from-multiple-channels) accept `around`. Each endpoint lists the cursors it accepts, and a few use cursors that aren't snowflakes.
+只有[列出频道消息](/zh-cn/http-api/messages/#list-channel-messages)和[列出多个频道的消息](/zh-cn/http-api/messages/#list-messages-from-multiple-channels)接受 `around`。各端点会列出它接受的游标，少数端点使用非雪花 ID 的游标。

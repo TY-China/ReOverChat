@@ -1,328 +1,412 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Push notifications
-description: How to register a device for push notifications and decrypt the notifications it gets.
+title: 推送通知
+description: 如何注册设备以接收推送通知，以及如何解密收到的通知。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A Web Push registration gets each notification as an [RFC 8291](https://datatracker.ietf.org/doc/html/rfc8291) encrypted record. Your client generates a P-256 key pair and an auth secret, registers the public key and decrypts each record with the private key. These routes need a user session token.
+一个Web Push 注册以 [RFC 8291 (中文(简体) ).](https://datatracker.ietf.org/doc/html/rfc8291) 加密记录的方式获得每次通知。您的客户端生成一个 P-256 密钥对和一个认证密钥，注册公钥，用私钥解密每个记录。这些路由需要用户会话代号。
 
-## Registration formats
+<a id="registration-formats"></a>
 
-A registration is Web Push when `token` is an endpoint URL sent with both keys, and raw when `token` is a vendor device token sent with no keys.
+## 登记格式
 
-| Form | `token` | Keys |
+一个注册是Web Push,当`token`是两个密钥一起发送的端点URL,而当`token`是没有密钥的供应商设备代号发送时是原始的。
+
+| 表单 | `token` | 密钥 |
 | --- | --- | --- |
-| Web Push | A publicly routable endpoint URL | `encryption_key` and `auth_secret` |
-| Raw | A vendor device token | Neither |
+| 网络推 | 一个公开的可路由端点URL | `encryption_key` 和 `auth_secret` 时间 |
+| 原始内容 | 卖家设备代号 | 也没有 |
 
-`platform` is one of these values.
+`platform`是这些值之一。
 
-| Platform | Transport |
+| 平台 | 运输 |
 | --- | --- |
-| `android_fcm` | Firebase Cloud Messaging |
-| `ios_apns` | Apple Push Notification service |
-| `ios_apns_voip` | Apple PushKit, for incoming calls on iOS |
-| `android_unified_push` | UnifiedPush |
+| `android_fcm` | 火地云通讯 |
+| `ios_apns` | 苹果 Push 通知服务 |
+| `ios_apns_voip` | Apple PushKit, iOS 的来电 |
+| `android_unified_push` | 统一推出 |
 
-`android_unified_push` and `ios_apns_voip` only accept Web Push. An iOS device that receives calls registers both `ios_apns` and `ios_apns_voip`, each with its own key pair.
+`android_unified_push`和`ios_apns_voip`只接受Web Push. 一个接收到调用的iOS设备既登记了`ios_apns`,又登记了`ios_apns_voip`,每个设备都有自己的键对。
 
-## Device registration object
+<a id="device-registration-object"></a>
 
-### Structure
+## 设备注册 object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| device_id | string | The registration ID, 32 lowercase hexadecimal characters |
+| device_id | string | 注册名 ID , 32 小写十六进制字符 |
 
-Registering again with the same `platform`, `app_id`, `provider_environment` and `token` replaces the registration but keeps its `device_id` unchanged.
+再次以同为`platform`.,`app_id`.,`provider_environment`和`token`注册，取代注册，但保持了`device_id`不变。
 
-## Register mobile push device
+<a id="register-mobile-push-device"></a>
+
+## 注册移动推车设备
 
 <RouteHeader method="POST" path="/v1/users/@me/mobile-devices" />
 
-Stores a push registration and returns its [device registration](#device-registration-object) object. Web Push endpoints must be `https` URLs on public hosts.
+存储一推注册并返回其 [设备注册](#device-registration-object) object。Web Push 端点必须在公共主机上为`https` URL.
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| platform | string | The [platform](#registration-formats) of the device |
-| token | string | The endpoint URL, or the vendor token on a raw registration (1-4096 characters) |
-| encryption_key? | string | The base64url P-256 public key, Web Push only (1-1024 characters) |
-| auth_secret? | string | The base64url auth secret, Web Push only (1-1024 characters) |
-| app_id? | string | The client build, such as `stable`, `beta` or `canary` (default `stable`) |
-| provider_environment? | string | `production` or `development`, used by APNs only |
-| user_agent? | string | A user agent string describing the device (1-1024 characters) |
+| platform | string | 设备的 [平台](#registration-formats) |
+| token | string | 端点为URL,或原始注册上的卖家代号(1-4096字符) |
+| encryption_key? | string | Base64url P-256 公用密钥，仅Web Push (1-1024个字符) |
+| auth_secret? | string | Base64url 认证密钥，Web Push 仅限 (1-1024个字符) |
+| app_id? | string | 客户端构建，如 `stable` , `beta` 或 `canary` (默认为 `stable` ) |
+| provider_environment? | string | `production` 或 `development` , 仅由 APN 使用 |
+| user_agent? | string | 一个描述设备的用户代理 string (1- 1024 个字符) |
 
-When `provider_environment` is omitted, it defaults to `production` on `ios_apns` and `ios_apns_voip` and stays empty on other platforms. To get thread and forum [new post](/http-api/forums/#new-post-notifications) notifications on this device, send the request with the [`channel_threads` client capability](/http-api/threads/#client-capability).
+当`provider_environment`被省略时，它默认为`ios_apns`和`ios_apns_voip`上的`production`,并在其他平台上保持空。要获取此设备上的线程和论坛 [新员额](/http-api/forums/#new-post-notifications) 通知，请用 [`channel_threads` client capability](/http-api/threads/#client-capability) 发送请求。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [device registration](#device-registration-object) object | The registration was stored |
-| 400 | [error response](/http-api/#error-response) | `INVALID_FORM_BODY` when the body matches neither form |
-| 400 | [error response](/http-api/#error-response) | `URL_NOT_PUBLICLY_ROUTABLE` on `token` when the endpoint is a private or reserved address |
+| 200 | [设备注册](#device-registration-object)   object | 登记被存储 |
+| 400 | [错误回应](/http-api/#error-response) | 当身体与两者均不相匹配时`INVALID_FORM_BODY` |
+| 400 | [错误回应](/http-api/#error-response) | 当端点是私人地址或保留地址时，`URL_NOT_PUBLICLY_ROUTABLE` 上的`token` |
 
-The rate limit is 20 requests per minute, on the `user:push:subscribe` bucket.
+速率限制是每分钟20个请求，在`user:push:subscribe`桶上。
 
-## Unregister mobile push device
+<a id="unregister-mobile-push-device"></a>
+
+## 未注册移动推车设备
 
 <RouteHeader method="POST" path="/v1/users/@me/mobile-devices/unregister" />
 
-Removes the registration that matches `platform`, `token`, `app_id` and `provider_environment`, and returns 200 even when none matches.
+删除匹配 `platform`、`token`、`app_id` 和 `provider_environment` 的注册，并在没有匹配时返回 200。
 
-### JSON body
+<a id="json-body-1"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| platform | string | The [platform](#registration-formats) sent at registration |
-| token | string | The token sent at registration (1-4096 characters) |
-| app_id? | string | The client build sent at registration (default `stable`) |
-| provider_environment? | string | The environment sent at registration |
+| platform | string | 注册时发送的[平台](#registration-formats) |
+| token | string | 注册时发出的令牌( 1- 4096 个字符) |
+| app_id? | string | 注册时发送的客户端构建( 默认 `stable` ) |
+| provider_environment? | string | 登记时发送的环境 |
 
-### Response body
+<a id="response-body"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| success | boolean | Always `true` |
+| success | boolean | 总是`true` |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The registration was removed, or there was none |
+| 200 | 回应机构 | 登记被取消，或者没有 |
 
-The rate limit is 40 requests per minute, on the `user:push:unsubscribe` bucket.
+速率限制为每分钟40个请求，在`user:push:unsubscribe`桶上。
 
-## Mobile device object
+<a id="mobile-device-object"></a>
 
-### Structure
+## 移动设备 object
 
-| Field | Type | Description |
+<a id="structure-1"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| device_id | string | The registration ID |
-| platform | string | The [platform](#registration-formats) |
-| app_id | ?string | The client build sent at registration |
-| provider_environment | ?string | The APNs environment, null on other platforms |
-| user_agent | ?string | The user agent sent at registration |
+| device_id | string | 登记号 ID |
+| platform | string | [平台](#registration-formats) 时速 |
+| app_id | ?string | 注册时发送的客户端构建 |
+| provider_environment | ?string | APNs环境，null在其他平台上 |
+| user_agent | ?string | 注册时发送的用户代理 |
 
-## List mobile push devices
+<a id="list-mobile-push-devices"></a>
+
+## 列出移动推进设备
 
 <RouteHeader method="GET" path="/v1/users/@me/mobile-devices" />
 
-Returns every mobile registration on the account. Browser subscriptions are left out.
+返回账户上的每个移动注册。浏览器订阅被忽略。
 
-### Response body
+<a id="response-body-1"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| devices | array[[mobile device](#mobile-device-object) object] | The registrations |
+| devices | array  [[mobile device](#mobile-device-object)   object ] | 登记 |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | Always |
+| 200 | 回应机构 | 永远 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:push:list` bucket.
+速率限制为每10秒40个请求，在`user:push:list`桶上。
 
-## Delete mobile push device
+<a id="delete-mobile-push-device"></a>
+
+## 删除移动推进设备
 
 <RouteHeader method="DELETE" path="/v1/users/@me/mobile-devices/{device_id}" />
 
-Removes the registration with this `device_id`, and returns 200 even when none matches.
+删除此 `device_id` 的注册，即使没有匹配，也返回 200。
 
-### Response body
+<a id="response-body-2"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| success | boolean | Always `true` |
+| success | boolean | 总是`true` |
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The registration was removed, or there was none |
+| 200 | 回应机构 | 登记被取消，或者没有 |
 
-The rate limit is 40 requests per minute, on the `user:push:unsubscribe` bucket.
+速率限制为每分钟40个请求，在`user:push:unsubscribe`桶上。
 
-## Browser push subscriptions
+<a id="browser-push-subscriptions"></a>
 
-A browser registers the [PushSubscription](https://developer.mozilla.org/en-US/docs/Web/API/PushSubscription) it gets from the Push API. The subscription ID comes from the endpoint, so subscribing again with the same endpoint replaces the subscription. An account keeps at most 100 push registrations across browsers and devices. Past that, a new one removes earlier registrations, starting with the ones from the same session.
+## 浏览器按下订阅
 
-## Push subscription object
+一个浏览器注册它从 Push API 得到的 [按下订阅](https://developer.mozilla.org/en-US/docs/Web/API/PushSubscription)。订阅ID来自端点，所以再次以同端点签名取代了订阅。一个账户最多保存了100个浏览器和设备之间的推取登记。过去，新的登记从同一会话的登记开始取消。
 
-### Structure
+<a id="push-subscription-object"></a>
 
-| Field | Type | Description |
+## 按下订阅 object
+
+<a id="structure-2"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| subscription_id | string | The subscription ID |
-| user_agent | ?string | The user agent sent when subscribing |
+| subscription_id | string | 订阅 ID |
+| user_agent | ?string | 签名时发送的用户代理 |
 
-## Push subscription keys object
+<a id="push-subscription-keys-object"></a>
 
-### Structure
+## 按下订阅键 object
 
-| Field | Type | Description |
+<a id="structure-3"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| p256dh | string | The base64url P-256 public key (1-256 characters) |
-| auth | string | The base64url auth secret (1-256 characters) |
+| p256dh | string | Base64url P-256公钥 (1-256个字符) |
+| auth | string | Base64url 认证密钥 (1-256 个字符) |
 
-## Subscribe to push notifications
+<a id="subscribe-to-push-notifications"></a>
+
+## 订阅以推动通知
 
 <RouteHeader method="POST" path="/v1/users/@me/push/subscribe" />
 
-Stores a browser subscription and returns its ID. To get thread and forum [new post](/http-api/forums/#new-post-notifications) notifications, send the request with the [`channel_threads` client capability](/http-api/threads/#client-capability).
+存储浏览器订阅并返回其 ID。要获得线程和论坛 [新员额](/http-api/forums/#new-post-notifications) 通知，请用 [`channel_threads` client capability](/http-api/threads/#client-capability) 发送请求。
 
-### JSON body
+<a id="json-body-2"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| endpoint | string | The subscription endpoint URL, an `https` URL on a public host |
-| keys | [push subscription keys](#push-subscription-keys-object) object | The subscription keys |
-| user_agent? | string | A user agent string describing the browser (1-1024 characters) |
-| installed_app? | boolean | Whether the client runs as an installed web app |
+| endpoint | string | 订阅端点 URL , 公共主机上的 `https` URL |
+| keys | [按下订阅键](#push-subscription-keys-object)   object | 订阅密钥 |
+| user_agent? | string | 一个描述浏览器的用户代理 string (1- 1024 个字符) |
+| installed_app? | boolean | 客户端是否作为已安装的网络应用程序运行 |
 
-### Response body
+<a id="response-body-3"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| subscription_id | string | The subscription ID |
+| subscription_id | string | 订阅 ID |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The subscription was stored |
-| 400 | [error response](/http-api/#error-response) | `URL_NOT_PUBLICLY_ROUTABLE` on `endpoint` when the endpoint is a private or reserved address |
+| 200 | 回应机构 | 订阅已存储 |
+| 400 | [错误回应](/http-api/#error-response) | 当端点是私人地址或保留地址时，`URL_NOT_PUBLICLY_ROUTABLE` 上的`endpoint` |
 
-The rate limit is 20 requests per minute, on the `user:push:subscribe` bucket.
+速率限制是每分钟20个请求，在`user:push:subscribe`桶上。
 
-## Rotate a push subscription
+<a id="rotate-a-push-subscription"></a>
+
+## 旋转一推订阅
 
 <RouteHeader method="POST" path="/v1/users/@me/push/rotate" />
 
-Replaces the subscription for `old_endpoint` with one for `endpoint`. Call it from the service worker's [`pushsubscriptionchange`](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/pushsubscriptionchange_event) event.
+将 `old_endpoint` 的订阅替换为 `endpoint`。从服务员的[`pushsubscriptionchange`](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/pushsubscriptionchange_event)活动中调用。
 
-### JSON body
+<a id="json-body-3"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| old_endpoint | string | The endpoint the browser replaced |
-| endpoint | string | The new endpoint URL, an `https` URL on a public host |
-| keys | [push subscription keys](#push-subscription-keys-object) object | The keys of the new subscription |
-| user_agent? | string | A user agent string describing the browser (1-1024 characters) |
-| installed_app? | boolean | Whether the client runs as an installed web app |
+| old_endpoint | string | 浏览器替换的端点 |
+| endpoint | string | 新的端点为 URL , 公共主机上的 `https` URL |
+| keys | [按下订阅键](#push-subscription-keys-object)   object | 新订阅的密钥 |
+| user_agent? | string | 一个描述浏览器的用户代理 string (1- 1024 个字符) |
+| installed_app? | boolean | 客户端是否作为已安装的网络应用程序运行 |
 
-The response and rate limit are the same as [Subscribe to push notifications](#subscribe-to-push-notifications).
+回应和速率限制与[订阅以推动通知](#subscribe-to-push-notifications)相同。
 
-## List push subscriptions
+<a id="list-push-subscriptions"></a>
+
+## 列表按键订阅
 
 <RouteHeader method="GET" path="/v1/users/@me/push/subscriptions" />
 
-Returns the account's browser subscriptions. Mobile registrations are left out.
+返回账户的浏览器订阅。移动登记被排除在外。
 
-### Response body
+<a id="response-body-4"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| subscriptions | array[[push subscription](#push-subscription-object) object] | The subscriptions |
+| subscriptions | array  [[push subscription](#push-subscription-object)   object ] | 订阅 |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | Always |
+| 200 | 回应机构 | 永远 |
 
-The rate limit is 40 requests per 10 seconds, on the `user:push:list` bucket.
+速率限制为每10秒40个请求，在`user:push:list`桶上。
 
-## Unsubscribe from push notifications
+<a id="unsubscribe-from-push-notifications"></a>
+
+## 取消从按键通知的订阅
 
 <RouteHeader method="DELETE" path="/v1/users/@me/push/subscriptions/{subscription_id}" />
 
-Removes the subscription, and returns 200 even when none matches.
+删除订阅，即使没有匹配，也返回 200。
 
-### Response body
+<a id="response-body-5"></a>
 
-| Field | Type | Description |
+### 回应机构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| success | boolean | Always `true` |
+| success | boolean | 总是`true` |
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | response body | The subscription was removed, or there was none |
+| 200 | 回应机构 | 订阅被删除，或者没有 |
 
-The rate limit is 40 requests per minute, on the `user:push:unsubscribe` bucket.
+速率限制为每分钟40个请求，在`user:push:unsubscribe`桶上。
 
-## Handling an incoming push
+<a id="handling-an-incoming-push"></a>
 
-ReOverChat posts one `aes128gcm` record to a Web Push endpoint for each notification. A raw registration gets an unencrypted APNs or FCM message instead, with the title "ReOverChat", the body "New message", the badge count and only the ids needed to open the channel. A record has at most 2713 bytes of JSON. When a notification is too large, ReOverChat leaves out media and icons and shortens the body text, and your client has to handle those fields being missing.
+## 处理接通的推力
 
-ReOverChat sets these Web Push headers on each record.
+ReOverChat将一个`aes128gcm`记录发布到Web Push的每个通知的端点。原始注册获得未加密的APN或FCM消息取而代之，标题为"ReOverChat",正文为"新消息",徽章计数并仅需要ID来打开频道。一个记录最多有2713个字节的JSON. 当一个通知太大时，ReOverChat会把媒体和图标抛出，并缩短正文文本，你的客户端必须处理那些缺失的字段。
 
-| Header | Value |
+ReOverChat在每个记录上设置这些Web Push头。
+
+| 页眉 | 数值 |
 | --- | --- |
-| TTL | `86400` on a notification and a clear, and `0` on a call ring and a ring cancel |
-| Urgency | `high` on a notification, a call ring and a ring cancel, and `low` on a clear |
+| TTL | `86400`在通知和清晰，`0`在呼叫环和一个环取消 |
+| 紧急性 | 通知上的`high`,电话铃和戒指取消，`low`在清晰的 |
 
-Each payload is one of these kinds.
+每种负载都是其中的一种。
 
-| Kind | How to recognise it | What to do |
+| 仁爱 | 如何识别它 | 怎么办 |
 | --- | --- | --- |
-| Notification | Any other payload | Show it, using `title`, `body`, `icon` and `image_url`, and open `data.url` when tapped |
-| Clear | Top-level `type` is `notification_clear` and `action` is `clear_channel` | Dismiss what you showed for `data.channel_id` |
-| Call ring | Top-level `type` is `call_ring` | Ring, using the [call ring fields](#call-ring) under `data` |
-| Ring cancel | Top-level `type` is `call_ring_cancel` | Stop the ring for `data.message_id` in `data.channel_id` |
+| 通知 | 任何其他负载 | 显示，使用`title` ,`body` ,`icon` 和`image_url` ,并打开被窃听的`data.url`。 |
+| 清除 | 顶级的`type`为`notification_clear`,而`action`为`clear_channel`. | 将您显示的 `data.channel_id` 解除 |
+| 电话铃 | 顶级 `type` 为 `call_ring` | 环，在 `data` 下使用 [调用环字段](#call-ring) |
+| 环已取消 | 顶级 `type` 为 `call_ring_cancel` | 停止 `data.message_id` 的 `data.channel_id` 环 |
 
-When an endpoint returns 404 or 410, ReOverChat removes the registration. It retries a 429 or 5xx response and keeps the registration.
+当一个端点返回404或410时，ReOverChat会去掉注册。它重复了429或5xx的答复，并保留注册。
 
-### Call ring
+<a id="call-ring"></a>
 
-Only `ios_apns_voip` registrations and Web Push `android_fcm` registrations get call rings, and an `ios_apns_voip` registration gets nothing else. A call ring payload has these fields under `data`.
+### 电话铃
 
-| Field | Type | Description |
+只有`ios_apns_voip`注册和Web Push `android_fcm`注册才能得到呼叫环，而`ios_apns_voip`注册则得不到其他任何。一个呼叫环负载在`data`下有这些场。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type | string | Always `call_ring` |
-| channel_id | string | The private channel the call is in |
-| message_id | string | The call message, which identifies the call |
-| target_user_id | string | The account being rung |
-| started_at_ms | integer | When the ring started, in milliseconds since the Unix epoch |
-| expires_at_ms | integer | When the ring ends, in milliseconds since the Unix epoch |
-| caller_id? | string | The account placing the call |
-| caller_name? | string | The name to show for the caller |
-| caller_avatar_url? | string | An image URL for the caller |
+| type | string | 总是`call_ring` |
+| channel_id | string | 电话在私人频道 |
+| message_id | string | 呼叫信息，它识别呼叫 |
+| target_user_id | string | 账户正在运行 |
+| started_at_ms | integer | 戒指开始后，以毫秒计，自Unix纪元开始 |
+| expires_at_ms | integer | 当戒指结束时，以毫秒为单位，自 Unix 纪元开始 |
+| caller_id? | string | 拨号的账户 |
+| caller_name? | string | 给打电话者显示的名字 |
+| caller_avatar_url? | string | 呼叫者的图像 URL |
 
-`caller_id` and `caller_name` are sent together or not at all, and `caller_avatar_url` can be missing even when they are present. Ring until `expires_at_ms` even when they are missing.
+`caller_id`和`caller_name`是一起发送或根本不发送的，而`caller_avatar_url`即使在场也可能被丢失。环到`expires_at_ms` 即使他们失踪。
 
-### Ring cancel
+<a id="ring-cancel"></a>
 
-When the account answers on another device, declines, stops being rung or the call ends, ReOverChat sends a ring cancel to the Web Push `android_fcm` registrations of that account. An `ios_apns_voip` registration gets no ring cancel and keeps ringing until `expires_at_ms` or until the Gateway connection reports that the call is over. The account can be rung again in the same call, and each ring has its own `started_at_ms`. A ring cancel ends every ring for that `message_id` whose `started_at_ms` is at or before the cancel's `started_at_ms`. Ignore a ring cancel that is older than the ring you are showing, since the account was rung again after it. A ring cancel can arrive before the ring it cancels, so keep it and do not ring when a late ring it covers arrives. A ring cancel payload has these fields under `data`.
+### 环已取消
 
-| Field | Type | Description |
+当账户在另一个设备上回答，下降，停止被rung或呼叫结束时，ReOverChat会向Web Push `android_fcm`的账户注册发送一个环取消。`ios_apns_voip`注册不会取消环并一直铃声直到`expires_at_ms`,或者直到Gateway连接报告呼叫结束。账户可以在同一个呼叫中再次被rung所使用，每个环都有自己的`started_at_ms`. `message_id`的`started_at_ms`在被取消的`started_at_ms` 上或之前，忽略一个比您显示的环要长的环取消，因为账户在它之后又被运行了。取消戒指可以在其取消戒指之前到达，所以保留它，当它覆盖的后期戒指到达时不要再响。一个环取消负载在`data`下有这些场。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type | string | Always `call_ring_cancel` |
-| channel_id | string | The private channel the call is in |
-| message_id | string | The call message, which identifies the call |
-| target_user_id | string | The account the ring was for |
-| started_at_ms | integer | The `started_at_ms` of the ring this cancel ends, or later |
+| type | string | 总是`call_ring_cancel` |
+| channel_id | string | 电话在私人频道 |
+| message_id | string | 呼叫信息，它识别呼叫 |
+| target_user_id | string | 戒指的账户 |
+| started_at_ms | integer | 此环的 `started_at_ms` 已取消，或稍后结束 |
 
-### Call rings on iOS
+<a id="call-rings-on-ios"></a>
 
-iOS ends an app that gets a PushKit push without reporting a call to CallKit. Report a call for every PushKit push before you decrypt it, then end it right away in any of these cases.
+### 在iOS上呼叫铃声
 
-| Case | Cause |
+iOS结束一个获得PushKit推的应用程序，而不报告CallKit的呼叫。在你解密之前，报告每个PushKit推力的呼声，然后在任何这类情况下立即结束。
+
+| 大小写 | 原因 |
 | --- | --- |
-| The record does not decrypt | The registered keys no longer match your key pair |
-| `type` is not `call_ring` | The push is not a call ring |
-| The Gateway reports no live call for `channel_id` | The call ended before the ring arrived |
+| 记录没有解密 | 注册的密钥不再匹配您的密钥对 |
+| `type` 不是`call_ring` 单曲 | 推力不是电话铃 |
+| 网关报告没有实时调用`channel_id` | 电话在戒指来之前就结束了 |
 
-Use `message_id` to build the CallKit call UUID, so every push for the same call maps to one CallKit call.
+使用`message_id`来构建 CallKit call UUID ,所以每次将相同的调用地图推向一个 CallKit 调用。
 
-### When decryption fails
+<a id="when-decryption-fails"></a>
 
-Discard the record and show nothing. ReOverChat can't tell that decryption failed, and your client has to unregister and register again with its current keys.
+### 当解密失败时
+
+弃出所录而出一无所出。ReOverChat 无法分辨解密失败，您的客户端必须重新注册并再次使用其当前密钥注册。

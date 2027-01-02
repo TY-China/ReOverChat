@@ -72,3 +72,10 @@ const updated = lastUpdated?.toLocaleDateString('en-GB', {
 	)
 }
 <h1 id={PAGE_TITLE_ID} data-pagefind-ignore data-pagefind-meta="title">{entry.data.title}</h1>
+{
+	entry.data.mtDraft === true && (
+		<p class="flx-mtdraft not-content" data-pagefind-ignore>
+			本页为机器翻译初稿，术语与表述仍待人工校对；API、字段与代码以英文原版为准。
+		</p>
+	)
+}

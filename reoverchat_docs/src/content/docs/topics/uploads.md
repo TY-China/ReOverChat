@@ -1,72 +1,82 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Attachment uploads
-description: Upload message attachments and stream previews before you use them.
+title: 附件上传
+description: 在使用前上传消息附件与直播预览。
 ---
 
-You can send attachments as `files[n]` parts in a [multipart message](/http-api/#request-body-formats), or upload them first and attach them by their upload key (`upload_filename`). To upload them first, follow these steps:
+您可以在 [多段消息](/http-api/#request-body-formats) 中将附件作为 `files[n]` 部件发送，或者先上传，并按其上传密钥( `upload_filename` ) 附加它们。要先上传，请遵循这些步骤：
 
-1. Request an upload plan.
-2. Send the bytes to its upload URLs.
-3. Complete the upload if it is multipart.
-4. Attach the upload by its key to a new message, an edited message or a new thread.
+1. 国家请求上传计划。2. 国家将字节发送到它的上传 URL。3个如果上传为多部分，则完成上传。4,第4条。将上传的按键附加到新信件、已编辑的信件或新子区上。
 
-Uploading first needs `presigned_attachment_uploads` set to true in [instance features](/http-api/instance/#instance-features-object). When it is off, the plan and completion requests return 403 `FEATURE_TEMPORARILY_DISABLED`, and you send files in a multipart message.
+上传首个需要 `presigned_attachment_uploads` 设置为 [实例特性](/http-api/instance/#instance-features-object) 的正则。当它关闭时，计划和完成请求返回403 `FEATURE_TEMPORARILY_DISABLED` ,您在多段信件中发送文件。
 
-## Choose how to upload
+<a id="choose-how-to-upload"></a>
 
-Each file can be up to the [`max_attachment_file_size`](/http-api/instance/#limit-keys) limit. A bot gets the lower of that limit and [`max_bot_attachment_file_size`](/http-api/instance/#limit-keys), which is 52428800 bytes (50 MiB) by default. On ReOverChat's own instance, an account without premium has a `max_attachment_file_size` of 26214400 bytes (25 MiB) by default, and a bot gets 25 MiB there. A self-hosted instance allows 500 MiB by default, and a bot gets 50 MiB.
+## 选择如何上传
 
-In a multipart message, ReOverChat checks each file part while it arrives. When a part goes over the limit, the request fails with 400 `FILE_SIZE_TOO_LARGE`. When `Content-Length` is larger than every allowed file plus the rest of the message, the request fails with 413 `FILE_SIZE_TOO_LARGE` and ReOverChat saves none of it. In both cases ReOverChat gets up to 64 MiB of the rest of the body before it responds. If more is left, it responds right away and closes the connection, and some HTTP clients then report a connection reset and never show the response. Check each file's size against the limit before you send it.
+每个文件可以达到[`max_attachment_file_size`](/http-api/instance/#limit-keys)的限制。一个bot得到该限制和[`max_bot_attachment_file_size`](/http-api/instance/#limit-keys)的下限，默认为52428800字节(50 MiB). 在ReOverChat自己的案例中，一个没有溢价的账户默认拥有2621400字节(25个米B)的`max_attachment_file_size`,一个bot在那里得到25个米B. 自发托管实例默认允许500个米B,而一瓶得到50个米B.
 
-When the instance is already streaming many files, a file part can wait up to 10 seconds and then fail with 503 and a `Retry-After` header. A multipart request also has to finish within the instance's request timeout, which is 120 seconds by default.
+在多段信件中，ReOverChat 在文件到达时检查每个文件部分。当部分超过限制时，请求以400 `FILE_SIZE_TOO_LARGE`失败。当`Content-Length`大于每个允许的文件外加其他信件时，请求会以413 `FILE_SIZE_TOO_LARGE`失败，而ReOverChat则不保存其中任何一款。在这两种情况下，ReOverChat在回复前最多得到身体其余部分的64个MiB. 如果剩下更多，它会立即响应并关闭连接，一些HTTP客户端然后报告连接重置，从不显示响应。在发送前对照限制检查每个文件的大小。
 
-The web and desktop apps upload files first if the instance has `presigned_attachment_uploads` on, and bots should do so for large files. The bytes go directly to storage or the upload relay, in one request or in parts for a file above 10 MiB. The API request timeout does not apply to them.
+当实例已经流出许多文件时，一个文件部分可以等到10秒后再以503和`Retry-After`头来失败。多部分请求还必须在实例的请求超时内完成，默认超时为120秒。
 
-## Request an upload plan
+网页和桌面应用程序在实例上存在`presigned_attachment_uploads`时首先上传文件，bots应该为大文件上传。字节直接去存储或上传中继，在一个请求中或部分中，用于一个高于10 MiB的文件。API请求超时不适用于它们。
 
-Call [Request attachment upload URLs](/http-api/messages/#request-attachment-upload-urls) with up to 10 files, each with its exact byte count.
+<a id="request-an-upload-plan"></a>
 
-Each file in the plan has an `upload_mode` that decides which fields it gets.
+## 请求上传计划
 
-| Value | When | Added fields |
+调用 [请求附件上传 URL](/http-api/messages/#request-attachment-upload-urls) 最多可有10个文件，每个文件都有精确的字节数。
+
+计划中的每个文件都有一个`upload_mode`,决定它得到的字段。
+
+| 数值 | 何时 | 已添加字段 |
 | --- | --- | --- |
-| singlepart | A `file_size` of at most 10485760 bytes (10 MiB) | `upload_url` |
-| multipart | A `file_size` above 10485760 bytes | `upload_id`, `part_size` and `parts` |
+| singlepart | 最多为10485760字节的`file_size`( 10 MiB) | `upload_url` |
+| multipart | 10485760 字节以上的 a `file_size` | `upload_id` , `part_size` 和 `parts` 相接点 |
 
-Each `parts` entry has a `part_number` starting at 1 and its own `upload_url`.
+每个`parts`条目有一个`part_number`从1起，并有自己的`upload_url`.
 
-## Upload the bytes
+<a id="upload-the-bytes"></a>
 
-Send a `PUT` to each `upload_url` exactly as returned, with no `Authorization` header. ReOverChat picks `content_type` from the file name, and a singlepart upload must send the whole file with it as `Content-Type`. A multipart upload sends each part to its own URL, with exactly `part_size` bytes in every part except the last.
+## 上传字节
 
-An upload URL points to storage or to the [upload relay](/media-proxy/upload-relay/), and it expires after the time below.
+按返回的准确方式向每个`upload_url`发送一个`PUT`,没有`Authorization`头。ReOverChat从文件名中选择了`content_type`,一个单段上传必须将整个文件作为`Content-Type`发送。一个多段上传将每个部分发送到自己的URL. ,每个部分中除最后一个部分外，都有准确的`part_size`字节。
 
-| Upload URL | Lifetime |
+上传的URL指向存储或[上传中继](/media-proxy/upload-relay/),在下面的时间后失效。
+
+| 上传 URL | 终身 |
 | --- | --- |
-| Storage, singlepart | 5 minutes |
-| Storage, multipart part | 1 hour |
-| Upload relay | 15 minutes by default, and the instance can change it |
+| 储存，单部分 | 5分钟 |
+| 多部分储存 | 1小时 |
+| 上传中继 | 15分钟的默认，实例可以改变它 |
 
-Keep upload URLs out of logs. Anyone who has one can upload to it until it expires. When a URL expires, request a new upload plan and then send the whole file over again.
+继续上传日志中的 URL。任何拥有一个的人都可以上传到它，直到它过期。当一个URL过期时，请求一个新的上传计划，然后再次发送整个文件。
 
-## Complete a multipart upload
+<a id="complete-a-multipart-upload"></a>
 
-After every part has uploaded, call [Complete attachment upload](/http-api/messages/#complete-attachment-upload) with the `upload_filename` and `upload_id` of up to 10 uploads. ReOverChat checks permissions and the file size limit again. If completion fails because no parts arrived, the parts are too large or storage can't finish the upload, ReOverChat cancels it and you need a new plan.
+## 完成多段上传
 
-## Attach the upload
+在每个部分上传后，用最多10个上传的`upload_filename`和`upload_id`调用[完整附件上传](/http-api/messages/#complete-attachment-upload). 重新检查权限和文件大小限制。如果由于没有部件到达而完成失败，部件太大或者存储无法完成上传，ReOverChat取消，需要一个新的计划。
 
-Put the `upload_filename` in a [pre-uploaded attachment](/http-api/messages/#pre-uploaded-attachment-object) for [Create message](/http-api/messages/#create-message), [Modify message](/http-api/messages/#modify-message) or [Start thread](/http-api/threads/#start-thread) in a forum or media channel.
+<a id="attach-the-upload"></a>
 
-An upload key works once, for the user and channel that requested it. Using a key that belongs to someone else, was requested for another channel or was already used returns 400 `INVALID_FORM_BODY` with `UPLOADED_ATTACHMENT_NOT_FOUND`.
+## 附加上传
 
-A key whose bytes never uploaded returns the same error with `FILE_NOT_FOUND`.
+在论坛或媒体频道中将`upload_filename`放入[预装附件](/http-api/messages/#pre-uploaded-attachment-object)为[创建信件](/http-api/messages/#create-message),[修改信件](/http-api/messages/#modify-message)或[开始线程](/http-api/threads/#start-thread).
 
-## Stream previews
+上传密钥一次，用于用户和要求它使用的频道。使用属于他人的密钥，请求用于另一个信道，或是已经使用 `UPLOADED_ATTACHMENT_NOT_FOUND` 返回 400 `INVALID_FORM_BODY`。
 
-A stream preview is a JPEG of at most 1000000 bytes that shows for a voice stream. Upload it with either of these [Streams API](/http-api/streams/) endpoints:
+键，其字节从未上传到 `FILE_NOT_FOUND` 中返回同样的错误。
 
-- [Upload stream preview](/http-api/streams/#upload-stream-preview) takes the image as canonical base64 in JSON, using the standard alphabet with padding. Any other encoding returns 400 `INVALID_STREAM_THUMBNAIL_PAYLOAD`.
-- [Create stream preview upload URL](/http-api/streams/#create-stream-preview-upload-url) returns a URL. Send the JPEG to it with `PUT` and the returned `content_type` before `expires_at`, and keep it at or under `max_bytes`.
+<a id="stream-previews"></a>
 
-A preview expires one day after you upload it or request its upload URL, and after that [Get stream preview](/http-api/streams/#get-stream-preview) returns 404 Not Found.
+## 流预览
+
+流预览是最多为1000000字节的JPEG,用于显示语音流。上传其中两个 [流出 API](/http-api/streams/) 端点：
+
+- [上传流预览](/http-api/streams/#upload-stream-preview)将图像取作JSON中的cononical base64,使用有平板字的标准字母。其他编码返回 400 `INVALID_STREAM_THUMBNAIL_PAYLOAD`。- [创建流预览上传 URL](/http-api/streams/#create-stream-preview-upload-url)返回一个URL. 将JPEG与`PUT`一起发送到它，并将返回的`content_type`在`expires_at`之前，并保留在`max_bytes`上或下。
+
+预览在您上传或请求上传URL后一天会过期，之后[获取流预览](/http-api/streams/#get-stream-preview)返回404 Not Found.

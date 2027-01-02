@@ -1,34 +1,44 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Thread members
-description: Thread member objects, joining and leaving threads, member lists, and thread notification settings.
+title: 子区成员
+description: 子区成员对象、加入与离开子区、成员列表以及子区通知设置。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-A thread member records that a user joined a [thread](/http-api/threads/). A thread has at most 1,000 members. Requests from users need the [`channel_threads` client capability](/http-api/threads/#client-capability) and otherwise return 404 `NOT_FOUND`. Every endpoint returns 400 `INVALID_CHANNEL_TYPE` when the channel is not a thread and 403 `MISSING_ACCESS` when you cannot view it.
+一个线程成员记录一个用户加入了一个[线程](/http-api/threads/). 一条线最多有1000名成员。用户的请求需要[`channel_threads` client capability](/http-api/threads/#client-capability),否则返回404`NOT_FOUND`. 每个端点在通道不是线程时返回400 `INVALID_CHANNEL_TYPE`,在无法查看时返回403 `MISSING_ACCESS`.
 
-## Thread member object
+<a id="thread-member-object"></a>
 
-### Structure
+## 子区成员 object
 
-| Field | Type | Description |
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id?<sup>1</sup> | snowflake | The ID of the thread |
-| user_id?<sup>1</sup> | snowflake | The ID of the user |
-| join_timestamp | ISO8601 timestamp | The time the user last joined the thread |
-| flags | integer | The [thread member flags](#thread-member-flags) |
-| muted?<sup>2</sup> | boolean | Whether the user muted the thread |
-| mute_config?<sup>2</sup> | ?[guild mute configuration](/http-api/users/settings/#guild-mute-configuration-object) object | The mute expiry of the thread |
-| member?<sup>3</sup> | [guild member](/http-api/guild-members/#guild-member-object) object | The guild member of the user |
+| 雪花 ID? <sup> 1 个</sup> | snowflake | 线程的 ID |
+| user_id ? <sup> 1 </sup> | snowflake | 用户的 ID |
+| join_timestamp | ISO8601 乘以时标 | 用户上次加入线程的时间 |
+| flags | integer | [线程成员旗](#thread-member-flags) 时速 |
+| 哑巴？<sup> 2 </sup> 时间轴： | boolean | 用户是否对子区小声 |
+| mute_config ? <sup> 2 </sup> | ? [盾形哑弹配置](/http-api/users/settings/#guild-mute-configuration-object)   object | 线程的哑巴过期 |
+| 成员？<sup> 3个</sup> 时间轴： | [盾成员](/http-api/guild-members/#guild-member-object)   object | 用户的盾牌成员 |
 
-<sup>1</sup> Omitted on the `member` of a thread in [Ready](/gateway/events/#ready), [Guild Create](/gateway/events/#guild-create) and [Guild Sync](/gateway/events/#guild-sync)
+<sup> 1 </sup> 以 [准备](/gateway/events/#ready) , [关联创建](/gateway/events/#guild-create) 和 [关节同步](/gateway/events/#guild-sync) 等线条上发音。
 
-<sup>2</sup> Present only on the caller's own membership
+<sup> 2 </sup> 仅以打电话者自己的会员身份出席
 
-<sup>3</sup> Present when the request sets `with_member` and the user is still in the guild. Each `added_members` entry of [Thread Members Update](/gateway/threads/#thread-members-update) also has it
+当请求设置为`with_member`时，<sup> 3 </sup> 存在，而用户仍然在"行"中。每个`added_members`的条目 [子区成员更新](/gateway/threads/#thread-members-update) 也有它
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -41,159 +51,195 @@ A thread member records that a user joined a [thread](/http-api/threads/). A thr
 }
 ```
 
-## Thread member flags
+<a id="thread-member-flags"></a>
 
-At most one of `ALL_MESSAGES`, `ONLY_MENTIONS` and `NO_MESSAGES` is set. With none set, the thread follows the notification level of its parent.
+## 子区成员标志
 
-| Value | Name | Description |
+以`ALL_MESSAGES`为多为一，`ONLY_MENTIONS`和`NO_MESSAGES`被设定。无设置时，线程会遵循其母的通知级别。
+
+| 数值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 0 | HAS_INTERACTED<sup>1</sup> | The user sent a message in the thread or created it |
-| 1 &lt;&lt; 1 | ALL_MESSAGES | Notify the user of every message in the thread |
-| 1 &lt;&lt; 2 | ONLY_MENTIONS | Notify the user only of mentions in the thread |
-| 1 &lt;&lt; 3 | NO_MESSAGES | Notify the user of nothing in the thread |
+| 1(lt;) &lt; 0 | HAS_INTERACTED  <sup> 1 </sup> | 用户在子区中发送信件或创建信件 |
+| 1(lt;) &lt; 1 | ALL_MESSAGES | 通知子区中每个消息的用户 |
+| 1(lt;) &lt; 2 | ONLY_MENTIONS | 只通知子区中的引用用户 |
+| 1 &lt; &lt; 3 数据 | NO_MESSAGES | 通知线条中任何内容的用户 |
 
-<sup>1</sup> A bot that creates a thread doesn't get this flag until it sends a message there
+<sup> 1 </sup> A 创建线程的机器人，在发出到那里的信息之前，不会得到这面旗帜
 
-## Join thread
+<a id="join-thread"></a>
+
+## 加入线程
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/thread-members/@me" bot />
 
-Adds you to a thread and sends a [Thread Members Update](/gateway/threads/#thread-members-update) event. You need to be able to view the thread, and to be a thread moderator if it is locked. Joining a locked thread also needs an enrolled authenticator when the guild [MFA level](/http-api/guilds/#mfa-levels) is elevated, unless you are the owner of the guild.
+将您添加到子区中并发送一个 [子区成员更新](/gateway/threads/#thread-members-update) 事件。您需要能够查看线程，如果锁定则需要成为线程的调节器。加入锁定的线程还需要一个已注册的认证器，当 guild [外交部一级](/http-api/guilds/#mfa-levels) 升起时，除非您是 guild 的主人。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The caller is a member |
-| 400 | [error response](/http-api/#error-response) | `THREAD_ARCHIVED` when the thread is archived |
-| 400 | [error response](/http-api/#error-response) | `THREAD_LOCKED` when the thread is locked and the caller is not a thread moderator |
-| 400 | [error response](/http-api/#error-response) | `MAX_THREAD_MEMBERS` when the thread has 1,000 members |
-| 400 | [error response](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` when the caller needs an authenticator |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when the caller cannot view the thread |
+| 204 | empty | 打电话的人是会员 |
+| 400 | [错误回应](/http-api/#error-response) | 当线程存档时 `THREAD_ARCHIVED` |
+| 400 | [错误回应](/http-api/#error-response) | 当线程被锁定而呼叫者不是线程主持人时`THREAD_LOCKED` |
+| 400 | [错误回应](/http-api/#error-response) | 当线程有1000个成员时 `MAX_THREAD_MEMBERS` |
+| 400 | [错误回应](/http-api/#error-response) | `TWO_FACTOR_REQUIRED` 当呼叫者需要验证器时 |
+| 403 | [错误回应](/http-api/#error-response) | 当调用者无法查看线程时 `MISSING_ACCESS` |
 
-The `channel:thread:member:put::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:thread:member:put::channel_id`桶允许每10秒有10个请求。
 
-## Add thread member
+<a id="add-thread-member"></a>
+
+## 添加线程成员
 
 <RouteHeader method="PUT" path="/v1/channels/{channel_id}/thread-members/{user_id}" bot />
 
-Adds a guild member to a thread and sends a [Thread Members Update](/gateway/threads/#thread-members-update) event. You need `SEND_MESSAGES_IN_THREADS`. In a private thread that is not `invitable`, you or the target must be a thread moderator. When the guild [MFA level](/http-api/guilds/#mfa-levels) is elevated and you don't own the guild, you need an enrolled authenticator to add someone to a locked thread. The same applies to adding someone who is not a thread moderator to that kind of private thread. A `user_id` of `@me` works like [Join thread](#join-thread).
+向子区中添加一个盾成员并发送[子区成员更新](/gateway/threads/#thread-members-update)事件。你需要`SEND_MESSAGES_IN_THREADS` 时间在不是`invitable`的私线中，您或目标必须是线程的主持人。当被提高的盾为[外交部一级](/http-api/guilds/#mfa-levels),而你并不拥有盾时，需要一个已注册的认证器来将某人添加到被锁线上。同样的情况也适用于在这种私人线程中添加一个不是线程主持人的人。一个`user_id` of `@me`的工作原理类似[加入线程](#join-thread).
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The target is a member |
-| 400 | [error response](/http-api/#error-response) | `THREAD_ARCHIVED`, `THREAD_LOCKED`, `MAX_THREAD_MEMBERS` or `TWO_FACTOR_REQUIRED`, as for [Join thread](#join-thread) |
-| 403 | [error response](/http-api/#error-response) | `MISSING_ACCESS` when the caller cannot view the thread or the target cannot view the parent |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` when the caller lacks `SEND_MESSAGES_IN_THREADS` |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` in a private thread that is not `invitable` when neither user is a thread moderator |
-| 403 | [error response](/http-api/#error-response) | `COMMUNICATION_DISABLED` when the caller is timed out |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_MEMBER` when the target is not a guild member |
+| 204 | empty | 目标是一个成员 |
+| 400 | [错误回应](/http-api/#error-response) | `THREAD_ARCHIVED`.,`THREAD_LOCKED`.,`MAX_THREAD_MEMBERS`或`TWO_FACTOR_REQUIRED`.,同为[加入线程](#join-thread). |
+| 403 | [错误回应](/http-api/#error-response) | 调用者无法查看线程或目标无法查看父时的`MISSING_ACCESS` |
+| 403 | [错误回应](/http-api/#error-response) | 呼叫者缺少`SEND_MESSAGES_IN_THREADS`时的`MISSING_PERMISSIONS` |
+| 403 | [错误回应](/http-api/#error-response) | 私用线程中的`MISSING_PERMISSIONS`, 当两个用户都不是线程主持人时，则不是`invitable` |
+| 403 | [错误回应](/http-api/#error-response) | 拨打者超时时`COMMUNICATION_DISABLED` |
+| 404 | [错误回应](/http-api/#error-response) | 当目标不是盾时的`UNKNOWN_MEMBER` |
 
-Adding another user posts a `RECIPIENT_ADD` message that mentions the target and sends [Message Create](/gateway/events/#message-create) for it. The `channel:thread:member:put::channel_id` bucket allows 10 requests per 10 seconds.
+添加另一个用户张贴一个`RECIPIENT_ADD`消息，其中提及目标并发送[信件创建](/gateway/events/#message-create)用于此。`channel:thread:member:put::channel_id`桶允许每10秒有10个请求。
 
-## Leave thread
+<a id="leave-thread"></a>
+
+## 离开线程
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/thread-members/@me" bot />
 
-Removes you from a thread and sends a [Thread Members Update](/gateway/threads/#thread-members-update) event.
+从线程中移除您并发送 [子区成员更新](/gateway/threads/#thread-members-update) 事件。
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The caller left the thread |
-| 400 | [error response](/http-api/#error-response) | `THREAD_ARCHIVED` when the thread is archived |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_THREAD_MEMBER` when the caller is not a member |
+| 204 | empty | 打电话的人留下了线条 |
+| 400 | [错误回应](/http-api/#error-response) | 当线程存档时 `THREAD_ARCHIVED` |
+| 404 | [错误回应](/http-api/#error-response) | 来电者不是会员时的`UNKNOWN_THREAD_MEMBER` |
 
-The `channel:thread:member:delete::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:thread:member:delete::channel_id`桶允许每10秒有10个请求。
 
-## Remove thread member
+<a id="remove-thread-member"></a>
+
+## 删除线程成员
 
 <RouteHeader method="DELETE" path="/v1/channels/{channel_id}/thread-members/{user_id}" bot />
 
-Removes a member from a thread and sends a [Thread Members Update](/gateway/threads/#thread-members-update) event. You need to be a [thread moderator](/http-api/threads/#thread-moderators) or the owner of the private thread. When the guild [MFA level](/http-api/guilds/#mfa-levels) is elevated, you also need an enrolled authenticator unless you own the guild or the private thread. A `user_id` of `@me` or of the caller works like [Leave thread](#leave-thread).
+从线程中删除一个成员并发送[子区成员更新](/gateway/threads/#thread-members-update)事件。您需要成为 [线程调节器](/http-api/threads/#thread-moderators) 或者私人线条的主人。当被提升为 [外交部一级](/http-api/guilds/#mfa-levels) 时，您还需要一个已注册的认证器，除非您拥有 guild 或私线。一个`@me`的`user_id`或呼叫者的工作原理像[离开线程](#leave-thread).
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 204 | empty | The member was removed |
-| 400 | [error response](/http-api/#error-response) | `THREAD_ARCHIVED` or `TWO_FACTOR_REQUIRED`, as for [Join thread](#join-thread) |
-| 403 | [error response](/http-api/#error-response) | `MISSING_PERMISSIONS` when the caller is neither a thread moderator nor the owner of the private thread |
-| 403 | [error response](/http-api/#error-response) | `COMMUNICATION_DISABLED` when the caller is timed out |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_THREAD_MEMBER` when the target is not a member |
+| 204 | empty | 委员被撤职 |
+| 400 | [错误回应](/http-api/#error-response) | `THREAD_ARCHIVED` 或 `TWO_FACTOR_REQUIRED` , 至于 [加入线程](#join-thread) |
+| 403 | [错误回应](/http-api/#error-response) | `MISSING_PERMISSIONS` 当调用者既不是线程主持人，也不是私线的主人时 |
+| 403 | [错误回应](/http-api/#error-response) | 拨打者超时时`COMMUNICATION_DISABLED` |
+| 404 | [错误回应](/http-api/#error-response) | 目标不是成员时的`UNKNOWN_THREAD_MEMBER` |
 
-ReOverChat posts a `RECIPIENT_REMOVE` message that mentions the target and sends [Message Create](/gateway/events/#message-create) for it. The `channel:thread:member:delete::channel_id` bucket allows 10 requests per 10 seconds.
+ReOverChat 贴出一则 `RECIPIENT_REMOVE` 消息，其中提及目标，并为此发送了 [信件创建](/gateway/events/#message-create) . `channel:thread:member:delete::channel_id`桶允许每10秒有10个请求。
 
-## Get thread member
+<a id="get-thread-member"></a>
+
+## 获取线程成员
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/thread-members/{user_id}" bot />
 
-Returns the [thread member object](#thread-member-object) of a user. Only bots can call it. Users who call it get a 404 `NOT_FOUND` error.
+返回用户的 [线程成员对象](#thread-member-object)。只有巴茨可以叫它。称其为"被"的用户会得到404 `NOT_FOUND`错误。
 
-### Query parameters
+<a id="query-parameters"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| with_member? | boolean | Whether to include the guild member of the user (default false) |
+| with_member? | boolean | 是否包含用户的盾成员( 默认假) |
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [thread member](#thread-member-object) object | The member was returned |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_THREAD_MEMBER` when the user is not a member |
+| 200 | [线程成员](#thread-member-object)   object | 成员被送回 |
+| 404 | [错误回应](/http-api/#error-response) | 当用户不是成员时 `UNKNOWN_THREAD_MEMBER` |
 
-The `channel:thread:member:get::channel_id` bucket allows 40 requests per 10 seconds.
+`channel:thread:member:get::channel_id`桶允许每10秒40个请求。
 
-## List thread members
+<a id="list-thread-members"></a>
+
+## 列出子区成员
 
 <RouteHeader method="GET" path="/v1/channels/{channel_id}/thread-members" bot />
 
-Returns the [thread member objects](#thread-member-object) of a thread in ascending user ID order. Only bots can call it, and users get 404 `NOT_FOUND`. User clients use the `thread_member_lists` option of [Lazy Request](/gateway/commands/#lazy-request).
+返回一个线程的 [线程成员对象](#thread-member-object)。只有bots可以称呼它，用户可以得到404 `NOT_FOUND`. 用户客户端使用[懒惰请求](/gateway/commands/#lazy-request)的`thread_member_lists`选项。
 
-### Query parameters
+<a id="query-parameters-1"></a>
 
-| Field | Type | Description |
+### 查询参数
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| with_member? | boolean | Whether to include the guild member of each thread member (default false) |
-| after? | snowflake | Return members with a user ID above this one |
-| limit? | integer | The maximum number of members to return (1-100, default 100) |
+| with_member? | boolean | 是否包含每个线程成员的盾( 默认假)。 |
+| after? | snowflake | 返回此上方用户为 ID 的成员 |
+| limit? | integer | 成员返回的上限(1-100,默认为100) |
 
-### Response
+<a id="response-5"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | array[[thread member](#thread-member-object) object] | The members were returned |
+| 200 | array  [[thread member](#thread-member-object)   object ] | 成员被送回 |
 
-The `channel:thread:members:list::channel_id` bucket allows 20 requests per 10 seconds.
+`channel:thread:members:list::channel_id`桶允许每10秒有20个请求。
 
-## Modify thread member settings
+<a id="modify-thread-member-settings"></a>
+
+## 修改线程成员设置
 
 <RouteHeader method="PATCH" path="/v1/channels/{channel_id}/thread-members/@me/settings" />
 
-Changes your notification settings for a thread you joined and sends a [Thread Member Update](/gateway/threads/#thread-member-update) event. While `muted` is true, you get no push notifications from the thread, including for mentions.
+更改您加入的子区的通知设置并发送 [成员更新](/gateway/threads/#thread-member-update) 事件。虽然`muted`是真实的，但您不会从线程中获取推取通知，包括引用。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| flags?<sup>1</sup> | integer | The notification [thread member flags](#thread-member-flags) |
-| muted? | boolean | Whether the thread is muted |
-| mute_config? | ?[guild mute configuration input](/http-api/users/settings/#guild-mute-configuration-input-object) object | The mute expiry of the thread, or null to clear it |
+| 标志？<sup> 1 个</sup> | integer | 通知 [线程成员旗](#thread-member-flags) |
+| muted? | boolean | 线程是否变音 |
+| mute_config? | ? [盾形哑弹配置输入](/http-api/users/settings/#guild-mute-configuration-input-object)   object | 线程的哑音过期，或 null 来清除它 |
 
-<sup>1</sup> Replaces the three notification flags and keeps `HAS_INTERACTED`, and 0 clears them
+<sup> 1 </sup> 替换三个通知旗并保持`HAS_INTERACTED` , 0 清除它们
 
-### Response
+<a id="response-6"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [thread member](#thread-member-object) object | The settings changed |
-| 204 | empty | The body matched the stored settings |
-| 400 | [error response](/http-api/#error-response) | `INVALID_THREAD_NOTIFICATION_SETTINGS` when `flags` sets more than one notification flag or any other bit |
-| 403 | [error response](/http-api/#error-response) | `ACCESS_DENIED` when the caller is a bot |
-| 404 | [error response](/http-api/#error-response) | `UNKNOWN_THREAD_MEMBER` when the caller is not a member |
+| 200 | [线程成员](#thread-member-object)   object | 设置已更改 |
+| 204 | empty | 车体符合存储的设置 |
+| 400 | [错误回应](/http-api/#error-response) | `INVALID_THREAD_NOTIFICATION_SETTINGS` 当 `flags` 设置一个以上的通知旗或任何其他位 |
+| 403 | [错误回应](/http-api/#error-response) | 当呼叫者是机器人时 `ACCESS_DENIED` |
+| 404 | [错误回应](/http-api/#error-response) | 来电者不是会员时的`UNKNOWN_THREAD_MEMBER` |
 
-The `channel:thread:member:settings::channel_id` bucket allows 10 requests per 10 seconds.
+`channel:thread:member:settings::channel_id`桶允许每10秒有10个请求。

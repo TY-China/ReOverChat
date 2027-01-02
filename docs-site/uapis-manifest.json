@@ -1,0 +1,232 @@
+{
+	"http-api/deployment-availability.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:08:40.910Z",
+		"chunks": 49
+	},
+	"code-of-conduct.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:08:53.634Z",
+		"chunks": 14
+	},
+	"contributing.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:09:11.912Z",
+		"chunks": 43
+	},
+	"development-environment.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:09:24.137Z",
+		"chunks": 77
+	},
+	"http-api/channels.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:11:37.021Z",
+		"chunks": 454
+	},
+	"http-api/authentication.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:32:59.959Z",
+		"chunks": 1059
+	},
+	"gateway/events.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:14:38.391Z",
+		"chunks": 1174
+	},
+	"http-api/expressions.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:14:45.200Z",
+		"chunks": 83
+	},
+	"http-api/errors.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:15:12.251Z",
+		"chunks": 765
+	},
+	"http-api/forums.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:15:48.593Z",
+		"chunks": 227
+	},
+	"http-api/gifs.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:15:58.315Z",
+		"chunks": 156
+	},
+	"http-api/favorites.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:15:59.673Z",
+		"chunks": 220
+	},
+	"http-api/guild-member-search.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:16:23.947Z",
+		"chunks": 93
+	},
+	"http-api/guild-emojis.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:16:37.165Z",
+		"chunks": 151
+	},
+	"http-api/guild-moderation.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:16:56.148Z",
+		"chunks": 78
+	},
+	"http-api/guild-stickers.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:17:33.384Z",
+		"chunks": 145
+	},
+	"http-api/guild-members.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:17:56.944Z",
+		"chunks": 288
+	},
+	"http-api/guild-audit-logs.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:18:18.072Z",
+		"chunks": 463
+	},
+	"http-api/index.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:18:49.366Z",
+		"chunks": 218
+	},
+	"http-api/memes.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:19:49.476Z",
+		"chunks": 230
+	},
+	"http-api/guilds.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:20:59.440Z",
+		"chunks": 700
+	},
+	"http-api/instance.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:21:05.314Z",
+		"chunks": 604
+	},
+	"http-api/read-states.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:21:27.160Z",
+		"chunks": 85
+	},
+	"http-api/polls.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:21:56.055Z",
+		"chunks": 192
+	},
+	"http-api/soundboard.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:22:27.865Z",
+		"chunks": 211
+	},
+	"http-api/thread-members.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:22:34.613Z",
+		"chunks": 156
+	},
+	"http-api/threads.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:23:33.333Z",
+		"chunks": 309
+	},
+	"http-api/messages.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:24:05.113Z",
+		"chunks": 1190
+	},
+	"http-api/users/content.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:24:08.258Z",
+		"chunks": 187
+	},
+	"http-api/users.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:24:44.518Z",
+		"chunks": 639
+	},
+	"http-api/users/data-harvest.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:24:46.632Z",
+		"chunks": 180
+	},
+	"http-api/users/gifts.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:25:14.126Z",
+		"chunks": 132
+	},
+	"http-api/users/current-user.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:25:21.179Z",
+		"chunks": 374
+	},
+	"http-api/users/notes.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:25:29.242Z",
+		"chunks": 55
+	},
+	"http-api/users/email-and-password.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:25:39.790Z",
+		"chunks": 369
+	},
+	"http-api/users/private-channels.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:25:54.767Z",
+		"chunks": 143
+	},
+	"http-api/users/push-notifications.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:26:23.297Z",
+		"chunks": 261
+	},
+	"http-api/users/relationships.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:26:24.094Z",
+		"chunks": 180
+	},
+	"http-api/users/mfa.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:26:57.070Z",
+		"chunks": 569
+	},
+	"http-api/users/settings.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:27:49.408Z",
+		"chunks": 341
+	},
+	"topics/announcement-channels.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:28:12.946Z",
+		"chunks": 98
+	},
+	"http-api/users/settings-protobuf.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:28:13.287Z",
+		"chunks": 715
+	},
+	"topics/captcha.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:28:21.510Z",
+		"chunks": 48
+	},
+	"topics/locales.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:28:30.672Z",
+		"chunks": 76
+	},
+	"topics/uploads.md": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:28:37.610Z",
+		"chunks": 55
+	},
+	"http-api/webhooks.mdx": {
+		"status": "translated",
+		"translatedAt": "2027-01-02T17:29:04.298Z",
+		"chunks": 878
+	}
+}

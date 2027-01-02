@@ -1,274 +1,340 @@
 ---
+mtDraft: true
+# 机器翻译初稿（本地 Argos 模型翻译，待人工校对）
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Favorites
-description: Routes for favoriting images, videos, GIFs, audio, stickers and links, and searching them.
+title: 收藏
+description: 收藏图片、视频、GIF、音频、贴纸与链接，以及搜索它们的接口。
 ---
+
+
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-Favorites is one collection of the images, videos, GIFs, audio, stickers and links you keep for later. A favorite is saved at once as a link and its details, and ReOverChat fills in the name, size and preview in the background. When the original is deleted or expires, the item shows as `unavailable`, and a client that still has the file can [restore it](#restore-the-file-of-a-favorite). Saved media from before Favorites keeps the copy ReOverChat already stored. Bot tokens get 403 `ACCESS_DENIED` on these routes.
+爱好是集图像，视频，GIF,音频，贴纸和链接于一身的集合，你以后保存。一个最喜欢的被同时保存为链接及其细节，而"ReOverChat"则在背景中填入名称，大小和预览。当原始内容被删除或过期时，项目显示为`unavailable` ,一个仍然拥有文件的客户端可以[还原它](#restore-the-file-of-a-favorite) . 在Favorites保留了ReOverChat的复制件之前保存了媒体。瓶子代币在这些路线上得到403个`ACCESS_DENIED`.
 
-[Memes](/http-api/memes/) keep working for older clients and show the same items. Favourite GIFs live only in Favorites, and the API ignores the favourite GIFs in synced preferences.
+[菜单](/http-api/memes/)继续为更年长的客户端工作并显示相同的项目。爱好者GIF只生活在Favorites,而API在同步偏好中忽略了所喜爱的GIF.
 
-Bookmarked messages are part of Favorites too, as items of kind `message`. See [Bookmarked messages](#bookmarked-messages).
+书签信息也是Favorites的一部分，作为类 `message` 的项目。见[书签信件](#bookmarked-messages).
 
-## Limits
+<a id="limits"></a>
 
-There is no limit on how many items you can favorite. Each item takes up to `max_favorite_tags` tags (default 10). Uploaded and restored files follow the `max_attachment_file_size` limit.
+## 限制
 
-## Favorite item object
+您可以喜欢的项目数量没有限制。每个项目最多占用`max_favorite_tags`标记(默认为10). 上传并恢复的文件遵循了`max_attachment_file_size`的限制。
 
-### Structure
+<a id="favorite-item-object"></a>
 
-| Field | Type | Description |
+## 最喜欢的项目 object
+
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the item. Items that were saved as memes keep the meme ID |
-| kind | string | `image`, `video`, `gif`, `audio`, `sticker` or `link` |
-| name | string | The name of the item |
-| alt_text | ?string | The accessibility description |
-| tags | array[string] | The search tags |
-| url | string | The stored copy when there is one, the original otherwise |
-| proxy_url | ?string | A preview URL through the [Media Proxy](/media-proxy/overview/) |
-| width | ?integer | The width in pixels |
-| height | ?integer | The height in pixels |
-| duration | ?number | The duration in seconds |
-| content_type | ?string | The MIME type |
-| content_hash | ?string | The SHA-256 of the file in hex, when known |
-| placeholder | ?string | The thumbhash placeholder |
-| nsfw | boolean | Whether the media is flagged as explicit |
-| is_gifv | boolean | Whether the media is animated |
-| media | ?map[string, [GIF media format](/http-api/memes/#gif-media-format-object) object] | The provider formats of a GIF |
-| source | [favorite source](#favorite-source-object) object | Where the item came from |
-| send_as | string | Always `link`. Put the provider share link in the message for provider GIFs, and `url` for everything else |
-| status | string | `ready`, `resolving` while ReOverChat fills in details, or `unavailable` when the original is gone and ReOverChat has no copy |
-| stored | boolean | Whether ReOverChat keeps the file, for uploaded files, saved media from before Favorites and restored files |
-| kept_until | ?ISO8601 timestamp | When the kept file expires if the favorite isn't sent. Sending it near that date keeps it longer. Null when there is no kept file or no expiry |
-| copy_expired | boolean | Whether the kept file expired and was removed. An expired item with no other source has `status` `unavailable` until the file is uploaded again |
-| size | integer | The size in bytes, 0 while unknown |
-| favorited_at | ISO8601 timestamp | When the item was favorited |
-| last_used_at | ?ISO8601 timestamp | When the item was last sent |
+| id | snowflake | 项之ID. 保存为 meme 的项目保留 meme ID |
+| kind | string | 克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克。 |
+| name | string | 项目名称 |
+| alt_text | ?string | 无障碍环境说明 |
+| tags | array [ string ] | 搜索标签 |
+| url | string | 存有副本的原作 |
+| proxy_url | ?string | 通过 [媒体代理](/media-proxy/overview/) 预览 URL |
+| width | ?integer | 宽度，像素 |
+| height | ?integer | 像素中的高度 |
+| duration | ?number | 持续时间( 秒) |
+| content_type | ?string | MIME 类型 |
+| content_hash | ?string | 当知道时，六进制文件中的SHA-256 |
+| placeholder | ?string | 缩略图占位符 |
+| nsfw | boolean | 媒体是否标出清晰 |
+| is_gifv | boolean | 媒体是否为动画 |
+| media | *map [string, [GIF media format](/http-api/memes/#gif-media-format-object) object] (英语). | GIF 的提供者格式 |
+| source | [最喜欢的源](#favorite-source-object)   object | 物品从哪里来 |
+| send_as | string | 总是`link`。在消息中为 GIFs 设置提供者共享链接，并为其他所有事务设置 `url` |
+| status | string | `ready` , `resolving` 当 ReOverChat 填写细节时，或 `unavailable` 当原件已去去而 ReOverChat 没有副本时 |
+| stored | boolean | ReOverChat 是否保存文件，用于上传文件，在 Favorites 之前保存媒体并恢复文件 |
+| kept_until | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 如果最爱没有发送，保存的文件过期。寄到那个日期之后，会更长一些没有保存文件或过期时取消 |
+| copy_expired | boolean | 保存的文件是否过期并被删除。在文件再次上传之前，没有其它来源的已过期项目有 `status` `unavailable` |
+| size | integer | 以字节表示的大小，0 而未知 |
+| favorited_at | ISO8601 乘以时标 | 当它被人们喜欢的时候 |
+| last_used_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 上次发送时 |
 
-## Favorite source object
+<a id="favorite-source-object"></a>
 
-| Field | Type | Description |
+## 最爱来源 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type | string | `attachment`, `embed`, `provider`, `url`, or `upload` for a file uploaded with [Favorite an uploaded file](#favorite-an-uploaded-file) |
-| channel_id | ?snowflake | The channel of the source message |
-| message_id | ?snowflake | The source message |
-| attachment_id | ?snowflake | The source attachment |
-| embed_index | ?integer | The source embed |
-| embed_media | ?string | `image`, `video` or `thumbnail` of that embed |
-| provider | ?string | The GIF provider |
-| slug | ?string | The GIF provider slug |
-| url | ?string | The original URL |
+| type | string | `attachment`., `embed`., `provider`., 或`upload` 对于一个上传了[喜欢上传的文件](#favorite-an-uploaded-file)的文件。 |
+| channel_id | ?snowflake | 源消息的通道 |
+| message_id | ?snowflake | 源消息 |
+| attachment_id | ?snowflake | 源附件 |
+| embed_index | ?integer | 源头嵌入 |
+| embed_media | ?string | 嵌入物中的`image`, `video`或`thumbnail` |
+| provider | ?string | GIF 提供者 |
+| slug | ?string | GIF 提供者弹片 |
+| url | ?string | 原为URL |
 
-## Favorites state object
+<a id="favorites-state-object"></a>
 
-Sent in [Ready](/gateway/events/#ready) to sessions with the `FAVORITES` [session flag](/gateway/commands/#session-flags), and in [Favorites State Update](/gateway/events/#favorites-state-update).
+## 偏好状态 object
 
-| Field | Type | Description |
+以[准备](/gateway/events/#ready)发送到与`FAVORITES` [会话旗](/gateway/commands/#session-flags)的会话，以[喜欢的状态更新](/gateway/events/#favorites-state-update).
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| version | snowflake | Changes whenever the collection changes. Compare it for equality with the version you cached |
-| mode | string | `local`: keep every item in memory and search locally. `server`: keep the items from [Get favorites boot items](#get-favorites-boot-items) and use [Search favorites](#search-favorites) for the rest |
-| total | integer | The number of favorites |
-| ram_limit | integer | How many items `server` mode keeps in memory |
-| ready | boolean | `false` while older saved items are still being brought in |
+| version | snowflake | 收藏更改时更改。将它与您缓存的版本进行平等比较 |
+| mode | string | `local` : 保存每个项目在内存中并本地搜索。`server` : 将物品从[获得最爱的靴子](#get-favorites-boot-items)中保存，其余部分使用[搜索爱好](#search-favorites) |
+| total | integer | 喜欢的数量 |
+| ram_limit | integer | `server` 模式在内存中保留了多少项 |
+| ready | boolean | `false` 旧的保存物品仍在运入中 |
 
-## List favorites
+<a id="list-favorites"></a>
+
+## 列表首选
 
 <RouteHeader method="GET" path="/v1/users/@me/favorites" />
 
-Returns favorites, newest first.
+返回最爱，最新的第一。
 
-### Query string
+<a id="query-string"></a>
 
-| Field | Type | Description |
+### 查询 string
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| cursor? | snowflake | Return items older than this item |
-| limit? | integer | 1-500, default 200 |
-| kind? | string | Comma list of `image`, `video`, `gif`, `audio`, `sticker`, `link` |
+| cursor? | snowflake | 返回比此项目更旧的物品 |
+| limit? | integer | 1500, 默认 200 |
+| kind? | string | 逗号列表 `image`., `video`., `gif`., `audio`., `sticker`., `link`. |
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | object with `items` and `next_cursor` | The page was returned. `next_cursor` is null at the end |
+| 200 | object 与 `items` 和 `next_cursor` 相通 | 页面被退回。`next_cursor` 为 null 在结尾 |
 
-The rate limit is 60 requests per 10 seconds, on the `favorites:read` bucket.
+速率限制为每10秒60个请求，在`favorites:read`桶上。
 
-## Get favorites boot items
+<a id="get-favorites-boot-items"></a>
+
+## 获得最爱的靴子
 
 <RouteHeader method="GET" path="/v1/users/@me/favorites/boot" />
 
-Returns the items a client keeps in memory, 500 per page. In `local` mode that is every item, in `server` mode the newest `ram_limit` items. Pass `next_cursor` as `cursor` until it is null. Skip this route when the `version` in Ready equals the one you cached. Same response and rate limit as [List favorites](#list-favorites).
+返回客户端保存在内存中的物品，每页500个。在为每个项目的`local`模式中，在`server`模式中，是最新的`ram_limit`项目。将`next_cursor`通过为`cursor`,直到它成为null. 当状态中的 `version` 等于您缓存时跳过此路径。与[列表首选](#list-favorites)相同的回应和率限制。
 
-## Search favorites
+<a id="search-favorites"></a>
+
+## 搜索爱好
 
 <RouteHeader method="GET" path="/v1/users/@me/favorites/search" />
 
-Searches names, tags, alt text, filenames and GIF titles. Every word matches the start of a word.
+搜索名称、标签、备选案文、文件名和GIF标题。每个词都和一个词的开头吻合。
 
-### Query string
+<a id="query-string-1"></a>
 
-| Field | Type | Description |
+### 查询 string
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| q | string | The search text (1-100 characters) |
-| kind? | string | Comma list of kinds |
-| limit? | integer | 1-50, default 25 |
-| cursor? | string | `next_cursor` from the previous page |
+| q | string | 搜索文本 (1- 100 个字符) |
+| kind? | string | 逗号类型列表 |
+| limit? | integer | 1-50, 默认 25 |
+| cursor? | string | 前页的`next_cursor` |
 
-### Response
+<a id="response-1"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | object with `items`, `next_cursor`, `partial` and `scanned` | `partial` is true when the instance has no search engine and only the newest items were searched, and `scanned` is how many of them |
+| 200 | object 有`items` , `next_cursor` , `partial` 和 `scanned` 等 | `partial`是真实的，当实例没有搜索引擎，并且只有最新的项目被搜索，`scanned`是其中有多少个 |
 
-The rate limit is 30 requests per 5 seconds, on the `favorites:search` bucket.
+速率限制为每5秒有30个请求，在`favorites:search`桶上。
 
-## Favorite an item
+<a id="favorite-an-item"></a>
+
+## 最喜欢项目
 
 <RouteHeader method="POST" path="/v1/users/@me/favorites" />
 
-Favorites something at once. Favoriting something you already favorited returns it with 200. Sends [Favorite Item Create](/gateway/events/#favorite-item-create) with your `nonce`, then [Favorite Item Update](/gateway/events/#favorite-item-update) when the details are filled in.
+喜欢的东西一次。喜欢的东西你已经喜欢返回它与200。以您 `nonce` 发送 [最爱项目创建](/gateway/events/#favorite-item-create) , 并在细节填入时发送 [最爱项目更新](/gateway/events/#favorite-item-update)。
 
-### JSON body
+<a id="json-body"></a>
 
-| Field | Type | Description |
+### JSON 体积
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| source | object | `{type: "attachment", channel_id, message_id, attachment_id}`, `{type: "embed", channel_id, message_id, embed_index, media?}`, `{type: "provider", provider, slug, url?}` or `{type: "url", url}` |
-| kind? | ?string | `sticker` for a sticker, `link` for a page that is not media. Left out for everything else |
-| name? | ?string | 1-100 characters. Filled in when left out |
-| alt_text? | ?string | 0-500 characters |
-| tags? | ?array[string] | Each 1-30 characters |
-| preview? | ?object | `width`, `height`, `content_type`, `proxy_url`, `placeholder` and `media` of what you already show, used until ReOverChat has its own |
-| nonce? | ?string | Echoed in Favorite Item Create (1-64 characters) |
-| favorited_at? | ?ISO8601 timestamp | Only when undoing an unfavorite, keeps the item in its old place. Ignored when in the future |
+| source | object | `{type: "attachment", channel_id, message_id, attachment_id}` , `{type: "embed", channel_id, message_id, embed_index, media?}` , `{type: "provider", provider, slug, url?}` 或 `{type: "url", url}` |
+| kind? | ?string | `sticker`表示贴子，`link`表示非媒体的页面。其他事都别管了 |
+| name? | ?string | 1-100个人物。漏出时填入 |
+| alt_text? | ?string | 0-500个字符 |
+| tags? | ? array [ string ] | 每个 1- 30 个字符 |
+| preview? | ?object | `width` , `height` , `content_type` , `proxy_url` , `placeholder` 和 `media` 已经显示的，一直使用到 ReOverChat 有自己的 |
+| nonce? | ?string | 在最爱项目中回声创建 (1-64 个字符) |
+| favorited_at? | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 只有在取消一个不喜爱的事物时，才将项目保留在它原来的位置上。未来被忽略 |
 
-### Response
+<a id="response-2"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 201 | [favorite item](#favorite-item-object) object | The item was favorited |
-| 200 | [favorite item](#favorite-item-object) object | The item was already favorited |
-| 400 | [error response](/http-api/#error-response) | `NO_VALID_MEDIA_IN_MESSAGE` or `MAX_FAVORITE_MEME_TAGS_EXCEEDED` |
+| 201 | [最喜欢的项目](#favorite-item-object)   object | 这个东西最受欢迎了 |
+| 200 | [最喜欢的项目](#favorite-item-object)   object | 这东西已经很受欢迎了 |
+| 400 | [错误回应](/http-api/#error-response) | `NO_VALID_MEDIA_IN_MESSAGE` 或 `MAX_FAVORITE_MEME_TAGS_EXCEEDED` 键 |
 
-The rate limit is 30 requests per 10 seconds, on the `favorites:write` bucket, as for edit and unfavorite.
+速率限制为每10秒有30个请求，在`favorites:write`桶上，如同编辑和不喜爱一样。
 
-## Favorite an uploaded file
+<a id="favorite-an-uploaded-file"></a>
+
+## 喜欢上传的文件
 
 <RouteHeader method="POST" path="/v1/users/@me/favorites/upload" />
 
-Favorites a file from your device. The body is the file itself, with its type in `Content-Type` and an optional URL-encoded file name in `X-Filename`. It has to be an image, GIF, video or audio file. ReOverChat keeps the file, names the item after the file name and fills in the kind and size from the file. Uploading a file you already favorited returns that item with 200. Sends [Favorite Item Create](/gateway/events/#favorite-item-create).
+喜欢您设备中的文件。主体是文件本身，其类型为`Content-Type`,可选为URL - encoded文件名为`X-Filename`. 它必须是一个图像，GIF,视频或音频文件。ReOverChat 保存文件，在文件名后命名项目，并从文件中填入类型和大小。正在上传一个您已经喜欢的文件，以 200 个返回该项。发送[最爱项目创建](/gateway/events/#favorite-item-create).
 
-### Response
+<a id="response-3"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 201 | [favorite item](#favorite-item-object) object | The file was favorited |
-| 200 | [favorite item](#favorite-item-object) object | The file was already favorited |
-| 400 | [error response](/http-api/#error-response) | `MEDIA_METADATA_ERROR` when the file isn't media ReOverChat can read, or `FILE_SIZE_TOO_LARGE` over the attachment limit |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` |
+| 201 | [最喜欢的项目](#favorite-item-object)   object | 文件是最喜欢的 |
+| 200 | [最喜欢的项目](#favorite-item-object)   object | 该文件已经是最喜欢的 |
+| 400 | [错误回应](/http-api/#error-response) | 当文件不是媒体 ReOverChat 时，或 `FILE_SIZE_TOO_LARGE` 超过附件限制 |
+| 403 | [错误回应](/http-api/#error-response) | `CONTENT_BLOCKED` |
 
-The rate limit is 20 requests per minute on the `favorites:upload` bucket, on top of the `favorites:write` bucket.
+速率限制为`favorites:upload`桶上每分钟20个请求，在`favorites:write`桶上方。
 
-## Get a favorite
+<a id="get-a-favorite"></a>
+
+## 买个最爱
 
 <RouteHeader method="GET" path="/v1/users/@me/favorites/{item_id}" />
 
-Returns one item, or 404 `UNKNOWN_FAVORITE_ITEM`.
+返回一个项目，或 404 `UNKNOWN_FAVORITE_ITEM`。
 
-## Edit a favorite
+<a id="edit-a-favorite"></a>
+
+## 编辑最爱
 
 <RouteHeader method="PATCH" path="/v1/users/@me/favorites/{item_id}" />
 
-Changes `name`, `alt_text` or `tags`. Sends [Favorite Item Update](/gateway/events/#favorite-item-update).
+改变 `name` , `alt_text` 或 `tags` . 发送[最爱项目更新](/gateway/events/#favorite-item-update).
 
-## Unfavorite an item
+<a id="unfavorite-an-item"></a>
+
+## 不喜欢项目
 
 <RouteHeader method="DELETE" path="/v1/users/@me/favorites/{item_id}" />
 
-Unfavorites the item. Returns 204 and sends [Favorite Item Delete](/gateway/events/#favorite-item-delete).
+令所取物不乐。返回204并发送[最喜欢的项目删除](/gateway/events/#favorite-item-delete)。
 
-## Unfavorite several items
+<a id="unfavorite-several-items"></a>
+
+## 不喜欢多个项目
 
 <RouteHeader method="POST" path="/v1/users/@me/favorites/bulk-delete" />
 
-Takes `{item_ids}`, up to 100. Returns 204. The rate limit is 5 requests per minute, on the `favorites:bulk` bucket.
+使用`{item_ids}`,最多100个。返回204个。速率限制是每分钟5个请求，在`favorites:bulk`桶上。
 
-## Restore the file of a favorite
+<a id="restore-the-file-of-a-favorite"></a>
+
+## 恢复一个最爱的文件
 
 <RouteHeader method="PUT" path="/v1/users/@me/favorites/{item_id}/file" />
 
-For a favorite whose original is gone. The body is the file itself, with its type in `Content-Type` and an optional URL-encoded file name in `X-Filename`. ReOverChat first checks the original again, and when it still works the item comes back unchanged. When the item knows the hash of its file, the upload has to be that file. Returns the item with `stored` true and sends [Favorite Item Update](/gateway/events/#favorite-item-update).
+对于一个最爱的原作不见了。主体为文件本身，其类型为`Content-Type`,可选为URL - 编码为文件名为`X-Filename`. ReOverChat首先再次检查了原作，当它仍然工作时，物品回来时没有改变。当项目知道其文件的散列时，上传必须是该文件。以 `stored` 真实返回项目并发送 [最爱项目更新](/gateway/events/#favorite-item-update)。
 
-### Response
+<a id="response-4"></a>
 
-| Status | Body | Condition |
+### 回应
+
+| 状态 | 体质 | 条件 |
 | --- | --- | --- |
-| 200 | [favorite item](#favorite-item-object) object | The file was restored, or the original still works |
-| 400 | [error response](/http-api/#error-response) | `FAVORITE_FILE_MISMATCH` when the file isn't the one the item had, `FILE_SIZE_TOO_LARGE` over the attachment limit, or `FAVORITE_ITEM_UNAVAILABLE` for a link |
-| 403 | [error response](/http-api/#error-response) | `CONTENT_BLOCKED` |
+| 200 | [最喜欢的项目](#favorite-item-object)   object | 文件已经恢复，否则原始文件仍然有效 |
+| 400 | [错误回应](/http-api/#error-response) | `FAVORITE_FILE_MISMATCH` 当文件不是项目所拥有文件时，`FILE_SIZE_TOO_LARGE` 超过附件限制，或 `FAVORITE_ITEM_UNAVAILABLE` 表示链接 |
+| 403 | [错误回应](/http-api/#error-response) | `CONTENT_BLOCKED` |
 
-The rate limit is 20 requests per minute, on the `favorites:restore` bucket.
+速率限制是每分钟20个请求，在`favorites:restore`桶上。
 
-## Bookmarked messages
+<a id="bookmarked-messages"></a>
 
-A bookmark is a Favorites item of kind `message`. When you bookmark a message, ReOverChat keeps a copy of it as it is at that moment, for you only: the text, file details, embeds, the author's name and avatar, and where it was posted. The copy never changes after that. Files and avatars are not copied. The copy points at the original ones, so a file shows only while the original message still has it and you can still see the message.
+## 书签信件
 
-Bookmarks are listed and searched on their own, never together with media: pass `kind=message` to [List favorites](#list-favorites) and [Search favorites](#search-favorites). They are never in [Get favorites boot items](#get-favorites-boot-items) or the favorites state. [Get a favorite](#get-a-favorite), [Edit a favorite](#edit-a-favorite), [Unfavorite an item](#unfavorite-an-item) and [Unfavorite several items](#unfavorite-several-items) take bookmark IDs as well.
+书签是喜欢的 `message` 类物品。当您给一个消息打上记号后，ReOverChat 保存了它现在的复制件，仅供您使用：文本，文件细节，嵌入，作者姓名和相机，以及发布地点。之后，副本再也没有改变。文件与相机没有被复制。副本点在了原始信件，所以一个文件只显示在原始信件仍然有的时候，你仍然可以看到信件。
 
-A bookmark stays when the author edits or deletes the message, and when you can no longer see where it was posted. It is removed when you remove it or delete your account. The [saved messages](/http-api/users/content/#saved-message-object) routes keep working and show the same bookmarks.
+书签单独列出并搜索，永不与媒体一并：通过`kind=message`到[列表首选](#list-favorites)和[搜索爱好](#search-favorites). 他们从来没有在[获得最爱的靴子](#get-favorites-boot-items) 或最喜欢的状态。[买个最爱](#get-a-favorite) ,[编辑最爱](#edit-a-favorite) ,[不喜欢项目](#unfavorite-an-item) 和[不喜欢多个项目](#unfavorite-several-items) 也取书签标识。
 
-### Limits
+当作者编辑或删除信件时，以及当您无法再看到其发布地点时，书签会保留。移除或删除账户时，它将被删除。[保存的消息](/http-api/users/content/#saved-message-object)路线继续工作，并显示同一种书签。
 
-There is no limit on how many messages you can bookmark. Bookmarking is limited to 30 a person per 10 seconds and 1 000 a person per 24 hours, on the `user:saved_messages:daily` bucket.
+<a id="limits-1"></a>
 
-### Bookmarked message object
+### 限制
 
-| Field | Type | Description |
+您可注册的信件数量没有限制。书签限制为每10秒30人，每24小时1000人，在`user:saved_messages:daily`桶上。
+
+<a id="bookmarked-message-object"></a>
+
+### 书签信件 object
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| id | snowflake | The ID of the bookmark |
-| kind | string | Always `message` |
-| name | ?string | Your label for the bookmark |
-| tags | array[string] | Your tags |
-| saved_at | ISO8601 timestamp | When you bookmarked the message |
-| snapshot_at | ?ISO8601 timestamp | When the copy was taken |
-| snapshot | string | `full`, or `none` for a bookmark from before copies were kept whose message you could no longer see when it was brought over |
-| snapshot_source | ?string | `save`, or `backfill` when the copy was taken later than the bookmark |
-| source | object | `type` (`message`), `guild_id`, `channel_id` and `message_id` of the original |
-| available | boolean | Whether you can open the original now. A DM you closed still counts. It never says why not |
-| edited_since_saved? | boolean | Only when `available`. True when the message was edited after you bookmarked it |
-| content_hidden? | boolean | True when the message is in an 18+ place you can't see right now. The copy then has no text, files or embeds |
-| message | ?[message](/http-api/messages/#message-object) object | The copy, without reactions or the replied-to message. While `available`, the author and file links are current. Otherwise the author is as saved and there are no file links |
-| origin | object | `kind` (`guild`, `dm` or `group_dm`), `guild` (`id`, `name`, `icon`), `channel` (`id`, `name`, `type`), `thread_parent` and `recipients`. `recipients` lists the other people in a DM or group DM as [partial users](/http-api/users/#partial-user-object) as they are now, without you, and is null for community channels. Names are current while `available`. A channel name you couldn't see when you bookmarked is null |
+| id | snowflake | 书签的ID |
+| kind | string | 总是`message` |
+| name | ?string | 您的书签标签 |
+| tags | array [ string ] | 标签 |
+| saved_at | ISO8601 乘以时标 | 当你在书上标注了信息 |
+| snapshot_at | ? ? ? ! ! ! ! ! ! ! ! ! ! ! ! ISO8601 乘以时标 | 当拷贝被取走时 |
+| snapshot | string | `full` , 或 `none` 用于保存副本前的书签，当信件被带过来时，你再也看不到了 |
+| snapshot_source | ?string | `save` , 或 `backfill` 复制时间比书签晚 |
+| source | object | `type` (`message`), `guild_id` , `channel_id` 和 `message_id` 原作中的 `type` , `guild_id` 和 `message_id` . |
+| available | boolean | 你现在能否打开原件。你关闭的DM仍然数。从来没有说为什么 |
+| edited_since_saved? | boolean | 只有在`available`时。在你给消息打上书签后，消息被编辑的确是真实的 |
+| content_hidden? | boolean | 当信息处于18+时，你现在无法看到。复制本没有文本、文件或嵌入 |
+| message | ? [消息](/http-api/messages/#message-object)   object | 副本，没有回应或回复信息。`available` 时，作者和文件链接为时用。否则，作者是保存的，没有文件链接 |
+| origin | object | `kind` (`guild`,`dm`或`group_dm`),克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克克 `recipients`将DM或组中的其他人列为DM现在的[部分用户](/http-api/users/#partial-user-object),没有你，为社区频道的null. 名称为当前值，而 `available`。书签时无法看到的频道名称为 null |
 
-### Bookmark a message
+<a id="bookmark-a-message"></a>
 
-Use [Favorite an item](#favorite-an-item) with `source` set to `{type: "message", channel_id, message_id}`, and optional `name`, `tags` and `nonce`. You need to be able to read the message. Bookmarking a message you already bookmarked returns the bookmark with 200. Sends [Favorite Item Create](/gateway/events/#favorite-item-create) with the bookmark, and Saved Message Create for clients that only know saved messages.
+### 给信件书签
 
-### List and search bookmarks
+使用[最喜欢项目](#favorite-an-item)与`source`设置为`{type: "message", channel_id, message_id}`,可选用`name` ,`tags`和`nonce`. 须能取取取取所发之相。书签上您已经签了书签的留言，以 200 个书签返回。以书签发送[最爱项目创建](/gateway/events/#favorite-item-create),并为只知道已保存消息的客户端保存信件创建。
 
-[List favorites](#list-favorites) with `kind=message` returns bookmarks newest first, 1-100 a page, default 50. [Search favorites](#search-favorites) with `kind=message` searches the text, labels, tags, author and place names, embeds and file names of your copies, and takes these extra filters:
+<a id="list-and-search-bookmarks"></a>
 
-| Field | Type | Description |
+### 列表和搜索书签
+
+使用`kind=message`的[列表首选](#list-favorites) 返回最新的书签，每页1-100,默认为50. 使用 `kind=message` 搜索文本、标签、标签、作者和您副本的地名、嵌入点和文件名，并取取这些额外的过滤器：
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id? | snowflake | Only bookmarks from this community |
-| channel_id? | snowflake | Only bookmarks from this channel |
-| author_id? | snowflake | Only messages by this user |
-| has? | string | `attachment` for messages with files |
+| guild_id? | snowflake | 只有这个社区的书签 |
+| channel_id? | snowflake | 只有此频道的书签 |
+| author_id? | snowflake | 仅由该用户发送信件 |
+| has? | string | 带文件的信件的`attachment` |
 
-On an instance without a search engine, the newest 500 bookmarks are searched and `partial` is true when there are more.
+在没有搜索引擎的情况下，对最新的500个书签进行搜索，如果有更多书签，`partial`是真实的。
 
-### Edit and remove a bookmark
+<a id="edit-and-remove-a-bookmark"></a>
 
-[Edit a favorite](#edit-a-favorite) changes `name` and `tags` of a bookmark, and `name: null` clears the label. The copy itself can't be changed. Removing a bookmark deletes its copy and sends [Favorite Item Delete](/gateway/events/#favorite-item-delete) with `kind: "message"`.
+### 编辑并删除书签
 
-### Report a bookmark
+[编辑最爱](#edit-a-favorite)更改了书签的`name`和`tags`,并`name: null`清除了标签。抄本本身不能更改。删除书签删除其副本并用`kind: "message"`发送[最喜欢的项目删除](/gateway/events/#favorite-item-delete).
 
-To report a bookmarked message whose original you can no longer open, pass `saved_item_id` in [Submit message report flow](/http-api/reports/#submit-message-report-flow). The copy is attached to the report.
+<a id="report-a-bookmark"></a>
 
-## Get favorites state
+### 报告书签
+
+要报告一个标有书签的讯息，您已经无法打开了，请在 [提交消息报告流程](/http-api/reports/#submit-message-report-flow) 中通过 `saved_item_id`。副本附于报告后。
+
+<a id="get-favorites-state"></a>
+
+## 获得最爱状态
 
 <RouteHeader method="GET" path="/v1/users/@me/favorites/state" />
 
-Returns the [favorites state](#favorites-state-object) object.
+返回 [最爱状态](#favorites-state-object) object。
