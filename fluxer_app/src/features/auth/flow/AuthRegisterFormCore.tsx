@@ -163,6 +163,7 @@ interface AuthRegisterFormCoreProps {
 	onPasswordRegistered?: (password: string) => void;
 	stepped?: boolean;
 	firstStepSecondaryAction?: React.ReactNode;
+	firstStepSsoAction?: React.ReactNode;
 	identity?: AuthStepIdentity | null;
 }
 
@@ -221,6 +222,7 @@ export const AuthRegisterFormCore = observer(function AuthRegisterFormCore({
 	onPasswordRegistered,
 	stepped = false,
 	firstStepSecondaryAction = null,
+	firstStepSsoAction = null,
 	identity = null,
 }: AuthRegisterFormCoreProps) {
 	const {i18n} = useLingui();
@@ -965,6 +967,9 @@ export const AuthRegisterFormCore = observer(function AuthRegisterFormCore({
 				/>
 			) : null}
 			{submitArea}
+			{activeStepIndex === 0 && firstStepSsoAction != null ? (
+				<div data-flx={`${flx}.sso-action`}>{firstStepSsoAction}</div>
+			) : null}
 		</form>
 	);
 	if (!stepped || activeStep === null) return formElement;

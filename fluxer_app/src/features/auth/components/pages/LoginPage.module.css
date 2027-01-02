@@ -40,3 +40,10 @@
 .ssoOpenApp:hover {
 	background: var(--brand-primary-dark, var(--brand-primary));
 }
+
+.ssoInlineAction {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	width: 100%;
+}

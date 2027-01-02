@@ -213,11 +213,15 @@ async function normalizeOptionalSsoUrl(
 	return validateSsoPublicOutboundUrl(normalized, fieldName);
 }
 
+function hasExplicitOAuth2Endpoints(config: SsoConfigValidationInput): boolean {
+	return Boolean(config.authorizationUrl && config.tokenUrl && config.userInfoUrl);
+}
+
 function resolveSsoReadiness(config: SsoConfigValidationInput, isTestProvider: boolean): boolean {
 	if (!config.enabled) {
 		return false;
 	}
-	return Boolean(config.clientId) && (isTestProvider || Boolean(config.issuer));
+	return Boolean(config.clientId) && (isTestProvider || Boolean(config.issuer) || hasExplicitOAuth2Endpoints(config));
 }
 
 async function providerUnreachable(config: SsoConfigValidationInput): Promise<boolean> {
@@ -263,7 +267,10 @@ export async function normalizeAndValidateSsoConfig(
 		userInfoUrl: await normalizeOptionalSsoUrl(baseConfig.userInfoUrl, 'userinfo_url', skipUrlValidation),
 		jwksUrl: await normalizeOptionalSsoUrl(baseConfig.jwksUrl, 'jwks_url', skipUrlValidation),
 	};
-	if (normalized.enabled && !isTestProvider && !normalized.issuer) {
+	// Generic OAuth 2.0 providers (GitHub, …) have no OpenID Connect issuer.
+	// When every endpoint is given explicitly the issuer is not needed.
+	const explicitOAuth2 = hasExplicitOAuth2Endpoints(normalized);
+	if (normalized.enabled && !isTestProvider && !normalized.issuer && !explicitOAuth2) {
 		throw InputValidationError.fromCode('issuer', ValidationErrorCodes.SSO_ISSUER_REQUIRED);
 	}
 	const ready = resolveSsoReadiness(normalized, isTestProvider);

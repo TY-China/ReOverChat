@@ -266,6 +266,15 @@ function readTrimmedClaim(record: Record<string, unknown> | JWTPayload | null | 
 	return readStringClaim(record, key)?.trim() || null;
 }
 
+function readSubjectIdentifier(record: Record<string, unknown> | JWTPayload | null | undefined): string | undefined {
+	const value = record?.['id'];
+	if (typeof value === 'number' && Number.isSafeInteger(value)) {
+		return String(value);
+	}
+	const trimmed = typeof value === 'string' ? value.trim() : '';
+	return trimmed || undefined;
+}
+
 function readDisplayName(record: Record<string, unknown> | JWTPayload | null | undefined): string | null {
 	const name = readTrimmedClaim(record, 'name');
 	if (name) return name;
@@ -1130,7 +1139,9 @@ export class SsoService {
 		if (!claims && !userInfo) {
 			throw InputValidationError.fromCode('sso', ValidationErrorCodes.SSO_MISCONFIGURED);
 		}
-		const rawSub = idTokenSub ?? userInfoSub;
+		// OAuth 2.0 userinfo (e.g. GitHub) identifies accounts with a numeric
+		// `id` instead of an OIDC `sub`. Accept that as the stable subject.
+		const rawSub = idTokenSub ?? userInfoSub ?? readSubjectIdentifier(userInfo);
 		if (!rawSub) {
 			throw InputValidationError.fromCode('sub', ValidationErrorCodes.INVALID_SSO_TOKEN);
 		}
@@ -1153,12 +1164,15 @@ export class SsoService {
 				userInfoEmail: normalizedUserInfoEmail,
 				email,
 			});
+		const preferredUsername =
+			readTrimmedClaim(claims, 'preferred_username') ??
+			readTrimmedClaim(userInfo, 'preferred_username') ??
+			readTrimmedClaim(userInfo, 'login');
 		return {
 			email,
 			emailVerified,
-			preferredUsername:
-				readTrimmedClaim(claims, 'preferred_username') ?? readTrimmedClaim(userInfo, 'preferred_username'),
-			name: readDisplayName(claims) ?? readDisplayName(userInfo),
+			preferredUsername,
+			name: readDisplayName(claims) ?? readDisplayName(userInfo) ?? preferredUsername,
 			sub,
 			groups:
 				readGroupsClaim(claims, config.groupsClaim ?? DEFAULT_GROUPS_CLAIM) ??
@@ -1223,14 +1237,17 @@ export class SsoService {
 			tokenEndpointAuthMethods: null,
 			discoveryFailed: false,
 		};
+		const explicitOAuth2 = Boolean(stored.authorizationUrl && stored.tokenUrl && stored.userInfoUrl);
 		if (!stored.enabled) {
 			return resolved;
 		}
-		if (!isTestProvider && !stored.issuer) {
+		if (!isTestProvider && !stored.issuer && !explicitOAuth2) {
 			warnAboutMissingIssuer();
 			return resolved;
 		}
-		const needsDiscovery = !stored.authorizationUrl || !stored.tokenUrl || !stored.jwksUrl || !stored.userInfoUrl;
+		const needsDiscovery =
+			Boolean(stored.issuer) &&
+			(!stored.authorizationUrl || !stored.tokenUrl || !stored.jwksUrl || !stored.userInfoUrl);
 		const discovered =
 			stored.issuer && needsDiscovery
 				? await resolveOidcDiscovery(this.apiContext.services.cache, stored.issuer)
@@ -1246,7 +1263,7 @@ export class SsoService {
 		}
 		const canResolveClaims = isTestProvider || Boolean(resolved.jwksUrl) || Boolean(resolved.userInfoUrl);
 		resolved.ready =
-			(isTestProvider || Boolean(stored.issuer)) &&
+			(isTestProvider || Boolean(stored.issuer) || explicitOAuth2) &&
 			Boolean(resolved.authorizationUrl) &&
 			Boolean(resolved.tokenUrl) &&
 			Boolean(stored.clientId) &&

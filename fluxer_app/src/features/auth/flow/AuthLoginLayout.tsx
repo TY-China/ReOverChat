@@ -23,6 +23,7 @@ import {AccountSelector} from '@app/features/auth/components/accounts/AccountSel
 import {AuthRouteLoadError} from '@app/features/auth/flow/AuthRouteLoadError';
 import {AuthRouterLink} from '@app/features/auth/flow/AuthRouterLink';
 import {
+	AuthSsoInlineButton,
 	AuthSsoPanel,
 	isInstanceSsoAvailable,
 	isSsoLoginEnforced,
@@ -1024,23 +1025,23 @@ export const AuthLoginLayout = observer(function AuthLoginLayout({
 		const forgotPasswordLink =
 			identifierField === 'login'
 				? (forgotPasswordAction ??
-						(emailsEnabled ? (
-							<AuthRouterLink
-								to={Routes.FORGOT_PASSWORD}
-								className={authStepStyles.textButton}
-								data-flx="auth.flow.auth-login-layout.link.forgot"
-							>
-								{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
-							</AuthRouterLink>
-						) : (
-							<AuthRouterLink
-								to={Routes.RECOVER_ACCOUNT}
-								className={authStepStyles.textButton}
-								data-flx="auth.flow.auth-login-layout.link.recover"
-							>
-								{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
-							</AuthRouterLink>
-						)))
+					(emailsEnabled ? (
+						<AuthRouterLink
+							to={Routes.FORGOT_PASSWORD}
+							className={authStepStyles.textButton}
+							data-flx="auth.flow.auth-login-layout.link.forgot"
+						>
+							{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
+						</AuthRouterLink>
+					) : (
+						<AuthRouterLink
+							to={Routes.RECOVER_ACCOUNT}
+							className={authStepStyles.textButton}
+							data-flx="auth.flow.auth-login-layout.link.recover"
+						>
+							{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
+						</AuthRouterLink>
+					)))
 				: resolveForgotPasswordLink(
 						emailsEnabled,
 						forgotPasswordAction,
@@ -1052,6 +1053,14 @@ export const AuthLoginLayout = observer(function AuthLoginLayout({
 							{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
 						</AuthRouterLink>,
 					);
+		const ssoAction =
+			isInstanceSsoAvailable(ssoConfig) && resolvedAuthRuntimeSnapshot !== null ? (
+				<AuthSsoInlineButton
+					runtimeSnapshot={resolvedAuthRuntimeSnapshot}
+					redirectPath={ssoRedirectPath ?? undefined}
+					dataFlx="auth.flow.auth-login-layout.sso-inline"
+				/>
+			) : null;
 		return (
 			<AuthLoginCredentialStepPanel
 				identity={identity}
@@ -1069,6 +1078,7 @@ export const AuthLoginLayout = observer(function AuthLoginLayout({
 				disableSubmit={isPasskeyLoading || isPasskeyBridgeRedeeming}
 				statusMessage={connectingMessage}
 				onOtherWays={classicOptions.length > 0 ? () => setOtherWaysOpen(true) : null}
+				ssoAction={ssoAction}
 				data-flx="auth.flow.auth-login-layout.auth-login-credential-step-panel"
 			/>
 		);

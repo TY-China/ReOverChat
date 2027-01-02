@@ -213,6 +213,60 @@ export const AuthSsoPanel = observer(function AuthSsoPanel({
 	);
 });
 
+interface AuthSsoInlineButtonProps {
+	readonly runtimeSnapshot: RuntimeConfigSnapshot;
+	readonly redirectPath?: string;
+	readonly dataFlx: string;
+}
+
+export const AuthSsoInlineButton = observer(function AuthSsoInlineButton({
+	runtimeSnapshot,
+	redirectPath,
+	dataFlx,
+}: AuthSsoInlineButtonProps) {
+	const {i18n} = useLingui();
+	const location = useLocation();
+	const ssoConfig = resolveAuthPanelSso(runtimeSnapshot);
+	const isAvailable = isInstanceSsoAvailable(ssoConfig);
+	const [error, setError] = useState<string | null>(null);
+	const [isStarting, setIsStarting] = useState(false);
+	const handleStart = useCallback(async () => {
+		if (!isAvailable) return;
+		try {
+			setError(null);
+			setIsStarting(true);
+			markSsoAutoStartSpent();
+			const {authorizationUrl} = await startSsoLogin({
+				redirectTo: redirectPath,
+				registrationUrlCode: readRegistrationUrlCode(new URLSearchParams(location.search)),
+				runtimeSnapshot,
+			});
+			await navigateToExternalURL(authorizationUrl);
+		} catch (err) {
+			setError(getAuthErrorMessage(err, i18n));
+		} finally {
+			setIsStarting(false);
+		}
+	}, [i18n, isAvailable, location.search, redirectPath, runtimeSnapshot]);
+	if (!isAvailable) return null;
+	return (
+		<div className={styles.ssoInlineAction} data-flx={dataFlx}>
+			<AuthFormStatus message={error} data-flx={`${dataFlx}.error`} />
+			<Button
+				type="button"
+				variant="secondary"
+				fitContainer
+				submitting={isStarting}
+				disabled={isStarting}
+				onClick={() => void handleStart()}
+				data-flx={`${dataFlx}.button`}
+			>
+				<SsoButtonLabel ssoConfig={ssoConfig} data-flx={`${dataFlx}.label`} />
+			</Button>
+		</div>
+	);
+});
+
 export function isSsoLoginEnforced(ssoConfig: InstanceSsoConfig | null): boolean {
 	return ssoConfig?.enforced === true;
 }

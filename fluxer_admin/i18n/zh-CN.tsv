@@ -521,3 +521,50 @@ Login	登录
 Description	描述
 Status	状态
 No results found.	未找到结果。
+Private reason (audit log, optional)	私密原因（写入审计日志，可选）
+Why is this ban being applied?	为何添加此封禁？
+Why is this ban being removed?	为何解除此封禁？
+Why are these bans being applied?	为何添加这些封禁？
+Check Status	查询状态
+Ban IP/CIDR	封禁 IP/CIDR
+Ban Phrase	封禁词句
+Ban Email	封禁邮箱
+Ban IP Address or CIDR	封禁 IP 地址或 CIDR
+Ban Email Address or Domain	封禁邮箱地址或域名
+Ban URL	封禁 URL
+Check IP Address or CIDR Ban Status	查询 IP 地址或 CIDR 封禁状态
+Check Email Address or Domain Ban Status	查询邮箱地址或域名封禁状态
+Check Phrase Ban Status	查询词句封禁状态
+Remove IP Address or CIDR Ban	移除 IP 地址或 CIDR 封禁
+Remove Email Address or Domain Ban	移除邮箱地址或域名封禁
+Remove Phrase Ban	移除词句封禁
+Unban IP/CIDR	解除 IP/CIDR 封禁
+Unban Phrase	解除词句封禁
+Unban Email	解除邮箱封禁
+Duration	时长
+Phrase	词句
+People sign in with a username on this instance. Accounts have no email address, so email bans have no effect.	本实例使用用户名登录，账号没有邮箱地址，因此邮箱封禁不会生效。
+Loading…	加载中…
+(filtered to	（筛选至
+).	）。
+Added	添加时间
+Bio	个人简介
+Blocked Domains and Patterns	已封禁的域名与匹配模式
+Display Name (global_name)	显示名称（global_name）
+Domain	域名
+Domain or pattern	域名或匹配模式
+Failed to load the blocklist entries	加载黑名单条目失败
+Kind	类型
+Next page	下一页
+No domains or patterns are blocked	暂无被封禁的域名或模式
+Pattern	匹配模式
+Profile Substring Blocklist	个人简介子串黑名单
+Pronouns	代词
+Refresh	刷新
+Remove Domain or Pattern	移除域名或匹配模式
+Scope	范围
+Subdomains	子域名
+Test	测试
+Unban	解除封禁
+Username	用户名
+Value	值

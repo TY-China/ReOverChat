@@ -192,13 +192,27 @@ describe('SSO issuer', () => {
 			});
 		});
 
-		it('reports a stored config without an issuer as not ready', async () => {
+		it('reports a stored generic OAuth 2.0 config without an issuer as ready', async () => {
 			await getInstanceConfigRepository().setSsoConfig({
 				enabled: true,
 				issuer: null,
 				authorizationUrl: 'https://1.1.1.1/auth',
 				tokenUrl: 'https://1.1.1.1/token',
 				userInfoUrl: 'https://1.1.1.1/userinfo',
+				jwksUrl: 'https://1.1.1.1/certs',
+				clientId: CLIENT_ID,
+			});
+			const status = await createBuilderWithoutAuth<{enabled: boolean}>(harness).get('/auth/sso/status').execute();
+			expect(status.enabled).toBe(true);
+		});
+
+		it('reports a stored config without an issuer and without explicit endpoints as not ready', async () => {
+			await getInstanceConfigRepository().setSsoConfig({
+				enabled: true,
+				issuer: null,
+				authorizationUrl: 'https://1.1.1.1/auth',
+				tokenUrl: 'https://1.1.1.1/token',
+				userInfoUrl: null,
 				jwksUrl: 'https://1.1.1.1/certs',
 				clientId: CLIENT_ID,
 			});

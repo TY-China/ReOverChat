@@ -157,6 +157,27 @@ fn dynamic_translation(text: &str) -> Option<String> {
             return Some(format!("使用 {rest} 登录"));
         }
     }
+    // Ban management composites: "Ban IP/CIDR", "Unban Email", "Check … Ban Status", "Remove … Ban".
+    if let Some(rest) = text.strip_prefix("Ban ") {
+        if let Some(zh) = zh_dict().get(rest.trim()) {
+            return Some(format!("封禁 {zh}"));
+        }
+    }
+    if let Some(rest) = text.strip_prefix("Unban ") {
+        if let Some(zh) = zh_dict().get(rest.trim()) {
+            return Some(format!("解除封禁 {zh}"));
+        }
+    }
+    if let Some(rest) = text.strip_prefix("Check ").and_then(|r| r.strip_suffix(" Ban Status")) {
+        if let Some(zh) = zh_dict().get(rest.trim()) {
+            return Some(format!("查询 {zh} 封禁状态"));
+        }
+    }
+    if let Some(rest) = text.strip_prefix("Remove ").and_then(|r| r.strip_suffix(" Ban")) {
+        if let Some(zh) = zh_dict().get(rest.trim()) {
+            return Some(format!("移除 {zh} 封禁"));
+        }
+    }
     // "Pending Applications (0)"
     if let Some(rest) = text.strip_prefix("Pending Applications (") {
         if let Some(count) = rest.strip_suffix(')') {

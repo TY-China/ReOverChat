@@ -6,7 +6,13 @@ import sharedStyles from '@app/features/auth/flow/AuthPageStyles.module.css';
 import {AuthRegisterFormCore} from '@app/features/auth/flow/AuthRegisterFormCore';
 import {AuthRouterLink} from '@app/features/auth/flow/AuthRouterLink';
 import {AuthRuntimeTargetGate} from '@app/features/auth/flow/AuthRuntimeTargetGate';
-import {AuthSsoPanel, isSsoLoginEnforced, resolveAuthPanelSso} from '@app/features/auth/flow/AuthSsoPanel';
+import {
+	AuthSsoInlineButton,
+	AuthSsoPanel,
+	isInstanceSsoAvailable,
+	isSsoLoginEnforced,
+	resolveAuthPanelSso,
+} from '@app/features/auth/flow/AuthSsoPanel';
 import {authStepStyles} from '@app/features/auth/flow/AuthStep';
 import {AUTH_LOGIN_METHOD_QUERY_PARAM} from '@app/features/auth/flow/auth_login_core/AuthLoginStepTypes';
 import {AuthClientPermissionStep} from '@app/features/auth/flow/client_intro/AuthClientPermissionStep';
@@ -80,6 +86,7 @@ const RegisterPageContent = observer(function RegisterPageContent({runtimeSnapsh
 	const clientIntro = useDesktopClientIntroFlow(isDesktop() && !isDesktopTabsAddAccountView(), {skipWelcome: true});
 	const registerStep = selectRegisterPageStep(clientIntro.showPreferences, clientIntro.permission);
 	const usernameSignIn = usesUsernameSignIn(runtimeSnapshot.features);
+	const ssoConfig = resolveAuthPanelSso(runtimeSnapshot);
 	if (isSsoEnforcedForSnapshot(runtimeSnapshot)) {
 		return (
 			<div className={sharedStyles.container} data-flx="auth.register-page.register-page-content.sso-container">
@@ -120,6 +127,15 @@ const RegisterPageContent = observer(function RegisterPageContent({runtimeSnapsh
 				redirectPath={redirectTo}
 				offerRecoveryKit={usernameSignIn}
 				runtimeSnapshot={runtimeSnapshot}
+				firstStepSsoAction={
+					isInstanceSsoAvailable(ssoConfig) ? (
+						<AuthSsoInlineButton
+							runtimeSnapshot={runtimeSnapshot}
+							redirectPath={redirectTo}
+							dataFlx="auth.register-page.sso-inline"
+						/>
+					) : null
+				}
 				onAuthenticated={runtimeTarget.reset}
 				stepped
 				firstStepSecondaryAction={

@@ -65,6 +65,7 @@ interface AuthLoginCredentialStepPanelProps {
 	readonly title: ReactNode;
 	readonly subtitle: ReactNode | null;
 	readonly onOtherWays: (() => void) | null;
+	readonly ssoAction?: ReactNode;
 }
 
 export function AuthLoginCredentialStepPanel({
@@ -83,6 +84,7 @@ export function AuthLoginCredentialStepPanel({
 	title,
 	subtitle,
 	onOtherWays,
+	ssoAction = null,
 }: AuthLoginCredentialStepPanelProps) {
 	const {i18n} = useLingui();
 	const identifierId = useId();
@@ -115,11 +117,7 @@ export function AuthLoginCredentialStepPanel({
 		form.getError(identifierField) ||
 		fieldErrors?.get(identifierField) ||
 		(emptyFields.has('identifier')
-			? i18n._(
-					identifierField === 'email'
-						? ENTER_YOUR_EMAIL_DESCRIPTOR
-						: ENTER_YOUR_USERNAME_OR_EMAIL_DESCRIPTOR,
-				)
+			? i18n._(identifierField === 'email' ? ENTER_YOUR_EMAIL_DESCRIPTOR : ENTER_YOUR_USERNAME_OR_EMAIL_DESCRIPTOR)
 			: undefined);
 	const passwordError =
 		form.getError('password') ||
@@ -239,6 +237,7 @@ export function AuthLoginCredentialStepPanel({
 					secondary={hasForgotLink ? forgotPasswordLink : otherWays}
 					data-flx="auth.flow.auth-login-core.auth-login-credential-step-panel.actions"
 				/>
+				{ssoAction}
 			</form>
 		</AuthStep>
 	);
