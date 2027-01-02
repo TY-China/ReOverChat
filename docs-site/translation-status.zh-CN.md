@@ -5,7 +5,7 @@
 
 术语表：[glossary.zh-CN.md](glossary.zh-CN.md)。
 
-## 已翻译（15 页，核心页第一批）
+## 已翻译（16 页，核心页第一批）
 
 | 英文路径 | 中文标题 |
 | --- | --- |
@@ -24,8 +24,9 @@
 | `http-api/oauth2` | OAuth2 |
 | `http-api/applications` | 应用 |
 | `http-api/connections` | 连接 |
+| `http-api/permissions` | 角色与权限 |
 
-## 核心页待翻译（13 页）
+## 核心页待翻译（12 页）
 
 按用户指定的核心范围，以下页面仍为英文回退，建议按此顺序继续：
 
@@ -33,17 +34,16 @@
 | --- | --- | --- | --- |
 | 1 | `gateway/events` | ~1370 | 网关事件全集（110 个标题、大量表格） |
 | 2 | `http-api/errors` | ~790 | 错误响应、状态码、校验错误与约 390 条错误码表 |
-| 3 | `http-api/permissions` | ~380 | 角色与权限位、权限计算、角色路由 |
-| 4 | `http-api/messages` | ~1490 | 消息（核心） |
-| 5 | `http-api/webhooks` | ~1070 | Webhook（核心） |
-| 6 | `http-api/guilds` | ~860 | 服务器（核心） |
-| 7 | `http-api/users` | ~690 | 用户（核心） |
-| 8 | `http-api/channels` | ~540 | 频道（核心） |
-| 9 | `http-api/users/email-and-password` | ~510 | 邮箱与密码修改（核心） |
-| 10 | `http-api/users/current-user` | ~485 | 当前用户（核心） |
-| 11 | `http-api/threads` | ~410 | 子区（核心） |
-| 12 | `http-api/guild-members` | ~360 | 服务器成员（核心） |
-| 13 | `http-api/guild-channels` | ~180 | 服务器频道（核心） |
+| 3 | `http-api/messages` | ~1490 | 消息（核心） |
+| 4 | `http-api/webhooks` | ~1070 | Webhook（核心） |
+| 5 | `http-api/guilds` | ~860 | 服务器（核心） |
+| 6 | `http-api/users` | ~690 | 用户（核心） |
+| 7 | `http-api/channels` | ~540 | 频道（核心） |
+| 8 | `http-api/users/email-and-password` | ~510 | 邮箱与密码修改（核心） |
+| 9 | `http-api/users/current-user` | ~485 | 当前用户（核心） |
+| 10 | `http-api/threads` | ~410 | 子区（核心） |
+| 11 | `http-api/guild-members` | ~360 | 服务器成员（核心） |
+| 12 | `http-api/guild-channels` | ~180 | 服务器频道（核心） |
 
 其余侧边栏页面（自托管/管理 API/媒体代理/语音等）保持英文回退，按模块分批翻译。
 

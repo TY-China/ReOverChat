@@ -1,0 +1,1277 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-a3jjspaa><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Premium | ReOverChat 文档</title><link rel="canonical" href="https://chat.leatiny.icu/docs/http-api/premium/"/><link rel="alternate" hreflang="en" href="https://chat.leatiny.icu/docs/http-api/premium/"/><link rel="alternate" hreflang="zh-CN" href="https://chat.leatiny.icu/docs/zh-cn/http-api/premium/"/><link rel="alternate" hreflang="x-default" href="https://chat.leatiny.icu/docs/http-api/premium/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon-32x32.png" type="image/png"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Premium"/><meta property="og:type" content="article"/><meta property="og:url" content="https://chat.leatiny.icu/docs/http-api/premium/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Premium prices, entitlement state, billing data and subscription self-service."/><meta property="og:site_name" content="ReOverChat 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Premium prices, entitlement state, billing data and subscription self-service."/><link rel="expect" href="#flx-content-end" blocking="render"><script>
+	(() => {
+		try {
+			if (location.hash.length < 2) return;
+			const entry = performance.getEntriesByType('navigation')[0];
+			if (entry && entry.type !== 'navigate') return;
+			const id = decodeURIComponent(location.hash.slice(1));
+			const styled = () =>
+				Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])')).every((link) => link.sheet);
+			const observer = new MutationObserver(() => {
+				const target = document.getElementById(id);
+				if (!target || !styled()) return;
+				const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+				if (Math.abs(target.getBoundingClientRect().top - padding) > 1) target.scrollIntoView();
+			});
+			const stop = () => observer.disconnect();
+			observer.observe(document.documentElement, {childList: true, subtree: true});
+			addEventListener('DOMContentLoaded', stop, {once: true});
+			for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+				addEventListener(name, stop, {once: true, passive: true});
+			}
+		} catch {}
+	})();
+</script><meta name="robots" content="index,follow"><meta name="darkreader-lock"><script type="module">var e=`.flx-table-scroll`;function t(e){return e.dataset.scrollLabel??`Scrollable content`}function n(e){e.scrollWidth>e.clientWidth+1?(e.tabIndex=0,e.setAttribute(`role`,`region`),e.setAttribute(`aria-label`,t(e))):(e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`))}var r=new ResizeObserver(t=>{for(let r of t){let t=r.target.closest(e);t!==null&&n(t)}});for(let t of document.querySelectorAll(e))n(t),r.observe(t),t.firstElementChild!==null&&r.observe(t.firstElementChild);</script><script>
+	window.StarlightThemeProvider = (() => {
+		let storedTheme = null;
+		try {
+			storedTheme = localStorage.getItem('starlight-theme');
+		} catch {}
+		const resolveTheme = () => {
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		};
+		document.documentElement.dataset.theme = resolveTheme();
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('flx-theme-switch button[data-theme-value]').forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+				});
+			},
+		};
+	})();
+</script><link rel="stylesheet" href="/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.ZP7jaXfc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-l5vqem5g]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-ygut5gyi]{display:block}.tablist-wrapper[data-astro-cid-ygut5gyi]{overflow-x:auto}[data-astro-cid-ygut5gyi][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-ygut5gyi]{display:flex}.tab[data-astro-cid-ygut5gyi]>[data-astro-cid-ygut5gyi][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-ygut5gyi] [data-astro-cid-ygut5gyi][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-ygut5gyi]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+</style><script type="module" src="/docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-a3jjspaa><a class="sl-skip-link" href="#_top" data-astro-cid-3zb5gluq>Skip to content</a><div class="page sl-flex" data-astro-cid-h4rxsp2o><header class="header" data-astro-cid-h4rxsp2o><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.Dy844cyC.js"></script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`;function n(){try{return t(localStorage.getItem(e))}catch{return`auto`}}function r(t){try{localStorage.setItem(e,t)}catch{}}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{connectedCallback(){a(n());for(let e of this.querySelectorAll(`button[data-theme-value]`))e.addEventListener(`click`,()=>a(t(e.dataset.themeValue)))}};customElements.get(`flx-theme-switch`)||customElements.define(`flx-theme-switch`,o);</script><flx-header><a class="flx-brand" href="/docs/"><span class="flx-mark"><span class="flx-logo" role="img" aria-label="ReOverChat"></span></span><span class="sr-only">docs</span></a><nav class="flx-header-nav" aria-label="Docs sections"><ul class="flx-header-links"><li><a class="flx-header-link" href="/docs/http-api/" aria-current="true">API</a></li><li><a class="flx-header-link" href="/docs/operator/">Self-hosting</a></li><li><a class="flx-header-link" href="/docs/downloads/overview/">Downloads</a></li><li class="flx-header-home"><a class="flx-header-link" href="https://chat.leatiny.icu" rel="noopener">chat.leatiny.icu<svg class="flx-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 0.875rem;" data-astro-cid-l5vqem5g><path d="M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z"/><path d="M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z"/></svg><span class="sr-only">(leaves the docs)</span></a></li></ul></nav><div class="flx-header-tools"><a class="flx-header-link flx-header-support" href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a><a class="flx-header-pass" href="https://chat.leatiny.icu" rel="noopener">Open ReOverChat</a><div class="flx-header-search"><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-7n473m3y="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-7n473m3y><svg data-astro-cid-7n473m3y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-7n473m3y>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true" data-astro-cid-7n473m3y><kbd data-astro-cid-7n473m3y>Ctrl</kbd><kbd data-astro-cid-7n473m3y>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-7n473m3y><div class="dialog-frame sl-flex" data-astro-cid-7n473m3y><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-7n473m3y>Cancel</button><div class="search-container" data-astro-cid-7n473m3y><div id="starlight__search" data-astro-cid-7n473m3y></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script></div><a class="flx-header-icon" href="https://github.com/TY-China/ReOverChat" rel="noopener" aria-label="ReOverChat on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><div class="flx-header-lang"><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>Select language</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/premium/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/premium/" data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-header></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-h4rxsp2o><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eafxhecl><svg class="open-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eafxhecl>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-h4rxsp2o="true"><div class="sidebar-content sl-flex" data-astro-cid-h4rxsp2o><flx-sidebar-mobile class="md:sl-hidden" data-astro-cid-wv7whodv="true"><nav aria-label="Docs sections" data-astro-cid-wv7whodv><ul class="flx-mobile-links" data-astro-cid-wv7whodv><li data-astro-cid-wv7whodv><a href="/docs/http-api/" aria-current="true" data-astro-cid-wv7whodv>API</a></li><li data-astro-cid-wv7whodv><a href="/docs/operator/" data-astro-cid-wv7whodv>Self-hosting</a></li><li data-astro-cid-wv7whodv><a href="/docs/downloads/overview/" data-astro-cid-wv7whodv>Downloads</a></li><li data-astro-cid-wv7whodv><a href="https://chat.leatiny.icu" rel="noopener" data-astro-cid-wv7whodv>Open ReOverChat</a></li><li data-astro-cid-wv7whodv><a href="https://github.com/TY-China/ReOverChat" rel="noopener" data-astro-cid-wv7whodv>GitHub</a></li></ul></nav><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>Language</span><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>Select language</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/premium/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/premium/" data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>Appearance</span><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-sidebar-mobile><sl-sidebar-state-persist data-hash="1dfcvrv" data-astro-cid-wv7whodv="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class extends HTMLElement {
+						connectedCallback() {
+							try {
+								const index = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[index] === 'boolean') details.open = state.open[index];
+							} catch {}
+						}
+					},
+				);
+			} catch {}
+		})();
+	</script><section class="flx-sidebar-section" aria-labelledby="flx-sidebar-API" data-astro-cid-wv7whodv><h2 class="flx-sidebar-heading" id="flx-sidebar-API" data-astro-cid-wv7whodv>API</h2><ul class="top-level" data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Getting started</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Introduction</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Authentication</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/snowflakes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Snowflakes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/contributing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Contributing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/development-environment/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Set up a development environment</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/code-of-conduct/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Code of conduct</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Topics</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/errors/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Errors</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Rate limits</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/announcement-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Announcement channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/permissions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Roles and permissions</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/captcha/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>CAPTCHA handling</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/uploads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Attachment uploads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/locales/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Locales</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/deployment-availability/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Deployment availability</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>HTTP API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Instance</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Authentication resource</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/oauth2/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>OAuth2</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Applications</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/connections/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Connections</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Users</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Users</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/current-user/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Current user</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/settings/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User settings</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/settings-protobuf/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User settings Protobuf</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/email-and-password/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Email and password changes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/mfa/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Multi-factor authentication</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/relationships/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Relationships</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/notes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User notes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/private-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Private channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/push-notifications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Push notifications</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/content/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User content collections</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gift inventory</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/data-harvest/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Data exports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Messaging</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Messages</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/polls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Polls</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Threads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/thread-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Thread members</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/forums/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Forums</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/read-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Read states</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/favorites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Favorites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/memes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Memes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/gifs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>GIFs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/webhooks/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Webhooks</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Guilds</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guilds</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild members</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-member-search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild member search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-moderation/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild moderation</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-emojis/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild emojis</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-stickers/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild stickers</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/soundboard/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Soundboard</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/expressions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Expressions</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-audit-logs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild audit logs</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Discovery and content</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/invites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Invites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/unfurl/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Unfurl</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Commerce</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/billing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Billing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/premium/" aria-current="page" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Premium</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gifts</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Experiments and themes</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/experiments/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Experiments</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/themes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Themes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Safety</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Reports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Gateway</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/gateway/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/commands/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Client commands</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/events/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway events</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/event-filtering/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Event filtering</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway threads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/limits-and-rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Limits and rate limits</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/opcodes-and-close-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Opcodes and close codes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Media Proxy</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/routes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Read and asset routes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/transformations/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Image and video transformations</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/upload-relay/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Upload relay</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/responses-and-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Responses and limits</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Admin API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/api-keys/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin API keys</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin users</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin guilds</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/badges/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin badges</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin threads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin applications</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin reports</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/enforcement/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Enforcement decisions</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin messages</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/blocklists/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Blocklists</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/support-resources/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Support resources</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/system-dms/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>System DMs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin instance</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/gift-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gift codes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway control</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin voice</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Jobs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/bulk-jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Bulk jobs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/archives/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Archives</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/search-indexes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search indexes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Voice</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/calls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Calls</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/streams/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Streams</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/stage-instances/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Stage instances</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-voice-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild voice states</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/entrance-sounds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Entrance sounds</span></a></li></ul></details></li></ul></section><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			scroller.dataset.restored = '';
+			delete window._starlightScrollRestore;
+		})();
+	</script><script aria-hidden="true">
+		addEventListener('pagehide', () => {
+			try {
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const scroller = document.getElementById('starlight__sidebar');
+				if (!target || !scroller) return;
+				const open = [];
+				for (const point of target.querySelectorAll('sl-sidebar-restore')) {
+					const details = point.closest('details');
+					const index = parseInt(point.dataset.index || '');
+					if (details && !Number.isNaN(index)) open[index] = details.open;
+				}
+				sessionStorage.setItem(
+					'sl-sidebar-state',
+					JSON.stringify({hash: target.dataset.hash, open, scroll: scroller.scrollTop}),
+				);
+			} catch {}
+		});
+	</script></sl-sidebar-state-persist><script aria-hidden="true">
+	(() => {
+		try {
+			const pane = document.getElementById('starlight__sidebar');
+			const link = pane && pane.querySelector('.sidebar-content a[aria-current="page"]');
+			if (!link) return;
+			const restored = pane.dataset.restored !== undefined;
+			delete pane.dataset.restored;
+			const show = () => {
+				const box = pane.getBoundingClientRect();
+				if (box.height === 0) return;
+				const item = link.getBoundingClientRect();
+				if (item.top < box.top || item.bottom > box.bottom) {
+					pane.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
+			};
+			if (!restored) show();
+			pane.addEventListener('beforetoggle', (event) => {
+				if (event.newState === 'open') requestAnimationFrame(show);
+			});
+		} catch {}
+	})();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-h4rxsp2o><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-p6c6kpda><aside class="right-sidebar-container print:hidden" data-astro-cid-p6c6kpda><div class="right-sidebar" data-astro-cid-p6c6kpda><div class="lg:sl-hidden" data-astro-cid-4l6dosu4><mobile-starlight-toc data-astro-cid-j2jlnrjr="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-j2jlnrjr><details id="starlight__mobile-toc" data-astro-cid-j2jlnrjr><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-j2jlnrjr><span class="toggle sl-flex" data-astro-cid-j2jlnrjr>On this page<svg class="caret" data-astro-cid-j2jlnrjr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-j2jlnrjr>Overview</span></summary><div class="dropdown" data-astro-cid-j2jlnrjr><ul class="isMobile" style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-types" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium types</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#billing-cycles" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Billing cycles</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#display-currencies" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Display currencies</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#price-ids-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Price IDs object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#distributions" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Distributions</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#price-distribution-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Price distribution object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#current-subscription-price-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Current subscription price object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#pending-subscription-change-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Pending subscription change object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#list-price-switch-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>List price switch object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#actual-premium-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Actual premium state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#effective-premium-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Effective premium state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-billing-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium billing state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#billing-subscription-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Billing subscription object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#billing-payment-method-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Billing payment method object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-pricing-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium pricing state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-price-ids" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get price IDs</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-premium-state" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get premium state</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-current-subscription-price" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get current subscription price</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#set-premium-perks-disabled" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Set premium perks disabled</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#create-customer-portal" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Create customer portal</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#end-premium-grace-period" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>End premium grace period</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#cancel-subscription" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Cancel subscription</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#reactivate-subscription" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Reactivate subscription</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#change-subscription-billing-cycle" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Change subscription billing cycle</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#cancel-pending-subscription-change" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Cancel pending subscription change</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.E5Rhp4tg.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4l6dosu4><div class="sl-container" data-astro-cid-4l6dosu4><starlight-toc><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-types" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium types</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#billing-cycles" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Billing cycles</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#display-currencies" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Display currencies</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#price-ids-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Price IDs object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#distributions" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Distributions</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#price-distribution-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Price distribution object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#current-subscription-price-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Current subscription price object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#pending-subscription-change-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Pending subscription change object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#list-price-switch-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>List price switch object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#actual-premium-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Actual premium state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#effective-premium-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Effective premium state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-billing-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium billing state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#billing-subscription-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Billing subscription object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#billing-payment-method-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Billing payment method object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#premium-pricing-state-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Premium pricing state object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-price-ids" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get price IDs</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-premium-state" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get premium state</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-current-subscription-price" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get current subscription price</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#set-premium-perks-disabled" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Set premium perks disabled</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#create-customer-portal" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Create customer portal</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#end-premium-grace-period" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>End premium grace period</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#cancel-subscription" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Cancel subscription</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#reactivate-subscription" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Reactivate subscription</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#change-subscription-billing-cycle" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Change subscription billing cycle</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#cancel-pending-subscription-change" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Cancel pending subscription change</span></a></li></ul></nav></starlight-toc><script aria-hidden="true">
+				(() => {
+					try {
+						const toc = document.currentScript.previousElementSibling;
+						const scroller = toc && toc.closest('.right-sidebar');
+						if (!scroller) return;
+						const key = 'flx-toc-scroll:' + location.pathname;
+						addEventListener('pagehide', () => {
+							try {
+								sessionStorage.setItem(key, String(scroller.scrollTop));
+							} catch {}
+						});
+						const entry = performance.getEntriesByType('navigation')[0];
+						if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) return;
+						if (Number(sessionStorage.getItem(key)) > 0) scroller.style.visibility = 'hidden';
+					} catch {}
+				})();
+			</script><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.C0YoqnIK.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-p6c6kpda><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-a3jjspaa><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="flx-crumbs not-content" data-pagefind-ignore><p>API<span aria-hidden="true"> / </span><span>Commerce</span></p><p class="flx-crumbs-meta"><span>Updated <time datetime="2027-01-02T11:02:03.000Z">2 January 2027</time></span><a href="https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/src/content/docs/http-api/premium.mdx" rel="noopener">Edit on GitHub</a></p></div><h1 id="_top" data-pagefind-ignore data-pagefind-meta="title">Premium</h1></div></div><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="sl-markdown-content"><p>Premium is the paid tier of a ReOverChat account. Use these routes to read an account&#39;s entitlement and to manage its Stripe subscription. To buy premium, use the <a href="/docs/http-api/billing/">Billing</a> routes.</p>
+<p>Every route except <a href="#get-price-ids">get price IDs</a> needs a user token. On a <a href="/docs/http-api/deployment-availability/">self-hosted instance</a>, <a href="#get-premium-state">get premium state</a> and <a href="#set-premium-perks-disabled">set premium perks disabled</a> always work, and the other routes need Stripe billing set up on the instance.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="premium-types">Premium types</h2><a class="sl-anchor-link" href="#premium-types"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Premium types&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Premium types"><table class="flx-stack"><colgroup><col style="--flx-col-width:17.4%;--flx-col-width-desk:17%;--flx-col-width-mid:19.1%;--flx-col-width-wide:17%"/><col style="--flx-col-width:34.4%;--flx-col-width-desk:33.6%;--flx-col-width-mid:37.8%;--flx-col-width-wide:33.6%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:49.4%;--flx-col-width-mid:43.1%;--flx-col-width-wide:49.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Value</th><th>Name</th><th>Description</th></tr></thead><tbody><tr><td data-col="name">0</td><td data-label="Name">NONE</td><td>No premium entitlement</td></tr><tr><td data-col="name">1</td><td data-label="Name">SUBSCRIPTION</td><td>A subscription or a gift</td></tr><tr><td data-col="name">2</td><td data-label="Name">LIFETIME</td><td>Premium for life</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="billing-cycles">Billing cycles</h2><a class="sl-anchor-link" href="#billing-cycles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Billing cycles&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll" data-scroll-label="Billing cycles"><table><colgroup><col style="--flx-col-width:36.1%;--flx-col-width-desk:36.1%;--flx-col-width-mid:36.1%;--flx-col-width-wide:45.5%"/><col style="--flx-col-width:63.9%;--flx-col-width-desk:63.9%;--flx-col-width-mid:63.9%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Value</th><th>Description</th></tr></thead><tbody><tr><td data-col="name">monthly</td><td>Billed every month</td></tr><tr><td data-col="name">yearly</td><td>Billed every year</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="display-currencies">Display currencies</h2><a class="sl-anchor-link" href="#display-currencies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Display currencies&quot;</span></a></div>
+<p>Currency fields are three-letter ISO 4217 codes. Each amount field is an integer in the minor unit of the currency field its description gives. ISK amounts also use two decimals, as in <code class="flx-nowrap" dir="auto">59000</code> for ISK 590.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="price-ids-object">Price IDs object</h2><a class="sl-anchor-link" href="#price-ids-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Price IDs object&quot;</span></a></div>
+<p>The recurring and gift checkout prices for one country.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="price-ids-object-structure"><span class="sr-only">Price IDs object </span>Structure</h3><a class="sl-anchor-link" href="#price-ids-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Price IDs object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-monthly">monthly?<a class="flx-field-anchor" href="#structure-monthly" aria-label="Link to monthly" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The Stripe price ID of the monthly plan</td></tr><tr><td data-col="name" id="structure-yearly">yearly?<a class="flx-field-anchor" href="#structure-yearly" aria-label="Link to yearly" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The Stripe price ID of the yearly plan</td></tr><tr><td data-col="name" id="structure-gift_1_month">gift_1_month?<a class="flx-field-anchor" href="#structure-gift_1_month" aria-label="Link to gift_1_month" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The Stripe price ID of the one-month gift</td></tr><tr><td data-col="name" id="structure-gift_6_month">gift_6_month?<a class="flx-field-anchor" href="#structure-gift_6_month" aria-label="Link to gift_6_month" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The Stripe price ID of the six-month gift</td></tr><tr><td data-col="name" id="structure-gift_1_year">gift_1_year?<a class="flx-field-anchor" href="#structure-gift_1_year" aria-label="Link to gift_1_year" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The Stripe price ID of the one-year gift</td></tr><tr><td data-col="name" id="structure-monthly_amount_minor">monthly_<wbr/>amount_<wbr/>minor?<a class="flx-field-anchor" href="#structure-monthly_amount_minor" aria-label="Link to monthly_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The monthly amount, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-yearly_amount_minor">yearly_<wbr/>amount_<wbr/>minor?<a class="flx-field-anchor" href="#structure-yearly_amount_minor" aria-label="Link to yearly_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The yearly amount, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-gift_1_month_amount_minor">gift_<wbr/>1_<wbr/>month_<wbr/>amount_<wbr/>minor?<a class="flx-field-anchor" href="#structure-gift_1_month_amount_minor" aria-label="Link to gift_1_month_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The one-month gift amount, in the minor unit of <code class="flx-nowrap" dir="auto">gift_currency</code></td></tr><tr><td data-col="name" id="structure-gift_6_month_amount_minor">gift_<wbr/>6_<wbr/>month_<wbr/>amount_<wbr/>minor?<a class="flx-field-anchor" href="#structure-gift_6_month_amount_minor" aria-label="Link to gift_6_month_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The six-month gift amount, in the minor unit of <code class="flx-nowrap" dir="auto">gift_currency</code></td></tr><tr><td data-col="name" id="structure-gift_1_year_amount_minor">gift_<wbr/>1_<wbr/>year_<wbr/>amount_<wbr/>minor?<a class="flx-field-anchor" href="#structure-gift_1_year_amount_minor" aria-label="Link to gift_1_year_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The one-year gift amount, in the minor unit of <code class="flx-nowrap" dir="auto">gift_currency</code></td></tr><tr><td data-col="name" id="structure-currency">currency<a class="flx-field-anchor" href="#structure-currency" aria-label="Link to currency" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><a href="#display-currencies">Display currency</a> of the recurring prices</td></tr><tr><td data-col="name" id="structure-gift_currency">gift_currency<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-gift_currency" aria-label="Link to gift_currency" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><a href="#display-currencies">Display currency</a> of the gift prices</td></tr><tr><td data-col="name" id="structure-distribution">distribution<a class="flx-field-anchor" href="#structure-distribution" aria-label="Link to distribution" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#price-distribution-object">price distribution</a> object</td><td>The distribution whose channel prices these are, or null for the standard prices</td></tr><tr><td data-col="name" id="structure-gift_max_quantity">gift_<wbr/>max_<wbr/>quantity<a class="flx-field-anchor" href="#structure-gift_max_quantity" aria-label="Link to gift_max_quantity" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The most gifts one <a href="/docs/http-api/billing/#create-gift-checkout">gift checkout</a> can buy, from 1 to 99</td></tr></tbody></table></div>
+<p><sup>1</sup> Null when no currency has both gift prices set up, and gift checkout is unavailable then.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="distributions">Distributions</h2><a class="sl-anchor-link" href="#distributions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Distributions&quot;</span></a></div>
+<p>An app build sold through a store that keeps a share of each sale sends its distribution id, such as <code class="flx-nowrap" dir="auto">ios_marketplace</code>, with <a href="#get-price-ids">get price IDs</a>, <a href="#get-premium-state">get premium state</a> and the <a href="/docs/http-api/billing/#create-subscription-checkout">checkout routes</a>. When the instance has an active rule for that id, the amounts and checkout use its channel price. The channel price is the standard price divided by one minus the rule&#39;s rate, rounded up to an amount Stripe accepts in that currency, so the amount left after the store&#39;s share is at least the standard price. An unknown, malformed or inactive id gets the standard price and never an error. On a self-hosted instance there are no rules until an admin adds one.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="price-distribution-object">Price distribution object</h2><a class="sl-anchor-link" href="#price-distribution-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Price distribution object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="price-distribution-object-structure"><span class="sr-only">Price distribution object </span>Structure</h3><a class="sl-anchor-link" href="#price-distribution-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Price distribution object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-id">id<a class="flx-field-anchor" href="#structure-id" aria-label="Link to id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The distribution id</td></tr><tr><td data-col="name" id="structure-rate_bps">rate_bps<a class="flx-field-anchor" href="#structure-rate_bps" aria-label="Link to rate_bps" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The store&#39;s share in basis points, where 500 is 5%</td></tr><tr><td data-col="name" id="structure-rule_version">rule_version<a class="flx-field-anchor" href="#structure-rule_version" aria-label="Link to rule_version" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The version of the rule the prices come from</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="current-subscription-price-object">Current subscription price object</h2><a class="sl-anchor-link" href="#current-subscription-price-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Current subscription price object&quot;</span></a></div>
+<p>The price the account is billed against, and the current list price for the same billing cycle and currency.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="current-subscription-price-object-structure"><span class="sr-only">Current subscription price object </span>Structure</h3><a class="sl-anchor-link" href="#current-subscription-price-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Current subscription price object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-price_id">price_id<a class="flx-field-anchor" href="#structure-price_id" aria-label="Link to price_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The price the account is billed against</td></tr><tr><td data-col="name" id="structure-amount_minor">amount_minor<a class="flx-field-anchor" href="#structure-amount_minor" aria-label="Link to amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The amount charged, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-currency-2">currency<a class="flx-field-anchor" href="#structure-currency-2" aria-label="Link to currency" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><a href="#display-currencies">Display currency</a> of the charged amount</td></tr><tr><td data-col="name" id="structure-billing_cycle">billing_cycle<a class="flx-field-anchor" href="#structure-billing_cycle" aria-label="Link to billing_cycle" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><a href="#billing-cycles">Billing cycle</a> of the subscription</td></tr><tr><td data-col="name" id="structure-is_grandfathered">is_grandfathered<a class="flx-field-anchor" href="#structure-is_grandfathered" aria-label="Link to is_grandfathered" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the account is billed against a price other than the current list price</td></tr><tr><td data-col="name" id="structure-list_amount_minor">list_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-list_amount_minor" aria-label="Link to list_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The current list amount, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-list_price_id">list_price_id<a class="flx-field-anchor" href="#structure-list_price_id" aria-label="Link to list_price_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The current list price ID for the same billing cycle and currency</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="pending-subscription-change-object">Pending subscription change object</h2><a class="sl-anchor-link" href="#pending-subscription-change-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Pending subscription change object&quot;</span></a></div>
+<p>A billing cycle change scheduled for the end of the current period.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="pending-subscription-change-object-structure"><span class="sr-only">Pending subscription change object </span>Structure</h3><a class="sl-anchor-link" href="#pending-subscription-change-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Pending subscription change object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-schedule_id">schedule_id<a class="flx-field-anchor" href="#structure-schedule_id" aria-label="Link to schedule_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The Stripe subscription schedule ID</td></tr><tr><td data-col="name" id="structure-change_kind">change_kind<a class="flx-field-anchor" href="#structure-change_kind" aria-label="Link to change_kind" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Always <code class="flx-nowrap" dir="auto">billing_cycle</code></td></tr><tr><td data-col="name" id="structure-current_billing_cycle">current_<wbr/>billing_<wbr/>cycle<a class="flx-field-anchor" href="#structure-current_billing_cycle" aria-label="Link to current_billing_cycle" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The current <a href="#billing-cycles">billing cycle</a></td></tr><tr><td data-col="name" id="structure-target_billing_cycle">target_<wbr/>billing_<wbr/>cycle<a class="flx-field-anchor" href="#structure-target_billing_cycle" aria-label="Link to target_billing_cycle" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The <a href="#billing-cycles">billing cycle</a> that starts at <code class="flx-nowrap" dir="auto">effective_at</code></td></tr><tr><td data-col="name" id="structure-effective_at">effective_at<a class="flx-field-anchor" href="#structure-effective_at" aria-label="Link to effective_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">ISO8601 timestamp</td><td>When the change takes effect</td></tr><tr><td data-col="name" id="structure-current_price_id">current_price_id<a class="flx-field-anchor" href="#structure-current_price_id" aria-label="Link to current_price_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The current price ID</td></tr><tr><td data-col="name" id="structure-target_price_id">target_price_id<a class="flx-field-anchor" href="#structure-target_price_id" aria-label="Link to target_price_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The price ID after the change</td></tr><tr><td data-col="name" id="structure-target_amount_minor">target_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-target_amount_minor" aria-label="Link to target_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The amount of the target price, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-currency-3">currency<a class="flx-field-anchor" href="#structure-currency-3" aria-label="Link to currency" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><a href="#display-currencies">Display currency</a> of the target price</td></tr><tr><td data-col="name" id="structure-initial_amount_minor">initial_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-initial_amount_minor" aria-label="Link to initial_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The amount of the first invoice after the change, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-recurring_amount_minor">recurring_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-recurring_amount_minor" aria-label="Link to recurring_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The amount of each later invoice, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-credit_amount_minor">credit_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-credit_amount_minor" aria-label="Link to credit_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The credit applied to the first invoice, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="list-price-switch-object">List price switch object</h2><a class="sl-anchor-link" href="#list-price-switch-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List price switch object&quot;</span></a></div>
+<p>Whether the subscription can move to the current list price. A self-hosted instance never offers this switch.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="list-price-switch-object-structure"><span class="sr-only">List price switch object </span>Structure</h3><a class="sl-anchor-link" href="#list-price-switch-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List price switch object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-available">available<a class="flx-field-anchor" href="#structure-available" aria-label="Link to available" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Always false</td></tr><tr><td data-col="name" id="structure-reason">reason<a class="flx-field-anchor" href="#structure-reason" aria-label="Link to reason" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>Always <span class="flx-glue"><code class="flx-nowrap" dir="auto">feature_<wbr/>unavailable</code></span></td></tr><tr><td data-col="name" id="structure-pending">pending<a class="flx-field-anchor" href="#structure-pending" aria-label="Link to pending" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Always false</td></tr><tr><td data-col="name" id="structure-current_price_id-2">current_price_id<a class="flx-field-anchor" href="#structure-current_price_id-2" aria-label="Link to current_price_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The price ID the subscription bills on today</td></tr><tr><td data-col="name" id="structure-current_amount_minor">current_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-current_amount_minor" aria-label="Link to current_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The amount billed today, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-list_price_id-2">list_price_id<a class="flx-field-anchor" href="#structure-list_price_id-2" aria-label="Link to list_price_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The current list price ID for the same billing cycle and currency</td></tr><tr><td data-col="name" id="structure-list_amount_minor-2">list_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-list_amount_minor-2" aria-label="Link to list_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The current list price amount, in the minor unit of <code class="flx-nowrap" dir="auto">currency</code></td></tr><tr><td data-col="name" id="structure-currency-4">currency<a class="flx-field-anchor" href="#structure-currency-4" aria-label="Link to currency" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><a href="#display-currencies">Display currency</a> of both amounts</td></tr><tr><td data-col="name" id="structure-billing_cycle-2">billing_cycle<a class="flx-field-anchor" href="#structure-billing_cycle-2" aria-label="Link to billing_cycle" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The <a href="#billing-cycles">billing cycle</a> of the subscription</td></tr><tr><td data-col="name" id="structure-effective_at-2">effective_at<a class="flx-field-anchor" href="#structure-effective_at-2" aria-label="Link to effective_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>The end of the current billing period</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="premium-state-object">Premium state object</h2><a class="sl-anchor-link" href="#premium-state-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Premium state object&quot;</span></a></div>
+<p>The account&#39;s entitlement and the billing and pricing data behind it. Gate premium features on <code class="flx-nowrap" dir="auto">effective.is_premium</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="premium-state-object-structure"><span class="sr-only">Premium state object </span>Structure</h3><a class="sl-anchor-link" href="#premium-state-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Premium state object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-actual">actual<a class="flx-field-anchor" href="#structure-actual" aria-label="Link to actual" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="#actual-premium-state-object">actual premium state</a> object</td><td>The entitlement from billing alone</td></tr><tr><td data-col="name" id="structure-effective">effective<a class="flx-field-anchor" href="#structure-effective" aria-label="Link to effective" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="#effective-premium-state-object">effective premium state</a> object</td><td>The entitlement premium feature checks use</td></tr><tr><td data-col="name" id="structure-billing">billing<a class="flx-field-anchor" href="#structure-billing" aria-label="Link to billing" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="#premium-billing-state-object">premium billing state</a> object</td><td>The account&#39;s Stripe billing data</td></tr><tr><td data-col="name" id="structure-pricing">pricing<a class="flx-field-anchor" href="#structure-pricing" aria-label="Link to pricing" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="#premium-pricing-state-object">premium pricing state</a> object</td><td>The checkout prices for the request&#39;s country</td></tr><tr><td data-col="name" id="structure-subscription_provider">subscription_<wbr/>provider<a class="flx-field-anchor" href="#structure-subscription_provider" aria-label="Link to subscription_provider" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><code class="flx-nowrap" dir="auto">stripe</code> when the account has an active Stripe subscription, or null</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="actual-premium-state-object">Actual premium state object</h2><a class="sl-anchor-link" href="#actual-premium-state-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Actual premium state object&quot;</span></a></div>
+<p>The entitlement the account has from billing, before disabled perks, operator overrides and the instance premium mode apply.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="actual-premium-state-object-structure"><span class="sr-only">Actual premium state object </span>Structure</h3><a class="sl-anchor-link" href="#actual-premium-state-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Actual premium state object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-premium_type">premium_type<a class="flx-field-anchor" href="#structure-premium_type" aria-label="Link to premium_type" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td><a href="#premium-types">Premium type</a></td></tr><tr><td data-col="name" id="structure-premium_since">premium_since<a class="flx-field-anchor" href="#structure-premium_since" aria-label="Link to premium_since" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>When premium access first started</td></tr><tr><td data-col="name" id="structure-premium_until">premium_until<a class="flx-field-anchor" href="#structure-premium_until" aria-label="Link to premium_until" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>When premium access ends, including gift extensions, or null for lifetime</td></tr><tr><td data-col="name" id="structure-premium_will_cancel">premium_<wbr/>will_<wbr/>cancel<a class="flx-field-anchor" href="#structure-premium_will_cancel" aria-label="Link to premium_will_cancel" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the subscription cancels at the end of the current period</td></tr><tr><td data-col="name" id="structure-premium_billing_cycle">premium_<wbr/>billing_<wbr/>cycle<a class="flx-field-anchor" href="#structure-premium_billing_cycle" aria-label="Link to premium_billing_cycle" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><a href="#billing-cycles">Billing cycle</a></td></tr><tr><td data-col="name" id="structure-premium_lifetime_sequence">premium_<wbr/>lifetime_<wbr/>sequence<a class="flx-field-anchor" href="#structure-premium_lifetime_sequence" aria-label="Link to premium_lifetime_sequence" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The Visionary number of a lifetime entitlement, or null</td></tr><tr><td data-col="name" id="structure-premium_grace_ends_at">premium_<wbr/>grace_<wbr/>ends_<wbr/>at<a class="flx-field-anchor" href="#structure-premium_grace_ends_at" aria-label="Link to premium_grace_ends_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>The end of grace access after a failed renewal or a subscription end</td></tr><tr><td data-col="name" id="structure-has_active_paid_premium">has_<wbr/>active_<wbr/>paid_<wbr/>premium<a class="flx-field-anchor" href="#structure-has_active_paid_premium" aria-label="Link to has_active_paid_premium" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether paid premium access is active, including the grace period</td></tr><tr><td data-col="name" id="structure-is_visionary">is_visionary<a class="flx-field-anchor" href="#structure-is_visionary" aria-label="Link to is_visionary" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the entitlement is lifetime</td></tr><tr><td data-col="name" id="structure-has_ever_purchased">has_<wbr/>ever_<wbr/>purchased<a class="flx-field-anchor" href="#structure-has_ever_purchased" aria-label="Link to has_ever_purchased" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the account has ever bought premium</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="effective-premium-state-object">Effective premium state object</h2><a class="sl-anchor-link" href="#effective-premium-state-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Effective premium state object&quot;</span></a></div>
+<p>The state that decides whether premium features are available. <code class="flx-nowrap" dir="auto">is_premium</code> is always true when the instance <a href="/docs/admin-api/instance/#premium-modes">premium mode</a> is <code class="flx-nowrap" dir="auto">everyone</code>. Otherwise it is false when the account has disabled its perks, true when an operator override applies, and in every other case it matches <span class="flx-glue"><code dir="auto">actual.has_active_paid_premium</code>.</span></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="effective-premium-state-object-structure"><span class="sr-only">Effective premium state object </span>Structure</h3><a class="sl-anchor-link" href="#effective-premium-state-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Effective premium state object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-is_premium">is_premium<a class="flx-field-anchor" href="#structure-is_premium" aria-label="Link to is_premium" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether premium features are available to the account</td></tr><tr><td data-col="name" id="structure-premium_type-2">premium_type<a class="flx-field-anchor" href="#structure-premium_type-2" aria-label="Link to premium_type" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The <a href="#premium-types">premium type</a>, or <code class="flx-nowrap" dir="auto">0</code> while <code class="flx-nowrap" dir="auto">is_premium</code> is false</td></tr><tr><td data-col="name" id="structure-premium_since-2">premium_since<a class="flx-field-anchor" href="#structure-premium_since-2" aria-label="Link to premium_since" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>When premium access started, or null while <code class="flx-nowrap" dir="auto">is_premium</code> is false</td></tr><tr><td data-col="name" id="structure-premium_until-2">premium_until<a class="flx-field-anchor" href="#structure-premium_until-2" aria-label="Link to premium_until" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>Same as in the <a href="#actual-premium-state-object">actual premium state</a></td></tr><tr><td data-col="name" id="structure-premium_will_cancel-2">premium_<wbr/>will_<wbr/>cancel<a class="flx-field-anchor" href="#structure-premium_will_cancel-2" aria-label="Link to premium_will_cancel" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Same as in the <a href="#actual-premium-state-object">actual premium state</a></td></tr><tr><td data-col="name" id="structure-premium_billing_cycle-2">premium_<wbr/>billing_<wbr/>cycle<a class="flx-field-anchor" href="#structure-premium_billing_cycle-2" aria-label="Link to premium_billing_cycle" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>Same as in the <a href="#actual-premium-state-object">actual premium state</a></td></tr><tr><td data-col="name" id="structure-premium_lifetime_sequence-2">premium_<wbr/>lifetime_<wbr/>sequence<a class="flx-field-anchor" href="#structure-premium_lifetime_sequence-2" aria-label="Link to premium_lifetime_sequence" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>Same as in the <a href="#actual-premium-state-object">actual premium state</a></td></tr><tr><td data-col="name" id="structure-premium_grace_ends_at-2">premium_<wbr/>grace_<wbr/>ends_<wbr/>at<a class="flx-field-anchor" href="#structure-premium_grace_ends_at-2" aria-label="Link to premium_grace_ends_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>Same as in the <a href="#actual-premium-state-object">actual premium state</a></td></tr><tr><td data-col="name" id="structure-premium_enabled_override">premium_<wbr/>enabled_<wbr/>override<a class="flx-field-anchor" href="#structure-premium_enabled_override" aria-label="Link to premium_enabled_override" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether an operator <a href="/docs/admin-api/users/#premium-flags">premium flag</a> grants premium</td></tr><tr><td data-col="name" id="structure-premium_purchase_disabled">premium_<wbr/>purchase_<wbr/>disabled<a class="flx-field-anchor" href="#structure-premium_purchase_disabled" aria-label="Link to premium_purchase_disabled" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether purchases are disabled for the account, or billing isn&#39;t set up</td></tr><tr><td data-col="name" id="structure-premium_perks_disabled">premium_<wbr/>perks_<wbr/>disabled<a class="flx-field-anchor" href="#structure-premium_perks_disabled" aria-label="Link to premium_perks_disabled" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the account has disabled its own perks</td></tr><tr><td data-col="name" id="structure-self_hosted">self_hosted<a class="flx-field-anchor" href="#structure-self_hosted" aria-label="Link to self_hosted" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the instance is self-hosted</td></tr><tr><td data-col="name" id="structure-bot">bot<a class="flx-field-anchor" href="#structure-bot" aria-label="Link to bot" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Always false</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="premium-billing-state-object">Premium billing state object</h2><a class="sl-anchor-link" href="#premium-billing-state-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Premium billing state object&quot;</span></a></div>
+<p>The account&#39;s Stripe customer, subscription and payment methods.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="premium-billing-state-object-structure"><span class="sr-only">Premium billing state object </span>Structure</h3><a class="sl-anchor-link" href="#premium-billing-state-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Premium billing state object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-stripe_customer_id">stripe_<wbr/>customer_<wbr/>id<a class="flx-field-anchor" href="#structure-stripe_customer_id" aria-label="Link to stripe_customer_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The Stripe customer ID</td></tr><tr><td data-col="name" id="structure-current_subscription_price">current_<wbr/>subscription_<wbr/>price<a class="flx-field-anchor" href="#structure-current_subscription_price" aria-label="Link to current_subscription_price" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#current-subscription-price-object">current subscription price</a> object</td><td>The price the account is billed against</td></tr><tr><td data-col="name" id="structure-pending_subscription_change">pending_<wbr/>subscription_<wbr/>change<a class="flx-field-anchor" href="#structure-pending_subscription_change" aria-label="Link to pending_subscription_change" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#pending-subscription-change-object">pending subscription change</a> object</td><td>The scheduled billing cycle change</td></tr><tr><td data-col="name" id="structure-list_price_switch">list_<wbr/>price_<wbr/>switch<a class="flx-field-anchor" href="#structure-list_price_switch" aria-label="Link to list_price_switch" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="#list-price-switch-object">list price switch</a> object</td><td>Whether the subscription can move to the list price</td></tr><tr><td data-col="name" id="structure-subscription">subscription<a class="flx-field-anchor" href="#structure-subscription" aria-label="Link to subscription" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#billing-subscription-object">billing subscription</a> object</td><td>The current subscription</td></tr><tr><td data-col="name" id="structure-documents">documents<a class="flx-field-anchor" href="#structure-documents" aria-label="Link to documents" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array</td><td>Always empty. A self-hosted instance issues no invoices or receipts of its own, so Stripe&#39;s receipt settings apply</td></tr><tr><td data-col="name" id="structure-payment_methods">payment_methods<a class="flx-field-anchor" href="#structure-payment_methods" aria-label="Link to payment_methods" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[<wbr/><a href="#billing-payment-method-object">billing payment method</a>]</td><td>The stored payment methods, default first</td></tr><tr><td data-col="name" id="structure-refund_eligibility">refund_<wbr/>eligibility<a class="flx-field-anchor" href="#structure-refund_eligibility" aria-label="Link to refund_eligibility" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="/docs/http-api/billing/#refund-eligibility-object">refund eligibility</a> object</td><td>Always ineligible, with <code class="flx-nowrap" dir="auto">reason</code> set to <span class="flx-glue"><code class="flx-nowrap" dir="auto">feature_<wbr/>unavailable</code></span></td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="billing-subscription-object">Billing subscription object</h2><a class="sl-anchor-link" href="#billing-subscription-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Billing subscription object&quot;</span></a></div>
+<p>A Stripe subscription. Its <code class="flx-nowrap" dir="auto">status</code>, <code class="flx-nowrap" dir="auto">plan_interval</code> and <code class="flx-nowrap" dir="auto">plan_currency</code> use Stripe&#39;s values.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="billing-subscription-object-structure"><span class="sr-only">Billing subscription object </span>Structure</h3><a class="sl-anchor-link" href="#billing-subscription-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Billing subscription object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-id-2">id<a class="flx-field-anchor" href="#structure-id-2" aria-label="Link to id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The Stripe subscription ID</td></tr><tr><td data-col="name" id="structure-status">status<a class="flx-field-anchor" href="#structure-status" aria-label="Link to status" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The subscription status</td></tr><tr><td data-col="name" id="structure-current_period_start">current_<wbr/>period_<wbr/>start<a class="flx-field-anchor" href="#structure-current_period_start" aria-label="Link to current_period_start" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>The start of the current billing period</td></tr><tr><td data-col="name" id="structure-current_period_end">current_<wbr/>period_<wbr/>end<a class="flx-field-anchor" href="#structure-current_period_end" aria-label="Link to current_period_end" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>The end of the current billing period</td></tr><tr><td data-col="name" id="structure-cancel_at_period_end">cancel_<wbr/>at_<wbr/>period_<wbr/>end<a class="flx-field-anchor" href="#structure-cancel_at_period_end" aria-label="Link to cancel_at_period_end" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the subscription cancels at the period end</td></tr><tr><td data-col="name" id="structure-cancel_at">cancel_at<a class="flx-field-anchor" href="#structure-cancel_at" aria-label="Link to cancel_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>The scheduled cancellation time</td></tr><tr><td data-col="name" id="structure-canceled_at">canceled_at<a class="flx-field-anchor" href="#structure-canceled_at" aria-label="Link to canceled_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>When the cancellation was requested</td></tr><tr><td data-col="name" id="structure-plan_interval">plan_interval<a class="flx-field-anchor" href="#structure-plan_interval" aria-label="Link to plan_interval" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><code class="flx-nowrap" dir="auto">month</code> or <code class="flx-nowrap" dir="auto">year</code></td></tr><tr><td data-col="name" id="structure-plan_amount_minor">plan_<wbr/>amount_<wbr/>minor<a class="flx-field-anchor" href="#structure-plan_amount_minor" aria-label="Link to plan_amount_minor" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The price amount, in the minor unit of <code class="flx-nowrap" dir="auto">plan_currency</code></td></tr><tr><td data-col="name" id="structure-plan_currency">plan_currency<a class="flx-field-anchor" href="#structure-plan_currency" aria-label="Link to plan_currency" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The lowercase currency of the price</td></tr><tr><td data-col="name" id="structure-default_payment_method_id">default_<wbr/>payment_<wbr/>method_<wbr/>id<a class="flx-field-anchor" href="#structure-default_payment_method_id" aria-label="Link to default_payment_method_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The payment method the subscription bills</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="billing-payment-method-object">Billing payment method object</h2><a class="sl-anchor-link" href="#billing-payment-method-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Billing payment method object&quot;</span></a></div>
+<p>A stored payment method, where the card fields are null for anything that isn&#39;t a card.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="billing-payment-method-object-structure"><span class="sr-only">Billing payment method object </span>Structure</h3><a class="sl-anchor-link" href="#billing-payment-method-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Billing payment method object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-id-3">id<a class="flx-field-anchor" href="#structure-id-3" aria-label="Link to id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The Stripe payment method ID</td></tr><tr><td data-col="name" id="structure-type">type<a class="flx-field-anchor" href="#structure-type" aria-label="Link to type" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The payment method type</td></tr><tr><td data-col="name" id="structure-card_brand">card_brand<a class="flx-field-anchor" href="#structure-card_brand" aria-label="Link to card_brand" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The card brand</td></tr><tr><td data-col="name" id="structure-card_last4">card_last4<a class="flx-field-anchor" href="#structure-card_last4" aria-label="Link to card_last4" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The last four digits of the card</td></tr><tr><td data-col="name" id="structure-card_exp_month">card_exp_month<a class="flx-field-anchor" href="#structure-card_exp_month" aria-label="Link to card_exp_month" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The card&#39;s expiry month</td></tr><tr><td data-col="name" id="structure-card_exp_year">card_exp_year<a class="flx-field-anchor" href="#structure-card_exp_year" aria-label="Link to card_exp_year" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The card&#39;s expiry year</td></tr><tr><td data-col="name" id="structure-is_default">is_default<a class="flx-field-anchor" href="#structure-is_default" aria-label="Link to is_default" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the method is the customer&#39;s default</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="premium-pricing-state-object">Premium pricing state object</h2><a class="sl-anchor-link" href="#premium-pricing-state-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Premium pricing state object&quot;</span></a></div>
+<p>The checkout prices for the request&#39;s country.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="premium-pricing-state-object-structure"><span class="sr-only">Premium pricing state object </span>Structure</h3><a class="sl-anchor-link" href="#premium-pricing-state-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Premium pricing state object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-country_code">country_code<a class="flx-field-anchor" href="#structure-country_code" aria-label="Link to country_code" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The country used to pick the prices</td></tr><tr><td data-col="name" id="structure-localized">localized<a class="flx-field-anchor" href="#structure-localized" aria-label="Link to localized" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#price-ids-object">price IDs</a> object</td><td>The prices, or null when no currency for the country has both a monthly and a yearly price set up</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="get-price-ids">Get price IDs</h2><a class="sl-anchor-link" href="#get-price-ids"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get price IDs&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">price-ids</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/price-ids" aria-label="Copy the path /v1/premium/price-ids"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Works without <a href="/docs/authentication/">signing in</a>.</p></flx-route-header><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`.flx-route-copy`),t=this.querySelector(`.flx-route-copied`);e?.addEventListener(`click`,()=>{let n=e.dataset.copy??``;navigator.clipboard?.writeText(n).then(()=>{e.dataset.copied=`true`,t&&(t.textContent=`Copied`),setTimeout(()=>{delete e.dataset.copied,t&&(t.textContent=``)},1500)})})}};customElements.get(`flx-route-header`)||customElements.define(`flx-route-header`,e);</script>
+<p>Returns the <a href="#price-ids-object">price IDs</a> object for the request&#39;s country.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="get-price-ids-query-parameters"><span class="sr-only">Get price IDs </span>Query parameters</h3><a class="sl-anchor-link" href="#get-price-ids-query-parameters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get price IDs Query parameters&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Query parameters"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="query-parameters-country_code">country_code?<a class="flx-field-anchor" href="#query-parameters-country_code" aria-label="Link to country_code" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>A two-letter country code, used when ReOverChat can&#39;t locate the request</td></tr><tr><td data-col="name" id="query-parameters-distribution">distribution?<a class="flx-field-anchor" href="#query-parameters-distribution" aria-label="Link to distribution" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The <a href="#distributions">distribution</a> the app build was sold through (up to 64 characters)</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="get-price-ids-response"><span class="sr-only">Get price IDs </span>Response</h3><a class="sl-anchor-link" href="#get-price-ids-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get price IDs Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#price-ids-object">price IDs</a> object</td><td>The prices were returned</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">STRIPE_ERROR</code> when no currency for the country has both a monthly and a yearly price set up</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">stripe:price:ids</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="get-premium-state">Get premium state</h2><a class="sl-anchor-link" href="#get-premium-state"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get premium state&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">state</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/state" aria-label="Copy the path /v1/premium/state"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Returns the <a href="#premium-state-object">premium state</a> object for the current account. When the Stripe customer and the subscription have different default payment methods, this request sets the subscription&#39;s default to the customer&#39;s. When the customer has none, it sets the customer&#39;s default to the subscription&#39;s.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="get-premium-state-query-parameters"><span class="sr-only">Get premium state </span>Query parameters</h3><a class="sl-anchor-link" href="#get-premium-state-query-parameters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get premium state Query parameters&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Query parameters"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="query-parameters-country_code-2">country_code?<a class="flx-field-anchor" href="#query-parameters-country_code-2" aria-label="Link to country_code" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>A two-letter country code for <code class="flx-nowrap" dir="auto">pricing</code>, used when ReOverChat can&#39;t locate the request</td></tr><tr><td data-col="name" id="query-parameters-distribution-2">distribution?<a class="flx-field-anchor" href="#query-parameters-distribution-2" aria-label="Link to distribution" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The <a href="#distributions">distribution</a> for <code class="flx-nowrap" dir="auto">pricing</code> (up to 64 characters)</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="get-premium-state-response"><span class="sr-only">Get premium state </span>Response</h3><a class="sl-anchor-link" href="#get-premium-state-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get premium state Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#premium-state-object">premium state</a> object</td><td>The state was returned</td></tr></tbody></table></div>
+<p>The rate limit is 30 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">stripe:premium:state</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="get-current-subscription-price">Get current subscription price</h2><a class="sl-anchor-link" href="#get-current-subscription-price"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get current subscription price&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">current-subscription-price</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/current-subscription-price" aria-label="Copy the path /v1/premium/current-subscription-price"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Returns the <a href="#current-subscription-price-object">current subscription price</a> object, or null when the account has no subscription or ReOverChat can&#39;t look up its price.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="get-current-subscription-price-response"><span class="sr-only">Get current subscription price </span>Response</h3><a class="sl-anchor-link" href="#get-current-subscription-price-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get current subscription price Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack-prose flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">?<a href="#current-subscription-price-object">current subscription price</a> object</td><td>The price was returned, or null</td></tr></tbody></table></div>
+<p>The rate limit is 20 requests per 10 seconds, on the <span class="flx-glue"><code dir="auto">stripe:subscription:current_price</code></span> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="set-premium-perks-disabled">Set premium perks disabled</h2><a class="sl-anchor-link" href="#set-premium-perks-disabled"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Set premium perks disabled&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PATCH</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">perks-disabled</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/perks-disabled" aria-label="Copy the path /v1/premium/perks-disabled"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Turns the account&#39;s premium perks off or on without changing billing, and returns the <a href="#premium-state-object">premium state</a> object. ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a> when the value changes.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="set-premium-perks-disabled-json-body"><span class="sr-only">Set premium perks disabled </span>JSON body</h3><a class="sl-anchor-link" href="#set-premium-perks-disabled-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Set premium perks disabled JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-disabled">disabled<a class="flx-field-anchor" href="#json-body-disabled" aria-label="Link to disabled" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether premium perks are disabled for the account</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="set-premium-perks-disabled-response"><span class="sr-only">Set premium perks disabled </span>Response</h3><a class="sl-anchor-link" href="#set-premium-perks-disabled-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Set premium perks disabled Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#premium-state-object">premium state</a> object</td><td>The state was returned</td></tr></tbody></table></div>
+<p>The rate limit is 10 requests per minute, on the <span class="flx-glue"><code dir="auto">stripe:premium:perks_disabled</code></span> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="create-customer-portal">Create customer portal</h2><a class="sl-anchor-link" href="#create-customer-portal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Create customer portal&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">customer-portal</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/customer-portal" aria-label="Copy the path /v1/premium/customer-portal"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Creates a Stripe billing portal session and returns a <a href="/docs/http-api/billing/#redirect-url-object">redirect URL</a> object. Send the user to the URL to manage their payment methods, invoices and subscription.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="create-customer-portal-response"><span class="sr-only">Create customer portal </span>Response</h3><a class="sl-anchor-link" href="#create-customer-portal-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Create customer portal Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/billing/#redirect-url-object">redirect URL</a> object</td><td>The portal session was created</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">STRIPE_<wbr/>NO_<wbr/>PURCHASE_<wbr/>HISTORY</code> when the account has no Stripe customer</td></tr></tbody></table></div>
+<p>The rate limit is 5 requests per minute, on the <code class="flx-nowrap" dir="auto">stripe:customer_portal</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="end-premium-grace-period">End premium grace period</h2><a class="sl-anchor-link" href="#end-premium-grace-period"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;End premium grace period&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">grace/</span><wbr><span class="flx-route-segment">end</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/grace/end" aria-label="Copy the path /v1/premium/grace/end"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Ends the grace period after a failed renewal, and premium features stop at once. It does nothing when the account isn&#39;t in a grace period. ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a> when the grace period ends.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="response-body">Response body</h3><a class="sl-anchor-link" href="#response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-success">success<a class="flx-field-anchor" href="#response-body-success" aria-label="Link to success" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Always true</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="end-premium-grace-period-response"><span class="sr-only">End premium grace period </span>Response</h3><a class="sl-anchor-link" href="#end-premium-grace-period-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;End premium grace period Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>The grace period ended, or there was none</td></tr></tbody></table></div>
+<p>The rate limit is 3 requests per minute, on the <code class="flx-nowrap" dir="auto">stripe:premium:grace:end</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cancel-subscription">Cancel subscription</h2><a class="sl-anchor-link" href="#cancel-subscription"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Cancel subscription&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">cancel-subscription</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/cancel-subscription" aria-label="Copy the path /v1/premium/cancel-subscription"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Sets the subscription to cancel at the end of the current period and discards any pending billing cycle change. Premium stays active until then. ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cancel-subscription-response"><span class="sr-only">Cancel subscription </span>Response</h3><a class="sl-anchor-link" href="#cancel-subscription-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Cancel subscription Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>204</td><td data-label="Body">empty</td><td>The subscription will cancel at the period end</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">STRIPE_<wbr/>NO_<wbr/>ACTIVE_<wbr/>SUBSCRIPTION</code> or <code dir="auto">STRIPE_<wbr/>SUBSCRIPTION_<wbr/>ALREADY_<wbr/>CANCELING</code></td></tr></tbody></table></div>
+<p>The rate limit is 5 requests per minute, on the <span class="flx-glue"><code dir="auto">stripe:subscription:cancel</code></span> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="reactivate-subscription">Reactivate subscription</h2><a class="sl-anchor-link" href="#reactivate-subscription"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Reactivate subscription&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">reactivate-subscription</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/reactivate-subscription" aria-label="Copy the path /v1/premium/reactivate-subscription"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Undoes a pending cancellation and discards any pending billing cycle change. ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="reactivate-subscription-response"><span class="sr-only">Reactivate subscription </span>Response</h3><a class="sl-anchor-link" href="#reactivate-subscription-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Reactivate subscription Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>204</td><td data-label="Body">empty</td><td>The subscription was reactivated</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">STRIPE_<wbr/>NO_<wbr/>SUBSCRIPTION</code></span> or <code dir="auto">STRIPE_<wbr/>SUBSCRIPTION_<wbr/>NOT_<wbr/>CANCELING</code></td></tr></tbody></table></div>
+<p>The rate limit is 5 requests per minute, on the <span class="flx-glue"><code dir="auto">stripe:subscription:reactivate</code></span> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="change-subscription-billing-cycle">Change subscription billing cycle</h2><a class="sl-anchor-link" href="#change-subscription-billing-cycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Change subscription billing cycle&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">change-subscription</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/change-subscription" aria-label="Copy the path /v1/premium/change-subscription"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Moves the subscription between monthly and yearly and clears a pending cancellation. With <code class="flx-nowrap" dir="auto">effective_at</code> set to <code class="flx-nowrap" dir="auto">now</code>, ReOverChat charges or credits the prorated difference at once, and a change at <code class="flx-nowrap" dir="auto">period_end</code> shows up as <span class="flx-glue"><code dir="auto">billing.<wbr/>pending_<wbr/>subscription_<wbr/>change</code></span> in <a href="#get-premium-state">get premium state</a>. Requesting the current cycle does nothing. ReOverChat sends a <a href="/docs/gateway/events/#user-update">User Update</a> event.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="change-subscription-billing-cycle-json-body"><span class="sr-only">Change subscription billing cycle </span>JSON body</h3><a class="sl-anchor-link" href="#change-subscription-billing-cycle-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Change subscription billing cycle JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.9%;--flx-col-width-desk:34%;--flx-col-width-mid:32.9%;--flx-col-width-wide:26.3%"/><col style="--flx-col-width:25.9%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:48.2%;--flx-col-width-desk:38.6%;--flx-col-width-mid:43.1%;--flx-col-width-wide:54.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-billing_cycle">billing_cycle<a class="flx-field-anchor" href="#json-body-billing_cycle" aria-label="Link to billing_cycle" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The target <a href="#billing-cycles">billing cycle</a></td></tr><tr><td data-col="name" id="json-body-effective_at">effective_at?<a class="flx-field-anchor" href="#json-body-effective_at" aria-label="Link to effective_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><code class="flx-nowrap" dir="auto">now</code> or <code class="flx-nowrap" dir="auto">period_end</code> (default <code class="flx-nowrap" dir="auto">now</code>)</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="change-subscription-billing-cycle-response"><span class="sr-only">Change subscription billing cycle </span>Response</h3><a class="sl-anchor-link" href="#change-subscription-billing-cycle-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Change subscription billing cycle Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>204</td><td data-label="Body">empty</td><td>The change was applied or scheduled</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">STRIPE_<wbr/>NO_<wbr/>ACTIVE_<wbr/>SUBSCRIPTION</code> when the account has no subscription</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">STRIPE_<wbr/>INVALID_<wbr/>PRODUCT_<wbr/>CONFIGURATION</code> when the cycle has no price in the subscription&#39;s currency</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">STRIPE_<wbr/>BILLING_<wbr/>CYCLE_<wbr/>CHANGE_<wbr/>NEEDS_<wbr/>RESUBSCRIBE</code> when the subscription is paid with Pix or UPI, whose mandate covers one billing cycle and amount</td></tr></tbody></table></div>
+<p>The rate limit is 5 requests per minute, on the <span class="flx-glue"><code dir="auto">stripe:subscription:change</code></span> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cancel-pending-subscription-change">Cancel pending subscription change</h2><a class="sl-anchor-link" href="#cancel-pending-subscription-change"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Cancel pending subscription change&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">cancel-pending-subscription-change</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/premium/cancel-pending-subscription-change" aria-label="Copy the path /v1/premium/cancel-pending-subscription-change"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Cancels a scheduled billing cycle change. ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a> when it cancels one.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cancel-pending-subscription-change-response"><span class="sr-only">Cancel pending subscription change </span>Response</h3><a class="sl-anchor-link" href="#cancel-pending-subscription-change-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Cancel pending subscription change Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:23.9%;--flx-col-width-desk:21%;--flx-col-width-mid:19.7%;--flx-col-width-wide:18.3%"/><col style="--flx-col-width:63.5%;--flx-col-width-desk:69.1%;--flx-col-width-mid:71.7%;--flx-col-width-wide:74.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>204</td><td data-label="Body">empty</td><td>The pending change was cancelled, or there was none</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">STRIPE_<wbr/>NO_<wbr/>ACTIVE_<wbr/>SUBSCRIPTION</code> when the account has no subscription</td></tr></tbody></table></div>
+<p>The rate limit is 5 requests per minute, on the <span class="flx-glue"><code dir="auto">stripe:subscription:change</code></span> bucket.</p></div><footer class="sl-flex"><nav class="pagination-links print:hidden" aria-label="Pages in this section"><a href="/docs/http-api/billing/" rel="prev">Previous<span class="link-title">Billing</span></a><a href="/docs/http-api/gifts/" rel="next">Next<span class="link-title">Gifts</span></a></nav><p class="flx-attribution not-content" data-pagefind-ignore>ReOverChat 文档 · 基于 <a href="https://github.com/fluxerapp/fluxer" rel="noopener">Fluxer 文档</a> 修改 ·<a href="https://github.com/TY-China/ReOverChat/blob/main/LICENSE" rel="noopener">AGPL-3.0-or-later</a> ·<a href="https://github.com/TY-China/ReOverChat/blob/main/reoverchat_docs/UPSTREAM.md" rel="noopener">上游出处</a></p></footer><script id="flx-content-end" aria-hidden="true">
+	(() => {
+		try {
+			const entry = performance.getEntriesByType('navigation')[0];
+			const type = entry ? entry.type : 'navigate';
+			const restoring = type === 'reload' || type === 'back_forward';
+			const key = 'flx-scroll:' + location.pathname;
+			addEventListener('pagehide', () => {
+				try {
+					sessionStorage.setItem(key, String(Math.round(scrollY)));
+				} catch {}
+			});
+			if (restoring) {
+				const y = Number(sessionStorage.getItem(key));
+				if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+				const scroller = document.querySelector('.right-sidebar');
+				if (scroller) {
+					const top = Number(sessionStorage.getItem('flx-toc-scroll:' + location.pathname));
+					if (top > 0) scroller.scrollTop = top;
+					scroller.style.removeProperty('visibility');
+				}
+			}
+			if (!restoring && location.hash.length < 2) return;
+			const header = document.querySelector('header');
+			const navHeight = header ? header.getBoundingClientRect().height : 0;
+			for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+				const summary = toc.querySelector('summary');
+				const line = navHeight + (summary ? summary.getBoundingClientRect().height : 0) + 172;
+				const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+				let match = restoring ? undefined : links.find((link) => link.hash === location.hash);
+				if (!match) {
+					match = links[0];
+					for (const link of links) {
+						const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+						if (!heading) continue;
+						if (heading.getBoundingClientRect().top > line) break;
+						match = link;
+					}
+				}
+				if (!match) continue;
+				for (const link of toc.querySelectorAll('a[aria-current]')) link.removeAttribute('aria-current');
+				match.setAttribute('aria-current', 'true');
+				const label = toc.querySelector('.display-current');
+				if (label) label.textContent = match.textContent;
+			}
+		} catch {}
+	})();
+</script></div></div></main></div></div></div></div></body></html>

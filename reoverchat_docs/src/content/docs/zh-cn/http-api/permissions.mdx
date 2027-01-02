@@ -1,0 +1,460 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 角色与权限
+description: 权限位、ReOverChat 如何计算成员权限，以及管理服务器角色的路由。
+---
+
+import RouteHeader from '@/components/RouteHeader.astro';
+
+权限让成员在服务器中做一件事，例如发送消息或封禁其他成员。每个角色以 64 位掩码授予一组权限，频道上的[权限覆盖](/zh-cn/http-api/channels/#permission-overwrite-object)会为单个频道改变这组权限。
+
+<a id="permissions"></a>
+
+## 权限
+
+| 值 | 名称 | 说明 |
+| --- | --- | --- |
+| 1 &lt;&lt; 0 | CREATE_INSTANT_INVITE | 创建服务器频道的邀请 |
+| 1 &lt;&lt; 1 | KICK_MEMBERS | 将成员移出服务器 |
+| 1 &lt;&lt; 2 | BAN_MEMBERS | 封禁与解除封禁成员 |
+| 1 &lt;&lt; 3 | ADMINISTRATOR | 授予所有权限，并忽略所有频道覆盖 |
+| 1 &lt;&lt; 4 | MANAGE_CHANNELS | 创建、修改、重排与删除服务器频道 |
+| 1 &lt;&lt; 5 | MANAGE_GUILD | 修改服务器设置、邀请、自定义邀请 URL 与发现 |
+| 1 &lt;&lt; 6 | ADD_REACTIONS | 给消息添加表情回应 |
+| 1 &lt;&lt; 7 | VIEW_AUDIT_LOG | 读取服务器审计日志 |
+| 1 &lt;&lt; 8 | PRIORITY_SPEAKER | 在语音频道使用优先发言。由客户端实施，[ReOverChat 语音服务器](/zh-cn/voice/#fluxer-voice)也会检查 |
+| 1 &lt;&lt; 9 | STREAM | 在语音频道共享屏幕或摄像头 |
+| 1 &lt;&lt; 10 | VIEW_CHANNEL | 查看频道 |
+| 1 &lt;&lt; 11 | SEND_MESSAGES | 发送消息、创建论坛帖子并发布自己的公告 |
+| 1 &lt;&lt; 12 | SEND_TTS_MESSAGES | 发送文字转语音消息 |
+| 1 &lt;&lt; 13 | MANAGE_MESSAGES | 删除其他成员的消息与回应、批量删除消息，以及编辑其他成员消息的标志与附件 |
+| 1 &lt;&lt; 14 | EMBED_LINKS | 让消息中的链接展开为嵌入内容 |
+| 1 &lt;&lt; 15 | ATTACH_FILES | 给消息附加文件 |
+| 1 &lt;&lt; 16 | READ_MESSAGE_HISTORY | 读取早于服务器 `message_history_cutoff` 的消息；服务器无截止点时读取所有消息 |
+| 1 &lt;&lt; 17 | MENTION_EVERYONE | 使用 everyone 与 here 提及 |
+| 1 &lt;&lt; 18 | USE_EXTERNAL_EMOJIS | 使用其他服务器的表情 |
+| 1 &lt;&lt; 20 | CONNECT | 连接到语音频道 |
+| 1 &lt;&lt; 21 | SPEAK | 在语音频道发言 |
+| 1 &lt;&lt; 22 | MUTE_MEMBERS | 在语音频道禁言其他成员 |
+| 1 &lt;&lt; 23 | DEAFEN_MEMBERS | 在语音频道让其他成员听不见 |
+| 1 &lt;&lt; 24 | MOVE_MEMBERS | 在语音频道间移动成员或断开他们 |
+| 1 &lt;&lt; 25 | USE_VAD | 使用语音活动检测，由客户端实施 |
+| 1 &lt;&lt; 26 | CHANGE_NICKNAME | 修改自己的昵称 |
+| 1 &lt;&lt; 27 | MANAGE_NICKNAMES | 修改其他成员的昵称 |
+| 1 &lt;&lt; 28 | MANAGE_ROLES | 管理低于自己最高角色的角色、分配角色并设置频道覆盖 |
+| 1 &lt;&lt; 29 | MANAGE_WEBHOOKS | 创建、修改与删除 Webhook，并关注公告频道 |
+| 1 &lt;&lt; 30 | MANAGE_EXPRESSIONS | 修改与删除其他成员创建的表情、贴纸与音板音效 |
+| 1 &lt;&lt; 32 | REQUEST_TO_SPEAK<sup>1</sup> | 在[舞台频道](/zh-cn/voice/#stage-permissions)举手发言 |
+| 1 &lt;&lt; 34 | MANAGE_THREADS<sup>1</sup> | 归档、锁定、重命名与删除子区，并查看所有私密子区 |
+| 1 &lt;&lt; 35 | CREATE_PUBLIC_THREADS<sup>1</sup> | 创建公开子区与公告子区 |
+| 1 &lt;&lt; 36 | CREATE_PRIVATE_THREADS<sup>1</sup> | 创建私密子区 |
+| 1 &lt;&lt; 37 | USE_EXTERNAL_STICKERS | 使用其他服务器的贴纸 |
+| 1 &lt;&lt; 38 | SEND_MESSAGES_IN_THREADS<sup>1</sup> | 在[子区](/zh-cn/http-api/threads/#thread-permissions)中代替 `SEND_MESSAGES` 发送消息，并向子区添加成员 |
+| 1 &lt;&lt; 40 | MODERATE_MEMBERS | 对成员禁言（timeout） |
+| 1 &lt;&lt; 42 | USE_SOUNDBOARD | 在语音频道使用音板 |
+| 1 &lt;&lt; 43 | CREATE_EXPRESSIONS | 创建表情、贴纸与音板音效，并编辑或删除自己的 |
+| 1 &lt;&lt; 45 | USE_EXTERNAL_SOUNDS | 使用其他服务器的音板音效 |
+| 1 &lt;&lt; 49 | SEND_POLLS<sup>1</sup> | 发送[投票](/zh-cn/http-api/polls/) |
+| 1 &lt;&lt; 51 | PIN_MESSAGES | 置顶与取消置顶消息 |
+| 1 &lt;&lt; 52 | BYPASS_SLOWMODE | 忽略频道慢速模式 |
+| 1 &lt;&lt; 53 | UPDATE_RTC_REGION | 更改语音频道的语音区域 |
+| 1 &lt;&lt; 54 | VIEW_CHANNEL_MEMBERS<sup>1</sup> | 查看频道的成员列表 |
+| 1 &lt;&lt; 55 | MODERATE_STAGE<sup>1</sup> | 无需编辑或删除频道即可作为[舞台主持人](/zh-cn/http-api/stage-instances/#stage-moderators) |
+| 1 &lt;&lt; 56 | SEE_VOTES_ON_ANONYMOUS_POLLS<sup>1</sup> | 查看在允许主持人查看投票的频道中发出的[匿名投票](/zh-cn/http-api/polls/#anonymous-polls)的投票者 |
+
+<sup>1</sup> 该位[受特性门控](#feature-gated-permission-bits)
+
+响应以十进制字符串发送权限掩码。请求接受不超过 9223372036854775807 的十进制字符串，或安全整数的 JSON 数字。请把掩码解析为无符号 64 位整数。ReOverChat 会丢弃它未定义的位。
+
+<a id="feature-gated-permission-bits"></a>
+
+### 受特性门控的权限位
+
+只有当请求在 `X-Fluxer-Features` 头中以逗号分隔列表声明了该位所需特性时，才能写入受门控的位。
+
+| 权限位 | 谁可以写 |
+| --- | --- |
+| `VIEW_CHANNEL_MEMBERS` | 声明了 `view_channel_members_permission` 的请求 |
+| 四个子区位 | 机器人，或声明了 [`channel_threads`](/zh-cn/http-api/threads/#client-capability) 能力的用户会话 |
+| `REQUEST_TO_SPEAK` 与 `MODERATE_STAGE` | 机器人，或声明了 `stage_channels` 能力的用户会话 |
+| `SEND_POLLS` 与 `SEE_VOTES_ON_ANONYMOUS_POLLS` | 机器人，或声明了 `polls` 能力的用户会话 |
+
+不能写某个受门控位时，ReOverChat 会把该位保持为已存储的值，并写入掩码的其余部分。带 `permissions` 创建的新角色起始时该位为 0；未带 `permissions` 创建时复制 everyone 角色的掩码（包括受门控位）。不能写子区位的调用方也看不到角色掩码、覆盖掩码或 `permissions` 值中的这些位。
+
+新服务器的 everyone 角色带有 `REQUEST_TO_SPEAK` 与 `SEND_POLLS`。舞台频道推出时，ReOverChat 官方实例上每个已有服务器的 everyone 角色也获得了 `REQUEST_TO_SPEAK`，除非某个频道覆盖拒绝了该角色的这一位。在自托管实例上，舞台频道之前创建的服务器保持其 everyone 角色不变。投票推出时，每个已有 `SEND_MESSAGES` 的角色也获得了 `SEND_POLLS`。
+
+<a id="elevated-permissions"></a>
+
+## 高级权限
+
+`KICK_MEMBERS`、`BAN_MEMBERS`、`ADMINISTRATOR`、`MANAGE_CHANNELS`、`MANAGE_GUILD`、`MANAGE_MESSAGES`、`MANAGE_ROLES`、`MANAGE_WEBHOOKS`、`MODERATE_MEMBERS` 与 `MANAGE_THREADS` 属于高级权限。在启用高级 [MFA 等级](/zh-cn/http-api/guilds/#mfa-levels)的服务器中，除所有者外的成员使用它们需要双因素认证，否则得到 400 `TWO_FACTOR_REQUIRED`。该成员计算后的 `permissions` 值仍包含这些位。
+
+<a id="permission-computation"></a>
+
+## 权限计算
+
+服务器所有者拥有一切权限，非成员的用户没有任何权限。其他人则从 everyone 角色（其 ID 即服务器 ID）开始，再加上该成员拥有的每个角色。如果结果包含 `ADMINISTRATOR`，该成员拥有一切权限，且不应用任何覆盖。
+
+在频道中，ReOverChat 随后按以下顺序应用该频道的覆盖，每一步都先移除被拒绝的位、再添加允许的位：
+
+1. everyone 角色的覆盖。
+2. 该成员所有角色的覆盖合并（一个角色的允许胜过另一个角色的拒绝）。
+3. 该成员自己的覆盖。
+
+在[舞台频道](/zh-cn/voice/#stage-permissions)中，计算后的权限会移除 `SPEAK`、`USE_VAD`、`PRIORITY_SPEAKER` 与 `DEAFEN_MEMBERS`。在舞台频道与分类以外的所有频道中，会移除 `REQUEST_TO_SPEAK` 与 `MODERATE_STAGE`。
+
+只要你能查看分类中的至少一个频道，该分类就是可见的。子区没有自己的覆盖，[使用其父频道的权限](/zh-cn/http-api/threads/#thread-permissions)。
+
+<a id="communication-timeout"></a>
+
+## 通信禁言（timeout）
+
+在服务器频道中，[`communication_disabled_until`](/zh-cn/http-api/guild-members/#guild-member-object) 在未来的成员保留其权限，但在尝试以下操作时会得到 403 `COMMUNICATION_DISABLED`：
+
+- 发送、编辑或发布自己的消息
+- 添加表情回应或请求上传附件
+- 开始输入
+- 修改自己的昵称
+- 开始、修改或删除子区，或增删其成员
+- 在子区中置顶或取消置顶消息
+
+在展示这些操作之前，请同时检查 `communication_disabled_until` 与掩码。
+
+<a id="role-hierarchy"></a>
+
+## 角色层级
+
+角色按 `position` 排名，你的排名是你的最高角色的排名。即使拥有 `MANAGE_ROLES`，你也只能管理排名低于你的角色；服务器所有者可以管理所有角色。
+
+写入你并不拥有的权限的角色或覆盖，会以 `MISSING_PERMISSIONS` 失败——除非你是服务器所有者。
+
+<a id="guild-role-object"></a>
+
+## 服务器角色对象
+
+角色是服务器分配给其成员的权限掩码。
+
+<a id="guild-role-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 角色的 ID |
+| name | string | 角色的名称（1-100 个字符） |
+| color | integer | 角色颜色，RGB 整数（0-16777215） |
+| position | integer | 角色的排名，数值越大排名越高 |
+| hoist_position | ?integer | 角色分组在成员列表中的位置，null 表示跟随 `position` |
+| permissions | decimal string | 角色授予的[权限](#permissions)掩码 |
+| hoist | boolean | 角色的成员是否在成员列表中单独分组显示 |
+| mentionable | boolean | 没有 `MENTION_EVERYONE` 的成员是否可提及该角色 |
+| icon | ?string | 角色图标图片的哈希，或 null |
+| unicode_emoji | ?string | 用作角色图标的 Unicode 表情，或 null |
+| managed | boolean | 该角色是否[属于某个机器人](#bot-roles) |
+| tags? | [角色标签](#role-tags-object)对象 | 管理该角色的对象。仅在 `managed` 为 true 时出现 |
+
+everyone 角色使用服务器的 ID，名称为 `@everyone`，且始终位于位置 0。你可以修改它的颜色与权限，但不能删除它、移动它、给它设置分组位置或设置图标。
+
+角色至多拥有 `icon` 与 `unicode_emoji` 之一。客户端显示成员拥有的最高一个角色图标。媒体代理通过[获取角色图标](/zh-cn/media-proxy/routes/#get-role-icon)以你选择的尺寸提供图片图标。
+
+<a id="example"></a>
+
+### 示例
+
+```json
+{
+  "id": "1489002100000043904",
+  "name": "Moderator",
+  "color": 3447003,
+  "position": 4,
+  "hoist_position": 1,
+  "permissions": "1099511637006",
+  "hoist": true,
+  "mentionable": false,
+  "icon": "5d4c7a1e",
+  "unicode_emoji": null,
+  "managed": false
+}
+```
+
+<a id="role-tags-object"></a>
+
+### 角色标签对象
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| bot_id? | snowflake | 该角色所属机器人的 ID |
+
+<a id="bot-roles"></a>
+
+### 机器人角色
+
+当机器人通过请求权限的 OAuth2 授权加入时，ReOverChat 会以应用名称和这些权限在位置 1 创建角色并授予该机器人。在启用「可自选角色」推出的社区中，该角色受管理：`managed` 为 true，`tags.bot_id` 为该机器人。任何人（包括服务器所有者）都不能把受管理的角色加到成员、从成员移除，或放入可自选角色分区。机器人在服务器中时它不能被删除；机器人离开、被踢出、被封禁或其应用被删除时，ReOverChat 会删除它。它的名称、颜色、图标、权限与位置仍可像其他角色一样修改。
+
+<a id="role-position-object"></a>
+
+## 角色位置对象
+
+[修改服务器角色位置](#modify-guild-role-positions)请求中的一项。
+
+<a id="role-position-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 角色的 ID |
+| position? | integer | 你希望该角色拥有的排名，数值越大排名越高 |
+
+<a id="role-hoist-position-object"></a>
+
+## 角色分组位置对象
+
+[修改角色分组位置](#modify-role-hoist-positions)请求中的一项。
+
+<a id="role-hoist-position-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 角色的 ID |
+| hoist_position | integer | 要赋予该角色的成员列表位置 |
+
+<a id="list-guild-roles"></a>
+
+## 列出服务器角色
+
+<RouteHeader method="GET" path="/v1/guilds/{guild_id}/roles" bot oauth2="guilds" />
+
+按 `position` 从高到低返回服务器中的每个[服务器角色对象](#guild-role-object)。你需要是服务器成员，OAuth2 令牌需要 `guilds` scope。
+
+<a id="list-guild-roles-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | array[[服务器角色](#guild-role-object) 对象] | 已返回角色列表 |
+
+速率限制为每 10 秒 60 次请求，分桶 `guild:role:list::guild_id`。
+
+<a id="get-guild-role-member-counts"></a>
+
+## 获取服务器角色成员数
+
+<RouteHeader method="GET" path="/v1/guilds/{guild_id}/roles/member-counts" bot />
+
+返回一个对象，把除 everyone 角色外每个角色的 ID 映射到拥有它的成员数。需要 [MANAGE_ROLES](#elevated-permissions)。计数最多可能滞后 30 秒。
+
+<a id="get-guild-role-member-counts-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | map[snowflake, integer] | 已返回计数 |
+
+速率限制为每 10 秒 10 次请求，分桶 `guild:role:member_counts::guild_id`。
+
+<a id="create-guild-role"></a>
+
+## 创建服务器角色
+
+<RouteHeader method="POST" path="/v1/guilds/{guild_id}/roles" bot auditReason />
+
+在位置 1 创建角色并返回其[服务器角色对象](#guild-role-object)。需要 [MANAGE_ROLES](#elevated-permissions)。ReOverChat 会发送 [Guild Role Create](/zh-cn/gateway/events/#guild-role-create) 事件。
+
+<a id="create-guild-role-request-headers"></a>
+
+### 请求头
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| X-Fluxer-Features? | string | 逗号分隔的[特性声明](#feature-gated-permission-bits) |
+
+<a id="create-guild-role-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| name | string | 角色的名称（1-100 个字符） |
+| color? | integer | 角色颜色，RGB 整数（0-16777215，默认 0） |
+| permissions? | decimal string \| integer | [权限](#permissions)掩码，默认为 everyone 角色的掩码 |
+| icon? | ?base64 string | 用于[角色图标](#role-icons)的 PNG、JPEG、WebP 或 AVIF 图片，null 表示移除 |
+| unicode_emoji? | ?string | 用于角色图标的单个 Unicode 表情，null 表示移除 |
+| icon_source_role_id? | snowflake | 本服务器中的一个角色，新角色复制它的图标 |
+
+使用 `icon_source_role_id` 时，ReOverChat 会单独保存一份图片图标副本。删除任一角色都会保留另一角色的图标。
+
+<a id="create-guild-role-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [服务器角色对象](#guild-role-object) | 角色已创建 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | 服务器达到角色上限（默认 250，含 everyone 角色）时 `MAX_GUILD_ROLES` |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | [角色图标](#role-icons)无效 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | `icon_source_role_id` 与 `icon` 或 `unicode_emoji` 同时出现时 `ROLE_ICON_SOURCE_AND_ICON_EXCLUSIVE` |
+| 404 | [错误响应](/zh-cn/http-api/#error-response) | `icon_source_role_id` 不是本服务器的角色时 `UNKNOWN_ROLE` |
+| 413 | [错误响应](/zh-cn/http-api/#error-response) | 请求体超过角色图标允许的大小 |
+
+速率限制为每分钟 10 次请求，分桶 `guild:role:create::guild_id`。
+
+<a id="modify-guild-role"></a>
+
+## 修改服务器角色
+
+<RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/roles/{role_id}" bot auditReason />
+
+修改角色并返回其[服务器角色对象](#guild-role-object)。需要 [MANAGE_ROLES](#elevated-permissions)，且你的[层级](#role-hierarchy)必须高于该角色。ReOverChat 会发送 [Guild Role Update](/zh-cn/gateway/events/#guild-role-update) 事件。
+
+<a id="modify-guild-role-request-headers"></a>
+
+### 请求头
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| X-Fluxer-Features? | string | 逗号分隔的[特性声明](#feature-gated-permission-bits) |
+
+<a id="modify-guild-role-json-body"></a>
+
+### JSON 请求体
+
+省略的字段保持原值。在 everyone 角色上，ReOverChat 忽略除 `color`、`permissions`、`icon` 与 `unicode_emoji` 以外的所有字段，且 `icon` 与 `unicode_emoji` 只能为 null。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| name? | string | 角色的名称（1-100 个字符） |
+| color? | integer | 角色颜色，RGB 整数（0-16777215） |
+| permissions? | decimal string \| integer | 新的[权限](#permissions)掩码，替换旧值 |
+| hoist? | boolean | 角色的成员是否在成员列表中单独分组显示 |
+| hoist_position? | ?integer | 要赋予该角色的成员列表位置，null 表示清除 |
+| mentionable? | boolean | 没有 `MENTION_EVERYONE` 的成员是否可提及该角色 |
+| icon? | ?base64 string | 用于[角色图标](#role-icons)的 PNG、JPEG、WebP 或 AVIF 图片，null 表示移除 |
+| unicode_emoji? | ?string | 用于角色图标的单个 Unicode 表情，null 表示移除 |
+
+<a id="modify-guild-role-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [服务器角色对象](#guild-role-object) | 角色已修改 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | [角色图标](#role-icons)无效 |
+| 413 | [错误响应](/zh-cn/http-api/#error-response) | 请求体超过角色图标允许的大小 |
+
+速率限制为每 10 秒 20 次请求，分桶 `guild:role:update::guild_id`。
+
+<a id="role-icons"></a>
+
+### 角色图标
+
+创建服务器角色与修改服务器角色使用相同的两个图标字段。
+
+| 请求体 | 结果 |
+| --- | --- |
+| 省略字段 | 图标保持不变 |
+| `icon` 带图片 | 保存图片并清除 `unicode_emoji` |
+| `unicode_emoji` 带表情 | 保存表情并清除任何图片 |
+| `icon` 为 null | 清除图片 |
+| `unicode_emoji` 为 null | 清除表情 |
+| 两者都非 null | 400，在 `icon` 上返回 `ROLE_ICON_AND_EMOJI_EXCLUSIVE` |
+| everyone 角色上任一非 null | 400，在该字段上返回 `CANNOT_SET_ICON_ON_EVERYONE_ROLE` |
+
+图片不能是动图，最多 256 KiB，且每边在 32 到 1024 像素之间。超出限制的图片会返回 400，代码为 `IMAGE_SIZE_EXCEEDS_LIMIT`、`INVALID_IMAGE_FORMAT` 或 `IMAGE_DIMENSIONS_OUT_OF_RANGE`；不是单个 Unicode 表情的表情会返回 `NOT_A_VALID_UNICODE_EMOJI`。角色图标免费且不需要服务器特性。图片被替换或清除，或角色被删除时，ReOverChat 会稍后删除旧图片。
+
+<a id="modify-guild-role-positions"></a>
+
+## 修改服务器角色位置
+
+<RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/roles" bot auditReason />
+
+重排角色并返回 204。需要 [MANAGE_ROLES](#elevated-permissions)，且你的[层级](#role-hierarchy)必须高于每个你要改位置的角色。ReOverChat 会以存储后的位置发送 [Guild Role Update Bulk](/zh-cn/gateway/events/#guild-role-update-bulk) 事件。
+
+ReOverChat 按你发送的位置对你可管理的角色排序，并把不可管理的角色保持在其排名。随后从 1 开始为除 everyone 角色外的每个角色重新编号，因此存储的 `position` 可能与你发送的不同。
+
+<a id="modify-guild-role-positions-json-body"></a>
+
+### JSON 请求体
+
+一个[角色位置对象](#role-position-object)数组。不能包含 everyone 角色。
+
+<a id="modify-guild-role-positions-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 位置已应用 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | 某项是 everyone 角色或不存在的角色 |
+| 423 | [错误响应](/zh-cn/http-api/#error-response) | 另一个位置变更仍在进行 |
+
+速率限制为每 10 秒 20 次请求，分桶 `guild:role:positions::guild_id`。
+
+<a id="modify-role-hoist-positions"></a>
+
+## 修改角色分组位置
+
+<RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/roles/hoist-positions" bot auditReason />
+
+设置一个或多个角色的成员列表位置并返回 204。需要 [MANAGE_ROLES](#elevated-permissions)，且你的[层级](#role-hierarchy)必须高于请求体中的每个角色。ReOverChat 随后为该变更发送一条 [Guild Role Update Bulk](/zh-cn/gateway/events/#guild-role-update-bulk) 事件。
+
+<a id="modify-role-hoist-positions-json-body"></a>
+
+### JSON 请求体
+
+一个[角色分组位置对象](#role-hoist-position-object)数组。不能包含 everyone 角色。
+
+<a id="modify-role-hoist-positions-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 分组位置已应用 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | 某项是 everyone 角色或不存在的角色 |
+| 423 | [错误响应](/zh-cn/http-api/#error-response) | 另一个分组位置变更仍在进行 |
+
+`guild:role:hoist_positions::guild_id` 分桶每 10 秒允许 20 次请求。
+
+<a id="reset-role-hoist-positions"></a>
+
+## 重置角色分组位置
+
+<RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/roles/hoist-positions" bot auditReason />
+
+清除服务器中每个角色的成员列表位置（包括层级高于你的角色）并返回 204。需要 [MANAGE_ROLES](#elevated-permissions)。ReOverChat 会发送 [Guild Role Update Bulk](/zh-cn/gateway/events/#guild-role-update-bulk) 事件。
+
+<a id="reset-role-hoist-positions-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 分组位置已清除 |
+| 423 | [错误响应](/zh-cn/http-api/#error-response) | 另一个分组位置变更仍在进行 |
+
+`guild:role:hoist_positions_reset::guild_id` 分桶每分钟允许 10 次请求。
+
+<a id="delete-guild-role"></a>
+
+## 删除服务器角色
+
+<RouteHeader method="DELETE" path="/v1/guilds/{guild_id}/roles/{role_id}" bot auditReason />
+
+删除角色、从所有拥有它的成员身上移除并返回 204。需要 [MANAGE_ROLES](#elevated-permissions)，且你的[层级](#role-hierarchy)必须高于该角色。不能删除 everyone 角色。ReOverChat 会发送 [Guild Role Delete](/zh-cn/gateway/events/#guild-role-delete) 事件。
+
+<a id="delete-guild-role-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 角色已删除 |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 该角色[属于仍在服务器中的机器人](#bot-roles)时 `MANAGED_ROLE_CANNOT_BE_DELETED` |
+
+速率限制为每分钟 10 次请求，分桶 `guild:role:delete::guild_id`。

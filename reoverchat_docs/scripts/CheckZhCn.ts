@@ -92,6 +92,8 @@ function main(): void {
 				.replace(/基于\s*Fluxer\s*文档\s*修改/g, '')
 				.replace(/基于\s*Fluxer\s*(二次开发|修改)/g, '')
 				.replace(/上游\s*Fluxer/g, '')
+				// HTTP header names are internal identifiers and stay X-Fluxer-*
+				.replace(/X-Fluxer-[A-Za-z-]+/g, '')
 				.replace(/Fluxer Platform AB/g, '')
 				.replace(/Fluxer Labs/g, '')
 				.replace(/Fluxer Feedback/g, '')

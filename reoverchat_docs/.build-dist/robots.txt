@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chat.leatiny.icu/docs/sitemap-index.xml

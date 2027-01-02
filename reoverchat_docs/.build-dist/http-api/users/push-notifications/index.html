@@ -1,0 +1,949 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-a3jjspaa><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Push notifications | ReOverChat 文档</title><link rel="canonical" href="https://chat.leatiny.icu/docs/http-api/users/push-notifications/"/><link rel="alternate" hreflang="en" href="https://chat.leatiny.icu/docs/http-api/users/push-notifications/"/><link rel="alternate" hreflang="zh-CN" href="https://chat.leatiny.icu/docs/zh-cn/http-api/users/push-notifications/"/><link rel="alternate" hreflang="x-default" href="https://chat.leatiny.icu/docs/http-api/users/push-notifications/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon-32x32.png" type="image/png"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Push notifications"/><meta property="og:type" content="article"/><meta property="og:url" content="https://chat.leatiny.icu/docs/http-api/users/push-notifications/"/><meta property="og:locale" content="en"/><meta property="og:description" content="How to register a device for push notifications and decrypt the notifications it gets."/><meta property="og:site_name" content="ReOverChat 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="How to register a device for push notifications and decrypt the notifications it gets."/><link rel="expect" href="#flx-content-end" blocking="render"><script>
+	(() => {
+		try {
+			if (location.hash.length < 2) return;
+			const entry = performance.getEntriesByType('navigation')[0];
+			if (entry && entry.type !== 'navigate') return;
+			const id = decodeURIComponent(location.hash.slice(1));
+			const styled = () =>
+				Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])')).every((link) => link.sheet);
+			const observer = new MutationObserver(() => {
+				const target = document.getElementById(id);
+				if (!target || !styled()) return;
+				const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+				if (Math.abs(target.getBoundingClientRect().top - padding) > 1) target.scrollIntoView();
+			});
+			const stop = () => observer.disconnect();
+			observer.observe(document.documentElement, {childList: true, subtree: true});
+			addEventListener('DOMContentLoaded', stop, {once: true});
+			for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+				addEventListener(name, stop, {once: true, passive: true});
+			}
+		} catch {}
+	})();
+</script><meta name="robots" content="index,follow"><meta name="darkreader-lock"><script type="module">var e=`.flx-table-scroll`;function t(e){return e.dataset.scrollLabel??`Scrollable content`}function n(e){e.scrollWidth>e.clientWidth+1?(e.tabIndex=0,e.setAttribute(`role`,`region`),e.setAttribute(`aria-label`,t(e))):(e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`))}var r=new ResizeObserver(t=>{for(let r of t){let t=r.target.closest(e);t!==null&&n(t)}});for(let t of document.querySelectorAll(e))n(t),r.observe(t),t.firstElementChild!==null&&r.observe(t.firstElementChild);</script><script>
+	window.StarlightThemeProvider = (() => {
+		let storedTheme = null;
+		try {
+			storedTheme = localStorage.getItem('starlight-theme');
+		} catch {}
+		const resolveTheme = () => {
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		};
+		document.documentElement.dataset.theme = resolveTheme();
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('flx-theme-switch button[data-theme-value]').forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+				});
+			},
+		};
+	})();
+</script><link rel="stylesheet" href="/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.ZP7jaXfc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-l5vqem5g]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-ygut5gyi]{display:block}.tablist-wrapper[data-astro-cid-ygut5gyi]{overflow-x:auto}[data-astro-cid-ygut5gyi][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-ygut5gyi]{display:flex}.tab[data-astro-cid-ygut5gyi]>[data-astro-cid-ygut5gyi][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-ygut5gyi] [data-astro-cid-ygut5gyi][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-ygut5gyi]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+</style><script type="module" src="/docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-a3jjspaa><a class="sl-skip-link" href="#_top" data-astro-cid-3zb5gluq>Skip to content</a><div class="page sl-flex" data-astro-cid-h4rxsp2o><header class="header" data-astro-cid-h4rxsp2o><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.Dy844cyC.js"></script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`;function n(){try{return t(localStorage.getItem(e))}catch{return`auto`}}function r(t){try{localStorage.setItem(e,t)}catch{}}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{connectedCallback(){a(n());for(let e of this.querySelectorAll(`button[data-theme-value]`))e.addEventListener(`click`,()=>a(t(e.dataset.themeValue)))}};customElements.get(`flx-theme-switch`)||customElements.define(`flx-theme-switch`,o);</script><flx-header><a class="flx-brand" href="/docs/"><span class="flx-mark"><span class="flx-logo" role="img" aria-label="ReOverChat"></span></span><span class="sr-only">docs</span></a><nav class="flx-header-nav" aria-label="Docs sections"><ul class="flx-header-links"><li><a class="flx-header-link" href="/docs/http-api/" aria-current="true">API</a></li><li><a class="flx-header-link" href="/docs/operator/">Self-hosting</a></li><li><a class="flx-header-link" href="/docs/downloads/overview/">Downloads</a></li><li class="flx-header-home"><a class="flx-header-link" href="https://chat.leatiny.icu" rel="noopener">chat.leatiny.icu<svg class="flx-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 0.875rem;" data-astro-cid-l5vqem5g><path d="M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z"/><path d="M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z"/></svg><span class="sr-only">(leaves the docs)</span></a></li></ul></nav><div class="flx-header-tools"><a class="flx-header-link flx-header-support" href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a><a class="flx-header-pass" href="https://chat.leatiny.icu" rel="noopener">Open ReOverChat</a><div class="flx-header-search"><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-7n473m3y="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-7n473m3y><svg data-astro-cid-7n473m3y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-7n473m3y>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true" data-astro-cid-7n473m3y><kbd data-astro-cid-7n473m3y>Ctrl</kbd><kbd data-astro-cid-7n473m3y>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-7n473m3y><div class="dialog-frame sl-flex" data-astro-cid-7n473m3y><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-7n473m3y>Cancel</button><div class="search-container" data-astro-cid-7n473m3y><div id="starlight__search" data-astro-cid-7n473m3y></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script></div><a class="flx-header-icon" href="https://github.com/TY-China/ReOverChat" rel="noopener" aria-label="ReOverChat on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><div class="flx-header-lang"><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>Select language</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/users/push-notifications/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/users/push-notifications/" data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-header></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-h4rxsp2o><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eafxhecl><svg class="open-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eafxhecl>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-h4rxsp2o="true"><div class="sidebar-content sl-flex" data-astro-cid-h4rxsp2o><flx-sidebar-mobile class="md:sl-hidden" data-astro-cid-wv7whodv="true"><nav aria-label="Docs sections" data-astro-cid-wv7whodv><ul class="flx-mobile-links" data-astro-cid-wv7whodv><li data-astro-cid-wv7whodv><a href="/docs/http-api/" aria-current="true" data-astro-cid-wv7whodv>API</a></li><li data-astro-cid-wv7whodv><a href="/docs/operator/" data-astro-cid-wv7whodv>Self-hosting</a></li><li data-astro-cid-wv7whodv><a href="/docs/downloads/overview/" data-astro-cid-wv7whodv>Downloads</a></li><li data-astro-cid-wv7whodv><a href="https://chat.leatiny.icu" rel="noopener" data-astro-cid-wv7whodv>Open ReOverChat</a></li><li data-astro-cid-wv7whodv><a href="https://github.com/TY-China/ReOverChat" rel="noopener" data-astro-cid-wv7whodv>GitHub</a></li></ul></nav><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>Language</span><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>Select language</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/users/push-notifications/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/users/push-notifications/" data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>Appearance</span><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-sidebar-mobile><sl-sidebar-state-persist data-hash="1dfcvrv" data-astro-cid-wv7whodv="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class extends HTMLElement {
+						connectedCallback() {
+							try {
+								const index = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[index] === 'boolean') details.open = state.open[index];
+							} catch {}
+						}
+					},
+				);
+			} catch {}
+		})();
+	</script><section class="flx-sidebar-section" aria-labelledby="flx-sidebar-API" data-astro-cid-wv7whodv><h2 class="flx-sidebar-heading" id="flx-sidebar-API" data-astro-cid-wv7whodv>API</h2><ul class="top-level" data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Getting started</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Introduction</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Authentication</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/snowflakes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Snowflakes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/contributing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Contributing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/development-environment/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Set up a development environment</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/code-of-conduct/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Code of conduct</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Topics</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/errors/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Errors</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Rate limits</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/announcement-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Announcement channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/permissions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Roles and permissions</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/captcha/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>CAPTCHA handling</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/uploads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Attachment uploads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/topics/locales/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Locales</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/deployment-availability/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Deployment availability</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>HTTP API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Instance</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Authentication resource</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/oauth2/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>OAuth2</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Applications</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/connections/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Connections</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Users</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Users</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/current-user/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Current user</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/settings/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User settings</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/settings-protobuf/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User settings Protobuf</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/email-and-password/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Email and password changes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/mfa/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Multi-factor authentication</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/relationships/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Relationships</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/notes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User notes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/private-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Private channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/push-notifications/" aria-current="page" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Push notifications</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/content/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>User content collections</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gift inventory</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/users/data-harvest/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Data exports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Messaging</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Messages</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/polls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Polls</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Threads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/thread-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Thread members</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/forums/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Forums</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/read-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Read states</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/favorites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Favorites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/memes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Memes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/gifs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>GIFs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/webhooks/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Webhooks</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Guilds</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guilds</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild channels</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild members</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-member-search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild member search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-moderation/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild moderation</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-emojis/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild emojis</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-stickers/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild stickers</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/soundboard/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Soundboard</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/expressions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Expressions</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-audit-logs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild audit logs</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Discovery and content</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/invites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Invites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/unfurl/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Unfurl</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Commerce</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/billing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Billing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/premium/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Premium</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gifts</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Experiments and themes</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/experiments/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Experiments</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/themes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Themes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Safety</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/http-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Reports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Gateway</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/gateway/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/commands/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Client commands</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/events/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway events</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/event-filtering/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Event filtering</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway threads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/limits-and-rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Limits and rate limits</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/gateway/opcodes-and-close-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Opcodes and close codes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Media Proxy</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/routes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Read and asset routes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/transformations/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Image and video transformations</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/upload-relay/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Upload relay</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/media-proxy/responses-and-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Responses and limits</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Admin API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/api-keys/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin API keys</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin users</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin guilds</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/badges/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin badges</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin threads</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin applications</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin reports</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/enforcement/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Enforcement decisions</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin messages</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/blocklists/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Blocklists</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/support-resources/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Support resources</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/system-dms/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>System DMs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin instance</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/gift-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gift codes</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gateway control</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Admin voice</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Jobs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/bulk-jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Bulk jobs</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/archives/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Archives</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/admin-api/search-indexes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search indexes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>Voice</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Overview</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/calls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Calls</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/streams/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Streams</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/stage-instances/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Stage instances</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/guild-voice-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Guild voice states</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/http-api/entrance-sounds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Entrance sounds</span></a></li></ul></details></li></ul></section><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			scroller.dataset.restored = '';
+			delete window._starlightScrollRestore;
+		})();
+	</script><script aria-hidden="true">
+		addEventListener('pagehide', () => {
+			try {
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const scroller = document.getElementById('starlight__sidebar');
+				if (!target || !scroller) return;
+				const open = [];
+				for (const point of target.querySelectorAll('sl-sidebar-restore')) {
+					const details = point.closest('details');
+					const index = parseInt(point.dataset.index || '');
+					if (details && !Number.isNaN(index)) open[index] = details.open;
+				}
+				sessionStorage.setItem(
+					'sl-sidebar-state',
+					JSON.stringify({hash: target.dataset.hash, open, scroll: scroller.scrollTop}),
+				);
+			} catch {}
+		});
+	</script></sl-sidebar-state-persist><script aria-hidden="true">
+	(() => {
+		try {
+			const pane = document.getElementById('starlight__sidebar');
+			const link = pane && pane.querySelector('.sidebar-content a[aria-current="page"]');
+			if (!link) return;
+			const restored = pane.dataset.restored !== undefined;
+			delete pane.dataset.restored;
+			const show = () => {
+				const box = pane.getBoundingClientRect();
+				if (box.height === 0) return;
+				const item = link.getBoundingClientRect();
+				if (item.top < box.top || item.bottom > box.bottom) {
+					pane.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
+			};
+			if (!restored) show();
+			pane.addEventListener('beforetoggle', (event) => {
+				if (event.newState === 'open') requestAnimationFrame(show);
+			});
+		} catch {}
+	})();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-h4rxsp2o><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-p6c6kpda><aside class="right-sidebar-container print:hidden" data-astro-cid-p6c6kpda><div class="right-sidebar" data-astro-cid-p6c6kpda><div class="lg:sl-hidden" data-astro-cid-4l6dosu4><mobile-starlight-toc data-astro-cid-j2jlnrjr="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-j2jlnrjr><details id="starlight__mobile-toc" data-astro-cid-j2jlnrjr><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-j2jlnrjr><span class="toggle sl-flex" data-astro-cid-j2jlnrjr>On this page<svg class="caret" data-astro-cid-j2jlnrjr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-j2jlnrjr>Overview</span></summary><div class="dropdown" data-astro-cid-j2jlnrjr><ul class="isMobile" style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#registration-formats" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Registration formats</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#device-registration-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Device registration object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#register-mobile-push-device" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Register mobile push device</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#unregister-mobile-push-device" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Unregister mobile push device</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#mobile-device-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Mobile device object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#list-mobile-push-devices" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>List mobile push devices</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#delete-mobile-push-device" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Delete mobile push device</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#browser-push-subscriptions" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Browser push subscriptions</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#push-subscription-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Push subscription object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#push-subscription-keys-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Push subscription keys object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#subscribe-to-push-notifications" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Subscribe to push notifications</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#rotate-a-push-subscription" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Rotate a push subscription</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#list-push-subscriptions" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>List push subscriptions</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#unsubscribe-from-push-notifications" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Unsubscribe from push notifications</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#handling-an-incoming-push" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Handling an incoming push</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.E5Rhp4tg.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4l6dosu4><div class="sl-container" data-astro-cid-4l6dosu4><starlight-toc><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#registration-formats" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Registration formats</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#device-registration-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Device registration object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#register-mobile-push-device" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Register mobile push device</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#unregister-mobile-push-device" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Unregister mobile push device</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#mobile-device-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Mobile device object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#list-mobile-push-devices" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>List mobile push devices</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#delete-mobile-push-device" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Delete mobile push device</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#browser-push-subscriptions" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Browser push subscriptions</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#push-subscription-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Push subscription object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#push-subscription-keys-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Push subscription keys object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#subscribe-to-push-notifications" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Subscribe to push notifications</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#rotate-a-push-subscription" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Rotate a push subscription</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#list-push-subscriptions" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>List push subscriptions</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#unsubscribe-from-push-notifications" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Unsubscribe from push notifications</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#handling-an-incoming-push" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Handling an incoming push</span></a></li></ul></nav></starlight-toc><script aria-hidden="true">
+				(() => {
+					try {
+						const toc = document.currentScript.previousElementSibling;
+						const scroller = toc && toc.closest('.right-sidebar');
+						if (!scroller) return;
+						const key = 'flx-toc-scroll:' + location.pathname;
+						addEventListener('pagehide', () => {
+							try {
+								sessionStorage.setItem(key, String(scroller.scrollTop));
+							} catch {}
+						});
+						const entry = performance.getEntriesByType('navigation')[0];
+						if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) return;
+						if (Number(sessionStorage.getItem(key)) > 0) scroller.style.visibility = 'hidden';
+					} catch {}
+				})();
+			</script><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.C0YoqnIK.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-p6c6kpda><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-a3jjspaa><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="flx-crumbs not-content" data-pagefind-ignore><p>API<span aria-hidden="true"> / </span><span>Users</span></p><p class="flx-crumbs-meta"><span>Updated <time datetime="2027-01-02T11:02:03.000Z">2 January 2027</time></span><a href="https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/src/content/docs/http-api/users/push-notifications.mdx" rel="noopener">Edit on GitHub</a></p></div><h1 id="_top" data-pagefind-ignore data-pagefind-meta="title">Push notifications</h1></div></div><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="sl-markdown-content"><p>A Web Push registration gets each notification as an <a href="https://datatracker.ietf.org/doc/html/rfc8291">RFC 8291</a> encrypted record. Your client generates a P-256 key pair and an auth secret, registers the public key and decrypts each record with the private key. These routes need a user session token.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="registration-formats">Registration formats</h2><a class="sl-anchor-link" href="#registration-formats"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Registration formats&quot;</span></a></div>
+<p>A registration is Web Push when <code class="flx-nowrap" dir="auto">token</code> is an endpoint URL sent with both keys, and raw when <code class="flx-nowrap" dir="auto">token</code> is a vendor device token sent with no keys.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Registration formats"><table class="flx-stack"><colgroup><col style="--flx-col-width:15.5%;--flx-col-width-desk:15%;--flx-col-width-mid:15%;--flx-col-width-wide:15%"/><col style="--flx-col-width:38.1%;--flx-col-width-desk:39.1%;--flx-col-width-mid:39.1%;--flx-col-width-wide:39.1%"/><col style="--flx-col-width:46.4%;--flx-col-width-desk:45.9%;--flx-col-width-mid:45.9%;--flx-col-width-wide:45.9%"/></colgroup><thead data-pagefind-ignore><tr><th>Form</th><th><code class="flx-nowrap" dir="auto">token</code></th><th>Keys</th></tr></thead><tbody><tr><td>Web Push</td><td data-label="token">A publicly routable endpoint URL</td><td data-label="Keys"><code class="flx-nowrap" dir="auto">encryption_key</code> and <code class="flx-nowrap" dir="auto">auth_secret</code></td></tr><tr><td>Raw</td><td data-label="token">A vendor device token</td><td data-label="Keys">Neither</td></tr></tbody></table></div>
+<p><code class="flx-nowrap" dir="auto">platform</code> is one of these values.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Registration formats"><table class="flx-stack"><colgroup><col style="--flx-col-width:43.2%;--flx-col-width-desk:43.2%;--flx-col-width-mid:43.2%;--flx-col-width-wide:43.2%"/><col style="--flx-col-width:56.8%;--flx-col-width-desk:56.8%;--flx-col-width-mid:56.8%;--flx-col-width-wide:56.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Platform</th><th>Transport</th></tr></thead><tbody><tr><td><code class="flx-nowrap" dir="auto">android_fcm</code></td><td data-label="Transport">Firebase Cloud Messaging</td></tr><tr><td><code class="flx-nowrap" dir="auto">ios_apns</code></td><td data-label="Transport">Apple Push Notification service</td></tr><tr><td><code class="flx-nowrap" dir="auto">ios_apns_voip</code></td><td data-label="Transport">Apple PushKit, for incoming calls on iOS</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">android_<wbr/>unified_<wbr/>push</code></span></td><td data-label="Transport">UnifiedPush</td></tr></tbody></table></div>
+<p><code class="flx-nowrap" dir="auto">android_unified_push</code> and <code class="flx-nowrap" dir="auto">ios_apns_voip</code> only accept Web Push. An iOS device that receives calls registers both <code class="flx-nowrap" dir="auto">ios_apns</code> and <code class="flx-nowrap" dir="auto">ios_apns_voip</code>, each with its own key pair.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="device-registration-object">Device registration object</h2><a class="sl-anchor-link" href="#device-registration-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Device registration object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="device-registration-object-structure"><span class="sr-only">Device registration object </span>Structure</h3><a class="sl-anchor-link" href="#device-registration-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Device registration object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-device_id">device_id<a class="flx-field-anchor" href="#structure-device_id" aria-label="Link to device_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The registration ID, 32 lowercase hexadecimal characters</td></tr></tbody></table></div>
+<p>Registering again with the same <code class="flx-nowrap" dir="auto">platform</code>, <code class="flx-nowrap" dir="auto">app_id</code>, <code class="flx-nowrap" dir="auto">provider_environment</code> and <code class="flx-nowrap" dir="auto">token</code> replaces the registration but keeps its <code class="flx-nowrap" dir="auto">device_id</code> unchanged.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="register-mobile-push-device">Register mobile push device</h2><a class="sl-anchor-link" href="#register-mobile-push-device"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Register mobile push device&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">mobile-devices</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/mobile-devices" aria-label="Copy the path /v1/users/@me/mobile-devices"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`.flx-route-copy`),t=this.querySelector(`.flx-route-copied`);e?.addEventListener(`click`,()=>{let n=e.dataset.copy??``;navigator.clipboard?.writeText(n).then(()=>{e.dataset.copied=`true`,t&&(t.textContent=`Copied`),setTimeout(()=>{delete e.dataset.copied,t&&(t.textContent=``)},1500)})})}};customElements.get(`flx-route-header`)||customElements.define(`flx-route-header`,e);</script>
+<p>Stores a push registration and returns its <a href="#device-registration-object">device registration</a> object. Web Push endpoints must be <code class="flx-nowrap" dir="auto">https</code> URLs on public hosts.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="register-mobile-push-device-json-body"><span class="sr-only">Register mobile push device </span>JSON body</h3><a class="sl-anchor-link" href="#register-mobile-push-device-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Register mobile push device JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-platform">platform<a class="flx-field-anchor" href="#json-body-platform" aria-label="Link to platform" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The <a href="#registration-formats">platform</a> of the device</td></tr><tr><td data-col="name" id="json-body-token">token<a class="flx-field-anchor" href="#json-body-token" aria-label="Link to token" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The endpoint URL, or the vendor token on a raw registration (1-4096 characters)</td></tr><tr><td data-col="name" id="json-body-encryption_key">encryption_key?<a class="flx-field-anchor" href="#json-body-encryption_key" aria-label="Link to encryption_key" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The base64url P-256 public key, Web Push only (1-1024 characters)</td></tr><tr><td data-col="name" id="json-body-auth_secret">auth_secret?<a class="flx-field-anchor" href="#json-body-auth_secret" aria-label="Link to auth_secret" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The base64url auth secret, Web Push only (1-1024 characters)</td></tr><tr><td data-col="name" id="json-body-app_id">app_id?<a class="flx-field-anchor" href="#json-body-app_id" aria-label="Link to app_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The client build, such as <code class="flx-nowrap" dir="auto">stable</code>, <code class="flx-nowrap" dir="auto">beta</code> or <code class="flx-nowrap" dir="auto">canary</code> (default <code class="flx-nowrap" dir="auto">stable</code>)</td></tr><tr><td data-col="name" id="json-body-provider_environment">provider_<wbr/>environment?<a class="flx-field-anchor" href="#json-body-provider_environment" aria-label="Link to provider_environment" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><code class="flx-nowrap" dir="auto">production</code> or <code class="flx-nowrap" dir="auto">development</code>, used by APNs only</td></tr><tr><td data-col="name" id="json-body-user_agent">user_agent?<a class="flx-field-anchor" href="#json-body-user_agent" aria-label="Link to user_agent" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>A user agent string describing the device (1-1024 characters)</td></tr></tbody></table></div>
+<p>When <code class="flx-nowrap" dir="auto">provider_environment</code> is omitted, it defaults to <code class="flx-nowrap" dir="auto">production</code> on <code class="flx-nowrap" dir="auto">ios_apns</code> and <code class="flx-nowrap" dir="auto">ios_apns_voip</code> and stays empty on other platforms. To get thread and forum <a href="/docs/http-api/forums/#new-post-notifications">new post</a> notifications on this device, send the request with the <a href="/docs/http-api/threads/#client-capability"><code class="flx-nowrap" dir="auto">channel_threads</code> client capability</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="register-mobile-push-device-response"><span class="sr-only">Register mobile push device </span>Response</h3><a class="sl-anchor-link" href="#register-mobile-push-device-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Register mobile push device Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:23.7%;--flx-col-width-desk:21.3%;--flx-col-width-mid:20.7%;--flx-col-width-wide:20%"/><col style="--flx-col-width:63.7%;--flx-col-width-desk:68.8%;--flx-col-width-mid:70.7%;--flx-col-width-wide:72.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#device-registration-object">device registration</a> object</td><td>The registration was stored</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">INVALID_<wbr/>FORM_<wbr/>BODY</code></span> when the body matches neither form</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">URL_<wbr/>NOT_<wbr/>PUBLICLY_<wbr/>ROUTABLE</code> on <code class="flx-nowrap" dir="auto">token</code> when the endpoint is a private or reserved address</td></tr></tbody></table></div>
+<p>The rate limit is 20 requests per minute, on the <code class="flx-nowrap" dir="auto">user:push:subscribe</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="unregister-mobile-push-device">Unregister mobile push device</h2><a class="sl-anchor-link" href="#unregister-mobile-push-device"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Unregister mobile push device&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">mobile-devices/</span><wbr><span class="flx-route-segment">unregister</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/mobile-devices/unregister" aria-label="Copy the path /v1/users/@me/mobile-devices/unregister"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Removes the registration that matches <code class="flx-nowrap" dir="auto">platform</code>, <code class="flx-nowrap" dir="auto">token</code>, <code class="flx-nowrap" dir="auto">app_id</code> and <code class="flx-nowrap" dir="auto">provider_environment</code>, and returns 200 even when none matches.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="unregister-mobile-push-device-json-body"><span class="sr-only">Unregister mobile push device </span>JSON body</h3><a class="sl-anchor-link" href="#unregister-mobile-push-device-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Unregister mobile push device JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-platform-2">platform<a class="flx-field-anchor" href="#json-body-platform-2" aria-label="Link to platform" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The <a href="#registration-formats">platform</a> sent at registration</td></tr><tr><td data-col="name" id="json-body-token-2">token<a class="flx-field-anchor" href="#json-body-token-2" aria-label="Link to token" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The token sent at registration (1-4096 characters)</td></tr><tr><td data-col="name" id="json-body-app_id-2">app_id?<a class="flx-field-anchor" href="#json-body-app_id-2" aria-label="Link to app_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The client build sent at registration (default <code class="flx-nowrap" dir="auto">stable</code>)</td></tr><tr><td data-col="name" id="json-body-provider_environment-2">provider_<wbr/>environment?<a class="flx-field-anchor" href="#json-body-provider_environment-2" aria-label="Link to provider_environment" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The environment sent at registration</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="unregister-mobile-push-device-response-body"><span class="sr-only">Unregister mobile push device </span>Response body</h3><a class="sl-anchor-link" href="#unregister-mobile-push-device-response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Unregister mobile push device Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-success">success<a class="flx-field-anchor" href="#response-body-success" aria-label="Link to success" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Always <code class="flx-nowrap" dir="auto">true</code></td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="unregister-mobile-push-device-response"><span class="sr-only">Unregister mobile push device </span>Response</h3><a class="sl-anchor-link" href="#unregister-mobile-push-device-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Unregister mobile push device Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:23.7%;--flx-col-width-desk:21.3%;--flx-col-width-mid:20.7%;--flx-col-width-wide:20%"/><col style="--flx-col-width:63.7%;--flx-col-width-desk:68.8%;--flx-col-width-mid:70.7%;--flx-col-width-wide:72.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>The registration was removed, or there was none</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per minute, on the <code class="flx-nowrap" dir="auto">user:push:unsubscribe</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="mobile-device-object">Mobile device object</h2><a class="sl-anchor-link" href="#mobile-device-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Mobile device object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="mobile-device-object-structure"><span class="sr-only">Mobile device object </span>Structure</h3><a class="sl-anchor-link" href="#mobile-device-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Mobile device object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-device_id-2">device_id<a class="flx-field-anchor" href="#structure-device_id-2" aria-label="Link to device_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The registration ID</td></tr><tr><td data-col="name" id="structure-platform">platform<a class="flx-field-anchor" href="#structure-platform" aria-label="Link to platform" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The <a href="#registration-formats">platform</a></td></tr><tr><td data-col="name" id="structure-app_id">app_id<a class="flx-field-anchor" href="#structure-app_id" aria-label="Link to app_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The client build sent at registration</td></tr><tr><td data-col="name" id="structure-provider_environment">provider_<wbr/>environment<a class="flx-field-anchor" href="#structure-provider_environment" aria-label="Link to provider_environment" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The APNs environment, null on other platforms</td></tr><tr><td data-col="name" id="structure-user_agent">user_agent<a class="flx-field-anchor" href="#structure-user_agent" aria-label="Link to user_agent" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The user agent sent at registration</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="list-mobile-push-devices">List mobile push devices</h2><a class="sl-anchor-link" href="#list-mobile-push-devices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List mobile push devices&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">mobile-devices</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/mobile-devices" aria-label="Copy the path /v1/users/@me/mobile-devices"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Returns every mobile registration on the account. Browser subscriptions are left out.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="list-mobile-push-devices-response-body"><span class="sr-only">List mobile push devices </span>Response body</h3><a class="sl-anchor-link" href="#list-mobile-push-devices-response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List mobile push devices Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-devices">devices<a class="flx-field-anchor" href="#response-body-devices" aria-label="Link to devices" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[<wbr/><a href="#mobile-device-object">mobile device</a> object]</td><td>The registrations</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="list-mobile-push-devices-response"><span class="sr-only">List mobile push devices </span>Response</h3><a class="sl-anchor-link" href="#list-mobile-push-devices-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List mobile push devices Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:23.7%;--flx-col-width-desk:21.3%;--flx-col-width-mid:20.7%;--flx-col-width-wide:20%"/><col style="--flx-col-width:63.7%;--flx-col-width-desk:68.8%;--flx-col-width-mid:70.7%;--flx-col-width-wide:72.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>Always</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">user:push:list</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="delete-mobile-push-device">Delete mobile push device</h2><a class="sl-anchor-link" href="#delete-mobile-push-device"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Delete mobile push device&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">DELETE</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">mobile-devices/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{device_id}</span></span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/mobile-devices/{device_id}" aria-label="Copy the path /v1/users/@me/mobile-devices/{device_id}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Removes the registration with this <code class="flx-nowrap" dir="auto">device_id</code>, and returns 200 even when none matches.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="delete-mobile-push-device-response-body"><span class="sr-only">Delete mobile push device </span>Response body</h3><a class="sl-anchor-link" href="#delete-mobile-push-device-response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Delete mobile push device Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-success-2">success<a class="flx-field-anchor" href="#response-body-success-2" aria-label="Link to success" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Always <code class="flx-nowrap" dir="auto">true</code></td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="delete-mobile-push-device-response"><span class="sr-only">Delete mobile push device </span>Response</h3><a class="sl-anchor-link" href="#delete-mobile-push-device-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Delete mobile push device Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:23.7%;--flx-col-width-desk:21.3%;--flx-col-width-mid:20.7%;--flx-col-width-wide:20%"/><col style="--flx-col-width:63.7%;--flx-col-width-desk:68.8%;--flx-col-width-mid:70.7%;--flx-col-width-wide:72.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>The registration was removed, or there was none</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per minute, on the <code class="flx-nowrap" dir="auto">user:push:unsubscribe</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="browser-push-subscriptions">Browser push subscriptions</h2><a class="sl-anchor-link" href="#browser-push-subscriptions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Browser push subscriptions&quot;</span></a></div>
+<p>A browser registers the <a href="https://developer.mozilla.org/en-US/docs/Web/API/PushSubscription">PushSubscription</a> it gets from the Push API. The subscription ID comes from the endpoint, so subscribing again with the same endpoint replaces the subscription. An account keeps at most 100 push registrations across browsers and devices. Past that, a new one removes earlier registrations, starting with the ones from the same session.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="push-subscription-object">Push subscription object</h2><a class="sl-anchor-link" href="#push-subscription-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Push subscription object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="push-subscription-object-structure"><span class="sr-only">Push subscription object </span>Structure</h3><a class="sl-anchor-link" href="#push-subscription-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Push subscription object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-subscription_id">subscription_id<a class="flx-field-anchor" href="#structure-subscription_id" aria-label="Link to subscription_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The subscription ID</td></tr><tr><td data-col="name" id="structure-user_agent-2">user_agent<a class="flx-field-anchor" href="#structure-user_agent-2" aria-label="Link to user_agent" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The user agent sent when subscribing</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="push-subscription-keys-object">Push subscription keys object</h2><a class="sl-anchor-link" href="#push-subscription-keys-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Push subscription keys object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="push-subscription-keys-object-structure"><span class="sr-only">Push subscription keys object </span>Structure</h3><a class="sl-anchor-link" href="#push-subscription-keys-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Push subscription keys object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-p256dh">p256dh<a class="flx-field-anchor" href="#structure-p256dh" aria-label="Link to p256dh" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The base64url P-256 public key (1-256 characters)</td></tr><tr><td data-col="name" id="structure-auth">auth<a class="flx-field-anchor" href="#structure-auth" aria-label="Link to auth" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The base64url auth secret (1-256 characters)</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="subscribe-to-push-notifications">Subscribe to push notifications</h2><a class="sl-anchor-link" href="#subscribe-to-push-notifications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Subscribe to push notifications&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">push/</span><wbr><span class="flx-route-segment">subscribe</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/push/subscribe" aria-label="Copy the path /v1/users/@me/push/subscribe"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Stores a browser subscription and returns its ID. To get thread and forum <a href="/docs/http-api/forums/#new-post-notifications">new post</a> notifications, send the request with the <a href="/docs/http-api/threads/#client-capability"><code class="flx-nowrap" dir="auto">channel_threads</code> client capability</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="subscribe-to-push-notifications-json-body"><span class="sr-only">Subscribe to push notifications </span>JSON body</h3><a class="sl-anchor-link" href="#subscribe-to-push-notifications-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Subscribe to push notifications JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-endpoint">endpoint<a class="flx-field-anchor" href="#json-body-endpoint" aria-label="Link to endpoint" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The subscription endpoint URL, an <code class="flx-nowrap" dir="auto">https</code> URL on a public host</td></tr><tr><td data-col="name" id="json-body-keys">keys<a class="flx-field-anchor" href="#json-body-keys" aria-label="Link to keys" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="#push-subscription-keys-object">push subscription keys</a> object</td><td>The subscription keys</td></tr><tr><td data-col="name" id="json-body-user_agent-2">user_agent?<a class="flx-field-anchor" href="#json-body-user_agent-2" aria-label="Link to user_agent" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>A user agent string describing the browser (1-1024 characters)</td></tr><tr><td data-col="name" id="json-body-installed_app">installed_app?<a class="flx-field-anchor" href="#json-body-installed_app" aria-label="Link to installed_app" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the client runs as an installed web app</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="subscribe-to-push-notifications-response-body"><span class="sr-only">Subscribe to push notifications </span>Response body</h3><a class="sl-anchor-link" href="#subscribe-to-push-notifications-response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Subscribe to push notifications Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-subscription_id">subscription_id<a class="flx-field-anchor" href="#response-body-subscription_id" aria-label="Link to subscription_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The subscription ID</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="subscribe-to-push-notifications-response"><span class="sr-only">Subscribe to push notifications </span>Response</h3><a class="sl-anchor-link" href="#subscribe-to-push-notifications-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Subscribe to push notifications Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:23.7%;--flx-col-width-desk:21.3%;--flx-col-width-mid:20.7%;--flx-col-width-wide:20%"/><col style="--flx-col-width:63.7%;--flx-col-width-desk:68.8%;--flx-col-width-mid:70.7%;--flx-col-width-wide:72.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>The subscription was stored</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">URL_<wbr/>NOT_<wbr/>PUBLICLY_<wbr/>ROUTABLE</code> on <code class="flx-nowrap" dir="auto">endpoint</code> when the endpoint is a private or reserved address</td></tr></tbody></table></div>
+<p>The rate limit is 20 requests per minute, on the <code class="flx-nowrap" dir="auto">user:push:subscribe</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="rotate-a-push-subscription">Rotate a push subscription</h2><a class="sl-anchor-link" href="#rotate-a-push-subscription"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Rotate a push subscription&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">push/</span><wbr><span class="flx-route-segment">rotate</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/push/rotate" aria-label="Copy the path /v1/users/@me/push/rotate"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Replaces the subscription for <code class="flx-nowrap" dir="auto">old_endpoint</code> with one for <code class="flx-nowrap" dir="auto">endpoint</code>. Call it from the service worker&#39;s <a href="https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/pushsubscriptionchange_event" class="flx-code-link"><code class="flx-nowrap" dir="auto">pushsubscriptionchange</code></a> event.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="rotate-a-push-subscription-json-body"><span class="sr-only">Rotate a push subscription </span>JSON body</h3><a class="sl-anchor-link" href="#rotate-a-push-subscription-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Rotate a push subscription JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-old_endpoint">old_endpoint<a class="flx-field-anchor" href="#json-body-old_endpoint" aria-label="Link to old_endpoint" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The endpoint the browser replaced</td></tr><tr><td data-col="name" id="json-body-endpoint-2">endpoint<a class="flx-field-anchor" href="#json-body-endpoint-2" aria-label="Link to endpoint" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The new endpoint URL, an <code class="flx-nowrap" dir="auto">https</code> URL on a public host</td></tr><tr><td data-col="name" id="json-body-keys-2">keys<a class="flx-field-anchor" href="#json-body-keys-2" aria-label="Link to keys" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="#push-subscription-keys-object">push subscription keys</a> object</td><td>The keys of the new subscription</td></tr><tr><td data-col="name" id="json-body-user_agent-3">user_agent?<a class="flx-field-anchor" href="#json-body-user_agent-3" aria-label="Link to user_agent" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>A user agent string describing the browser (1-1024 characters)</td></tr><tr><td data-col="name" id="json-body-installed_app-2">installed_app?<a class="flx-field-anchor" href="#json-body-installed_app-2" aria-label="Link to installed_app" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the client runs as an installed web app</td></tr></tbody></table></div>
+<p>The response and rate limit are the same as <a href="#subscribe-to-push-notifications">Subscribe to push notifications</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="list-push-subscriptions">List push subscriptions</h2><a class="sl-anchor-link" href="#list-push-subscriptions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List push subscriptions&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">push/</span><wbr><span class="flx-route-segment">subscriptions</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/push/subscriptions" aria-label="Copy the path /v1/users/@me/push/subscriptions"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Returns the account&#39;s browser subscriptions. Mobile registrations are left out.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="list-push-subscriptions-response-body"><span class="sr-only">List push subscriptions </span>Response body</h3><a class="sl-anchor-link" href="#list-push-subscriptions-response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List push subscriptions Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-subscriptions">subscriptions<a class="flx-field-anchor" href="#response-body-subscriptions" aria-label="Link to subscriptions" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[<wbr/><a href="#push-subscription-object">push subscription</a> object]</td><td>The subscriptions</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="list-push-subscriptions-response"><span class="sr-only">List push subscriptions </span>Response</h3><a class="sl-anchor-link" href="#list-push-subscriptions-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;List push subscriptions Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:23.7%;--flx-col-width-desk:21.3%;--flx-col-width-mid:20.7%;--flx-col-width-wide:20%"/><col style="--flx-col-width:63.7%;--flx-col-width-desk:68.8%;--flx-col-width-mid:70.7%;--flx-col-width-wide:72.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>Always</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">user:push:list</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="unsubscribe-from-push-notifications">Unsubscribe from push notifications</h2><a class="sl-anchor-link" href="#unsubscribe-from-push-notifications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Unsubscribe from push notifications&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">DELETE</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">push/</span><wbr><span class="flx-route-segment">subscriptions/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{subscription_id}</span></span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/push/subscriptions/{subscription_id}" aria-label="Copy the path /v1/users/@me/push/subscriptions/{subscription_id}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Removes the subscription, and returns 200 even when none matches.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="unsubscribe-from-push-notifications-response-body"><span class="sr-only">Unsubscribe from push notifications </span>Response body</h3><a class="sl-anchor-link" href="#unsubscribe-from-push-notifications-response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Unsubscribe from push notifications Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-success-3">success<a class="flx-field-anchor" href="#response-body-success-3" aria-label="Link to success" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Always <code class="flx-nowrap" dir="auto">true</code></td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="unsubscribe-from-push-notifications-response"><span class="sr-only">Unsubscribe from push notifications </span>Response</h3><a class="sl-anchor-link" href="#unsubscribe-from-push-notifications-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Unsubscribe from push notifications Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:23.7%;--flx-col-width-desk:21.3%;--flx-col-width-mid:20.7%;--flx-col-width-wide:20%"/><col style="--flx-col-width:63.7%;--flx-col-width-desk:68.8%;--flx-col-width-mid:70.7%;--flx-col-width-wide:72.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>The subscription was removed, or there was none</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per minute, on the <code class="flx-nowrap" dir="auto">user:push:unsubscribe</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="handling-an-incoming-push">Handling an incoming push</h2><a class="sl-anchor-link" href="#handling-an-incoming-push"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Handling an incoming push&quot;</span></a></div>
+<p>ReOverChat posts one <code class="flx-nowrap" dir="auto">aes128gcm</code> record to a Web Push endpoint for each notification. A raw registration gets an unencrypted APNs or FCM message instead, with the title &quot;ReOverChat&quot;, the body &quot;New message&quot;, the badge count and only the ids needed to open the channel. A record has at most 2713 bytes of JSON. When a notification is too large, ReOverChat leaves out media and icons and shortens the body text, and your client has to handle those fields being missing.</p>
+<p>ReOverChat sets these Web Push headers on each record.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll" data-scroll-label="Handling an incoming push"><table><colgroup><col style="--flx-col-width:14.5%;--flx-col-width-desk:13.6%;--flx-col-width-mid:13.6%;--flx-col-width-wide:13.6%"/><col style="--flx-col-width:85.5%;--flx-col-width-desk:86.4%;--flx-col-width-mid:86.4%;--flx-col-width-wide:86.4%"/></colgroup><thead data-pagefind-ignore><tr><th>Header</th><th>Value</th></tr></thead><tbody><tr><td>TTL</td><td><code class="flx-nowrap" dir="auto">86400</code> on a notification and a clear, and <code class="flx-nowrap" dir="auto">0</code> on a call ring and a ring cancel</td></tr><tr><td>Urgency</td><td><code class="flx-nowrap" dir="auto">high</code> on a notification, a call ring and a ring cancel, and <code class="flx-nowrap" dir="auto">low</code> on a clear</td></tr></tbody></table></div>
+<p>Each payload is one of these kinds.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Handling an incoming push"><table class="flx-stack-prose flx-stack"><colgroup><col style="--flx-col-width:18.4%;--flx-col-width-desk:14.4%;--flx-col-width-mid:12.6%;--flx-col-width-wide:10.1%"/><col style="--flx-col-width:41.8%;--flx-col-width-desk:42.2%;--flx-col-width-mid:42.4%;--flx-col-width-wide:42.7%"/><col style="--flx-col-width:39.8%;--flx-col-width-desk:43.4%;--flx-col-width-mid:45%;--flx-col-width-wide:47.2%"/></colgroup><thead data-pagefind-ignore><tr><th>Kind</th><th>How to recognise it</th><th>What to do</th></tr></thead><tbody><tr><td>Notification</td><td data-label="How to recognise it">Any other payload</td><td>Show it, using <code class="flx-nowrap" dir="auto">title</code>, <code class="flx-nowrap" dir="auto">body</code>, <code class="flx-nowrap" dir="auto">icon</code> and <code class="flx-nowrap" dir="auto">image_url</code>, and open <code class="flx-nowrap" dir="auto">data.url</code> when tapped</td></tr><tr><td>Clear</td><td data-label="How to recognise it">Top-level <code class="flx-nowrap" dir="auto">type</code> is <span class="flx-glue"><code class="flx-nowrap" dir="auto">notification_<wbr/>clear</code></span> and <code class="flx-nowrap" dir="auto">action</code> is <code class="flx-nowrap" dir="auto">clear_channel</code></td><td>Dismiss what you showed for <code class="flx-nowrap" dir="auto">data.channel_id</code></td></tr><tr><td>Call ring</td><td data-label="How to recognise it">Top-level <code class="flx-nowrap" dir="auto">type</code> is <code class="flx-nowrap" dir="auto">call_ring</code></td><td>Ring, using the <a href="#call-ring">call ring fields</a> under <code class="flx-nowrap" dir="auto">data</code></td></tr><tr><td>Ring cancel</td><td data-label="How to recognise it">Top-level <code class="flx-nowrap" dir="auto">type</code> is <code class="flx-nowrap" dir="auto">call_ring_cancel</code></td><td>Stop the ring for <code class="flx-nowrap" dir="auto">data.message_id</code> in <code class="flx-nowrap" dir="auto">data.channel_id</code></td></tr></tbody></table></div>
+<p>When an endpoint returns 404 or 410, ReOverChat removes the registration. It retries a 429 or 5xx response and keeps the registration.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="call-ring">Call ring</h3><a class="sl-anchor-link" href="#call-ring"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Call ring&quot;</span></a></div>
+<p>Only <code class="flx-nowrap" dir="auto">ios_apns_voip</code> registrations and Web Push <code class="flx-nowrap" dir="auto">android_fcm</code> registrations get call rings, and an <code class="flx-nowrap" dir="auto">ios_apns_voip</code> registration gets nothing else. A call ring payload has these fields under <code class="flx-nowrap" dir="auto">data</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Call ring"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="call-ring-type">type<a class="flx-field-anchor" href="#call-ring-type" aria-label="Link to type" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Always <code class="flx-nowrap" dir="auto">call_ring</code></td></tr><tr><td data-col="name" id="call-ring-channel_id">channel_id<a class="flx-field-anchor" href="#call-ring-channel_id" aria-label="Link to channel_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The private channel the call is in</td></tr><tr><td data-col="name" id="call-ring-message_id">message_id<a class="flx-field-anchor" href="#call-ring-message_id" aria-label="Link to message_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The call message, which identifies the call</td></tr><tr><td data-col="name" id="call-ring-target_user_id">target_user_id<a class="flx-field-anchor" href="#call-ring-target_user_id" aria-label="Link to target_user_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The account being rung</td></tr><tr><td data-col="name" id="call-ring-started_at_ms">started_at_ms<a class="flx-field-anchor" href="#call-ring-started_at_ms" aria-label="Link to started_at_ms" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>When the ring started, in milliseconds since the Unix epoch</td></tr><tr><td data-col="name" id="call-ring-expires_at_ms">expires_at_ms<a class="flx-field-anchor" href="#call-ring-expires_at_ms" aria-label="Link to expires_at_ms" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>When the ring ends, in milliseconds since the Unix epoch</td></tr><tr><td data-col="name" id="call-ring-caller_id">caller_id?<a class="flx-field-anchor" href="#call-ring-caller_id" aria-label="Link to caller_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The account placing the call</td></tr><tr><td data-col="name" id="call-ring-caller_name">caller_name?<a class="flx-field-anchor" href="#call-ring-caller_name" aria-label="Link to caller_name" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The name to show for the caller</td></tr><tr><td data-col="name" id="call-ring-caller_avatar_url">caller_<wbr/>avatar_<wbr/>url?<a class="flx-field-anchor" href="#call-ring-caller_avatar_url" aria-label="Link to caller_avatar_url" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>An image URL for the caller</td></tr></tbody></table></div>
+<p><code class="flx-nowrap" dir="auto">caller_id</code> and <code class="flx-nowrap" dir="auto">caller_name</code> are sent together or not at all, and <code class="flx-nowrap" dir="auto">caller_avatar_url</code> can be missing even when they are present. Ring until <code class="flx-nowrap" dir="auto">expires_at_ms</code> even when they are missing.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="ring-cancel">Ring cancel</h3><a class="sl-anchor-link" href="#ring-cancel"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Ring cancel&quot;</span></a></div>
+<p>When the account answers on another device, declines, stops being rung or the call ends, ReOverChat sends a ring cancel to the Web Push <code class="flx-nowrap" dir="auto">android_fcm</code> registrations of that account. An <code class="flx-nowrap" dir="auto">ios_apns_voip</code> registration gets no ring cancel and keeps ringing until <code class="flx-nowrap" dir="auto">expires_at_ms</code> or until the Gateway connection reports that the call is over. The account can be rung again in the same call, and each ring has its own <code class="flx-nowrap" dir="auto">started_at_ms</code>. A ring cancel ends every ring for that <code class="flx-nowrap" dir="auto">message_id</code> whose <code class="flx-nowrap" dir="auto">started_at_ms</code> is at or before the cancel&#39;s <code class="flx-nowrap" dir="auto">started_at_ms</code>. Ignore a ring cancel that is older than the ring you are showing, since the account was rung again after it. A ring cancel can arrive before the ring it cancels, so keep it and do not ring when a late ring it covers arrives. A ring cancel payload has these fields under <code class="flx-nowrap" dir="auto">data</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Ring cancel"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.6%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:22.6%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:20.2%"/><col style="--flx-col-width:33%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:57.2%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="ring-cancel-type">type<a class="flx-field-anchor" href="#ring-cancel-type" aria-label="Link to type" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Always <code class="flx-nowrap" dir="auto">call_ring_cancel</code></td></tr><tr><td data-col="name" id="ring-cancel-channel_id">channel_id<a class="flx-field-anchor" href="#ring-cancel-channel_id" aria-label="Link to channel_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The private channel the call is in</td></tr><tr><td data-col="name" id="ring-cancel-message_id">message_id<a class="flx-field-anchor" href="#ring-cancel-message_id" aria-label="Link to message_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The call message, which identifies the call</td></tr><tr><td data-col="name" id="ring-cancel-target_user_id">target_user_id<a class="flx-field-anchor" href="#ring-cancel-target_user_id" aria-label="Link to target_user_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The account the ring was for</td></tr><tr><td data-col="name" id="ring-cancel-started_at_ms">started_at_ms<a class="flx-field-anchor" href="#ring-cancel-started_at_ms" aria-label="Link to started_at_ms" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The <code class="flx-nowrap" dir="auto">started_at_ms</code> of the ring this cancel ends, or later</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="call-rings-on-ios">Call rings on iOS</h3><a class="sl-anchor-link" href="#call-rings-on-ios"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Call rings on iOS&quot;</span></a></div>
+<p>iOS ends an app that gets a PushKit push without reporting a call to CallKit. Report a call for every PushKit push before you decrypt it, then end it right away in any of these cases.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Call rings on iOS"><table class="flx-stack-prose flx-stack"><colgroup><col style="--flx-col-width:50.5%;--flx-col-width-desk:49.9%;--flx-col-width-mid:49.9%;--flx-col-width-wide:49.9%"/><col style="--flx-col-width:49.5%;--flx-col-width-desk:50.1%;--flx-col-width-mid:50.1%;--flx-col-width-wide:50.1%"/></colgroup><thead data-pagefind-ignore><tr><th>Case</th><th>Cause</th></tr></thead><tbody><tr><td>The record does not decrypt</td><td>The registered keys no longer match your key pair</td></tr><tr><td><code class="flx-nowrap" dir="auto">type</code> is not <code class="flx-nowrap" dir="auto">call_ring</code></td><td>The push is not a call ring</td></tr><tr><td>The Gateway reports no live call for <code class="flx-nowrap" dir="auto">channel_id</code></td><td>The call ended before the ring arrived</td></tr></tbody></table></div>
+<p>Use <code class="flx-nowrap" dir="auto">message_id</code> to build the CallKit call UUID, so every push for the same call maps to one CallKit call.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="when-decryption-fails">When decryption fails</h3><a class="sl-anchor-link" href="#when-decryption-fails"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;When decryption fails&quot;</span></a></div>
+<p>Discard the record and show nothing. ReOverChat can&#39;t tell that decryption failed, and your client has to unregister and register again with its current keys.</p></div><footer class="sl-flex"><nav class="pagination-links print:hidden" aria-label="Pages in this section"><a href="/docs/http-api/users/private-channels/" rel="prev">Previous<span class="link-title">Private channels</span></a><a href="/docs/http-api/users/content/" rel="next">Next<span class="link-title">User content collections</span></a></nav><p class="flx-attribution not-content" data-pagefind-ignore>ReOverChat 文档 · 基于 <a href="https://github.com/fluxerapp/fluxer" rel="noopener">Fluxer 文档</a> 修改 ·<a href="https://github.com/TY-China/ReOverChat/blob/main/LICENSE" rel="noopener">AGPL-3.0-or-later</a> ·<a href="https://github.com/TY-China/ReOverChat/blob/main/reoverchat_docs/UPSTREAM.md" rel="noopener">上游出处</a></p></footer><script id="flx-content-end" aria-hidden="true">
+	(() => {
+		try {
+			const entry = performance.getEntriesByType('navigation')[0];
+			const type = entry ? entry.type : 'navigate';
+			const restoring = type === 'reload' || type === 'back_forward';
+			const key = 'flx-scroll:' + location.pathname;
+			addEventListener('pagehide', () => {
+				try {
+					sessionStorage.setItem(key, String(Math.round(scrollY)));
+				} catch {}
+			});
+			if (restoring) {
+				const y = Number(sessionStorage.getItem(key));
+				if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+				const scroller = document.querySelector('.right-sidebar');
+				if (scroller) {
+					const top = Number(sessionStorage.getItem('flx-toc-scroll:' + location.pathname));
+					if (top > 0) scroller.scrollTop = top;
+					scroller.style.removeProperty('visibility');
+				}
+			}
+			if (!restoring && location.hash.length < 2) return;
+			const header = document.querySelector('header');
+			const navHeight = header ? header.getBoundingClientRect().height : 0;
+			for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+				const summary = toc.querySelector('summary');
+				const line = navHeight + (summary ? summary.getBoundingClientRect().height : 0) + 172;
+				const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+				let match = restoring ? undefined : links.find((link) => link.hash === location.hash);
+				if (!match) {
+					match = links[0];
+					for (const link of links) {
+						const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+						if (!heading) continue;
+						if (heading.getBoundingClientRect().top > line) break;
+						match = link;
+					}
+				}
+				if (!match) continue;
+				for (const link of toc.querySelectorAll('a[aria-current]')) link.removeAttribute('aria-current');
+				match.setAttribute('aria-current', 'true');
+				const label = toc.querySelector('.display-current');
+				if (label) label.textContent = match.textContent;
+			}
+		} catch {}
+	})();
+</script></div></div></main></div></div></div></div></body></html>

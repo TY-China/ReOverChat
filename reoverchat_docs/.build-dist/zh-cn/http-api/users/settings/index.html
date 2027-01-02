@@ -1,0 +1,1149 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-a3jjspaa><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>User settings | ReOverChat 文档</title><link rel="canonical" href="https://chat.leatiny.icu/docs/zh-cn/http-api/users/settings/"/><link rel="alternate" hreflang="en" href="https://chat.leatiny.icu/docs/http-api/users/settings/"/><link rel="alternate" hreflang="zh-CN" href="https://chat.leatiny.icu/docs/zh-cn/http-api/users/settings/"/><link rel="alternate" hreflang="x-default" href="https://chat.leatiny.icu/docs/http-api/users/settings/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon-32x32.png" type="image/png"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="User settings"/><meta property="og:type" content="article"/><meta property="og:url" content="https://chat.leatiny.icu/docs/zh-cn/http-api/users/settings/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="Get and change your account settings, guild folders and notification settings for guilds and DMs."/><meta property="og:site_name" content="ReOverChat 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Get and change your account settings, guild folders and notification settings for guilds and DMs."/><link rel="expect" href="#flx-content-end" blocking="render"><script>
+	(() => {
+		try {
+			if (location.hash.length < 2) return;
+			const entry = performance.getEntriesByType('navigation')[0];
+			if (entry && entry.type !== 'navigate') return;
+			const id = decodeURIComponent(location.hash.slice(1));
+			const styled = () =>
+				Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])')).every((link) => link.sheet);
+			const observer = new MutationObserver(() => {
+				const target = document.getElementById(id);
+				if (!target || !styled()) return;
+				const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+				if (Math.abs(target.getBoundingClientRect().top - padding) > 1) target.scrollIntoView();
+			});
+			const stop = () => observer.disconnect();
+			observer.observe(document.documentElement, {childList: true, subtree: true});
+			addEventListener('DOMContentLoaded', stop, {once: true});
+			for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+				addEventListener(name, stop, {once: true, passive: true});
+			}
+		} catch {}
+	})();
+</script><meta name="robots" content="index,follow"><meta name="darkreader-lock"><script type="module">var e=`.flx-table-scroll`;function t(e){return e.dataset.scrollLabel??`Scrollable content`}function n(e){e.scrollWidth>e.clientWidth+1?(e.tabIndex=0,e.setAttribute(`role`,`region`),e.setAttribute(`aria-label`,t(e))):(e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`))}var r=new ResizeObserver(t=>{for(let r of t){let t=r.target.closest(e);t!==null&&n(t)}});for(let t of document.querySelectorAll(e))n(t),r.observe(t),t.firstElementChild!==null&&r.observe(t.firstElementChild);</script><script>
+	window.StarlightThemeProvider = (() => {
+		let storedTheme = null;
+		try {
+			storedTheme = localStorage.getItem('starlight-theme');
+		} catch {}
+		const resolveTheme = () => {
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		};
+		document.documentElement.dataset.theme = resolveTheme();
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('flx-theme-switch button[data-theme-value]').forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+				});
+			},
+		};
+	})();
+</script><link rel="stylesheet" href="/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.ZP7jaXfc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-l5vqem5g]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-ygut5gyi]{display:block}.tablist-wrapper[data-astro-cid-ygut5gyi]{overflow-x:auto}[data-astro-cid-ygut5gyi][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-ygut5gyi]{display:flex}.tab[data-astro-cid-ygut5gyi]>[data-astro-cid-ygut5gyi][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-ygut5gyi] [data-astro-cid-ygut5gyi][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-ygut5gyi]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+</style><script type="module" src="/docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-a3jjspaa><a class="sl-skip-link" href="#_top" data-astro-cid-3zb5gluq>跳转到内容</a><div class="page sl-flex" data-astro-cid-h4rxsp2o><header class="header" data-astro-cid-h4rxsp2o><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.Dy844cyC.js"></script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`;function n(){try{return t(localStorage.getItem(e))}catch{return`auto`}}function r(t){try{localStorage.setItem(e,t)}catch{}}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{connectedCallback(){a(n());for(let e of this.querySelectorAll(`button[data-theme-value]`))e.addEventListener(`click`,()=>a(t(e.dataset.themeValue)))}};customElements.get(`flx-theme-switch`)||customElements.define(`flx-theme-switch`,o);</script><flx-header><a class="flx-brand" href="/docs/zh-cn/"><span class="flx-mark"><span class="flx-logo" role="img" aria-label="ReOverChat"></span></span><span class="sr-only">文档</span></a><nav class="flx-header-nav" aria-label="文档分区"><ul class="flx-header-links"><li><a class="flx-header-link" href="/docs/zh-cn/http-api/" aria-current="true">API</a></li><li><a class="flx-header-link" href="/docs/zh-cn/operator/">自托管</a></li><li><a class="flx-header-link" href="/docs/zh-cn/downloads/overview/">下载</a></li><li class="flx-header-home"><a class="flx-header-link" href="https://chat.leatiny.icu" rel="noopener">chat.leatiny.icu<svg class="flx-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 0.875rem;" data-astro-cid-l5vqem5g><path d="M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z"/><path d="M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z"/></svg><span class="sr-only">（离开文档）</span></a></li></ul></nav><div class="flx-header-tools"><a class="flx-header-link flx-header-support" href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a><a class="flx-header-pass" href="https://chat.leatiny.icu" rel="noopener">打开 ReOverChat</a><div class="flx-header-search"><site-search data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}" data-astro-cid-7n473m3y="true"><button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" data-astro-cid-7n473m3y><svg data-astro-cid-7n473m3y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-7n473m3y>搜索</span><kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true" data-astro-cid-7n473m3y><kbd data-astro-cid-7n473m3y>Ctrl</kbd><kbd data-astro-cid-7n473m3y>K</kbd></kbd></button><dialog style="padding: 0" aria-label="搜索" data-astro-cid-7n473m3y><div class="dialog-frame sl-flex" data-astro-cid-7n473m3y><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-7n473m3y>取消</button><div class="search-container" data-astro-cid-7n473m3y><div id="starlight__search" data-astro-cid-7n473m3y></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script></div><a class="flx-header-icon" href="https://github.com/TY-China/ReOverChat" rel="noopener" aria-label="ReOverChat on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><div class="flx-header-lang"><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/users/settings/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/users/settings/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-header></header><nav class="sidebar print:hidden" aria-label="主要" data-astro-cid-h4rxsp2o><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eafxhecl><svg class="open-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eafxhecl>菜单</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-h4rxsp2o="true"><div class="sidebar-content sl-flex" data-astro-cid-h4rxsp2o><flx-sidebar-mobile class="md:sl-hidden" data-astro-cid-wv7whodv="true"><nav aria-label="文档分区" data-astro-cid-wv7whodv><ul class="flx-mobile-links" data-astro-cid-wv7whodv><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/http-api/" aria-current="true" data-astro-cid-wv7whodv>API</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/operator/" data-astro-cid-wv7whodv>自托管</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/downloads/overview/" data-astro-cid-wv7whodv>下载</a></li><li data-astro-cid-wv7whodv><a href="https://chat.leatiny.icu" rel="noopener" data-astro-cid-wv7whodv>打开 ReOverChat</a></li><li data-astro-cid-wv7whodv><a href="https://github.com/TY-China/ReOverChat" rel="noopener" data-astro-cid-wv7whodv>GitHub</a></li></ul></nav><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>语言</span><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/users/settings/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/users/settings/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>外观</span><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-sidebar-mobile><sl-sidebar-state-persist data-hash="1neijj8" data-astro-cid-wv7whodv="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class extends HTMLElement {
+						connectedCallback() {
+							try {
+								const index = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[index] === 'boolean') details.open = state.open[index];
+							} catch {}
+						}
+					},
+				);
+			} catch {}
+		})();
+	</script><section class="flx-sidebar-section" aria-labelledby="flx-sidebar-API" data-astro-cid-wv7whodv><h2 class="flx-sidebar-heading" id="flx-sidebar-API" data-astro-cid-wv7whodv>API</h2><ul class="top-level" data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>入门</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>简介</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/snowflakes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>雪花 ID</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/contributing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>贡献指南</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/development-environment/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搭建开发环境</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/code-of-conduct/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>行为准则</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/errors/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>错误</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/announcement-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>公告频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/permissions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>角色与权限</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/captcha/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>CAPTCHA 验证处理</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/uploads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>附件上传</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/locales/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>语言区域</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/deployment-availability/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>部署可用性</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>HTTP API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/oauth2/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>OAuth2</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/connections/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>连接</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>用户</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/current-user/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>当前用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings/" aria-current="page" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings-protobuf/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置 Protobuf</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/email-and-password/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>邮箱与密码修改</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/mfa/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>多因素认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/relationships/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>关系</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/notes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户备注</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/private-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>私密频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/push-notifications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>推送通知</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/content/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户内容收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物清单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/data-harvest/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>数据导出</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>消息</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/polls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>投票</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/thread-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/forums/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>论坛频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/read-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>已读状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/favorites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/memes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情包</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>GIF</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/webhooks/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Webhook</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>服务器</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-member-search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员搜索</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-moderation/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审核</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-emojis/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器表情</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-stickers/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/soundboard/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>音板</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/expressions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情与贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-audit-logs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审计日志</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>发现与内容</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/invites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Invites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/unfurl/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Unfurl</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>商业与付费</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/billing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Billing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/premium/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Premium</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gifts</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>实验性与主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/experiments/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Experiments</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/themes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Themes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>举报与安全</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Reports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>网关</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/commands/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>客户端命令</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/events/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关事件</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/event-filtering/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>事件过滤</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/limits-and-rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>限制与速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/opcodes-and-close-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>操作码与关闭码</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>媒体代理</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/routes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>读取与资源路由</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/transformations/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>图片与视频转换</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/upload-relay/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>上传中继</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/responses-and-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>响应与限制</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>管理 API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/api-keys/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理 API 密钥</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/badges/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理徽章</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理举报</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/enforcement/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>处置决定</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/blocklists/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>黑名单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理发现</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/support-resources/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>支持资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/system-dms/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>系统私信</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gift-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物码</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关控制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理语音</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/bulk-jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>批量任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/archives/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>归档</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/search-indexes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搜索索引</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>语音</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/calls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>通话</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/streams/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>直播流</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/stage-instances/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>舞台实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-voice-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器语音状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/entrance-sounds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>入场音效</span></a></li></ul></details></li></ul></section><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			scroller.dataset.restored = '';
+			delete window._starlightScrollRestore;
+		})();
+	</script><script aria-hidden="true">
+		addEventListener('pagehide', () => {
+			try {
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const scroller = document.getElementById('starlight__sidebar');
+				if (!target || !scroller) return;
+				const open = [];
+				for (const point of target.querySelectorAll('sl-sidebar-restore')) {
+					const details = point.closest('details');
+					const index = parseInt(point.dataset.index || '');
+					if (details && !Number.isNaN(index)) open[index] = details.open;
+				}
+				sessionStorage.setItem(
+					'sl-sidebar-state',
+					JSON.stringify({hash: target.dataset.hash, open, scroll: scroller.scrollTop}),
+				);
+			} catch {}
+		});
+	</script></sl-sidebar-state-persist><script aria-hidden="true">
+	(() => {
+		try {
+			const pane = document.getElementById('starlight__sidebar');
+			const link = pane && pane.querySelector('.sidebar-content a[aria-current="page"]');
+			if (!link) return;
+			const restored = pane.dataset.restored !== undefined;
+			delete pane.dataset.restored;
+			const show = () => {
+				const box = pane.getBoundingClientRect();
+				if (box.height === 0) return;
+				const item = link.getBoundingClientRect();
+				if (item.top < box.top || item.bottom > box.bottom) {
+					pane.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
+			};
+			if (!restored) show();
+			pane.addEventListener('beforetoggle', (event) => {
+				if (event.newState === 'open') requestAnimationFrame(show);
+			});
+		} catch {}
+	})();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-h4rxsp2o><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-p6c6kpda><aside class="right-sidebar-container print:hidden" data-astro-cid-p6c6kpda><div class="right-sidebar" data-astro-cid-p6c6kpda><div class="lg:sl-hidden" data-astro-cid-4l6dosu4><mobile-starlight-toc data-astro-cid-j2jlnrjr="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-j2jlnrjr><details id="starlight__mobile-toc" data-astro-cid-j2jlnrjr><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-j2jlnrjr><span class="toggle sl-flex" data-astro-cid-j2jlnrjr>本页内容<svg class="caret" data-astro-cid-j2jlnrjr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-j2jlnrjr>概述</span></summary><div class="dropdown" data-astro-cid-j2jlnrjr><ul class="isMobile" style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#presence-status-values" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Presence status values</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#theme-values" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Theme values</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#notification-levels" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Notification levels</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-mute-configuration-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild mute configuration object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-mute-configuration-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild mute configuration input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#channel-notification-override-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Channel notification override object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#channel-notification-override-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Channel notification override input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#user-guild-settings-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>User guild settings object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-settings-update-fields" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild settings update fields</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#join-sound-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Join sound object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#user-settings-update-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>User settings update object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-folder-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild folder input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#custom-status-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Custom status input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#initial-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Initial settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-current-user-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get current user settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-current-user-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify current user settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-voice-activity-sharing" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify voice activity sharing</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-dm-notification-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify DM notification settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-guild-notification-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify guild notification settings</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.E5Rhp4tg.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4l6dosu4><div class="sl-container" data-astro-cid-4l6dosu4><starlight-toc><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页内容</h2><ul style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#presence-status-values" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Presence status values</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#theme-values" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Theme values</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#notification-levels" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Notification levels</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-mute-configuration-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild mute configuration object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-mute-configuration-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild mute configuration input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#channel-notification-override-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Channel notification override object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#channel-notification-override-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Channel notification override input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#user-guild-settings-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>User guild settings object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-settings-update-fields" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild settings update fields</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#join-sound-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Join sound object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#user-settings-update-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>User settings update object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-folder-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild folder input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#custom-status-input-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Custom status input object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#initial-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Initial settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-current-user-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get current user settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-current-user-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify current user settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-voice-activity-sharing" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify voice activity sharing</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-dm-notification-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify DM notification settings</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-guild-notification-settings" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify guild notification settings</span></a></li></ul></nav></starlight-toc><script aria-hidden="true">
+				(() => {
+					try {
+						const toc = document.currentScript.previousElementSibling;
+						const scroller = toc && toc.closest('.right-sidebar');
+						if (!scroller) return;
+						const key = 'flx-toc-scroll:' + location.pathname;
+						addEventListener('pagehide', () => {
+							try {
+								sessionStorage.setItem(key, String(scroller.scrollTop));
+							} catch {}
+						});
+						const entry = performance.getEntriesByType('navigation')[0];
+						if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) return;
+						if (Number(sessionStorage.getItem(key)) > 0) scroller.style.visibility = 'hidden';
+					} catch {}
+				})();
+			</script><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.C0YoqnIK.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-p6c6kpda><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-a3jjspaa><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="flx-crumbs not-content" data-pagefind-ignore><p>API<span aria-hidden="true"> / </span><span>用户</span></p><p class="flx-crumbs-meta"><span>更新于 <time datetime="2027-01-02T11:02:03.000Z">2 January 2027</time></span><a href="https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/src/content/docs/http-api/users/settings.mdx" rel="noopener">在 GitHub 上编辑</a></p></div><h1 id="_top" data-pagefind-ignore data-pagefind-meta="title">User settings</h1><p class="sl-flex" data-astro-cid-3dgnje7x><svg data-astro-cid-3dgnje7x="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-color: var(--sl-color-orange-high);--sl-icon-size: 1.5em;" data-astro-cid-l5vqem5g><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg><span data-astro-cid-3dgnje7x>此内容尚不支持你的语言。</span></p></div></div><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="sl-markdown-content"><p>These routes change your account-wide <a href="/docs/http-api/users/#user-settings-object">user settings</a> and the <a href="#user-guild-settings-object">notification settings</a> for each guild and for DMs. Only user tokens can call them, and bot and OAuth2 tokens get 403 <code class="flx-nowrap" dir="auto">ACCESS_DENIED</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="presence-status-values">Presence status values</h2><a class="sl-anchor-link" href="#presence-status-values"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Presence status values&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll" data-scroll-label="Presence status values"><table><colgroup><col style="--flx-col-width:20.9%;--flx-col-width-desk:19.6%;--flx-col-width-mid:19.6%;--flx-col-width-wide:19.6%"/><col style="--flx-col-width:79.1%;--flx-col-width-desk:80.4%;--flx-col-width-mid:80.4%;--flx-col-width-wide:80.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Value</th><th>Description</th></tr></thead><tbody><tr><td data-col="name">online</td><td>Shown as online</td></tr><tr><td data-col="name">dnd</td><td>Shown as do not disturb</td></tr><tr><td data-col="name">idle</td><td>Shown as idle</td></tr><tr><td data-col="name">invisible</td><td>Shown as offline to everyone else while the account stays connected</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="theme-values">Theme values</h2><a class="sl-anchor-link" href="#theme-values"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Theme values&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll" data-scroll-label="Theme values"><table><colgroup><col style="--flx-col-width:20.9%;--flx-col-width-desk:19.6%;--flx-col-width-mid:19.6%;--flx-col-width-wide:19.6%"/><col style="--flx-col-width:79.1%;--flx-col-width-desk:80.4%;--flx-col-width-mid:80.4%;--flx-col-width-wide:80.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Value</th><th>Description</th></tr></thead><tbody><tr><td data-col="name">dark</td><td>Dark theme</td></tr><tr><td data-col="name">dark_legacy</td><td>Previous dark theme</td></tr><tr><td data-col="name">coal</td><td>Coal theme</td></tr><tr><td data-col="name">light</td><td>Light theme</td></tr><tr><td data-col="name">system</td><td>Follows the operating system</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="notification-levels">Notification levels</h2><a class="sl-anchor-link" href="#notification-levels"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Notification levels&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Notification levels"><table class="flx-stack"><colgroup><col style="--flx-col-width:15.7%;--flx-col-width-desk:18%;--flx-col-width-mid:15.7%;--flx-col-width-wide:15.7%"/><col style="--flx-col-width:34.9%;--flx-col-width-desk:40%;--flx-col-width-mid:35%;--flx-col-width-wide:34.9%"/><col style="--flx-col-width:49.4%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:49.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Value</th><th>Name</th><th>Description</th></tr></thead><tbody><tr><td data-col="name">0</td><td data-label="Name">ALL_MESSAGES</td><td>Notify for every message</td></tr><tr><td data-col="name">1</td><td data-label="Name">ONLY_MENTIONS</td><td>Notify only for mentions</td></tr><tr><td data-col="name">2</td><td data-label="Name">NO_MESSAGES</td><td>Do not notify for messages</td></tr><tr><td data-col="name">3</td><td data-label="Name">INHERIT</td><td>Use the parent setting</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="guild-mute-configuration-object">Guild mute configuration object</h2><a class="sl-anchor-link" href="#guild-mute-configuration-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild mute configuration object&quot;</span></a></div>
+<p>Mute expiry for a guild, for DMs, for a channel override or for a <a href="/docs/http-api/thread-members/#thread-member-object">thread member</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="guild-mute-configuration-object-structure"><span class="sr-only">Guild mute configuration object </span>Structure</h3><a class="sl-anchor-link" href="#guild-mute-configuration-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild mute configuration object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.3%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:26.7%"/><col style="--flx-col-width:25.3%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:23.9%"/><col style="--flx-col-width:49.4%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:49.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-end_time">end_time<a class="flx-field-anchor" href="#structure-end_time" aria-label="Link to end_time" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp</td><td>When the mute stops, or null for no expiry</td></tr><tr><td data-col="name" id="structure-selected_time_window">selected_<wbr/>time_<wbr/>window<a class="flx-field-anchor" href="#structure-selected_time_window" aria-label="Link to selected_time_window" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The mute duration the client selected, or 0</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="guild-mute-configuration-input-object">Guild mute configuration input object</h2><a class="sl-anchor-link" href="#guild-mute-configuration-input-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild mute configuration input object&quot;</span></a></div>
+<p>The input form of the <a href="#guild-mute-configuration-object">guild mute configuration object</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="guild-mute-configuration-input-object-structure"><span class="sr-only">Guild mute configuration input object </span>Structure</h3><a class="sl-anchor-link" href="#guild-mute-configuration-input-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild mute configuration input object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.3%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:26.7%"/><col style="--flx-col-width:25.3%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:23.9%"/><col style="--flx-col-width:49.4%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:49.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-end_time-2">end_time?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-end_time-2" aria-label="Link to end_time" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp | integer</td><td>When the mute stops, or null for no expiry</td></tr><tr><td data-col="name" id="structure-selected_time_window-2">selected_<wbr/>time_<wbr/>window<a class="flx-field-anchor" href="#structure-selected_time_window-2" aria-label="Link to selected_time_window" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The mute duration the client selected</td></tr></tbody></table></div>
+<p><sup>1</sup> An ISO 8601 string or Unix milliseconds</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="channel-notification-override-object">Channel notification override object</h2><a class="sl-anchor-link" href="#channel-notification-override-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Channel notification override object&quot;</span></a></div>
+<p>Notification settings for one channel.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="channel-notification-override-object-structure"><span class="sr-only">Channel notification override object </span>Structure</h3><a class="sl-anchor-link" href="#channel-notification-override-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Channel notification override object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.3%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:26.7%"/><col style="--flx-col-width:25.3%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:23.9%"/><col style="--flx-col-width:49.4%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:49.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-collapsed">collapsed<a class="flx-field-anchor" href="#structure-collapsed" aria-label="Link to collapsed" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the channel category is collapsed</td></tr><tr><td data-col="name" id="structure-message_notifications">message_<wbr/>notifications<a class="flx-field-anchor" href="#structure-message_notifications" aria-label="Link to message_notifications" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="#notification-levels">Notification level</a></td></tr><tr><td data-col="name" id="structure-muted">muted<a class="flx-field-anchor" href="#structure-muted" aria-label="Link to muted" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the channel is muted</td></tr><tr><td data-col="name" id="structure-mute_config">mute_config<a class="flx-field-anchor" href="#structure-mute_config" aria-label="Link to mute_config" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#guild-mute-configuration-object">guild mute configuration</a> object</td><td>The mute configuration, or null when none is stored</td></tr><tr><td data-col="name" id="structure-unread_badges">unread_badges<a class="flx-field-anchor" href="#structure-unread_badges" aria-label="Link to unread_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td><a href="#notification-levels">Notification level</a> for unread badges, or null to inherit</td></tr><tr><td data-col="name" id="structure-flags">flags?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-flags" aria-label="Link to flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/forums/#new-post-notifications">New post notification</a> flags, <span class="flx-glue"><code class="flx-nowrap" dir="auto">NEW_<wbr/>FORUM_<wbr/>THREADS_<wbr/>OFF</code></span> (<code class="flx-nowrap" dir="auto">1 &lt;&lt; 13</code>) and <span class="flx-glue"><code class="flx-nowrap" dir="auto">NEW_<wbr/>FORUM_<wbr/>THREADS_<wbr/>ON</code></span> (<code class="flx-nowrap" dir="auto">1 &lt;&lt; 14</code>)</td></tr></tbody></table></div>
+<p><sup>1</sup> Only in guild settings, when the value is not zero and the session declares the <a href="/docs/http-api/threads/#client-capability"><code class="flx-nowrap" dir="auto">channel_threads</code> client capability</a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="channel-notification-override-input-object">Channel notification override input object</h2><a class="sl-anchor-link" href="#channel-notification-override-input-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Channel notification override input object&quot;</span></a></div>
+<p>The input form of the <a href="#channel-notification-override-object">channel notification override object</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="channel-notification-override-input-object-structure"><span class="sr-only">Channel notification override input object </span>Structure</h3><a class="sl-anchor-link" href="#channel-notification-override-input-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Channel notification override input object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.3%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:26.7%"/><col style="--flx-col-width:25.3%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:23.9%"/><col style="--flx-col-width:49.4%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:49.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-collapsed-2">collapsed<a class="flx-field-anchor" href="#structure-collapsed-2" aria-label="Link to collapsed" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the channel category is collapsed</td></tr><tr><td data-col="name" id="structure-message_notifications-2">message_<wbr/>notifications<a class="flx-field-anchor" href="#structure-message_notifications-2" aria-label="Link to message_notifications" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="#notification-levels">Notification level</a></td></tr><tr><td data-col="name" id="structure-muted-2">muted<a class="flx-field-anchor" href="#structure-muted-2" aria-label="Link to muted" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the channel is muted</td></tr><tr><td data-col="name" id="structure-mute_config-2">mute_config?<a class="flx-field-anchor" href="#structure-mute_config-2" aria-label="Link to mute_config" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#guild-mute-configuration-input-object">guild mute configuration input</a> object</td><td>The mute configuration, or null to clear it</td></tr><tr><td data-col="name" id="structure-unread_badges-2">unread_badges?<a class="flx-field-anchor" href="#structure-unread_badges-2" aria-label="Link to unread_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td><a href="#notification-levels">Notification level</a> for unread badges, or null to inherit</td></tr><tr><td data-col="name" id="structure-flags-2">flags?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-flags-2" aria-label="Link to flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/forums/#new-post-notifications">New post notification</a> flags</td></tr></tbody></table></div>
+<p><sup>1</sup> ReOverChat keeps only <code class="flx-nowrap" dir="auto">NEW_FORUM_THREADS_OFF</code> and <code class="flx-nowrap" dir="auto">NEW_FORUM_THREADS_ON</code>. It ignores <code class="flx-nowrap" dir="auto">flags</code> in DM settings and when the session doesn&#39;t declare <code class="flx-nowrap" dir="auto">channel_threads</code>. An omitted or ignored <code class="flx-nowrap" dir="auto">flags</code> keeps the stored value</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="user-guild-settings-object">User guild settings object</h2><a class="sl-anchor-link" href="#user-guild-settings-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;User guild settings object&quot;</span></a></div>
+<p>Notification settings for one guild, or for all DMs when <code class="flx-nowrap" dir="auto">guild_id</code> is null.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="user-guild-settings-object-structure"><span class="sr-only">User guild settings object </span>Structure</h3><a class="sl-anchor-link" href="#user-guild-settings-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;User guild settings object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:25.3%;--flx-col-width-desk:30.6%;--flx-col-width-mid:26.7%;--flx-col-width-wide:26.7%"/><col style="--flx-col-width:25.3%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:23.9%"/><col style="--flx-col-width:49.4%;--flx-col-width-desk:42%;--flx-col-width-mid:49.3%;--flx-col-width-wide:49.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-guild_id">guild_id<a class="flx-field-anchor" href="#structure-guild_id" aria-label="Link to guild_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?snowflake</td><td>The ID of the guild, or null for DM settings</td></tr><tr><td data-col="name" id="structure-message_notifications-3">message_<wbr/>notifications<a class="flx-field-anchor" href="#structure-message_notifications-3" aria-label="Link to message_notifications" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The default <a href="#notification-levels">notification level</a></td></tr><tr><td data-col="name" id="structure-muted-3">muted<a class="flx-field-anchor" href="#structure-muted-3" aria-label="Link to muted" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the guild or DMs are muted</td></tr><tr><td data-col="name" id="structure-mute_config-3">mute_config<a class="flx-field-anchor" href="#structure-mute_config-3" aria-label="Link to mute_config" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#guild-mute-configuration-object">guild mute configuration</a> object</td><td>The mute configuration, or null when none is stored</td></tr><tr><td data-col="name" id="structure-mobile_push">mobile_push<a class="flx-field-anchor" href="#structure-mobile_push" aria-label="Link to mobile_push" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether push notifications are enabled</td></tr><tr><td data-col="name" id="structure-suppress_everyone">suppress_<wbr/>everyone<a class="flx-field-anchor" href="#structure-suppress_everyone" aria-label="Link to suppress_everyone" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether <code class="flx-nowrap" dir="auto">@everyone</code> mentions are suppressed</td></tr><tr><td data-col="name" id="structure-suppress_roles">suppress_roles<a class="flx-field-anchor" href="#structure-suppress_roles" aria-label="Link to suppress_roles" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether role mentions are suppressed</td></tr><tr><td data-col="name" id="structure-hide_muted_channels">hide_<wbr/>muted_<wbr/>channels<a class="flx-field-anchor" href="#structure-hide_muted_channels" aria-label="Link to hide_muted_channels" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether muted channels are hidden</td></tr><tr><td data-col="name" id="structure-channel_overrides">channel_<wbr/>overrides<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-channel_overrides" aria-label="Link to channel_overrides" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?map[snowflake, <a href="#channel-notification-override-object">channel notification override</a> object]</td><td>The per-channel overrides, or null when none are set</td></tr><tr><td data-col="name" id="structure-unread_badges-3">unread_badges<a class="flx-field-anchor" href="#structure-unread_badges-3" aria-label="Link to unread_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The default <a href="#notification-levels">notification level</a> for unread badges, or null to follow <span class="flx-glue"><code class="flx-nowrap" dir="auto">message_<wbr/>notifications</code></span></td></tr><tr><td data-col="name" id="structure-join_sound">join_sound<sup data-pagefind-ignore>3</sup><a class="flx-field-anchor" href="#structure-join_sound" aria-label="Link to join_sound" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#join-sound-object">join sound</a> object</td><td>Your entrance sound in this guild, or in every guild without its own on the DM row, or null</td></tr><tr><td data-col="name" id="structure-version">version<sup data-pagefind-ignore>2</sup><a class="flx-field-anchor" href="#structure-version" aria-label="Link to version" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The revision of this settings object</td></tr></tbody></table></div>
+<p><sup>1</sup> Without <code class="flx-nowrap" dir="auto">channel_threads</code>, a session gets no override for a forum or media channel</p>
+<p><sup>2</sup> Increases on every write. Ignore a <a href="/docs/gateway/events/#user-guild-settings-update">User Guild Settings Update</a> whose <code class="flx-nowrap" dir="auto">version</code> is lower than the one you have</p>
+<p><sup>3</sup> <a href="/docs/http-api/soundboard/#send-custom-call-sound">Send custom call sound</a> plays it when you join a guild voice channel. It is always null while the instance has the <a href="/docs/http-api/soundboard/">soundboard</a> off</p>
+<p><code class="flx-nowrap" dir="auto">suppress_everyone</code> and <code class="flx-nowrap" dir="auto">suppress_roles</code> apply only in guilds, and a suppressed mention doesn&#39;t add to <code class="flx-nowrap" dir="auto">mention_count</code> or <a href="/docs/http-api/users/content/#list-recent-mentions">recent mentions</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="example">Example</h3><a class="sl-anchor-link" href="#example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Example&quot;</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.ohs3n.css"/><script type="module" src="/docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:31ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_id</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">null</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">message_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">notifications</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">1</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">muted</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">mute_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">config</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">null</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">mobile_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">push</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">true</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">suppress_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">everyone</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">suppress_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">roles</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">hide_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">muted_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">channels</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">channel_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">overrides</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">null</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">unread_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">badges</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">null</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">join_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">sound</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">null</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">version</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">4</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &quot;guild_id&quot;: null,  &quot;message_notifications&quot;: 1,  &quot;muted&quot;: false,  &quot;mute_config&quot;: null,  &quot;mobile_push&quot;: true,  &quot;suppress_everyone&quot;: false,  &quot;suppress_roles&quot;: false,  &quot;hide_muted_channels&quot;: false,  &quot;channel_overrides&quot;: null,  &quot;unread_badges&quot;: null,  &quot;join_sound&quot;: null,  &quot;version&quot;: 4}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="guild-settings-update-fields">Guild settings update fields</h2><a class="sl-anchor-link" href="#guild-settings-update-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild settings update fields&quot;</span></a></div>
+<p>Both notification settings routes accept these fields, and keep the stored value of any field you leave out.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="guild-settings-update-fields-structure"><span class="sr-only">Guild settings update fields </span>Structure</h3><a class="sl-anchor-link" href="#guild-settings-update-fields-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild settings update fields Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:26.2%;--flx-col-width-desk:34.4%;--flx-col-width-mid:34.7%;--flx-col-width-wide:34.2%"/><col style="--flx-col-width:26.2%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:47.6%;--flx-col-width-desk:38.2%;--flx-col-width-mid:41.3%;--flx-col-width-wide:46.6%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-message_notifications-4">message_<wbr/>notifications?<a class="flx-field-anchor" href="#structure-message_notifications-4" aria-label="Link to message_notifications" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The default <a href="#notification-levels">notification level</a>, default <code class="flx-nowrap" dir="auto">INHERIT</code></td></tr><tr><td data-col="name" id="structure-muted-4">muted?<a class="flx-field-anchor" href="#structure-muted-4" aria-label="Link to muted" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the guild is muted, default false</td></tr><tr><td data-col="name" id="structure-mute_config-4">mute_config?<a class="flx-field-anchor" href="#structure-mute_config-4" aria-label="Link to mute_config" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#guild-mute-configuration-input-object">guild mute configuration input</a> object</td><td>The mute configuration, or null to clear it</td></tr><tr><td data-col="name" id="structure-mobile_push-2">mobile_push?<a class="flx-field-anchor" href="#structure-mobile_push-2" aria-label="Link to mobile_push" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether push notifications are enabled, default true</td></tr><tr><td data-col="name" id="structure-suppress_everyone-2">suppress_<wbr/>everyone?<a class="flx-field-anchor" href="#structure-suppress_everyone-2" aria-label="Link to suppress_everyone" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether <code class="flx-nowrap" dir="auto">@everyone</code> mentions are suppressed, default false</td></tr><tr><td data-col="name" id="structure-suppress_roles-2">suppress_roles?<a class="flx-field-anchor" href="#structure-suppress_roles-2" aria-label="Link to suppress_roles" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether role mentions are suppressed, default false</td></tr><tr><td data-col="name" id="structure-hide_muted_channels-2">hide_<wbr/>muted_<wbr/>channels?<a class="flx-field-anchor" href="#structure-hide_muted_channels-2" aria-label="Link to hide_muted_channels" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether muted channels are hidden, default false</td></tr><tr><td data-col="name" id="structure-channel_overrides-2">channel_<wbr/>overrides?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-channel_overrides-2" aria-label="Link to channel_overrides" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?map[snowflake, <a href="#channel-notification-override-input-object">channel notification override input</a> object]</td><td>The complete per-channel override map, or null to clear it</td></tr><tr><td data-col="name" id="structure-unread_badges-4">unread_badges?<a class="flx-field-anchor" href="#structure-unread_badges-4" aria-label="Link to unread_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The default <a href="#notification-levels">notification level</a> for unread badges, or null to follow <span class="flx-glue"><code class="flx-nowrap" dir="auto">message_<wbr/>notifications</code></span></td></tr><tr><td data-col="name" id="structure-join_sound-2">join_sound?<sup data-pagefind-ignore>2</sup><a class="flx-field-anchor" href="#structure-join_sound-2" aria-label="Link to join_sound" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#join-sound-object">join sound</a> object</td><td>Your entrance sound, or null to clear it</td></tr></tbody></table></div>
+<p><sup>1</sup> The map replaces every override, and an empty map clears them. Without <code class="flx-nowrap" dir="auto">channel_threads</code>, the stored overrides of forum and media channels stay</p>
+<p><sup>2</sup> Only accepted while the instance has the <a href="/docs/http-api/soundboard/">soundboard</a> on. Setting an entrance sound needs premium. A default sound or one of your earlier entrance sounds uses <code class="flx-nowrap" dir="auto">guild_id</code> <code class="flx-nowrap" dir="auto">&quot;0&quot;</code>. A guild sound needs you to be a member of its guild, and on another guild&#39;s row or on the DM row it also counts as a sound from another guild. A sound that doesn&#39;t exist returns 404 <code class="flx-nowrap" dir="auto">UNKNOWN_SOUNDBOARD_SOUND</code>, and a missing perk returns 403 <code class="flx-nowrap" dir="auto">MISSING_PERMISSIONS</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="join-sound-object">Join sound object</h2><a class="sl-anchor-link" href="#join-sound-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Join sound object&quot;</span></a></div>
+<p>The soundboard sound you play when you join a voice channel.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="join-sound-object-structure"><span class="sr-only">Join sound object </span>Structure</h3><a class="sl-anchor-link" href="#join-sound-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Join sound object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:26.2%;--flx-col-width-desk:34.4%;--flx-col-width-mid:34.7%;--flx-col-width-wide:34.2%"/><col style="--flx-col-width:26.2%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:47.6%;--flx-col-width-desk:38.2%;--flx-col-width-mid:41.3%;--flx-col-width-wide:46.6%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-sound_id">sound_id<a class="flx-field-anchor" href="#structure-sound_id" aria-label="Link to sound_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">snowflake</td><td>The ID of the <a href="/docs/http-api/soundboard/#soundboard-sound-object">soundboard sound</a></td></tr><tr><td data-col="name" id="structure-guild_id-2">guild_id<a class="flx-field-anchor" href="#structure-guild_id-2" aria-label="Link to guild_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">snowflake</td><td>The ID of the sound&#39;s guild, <code class="flx-nowrap" dir="auto">&quot;0&quot;</code> for default sounds and your earlier entrance sounds</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="user-settings-update-object">User settings update object</h2><a class="sl-anchor-link" href="#user-settings-update-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;User settings update object&quot;</span></a></div>
+<p>The input form of the <a href="/docs/http-api/users/#user-settings-object">user settings object</a>. An omitted field keeps its stored value, and a field you send replaces the stored value in full.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="user-settings-update-object-structure"><span class="sr-only">User settings update object </span>Structure</h3><a class="sl-anchor-link" href="#user-settings-update-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;User settings update object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:26.2%;--flx-col-width-desk:34.4%;--flx-col-width-mid:34.7%;--flx-col-width-wide:34.2%"/><col style="--flx-col-width:26.2%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:47.6%;--flx-col-width-desk:38.2%;--flx-col-width-mid:41.3%;--flx-col-width-wide:46.6%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-status">status?<a class="flx-field-anchor" href="#structure-status" aria-label="Link to status" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><a href="#presence-status-values">Presence status</a>, not <code class="flx-nowrap" dir="auto">offline</code></td></tr><tr><td data-col="name" id="structure-status_resets_at">status_<wbr/>resets_<wbr/>at?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-status_resets_at" aria-label="Link to status_resets_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp | integer</td><td>The time your client should switch <code class="flx-nowrap" dir="auto">status</code> to <code class="flx-nowrap" dir="auto">status_resets_to</code>, or null to clear it</td></tr><tr><td data-col="name" id="structure-status_resets_to">status_<wbr/>resets_<wbr/>to?<a class="flx-field-anchor" href="#structure-status_resets_to" aria-label="Link to status_resets_to" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><a href="#presence-status-values">Presence status</a> to set at <code class="flx-nowrap" dir="auto">status_resets_at</code>, not <code class="flx-nowrap" dir="auto">offline</code>, or null to clear it</td></tr><tr><td data-col="name" id="structure-theme">theme?<a class="flx-field-anchor" href="#structure-theme" aria-label="Link to theme" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><a href="#theme-values">Theme value</a></td></tr><tr><td data-col="name" id="structure-locale">locale?<sup data-pagefind-ignore>2</sup><a class="flx-field-anchor" href="#structure-locale" aria-label="Link to locale" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Interface <a href="/docs/topics/locales/#supported-locales">locale</a></td></tr><tr><td data-col="name" id="structure-regional_format">regional_format?<a class="flx-field-anchor" href="#structure-regional_format" aria-label="Link to regional_format" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td><a href="/docs/http-api/users/#regional-formats">Regional format</a> such as <code class="flx-nowrap" dir="auto"><span class="flx-nowrap">de-DE</span></code> or <code class="flx-nowrap" dir="auto">system</code>, or null to follow <code class="flx-nowrap" dir="auto">locale</code>. Anything else fails with <code class="flx-nowrap" dir="auto">INVALID_FORMAT</code></td></tr><tr><td data-col="name" id="structure-restricted_guilds">restricted_<wbr/>guilds?<sup data-pagefind-ignore>3</sup><a class="flx-field-anchor" href="#structure-restricted_guilds" aria-label="Link to restricted_guilds" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[snowflake]</td><td>The guilds where member direct messages are restricted (max 200)</td></tr><tr><td data-col="name" id="structure-bot_restricted_guilds">bot_<wbr/>restricted_<wbr/>guilds?<sup data-pagefind-ignore>3</sup><a class="flx-field-anchor" href="#structure-bot_restricted_guilds" aria-label="Link to bot_restricted_guilds" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[snowflake]</td><td>The guilds where bot direct messages are restricted (max 200)</td></tr><tr><td data-col="name" id="structure-default_guilds_restricted">default_<wbr/>guilds_<wbr/>restricted?<a class="flx-field-anchor" href="#structure-default_guilds_restricted" aria-label="Link to default_guilds_restricted" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether new guilds restrict member direct messages</td></tr><tr><td data-col="name" id="structure-bot_default_guilds_restricted">bot_<wbr/>default_<wbr/>guilds_<wbr/>restricted?<a class="flx-field-anchor" href="#structure-bot_default_guilds_restricted" aria-label="Link to bot_default_guilds_restricted" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether new guilds restrict bot direct messages</td></tr><tr><td data-col="name" id="structure-inline_attachment_media">inline_<wbr/>attachment_<wbr/>media?<a class="flx-field-anchor" href="#structure-inline_attachment_media" aria-label="Link to inline_attachment_media" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether attachment media is shown inline</td></tr><tr><td data-col="name" id="structure-inline_embed_media">inline_<wbr/>embed_<wbr/>media?<a class="flx-field-anchor" href="#structure-inline_embed_media" aria-label="Link to inline_embed_media" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether embed media is shown inline</td></tr><tr><td data-col="name" id="structure-gif_auto_play">gif_auto_play?<a class="flx-field-anchor" href="#structure-gif_auto_play" aria-label="Link to gif_auto_play" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether GIFs play automatically</td></tr><tr><td data-col="name" id="structure-render_embeds">render_embeds?<a class="flx-field-anchor" href="#structure-render_embeds" aria-label="Link to render_embeds" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether message embeds are shown</td></tr><tr><td data-col="name" id="structure-render_reactions">render_<wbr/>reactions?<a class="flx-field-anchor" href="#structure-render_reactions" aria-label="Link to render_reactions" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether message reactions are shown</td></tr><tr><td data-col="name" id="structure-animate_emoji">animate_emoji?<a class="flx-field-anchor" href="#structure-animate_emoji" aria-label="Link to animate_emoji" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether custom emoji animate</td></tr><tr><td data-col="name" id="structure-animate_stickers">animate_<wbr/>stickers?<a class="flx-field-anchor" href="#structure-animate_stickers" aria-label="Link to animate_stickers" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#sticker-animation-settings">Sticker animation setting</a></td></tr><tr><td data-col="name" id="structure-render_spoilers">render_spoilers?<a class="flx-field-anchor" href="#structure-render_spoilers" aria-label="Link to render_spoilers" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#spoiler-rendering-settings">Spoiler rendering setting</a></td></tr><tr><td data-col="name" id="structure-message_display_compact">message_<wbr/>display_<wbr/>compact?<a class="flx-field-anchor" href="#structure-message_display_compact" aria-label="Link to message_display_compact" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether messages use compact display</td></tr><tr><td data-col="name" id="structure-flags-3">flags?<sup data-pagefind-ignore>4</sup><a class="flx-field-anchor" href="#structure-flags-3" aria-label="Link to flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#friend-source-flags">Friend source flags</a></td></tr><tr><td data-col="name" id="structure-friend_source_flags">friend_<wbr/>source_<wbr/>flags?<sup data-pagefind-ignore>4</sup><a class="flx-field-anchor" href="#structure-friend_source_flags" aria-label="Link to friend_source_flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#friend-source-flags">Friend source flags</a></td></tr><tr><td data-col="name" id="structure-incoming_call_flags">incoming_<wbr/>call_<wbr/>flags?<sup data-pagefind-ignore>5</sup><a class="flx-field-anchor" href="#structure-incoming_call_flags" aria-label="Link to incoming_call_flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#incoming-call-flags">Incoming call flags</a></td></tr><tr><td data-col="name" id="structure-group_dm_add_permission_flags">group_<wbr/>dm_<wbr/>add_<wbr/>permission_<wbr/>flags?<sup data-pagefind-ignore>5</sup><a class="flx-field-anchor" href="#structure-group_dm_add_permission_flags" aria-label="Link to group_dm_add_permission_flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#group-dm-add-permission-flags">Group DM add permission flags</a></td></tr><tr><td data-col="name" id="structure-guild_folders">guild_folders?<a class="flx-field-anchor" href="#structure-guild_folders" aria-label="Link to guild_folders" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[<wbr/><a href="#guild-folder-input-object">guild folder input</a> object]</td><td>The complete guild folder layout (max 100)</td></tr><tr><td data-col="name" id="structure-custom_status">custom_status?<a class="flx-field-anchor" href="#structure-custom_status" aria-label="Link to custom_status" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#custom-status-input-object">custom status input</a> object</td><td>The custom status, or null to clear it</td></tr><tr><td data-col="name" id="structure-afk_timeout">afk_timeout?<a class="flx-field-anchor" href="#structure-afk_timeout" aria-label="Link to afk_timeout" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>Idle seconds before the account is shown as away (60-600)</td></tr><tr><td data-col="name" id="structure-time_format">time_format?<a class="flx-field-anchor" href="#structure-time_format" aria-label="Link to time_format" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#time-format-settings">Time format setting</a></td></tr><tr><td data-col="name" id="structure-timestamp_format">timestamp_<wbr/>format?<a class="flx-field-anchor" href="#structure-timestamp_format" aria-label="Link to timestamp_format" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#timestamp-format-settings">Timestamp format setting</a></td></tr><tr><td data-col="name" id="structure-developer_mode">developer_mode?<a class="flx-field-anchor" href="#structure-developer_mode" aria-label="Link to developer_mode" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether developer mode is on</td></tr><tr><td data-col="name" id="structure-trusted_domains">trusted_domains?<sup data-pagefind-ignore>6</sup><a class="flx-field-anchor" href="#structure-trusted_domains" aria-label="Link to trusted_domains" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[string]</td><td>The trusted external link domains (max 1000, each 1-253 characters)</td></tr><tr><td data-col="name" id="structure-default_hide_muted_channels">default_<wbr/>hide_<wbr/>muted_<wbr/>channels?<a class="flx-field-anchor" href="#structure-default_hide_muted_channels" aria-label="Link to default_hide_muted_channels" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether new guilds hide muted channels</td></tr><tr><td data-col="name" id="structure-sensitive_content_friend_dm_filter">sensitive_<wbr/>content_<wbr/>friend_<wbr/>dm_<wbr/>filter?<sup data-pagefind-ignore>7</sup><a class="flx-field-anchor" href="#structure-sensitive_content_friend_dm_filter" aria-label="Link to sensitive_content_friend_dm_filter" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#sensitive-media-filters">Sensitive media filter</a> for friend direct messages</td></tr><tr><td data-col="name" id="structure-sensitive_content_non_friend_dm_filter">sensitive_<wbr/>content_<wbr/>non_<wbr/>friend_<wbr/>dm_<wbr/>filter?<sup data-pagefind-ignore>7</sup><a class="flx-field-anchor" href="#structure-sensitive_content_non_friend_dm_filter" aria-label="Link to sensitive_content_non_friend_dm_filter" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#sensitive-media-filters">Sensitive media filter</a> for non-friend direct messages</td></tr><tr><td data-col="name" id="structure-sensitive_content_guild_filter">sensitive_<wbr/>content_<wbr/>guild_<wbr/>filter?<sup data-pagefind-ignore>8</sup><a class="flx-field-anchor" href="#structure-sensitive_content_guild_filter" aria-label="Link to sensitive_content_guild_filter" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#guild-sensitive-media-filters">Guild sensitive media filter</a></td></tr><tr><td data-col="name" id="structure-allow_mature_content_on_ios">allow_<wbr/>mature_<wbr/>content_<wbr/>on_<wbr/>ios?<a class="flx-field-anchor" href="#structure-allow_mature_content_on_ios" aria-label="Link to allow_mature_content_on_ios" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the iOS app allows 18+ communities, channels and the &quot;Show&quot; media option. Only adults can turn it on</td></tr><tr><td data-col="name" id="structure-staff_dm_access_user_ids">staff_<wbr/>dm_<wbr/>access_<wbr/>user_<wbr/>ids?<sup data-pagefind-ignore>9</sup><a class="flx-field-anchor" href="#structure-staff_dm_access_user_ids" aria-label="Link to staff_dm_access_user_ids" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?array[snowflake]</td><td>The users granted staff direct message access</td></tr><tr><td data-col="name" id="structure-profile_privacy">profile_privacy?<a class="flx-field-anchor" href="#structure-profile_privacy" aria-label="Link to profile_privacy" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#profile-privacy-levels">Profile privacy level</a></td></tr><tr><td data-col="name" id="structure-privacy_setup_version">privacy_<wbr/>setup_<wbr/>version?<a class="flx-field-anchor" href="#structure-privacy_setup_version" aria-label="Link to privacy_setup_version" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The privacy setup version the user reviewed (1-1000). Setting it also sets <code dir="auto">privacy_<wbr/>setup_<wbr/>completed_<wbr/>at</code> to the current time</td></tr><tr><td data-col="name" id="structure-synced_preferences">synced_<wbr/>preferences?<sup data-pagefind-ignore>10</sup><a class="flx-field-anchor" href="#structure-synced_preferences" aria-label="Link to synced_preferences" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The base64 <code dir="auto">fluxer.<wbr/>user.<wbr/>preferences.v1.<wbr/>SyncedPreferences</code> snapshot. Send null to clear the snapshot.</td></tr><tr><td data-col="name" id="structure-synced_preferences_base_hash">synced_<wbr/>preferences_<wbr/>base_<wbr/>hash?<sup data-pagefind-ignore>11</sup><a class="flx-field-anchor" href="#structure-synced_preferences_base_hash" aria-label="Link to synced_preferences_base_hash" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The lowercase hex SHA-256 of the decoded bytes of the stored snapshot the new one was built on</td></tr><tr><td data-col="name" id="structure-guild_positions">guild_positions?<a class="flx-field-anchor" href="#structure-guild_positions" aria-label="Link to guild_positions" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[snowflake]</td><td>Accepted and ignored (max 200)</td></tr><tr><td data-col="name" id="structure-default_share_voice_activity">default_<wbr/>share_<wbr/>voice_<wbr/>activity?<a class="flx-field-anchor" href="#structure-default_share_voice_activity" aria-label="Link to default_share_voice_activity" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Accepted and ignored</td></tr></tbody></table></div>
+<p><sup>1</sup> An ISO 8601 string or Unix milliseconds. Anything else fails with the field code <code class="flx-nowrap" dir="auto">INVALID_ISO_TIMESTAMP</code> on this field</p>
+<p><sup>2</sup> Must match a supported locale exactly. It also sets the language of emails from ReOverChat</p>
+<p><sup>3</sup> Duplicates are removed</p>
+<p><sup>4</sup> <code class="flx-nowrap" dir="auto">flags</code> is a legacy alias for <code class="flx-nowrap" dir="auto">friend_source_flags</code>, which wins when both are sent</p>
+<p><sup>5</sup> When the value has <code class="flx-nowrap" dir="auto">FRIENDS_ONLY</code>, ReOverChat keeps only that flag. Otherwise, when it has <code class="flx-nowrap" dir="auto">NOBODY</code>, ReOverChat keeps only <code class="flx-nowrap" dir="auto">NOBODY</code>. <code class="flx-nowrap" dir="auto">incoming_call_flags</code> also keeps <code class="flx-nowrap" dir="auto">SILENT_EVERYONE</code> in both cases</p>
+<p><sup>6</sup> The single entry <code class="flx-nowrap" dir="auto">*</code> trusts every domain. Combining it with another entry fails with the field code <code class="flx-nowrap" dir="auto">INVALID_TRUSTED_DOMAINS</code></p>
+<p><sup>7</sup> An account under 18 can set only blur or block, and any other value fails with the field code <code class="flx-nowrap" dir="auto">AGE_RESTRICTED</code></p>
+<p><sup>8</sup> An account under 18 can&#39;t change this field, and the change fails with the field code <code class="flx-nowrap" dir="auto">AGE_RESTRICTED</code> for it</p>
+<p><sup>9</sup> Only staff accounts can set this field</p>
+<p><sup>10</sup> At most 524288 bytes once decoded. A value that is too large fails with the field code <code class="flx-nowrap" dir="auto">TOO_LARGE</code>, and one that doesn&#39;t decode fails with <code class="flx-nowrap" dir="auto">INVALID_FORMAT</code></p>
+<p><sup>11</sup> ReOverChat checks the hash only when <code class="flx-nowrap" dir="auto">synced_preferences</code> is also sent. It hashes the stored snapshot exactly as the settings object returns it, and an empty snapshot hashes as zero bytes. When the hashes differ, ReOverChat writes nothing and returns 409 <span class="flx-glue"><code dir="auto">SYNCED_PREFERENCES_CONFLICT</code>.</span> Without this field, the new snapshot replaces the stored one unchecked</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="guild-folder-input-object">Guild folder input object</h2><a class="sl-anchor-link" href="#guild-folder-input-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild folder input object&quot;</span></a></div>
+<p>One folder of a submitted guild folder layout.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="guild-folder-input-object-structure"><span class="sr-only">Guild folder input object </span>Structure</h3><a class="sl-anchor-link" href="#guild-folder-input-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild folder input object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table class="flx-stack"><colgroup><col style="--flx-col-width:21%;--flx-col-width-desk:18%;--flx-col-width-mid:18%;--flx-col-width-wide:18%"/><col style="--flx-col-width:28.4%;--flx-col-width-desk:24.4%;--flx-col-width-mid:24.4%;--flx-col-width-wide:24.4%"/><col style="--flx-col-width:50.6%;--flx-col-width-desk:57.6%;--flx-col-width-mid:57.6%;--flx-col-width-wide:57.6%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-id">id<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-id" aria-label="Link to id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>The ID of the folder</td></tr><tr><td data-col="name" id="structure-name">name?<a class="flx-field-anchor" href="#structure-name" aria-label="Link to name" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The name of the folder (0-100 characters)</td></tr><tr><td data-col="name" id="structure-color">color?<sup data-pagefind-ignore>2</sup><a class="flx-field-anchor" href="#structure-color" aria-label="Link to color" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The packed 24-bit RGB colour (0-16777215), default 0</td></tr><tr><td data-col="name" id="structure-flags-4">flags?<a class="flx-field-anchor" href="#structure-flags-4" aria-label="Link to flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#guild-folder-flags">Guild folder flags</a>, default 0</td></tr><tr><td data-col="name" id="structure-icon">icon?<a class="flx-field-anchor" href="#structure-icon" aria-label="Link to icon" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><a href="/docs/http-api/users/#guild-folder-icons">Guild folder icon</a>, default <code class="flx-nowrap" dir="auto">folder</code></td></tr><tr><td data-col="name" id="structure-guild_ids">guild_ids<a class="flx-field-anchor" href="#structure-guild_ids" aria-label="Link to guild_ids" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[snowflake]</td><td>The guild IDs in display order (max 200)</td></tr></tbody></table></div>
+<p><sup>1</sup> At least <code class="flx-nowrap" dir="auto">-1</code>, which is the uncategorised folder</p>
+<p><sup>2</sup> Out-of-range values fail with <code class="flx-nowrap" dir="auto">COLOR_VALUE_TOO_LOW</code> or <code class="flx-nowrap" dir="auto">COLOR_VALUE_TOO_HIGH</code></p>
+<p>ReOverChat adds an empty uncategorised folder when your layout has none. A guild ID in more than one folder stays in only one of them. A folder with a name wins over one without, then any folder wins over the uncategorised folder, then the earlier folder wins.</p>
+<aside aria-label="Send back guild IDs you don't show" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Send back guild IDs you don&#39;t show</p><div class="starlight-aside__content"><p>The array replaces the stored layout, including guild IDs your client can&#39;t resolve. Send those IDs back too, or the update deletes them from the layout.</p></div></aside>
+<p>Joining a guild adds it to the uncategorised folder. Leaving a guild removes it from every folder and deletes every folder left empty except the uncategorised folder. Both send <a href="/docs/gateway/events/#user-settings-update">User Settings Update</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="custom-status-input-object">Custom status input object</h2><a class="sl-anchor-link" href="#custom-status-input-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Custom status input object&quot;</span></a></div>
+<p>A custom status in a settings update.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="custom-status-input-object-structure"><span class="sr-only">Custom status input object </span>Structure</h3><a class="sl-anchor-link" href="#custom-status-input-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Custom status input object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table class="flx-stack"><colgroup><col style="--flx-col-width:25.5%;--flx-col-width-desk:20%;--flx-col-width-mid:17.5%;--flx-col-width-wide:16.9%"/><col style="--flx-col-width:33.8%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:23.1%"/><col style="--flx-col-width:40.7%;--flx-col-width-desk:52.6%;--flx-col-width-mid:58.5%;--flx-col-width-wide:60%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-text">text?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-text" aria-label="Link to text" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The status text (1-128 characters)</td></tr><tr><td data-col="name" id="structure-expires_at">expires_at?<sup data-pagefind-ignore>2</sup><a class="flx-field-anchor" href="#structure-expires_at" aria-label="Link to expires_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?ISO8601 timestamp | integer</td><td>The expiry as a timestamp string or Unix milliseconds, or null for no expiry</td></tr><tr><td data-col="name" id="structure-emoji_id">emoji_id?<sup data-pagefind-ignore>3</sup><a class="flx-field-anchor" href="#structure-emoji_id" aria-label="Link to emoji_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?snowflake</td><td>The custom emoji to show</td></tr><tr><td data-col="name" id="structure-emoji_name">emoji_name?<sup data-pagefind-ignore>3</sup><a class="flx-field-anchor" href="#structure-emoji_name" aria-label="Link to emoji_name" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The Unicode emoji to show (1-32 characters)</td></tr></tbody></table></div>
+<p><sup>1</sup> Blocked text or links fail with 403 <code class="flx-nowrap" dir="auto">CONTENT_BLOCKED</code></p>
+<p><sup>2</sup> Must be in the future</p>
+<p><sup>3</sup> <code class="flx-nowrap" dir="auto">emoji_name</code> is ignored when <code class="flx-nowrap" dir="auto">emoji_id</code> is set. An unknown <code class="flx-nowrap" dir="auto">emoji_id</code> fails with <code class="flx-nowrap" dir="auto">CUSTOM_EMOJI_NOT_FOUND</code>. ReOverChat drops the emoji for an account whose <span class="flx-glue"><code dir="auto">feature_global_expressions</code></span> <a href="/docs/http-api/instance/#limit-keys">limit</a> is 0</p>
+<p>Settings can keep a custom status after it expires. Hide it once <code class="flx-nowrap" dir="auto">expires_at</code> is in the past.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="initial-settings">Initial settings</h2><a class="sl-anchor-link" href="#initial-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Initial settings&quot;</span></a></div>
+<p>A new account starts with these settings.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Initial settings"><table class="flx-stack-prose flx-stack"><colgroup><col style="--flx-col-width:47.6%;--flx-col-width-desk:46.7%;--flx-col-width-mid:45.5%;--flx-col-width-wide:41.6%"/><col style="--flx-col-width:52.4%;--flx-col-width-desk:53.3%;--flx-col-width-mid:54.5%;--flx-col-width-wide:58.4%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Setting</th><th>Initial value</th></tr></thead><tbody><tr><td data-col="name">Theme</td><td data-label="Initial value">The theme chosen at registration, or <code class="flx-nowrap" dir="auto">dark</code></td></tr><tr><td data-col="name">Status</td><td data-label="Initial value"><code class="flx-nowrap" dir="auto">online</code></td></tr><tr><td data-col="name">Rendering</td><td data-label="Initial value">Everything shown and animated, spoilers hidden until clicked</td></tr><tr><td data-col="name">Incoming calls and group direct message additions</td><td data-label="Initial value">Friends only</td></tr><tr><td data-col="name">Guild DM restrictions</td><td data-label="Initial value">None for members and bots</td></tr><tr><td data-col="name">Guild folders</td><td data-label="Initial value">One empty uncategorised folder</td></tr><tr><td data-col="name">AFK timeout</td><td data-label="Initial value">600 seconds</td></tr><tr><td data-col="name">Time format</td><td data-label="Initial value">Automatic</td></tr><tr><td data-col="name">Profile privacy</td><td data-label="Initial value">Visible to all guild members</td></tr><tr><td data-col="name">Voice activity sharing</td><td data-label="Initial value">On</td></tr><tr><td data-col="name">Friend sources</td><td data-label="Initial value">Mutual friends and mutual guilds, and anyone for an account 18 or over</td></tr><tr><td data-col="name">Sensitive media filters</td><td data-label="Initial value">Friend DMs show for an account 18 or over and blur otherwise, non-friend DMs block, guilds blur</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="get-current-user-settings">Get current user settings</h2><a class="sl-anchor-link" href="#get-current-user-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get current user settings&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">settings</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/settings" aria-label="Copy the path /v1/users/@me/settings"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`.flx-route-copy`),t=this.querySelector(`.flx-route-copied`);e?.addEventListener(`click`,()=>{let n=e.dataset.copy??``;navigator.clipboard?.writeText(n).then(()=>{e.dataset.copied=`true`,t&&(t.textContent=`Copied`),setTimeout(()=>{delete e.dataset.copied,t&&(t.textContent=``)},1500)})})}};customElements.get(`flx-route-header`)||customElements.define(`flx-route-header`,e);</script>
+<p>Returns the <a href="/docs/http-api/users/#user-settings-object">user settings</a> object.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="get-current-user-settings-response"><span class="sr-only">Get current user settings </span>Response</h3><a class="sl-anchor-link" href="#get-current-user-settings-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get current user settings Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:11.1%;--flx-col-width-mid:11.1%;--flx-col-width-wide:11.1%"/><col style="--flx-col-width:25.3%;--flx-col-width-desk:24.7%;--flx-col-width-mid:24.7%;--flx-col-width-wide:24.7%"/><col style="--flx-col-width:62.1%;--flx-col-width-desk:64.2%;--flx-col-width-mid:64.2%;--flx-col-width-wide:64.2%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-settings-object">user settings</a> object</td><td>Settings were returned</td></tr><tr><td>404</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">UNKNOWN_USER</code> when the account has no settings record</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">user:settings:get</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="modify-current-user-settings">Modify current user settings</h2><a class="sl-anchor-link" href="#modify-current-user-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify current user settings&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PATCH</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">settings</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/settings" aria-label="Copy the path /v1/users/@me/settings"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Modifies the account-wide settings and returns the full <a href="/docs/http-api/users/#user-settings-object">user settings</a> object. Sends <a href="/docs/gateway/events/#user-settings-update">User Settings Update</a>, and also <a href="/docs/gateway/events/#user-update">User Update</a> when the locale changes.</p>
+<p>The <code class="flx-nowrap" dir="auto">status</code> you set applies to every session of the account.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-current-user-settings-json-body"><span class="sr-only">Modify current user settings </span>JSON body</h3><a class="sl-anchor-link" href="#modify-current-user-settings-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify current user settings JSON body&quot;</span></a></div>
+<p>The body uses the <a href="#user-settings-update-object">user settings update object</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-current-user-settings-response"><span class="sr-only">Modify current user settings </span>Response</h3><a class="sl-anchor-link" href="#modify-current-user-settings-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify current user settings Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:19.8%;--flx-col-width-desk:17.4%;--flx-col-width-mid:16.4%;--flx-col-width-wide:15.3%"/><col style="--flx-col-width:67.6%;--flx-col-width-desk:72.7%;--flx-col-width-mid:75%;--flx-col-width-wide:77.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-settings-object">user settings</a> object</td><td>Settings were applied</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">INVALID_<wbr/>FORM_<wbr/>BODY</code></span> or <code class="flx-nowrap" dir="auto">VALIDATION_ERROR</code> when a field is invalid, with the field code from the footnotes</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">CONTENT_BLOCKED</code> for blocked status text</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">ACCOUNT_LIMITED</code> when a <a href="/docs/http-api/users/#account-limitation">limited</a> account sets a custom status</td></tr><tr><td>404</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">UNKNOWN_USER</code> when the account has no settings record</td></tr><tr><td>409</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code dir="auto">SYNCED_<wbr/>PREFERENCES_<wbr/>CONFLICT</code> when <code dir="auto">synced_<wbr/>preferences_<wbr/>base_<wbr/>hash</code> doesn&#39;t match the stored snapshot</td></tr></tbody></table></div>
+<p>The rate limit is 20 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">user:settings:update</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="modify-voice-activity-sharing">Modify voice activity sharing</h2><a class="sl-anchor-link" href="#modify-voice-activity-sharing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify voice activity sharing&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PUT</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">settings/</span><wbr><span class="flx-route-segment">voice-activity-sharing</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/settings/voice-activity-sharing" aria-label="Copy the path /v1/users/@me/settings/voice-activity-sharing"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Sets the default for sharing voice activity, applies it to your side of every friendship and returns your <a href="/docs/http-api/users/#user-object">user</a> object. Sends <a href="/docs/gateway/events/#relationship-update">Relationship Update</a> and <a href="/docs/gateway/events/#user-update">User Update</a>. When the default changes, it also sends <a href="/docs/gateway/events/#user-settings-update">User Settings Update</a>.</p>
+<p>You can change this once every 24 hours, even to the same value. <span class="flx-glue"><code dir="auto">last_<wbr/>voice_<wbr/>activity_<wbr/>sharing_<wbr/>change_<wbr/>at</code></span> on the user object has the time of the last change.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-voice-activity-sharing-json-body"><span class="sr-only">Modify voice activity sharing </span>JSON body</h3><a class="sl-anchor-link" href="#modify-voice-activity-sharing-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify voice activity sharing JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table class="flx-stack"><colgroup><col style="--flx-col-width:39.5%;--flx-col-width-desk:39.5%;--flx-col-width-mid:39.5%;--flx-col-width-wide:39.5%"/><col style="--flx-col-width:15.8%;--flx-col-width-desk:15.8%;--flx-col-width-mid:15.8%;--flx-col-width-wide:15.8%"/><col style="--flx-col-width:44.7%;--flx-col-width-desk:44.7%;--flx-col-width-mid:44.7%;--flx-col-width-wide:44.7%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-share_voice_activity">share_<wbr/>voice_<wbr/>activity<a class="flx-field-anchor" href="#json-body-share_voice_activity" aria-label="Link to share_voice_activity" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether voice activity is shared</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-voice-activity-sharing-response"><span class="sr-only">Modify voice activity sharing </span>Response</h3><a class="sl-anchor-link" href="#modify-voice-activity-sharing-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify voice activity sharing Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:19.8%;--flx-col-width-desk:17.4%;--flx-col-width-mid:16.4%;--flx-col-width-wide:15.3%"/><col style="--flx-col-width:67.6%;--flx-col-width-desk:72.7%;--flx-col-width-mid:75%;--flx-col-width-wide:77.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-object">user</a> object</td><td>The new sharing state was applied</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">INVALID_<wbr/>FORM_<wbr/>BODY</code></span> with <code dir="auto">VOICE_<wbr/>ACTIVITY_<wbr/>SHARING_<wbr/>ON_<wbr/>COOLDOWN</code> and <code class="flx-nowrap" dir="auto">retry_after</code> on <span class="flx-glue"><code class="flx-nowrap" dir="auto">share_<wbr/>voice_<wbr/>activity</code></span> during the cooldown</td></tr><tr><td>404</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">UNKNOWN_USER</code> when the account has no settings record</td></tr></tbody></table></div>
+<p>The rate limit is 20 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">user:settings:update</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="modify-dm-notification-settings">Modify DM notification settings</h2><a class="sl-anchor-link" href="#modify-dm-notification-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify DM notification settings&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PATCH</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">guilds/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">settings</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/guilds/@me/settings" aria-label="Copy the path /v1/users/@me/guilds/@me/settings"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Modifies and returns the <a href="#user-guild-settings-object">user guild settings</a> for direct messages and group direct messages, with <code class="flx-nowrap" dir="auto">guild_id</code> null. Sends <a href="/docs/gateway/events/#user-guild-settings-update">User Guild Settings Update</a> to your own sessions.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-dm-notification-settings-json-body"><span class="sr-only">Modify DM notification settings </span>JSON body</h3><a class="sl-anchor-link" href="#modify-dm-notification-settings-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify DM notification settings JSON body&quot;</span></a></div>
+<p>The body uses the <a href="#guild-settings-update-fields">guild settings update fields</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-dm-notification-settings-response"><span class="sr-only">Modify DM notification settings </span>Response</h3><a class="sl-anchor-link" href="#modify-dm-notification-settings-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify DM notification settings Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:19.8%;--flx-col-width-desk:17.4%;--flx-col-width-mid:16.4%;--flx-col-width-wide:15.3%"/><col style="--flx-col-width:67.6%;--flx-col-width-desk:72.7%;--flx-col-width-mid:75%;--flx-col-width-wide:77.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#user-guild-settings-object">user guild settings</a> object</td><td>The settings were applied</td></tr></tbody></table></div>
+<p>The rate limit is 30 requests per 10 seconds, on the <span class="flx-glue"><code dir="auto">user:guild_settings:update</code></span> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="modify-guild-notification-settings">Modify guild notification settings</h2><a class="sl-anchor-link" href="#modify-guild-notification-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify guild notification settings&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PATCH</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">guilds/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{guild_id}</span>/</span><wbr><span class="flx-route-segment">settings</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/guilds/{guild_id}/settings" aria-label="Copy the path /v1/users/@me/guilds/{guild_id}/settings"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Modifies and returns the <a href="#user-guild-settings-object">user guild settings</a> for a guild. Sends <a href="/docs/gateway/events/#user-guild-settings-update">User Guild Settings Update</a> to your own sessions.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-guild-notification-settings-json-body"><span class="sr-only">Modify guild notification settings </span>JSON body</h3><a class="sl-anchor-link" href="#modify-guild-notification-settings-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify guild notification settings JSON body&quot;</span></a></div>
+<p>The body uses the <a href="#guild-settings-update-fields">guild settings update fields</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-guild-notification-settings-response"><span class="sr-only">Modify guild notification settings </span>Response</h3><a class="sl-anchor-link" href="#modify-guild-notification-settings-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify guild notification settings Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:19.8%;--flx-col-width-desk:17.4%;--flx-col-width-mid:16.4%;--flx-col-width-wide:15.3%"/><col style="--flx-col-width:67.6%;--flx-col-width-desk:72.7%;--flx-col-width-mid:75%;--flx-col-width-wide:77.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#user-guild-settings-object">user guild settings</a> object</td><td>The settings were applied</td></tr></tbody></table></div>
+<p>The rate limit is 30 requests per 10 seconds, on the <span class="flx-glue"><code dir="auto">user:guild_settings:update</code></span> bucket.</p></div><footer class="sl-flex"><nav class="pagination-links print:hidden" aria-label="本节页面"><a href="/docs/zh-cn/http-api/users/current-user/" rel="prev">上一页<span class="link-title">当前用户</span></a><a href="/docs/zh-cn/http-api/users/settings-protobuf/" rel="next">下一页<span class="link-title">用户设置 Protobuf</span></a></nav><p class="flx-attribution not-content" data-pagefind-ignore>ReOverChat 文档 · 基于 <a href="https://github.com/fluxerapp/fluxer" rel="noopener">Fluxer 文档</a> 修改 ·<a href="https://github.com/TY-China/ReOverChat/blob/main/LICENSE" rel="noopener">AGPL-3.0-or-later</a> ·<a href="https://github.com/TY-China/ReOverChat/blob/main/reoverchat_docs/UPSTREAM.md" rel="noopener">上游出处</a></p></footer><script id="flx-content-end" aria-hidden="true">
+	(() => {
+		try {
+			const entry = performance.getEntriesByType('navigation')[0];
+			const type = entry ? entry.type : 'navigate';
+			const restoring = type === 'reload' || type === 'back_forward';
+			const key = 'flx-scroll:' + location.pathname;
+			addEventListener('pagehide', () => {
+				try {
+					sessionStorage.setItem(key, String(Math.round(scrollY)));
+				} catch {}
+			});
+			if (restoring) {
+				const y = Number(sessionStorage.getItem(key));
+				if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+				const scroller = document.querySelector('.right-sidebar');
+				if (scroller) {
+					const top = Number(sessionStorage.getItem('flx-toc-scroll:' + location.pathname));
+					if (top > 0) scroller.scrollTop = top;
+					scroller.style.removeProperty('visibility');
+				}
+			}
+			if (!restoring && location.hash.length < 2) return;
+			const header = document.querySelector('header');
+			const navHeight = header ? header.getBoundingClientRect().height : 0;
+			for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+				const summary = toc.querySelector('summary');
+				const line = navHeight + (summary ? summary.getBoundingClientRect().height : 0) + 172;
+				const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+				let match = restoring ? undefined : links.find((link) => link.hash === location.hash);
+				if (!match) {
+					match = links[0];
+					for (const link of links) {
+						const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+						if (!heading) continue;
+						if (heading.getBoundingClientRect().top > line) break;
+						match = link;
+					}
+				}
+				if (!match) continue;
+				for (const link of toc.querySelectorAll('a[aria-current]')) link.removeAttribute('aria-current');
+				match.setAttribute('aria-current', 'true');
+				const label = toc.querySelector('.display-current');
+				if (label) label.textContent = match.textContent;
+			}
+		} catch {}
+	})();
+</script></div></div></main></div></div></div></div></body></html>

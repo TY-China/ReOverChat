@@ -1,0 +1,1229 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-a3jjspaa><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Current user | ReOverChat 文档</title><link rel="canonical" href="https://chat.leatiny.icu/docs/zh-cn/http-api/users/current-user/"/><link rel="alternate" hreflang="en" href="https://chat.leatiny.icu/docs/http-api/users/current-user/"/><link rel="alternate" hreflang="zh-CN" href="https://chat.leatiny.icu/docs/zh-cn/http-api/users/current-user/"/><link rel="alternate" hreflang="x-default" href="https://chat.leatiny.icu/docs/http-api/users/current-user/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon-32x32.png" type="image/png"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Current user"/><meta property="og:type" content="article"/><meta property="og:url" content="https://chat.leatiny.icu/docs/zh-cn/http-api/users/current-user/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="Routes that get and change the account making the request."/><meta property="og:site_name" content="ReOverChat 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Routes that get and change the account making the request."/><link rel="expect" href="#flx-content-end" blocking="render"><script>
+	(() => {
+		try {
+			if (location.hash.length < 2) return;
+			const entry = performance.getEntriesByType('navigation')[0];
+			if (entry && entry.type !== 'navigate') return;
+			const id = decodeURIComponent(location.hash.slice(1));
+			const styled = () =>
+				Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])')).every((link) => link.sheet);
+			const observer = new MutationObserver(() => {
+				const target = document.getElementById(id);
+				if (!target || !styled()) return;
+				const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+				if (Math.abs(target.getBoundingClientRect().top - padding) > 1) target.scrollIntoView();
+			});
+			const stop = () => observer.disconnect();
+			observer.observe(document.documentElement, {childList: true, subtree: true});
+			addEventListener('DOMContentLoaded', stop, {once: true});
+			for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+				addEventListener(name, stop, {once: true, passive: true});
+			}
+		} catch {}
+	})();
+</script><meta name="robots" content="index,follow"><meta name="darkreader-lock"><script type="module">var e=`.flx-table-scroll`;function t(e){return e.dataset.scrollLabel??`Scrollable content`}function n(e){e.scrollWidth>e.clientWidth+1?(e.tabIndex=0,e.setAttribute(`role`,`region`),e.setAttribute(`aria-label`,t(e))):(e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`))}var r=new ResizeObserver(t=>{for(let r of t){let t=r.target.closest(e);t!==null&&n(t)}});for(let t of document.querySelectorAll(e))n(t),r.observe(t),t.firstElementChild!==null&&r.observe(t.firstElementChild);</script><script>
+	window.StarlightThemeProvider = (() => {
+		let storedTheme = null;
+		try {
+			storedTheme = localStorage.getItem('starlight-theme');
+		} catch {}
+		const resolveTheme = () => {
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		};
+		document.documentElement.dataset.theme = resolveTheme();
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('flx-theme-switch button[data-theme-value]').forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+				});
+			},
+		};
+	})();
+</script><link rel="stylesheet" href="/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.ZP7jaXfc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-l5vqem5g]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-ygut5gyi]{display:block}.tablist-wrapper[data-astro-cid-ygut5gyi]{overflow-x:auto}[data-astro-cid-ygut5gyi][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-ygut5gyi]{display:flex}.tab[data-astro-cid-ygut5gyi]>[data-astro-cid-ygut5gyi][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-ygut5gyi] [data-astro-cid-ygut5gyi][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-ygut5gyi]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+</style><script type="module" src="/docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-a3jjspaa><a class="sl-skip-link" href="#_top" data-astro-cid-3zb5gluq>跳转到内容</a><div class="page sl-flex" data-astro-cid-h4rxsp2o><header class="header" data-astro-cid-h4rxsp2o><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.Dy844cyC.js"></script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`;function n(){try{return t(localStorage.getItem(e))}catch{return`auto`}}function r(t){try{localStorage.setItem(e,t)}catch{}}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{connectedCallback(){a(n());for(let e of this.querySelectorAll(`button[data-theme-value]`))e.addEventListener(`click`,()=>a(t(e.dataset.themeValue)))}};customElements.get(`flx-theme-switch`)||customElements.define(`flx-theme-switch`,o);</script><flx-header><a class="flx-brand" href="/docs/zh-cn/"><span class="flx-mark"><span class="flx-logo" role="img" aria-label="ReOverChat"></span></span><span class="sr-only">文档</span></a><nav class="flx-header-nav" aria-label="文档分区"><ul class="flx-header-links"><li><a class="flx-header-link" href="/docs/zh-cn/http-api/" aria-current="true">API</a></li><li><a class="flx-header-link" href="/docs/zh-cn/operator/">自托管</a></li><li><a class="flx-header-link" href="/docs/zh-cn/downloads/overview/">下载</a></li><li class="flx-header-home"><a class="flx-header-link" href="https://chat.leatiny.icu" rel="noopener">chat.leatiny.icu<svg class="flx-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 0.875rem;" data-astro-cid-l5vqem5g><path d="M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z"/><path d="M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z"/></svg><span class="sr-only">（离开文档）</span></a></li></ul></nav><div class="flx-header-tools"><a class="flx-header-link flx-header-support" href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a><a class="flx-header-pass" href="https://chat.leatiny.icu" rel="noopener">打开 ReOverChat</a><div class="flx-header-search"><site-search data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}" data-astro-cid-7n473m3y="true"><button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" data-astro-cid-7n473m3y><svg data-astro-cid-7n473m3y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-7n473m3y>搜索</span><kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true" data-astro-cid-7n473m3y><kbd data-astro-cid-7n473m3y>Ctrl</kbd><kbd data-astro-cid-7n473m3y>K</kbd></kbd></button><dialog style="padding: 0" aria-label="搜索" data-astro-cid-7n473m3y><div class="dialog-frame sl-flex" data-astro-cid-7n473m3y><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-7n473m3y>取消</button><div class="search-container" data-astro-cid-7n473m3y><div id="starlight__search" data-astro-cid-7n473m3y></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script></div><a class="flx-header-icon" href="https://github.com/TY-China/ReOverChat" rel="noopener" aria-label="ReOverChat on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><div class="flx-header-lang"><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/users/current-user/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/users/current-user/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-header></header><nav class="sidebar print:hidden" aria-label="主要" data-astro-cid-h4rxsp2o><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eafxhecl><svg class="open-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eafxhecl>菜单</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-h4rxsp2o="true"><div class="sidebar-content sl-flex" data-astro-cid-h4rxsp2o><flx-sidebar-mobile class="md:sl-hidden" data-astro-cid-wv7whodv="true"><nav aria-label="文档分区" data-astro-cid-wv7whodv><ul class="flx-mobile-links" data-astro-cid-wv7whodv><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/http-api/" aria-current="true" data-astro-cid-wv7whodv>API</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/operator/" data-astro-cid-wv7whodv>自托管</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/downloads/overview/" data-astro-cid-wv7whodv>下载</a></li><li data-astro-cid-wv7whodv><a href="https://chat.leatiny.icu" rel="noopener" data-astro-cid-wv7whodv>打开 ReOverChat</a></li><li data-astro-cid-wv7whodv><a href="https://github.com/TY-China/ReOverChat" rel="noopener" data-astro-cid-wv7whodv>GitHub</a></li></ul></nav><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>语言</span><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/users/current-user/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/users/current-user/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>外观</span><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-sidebar-mobile><sl-sidebar-state-persist data-hash="1neijj8" data-astro-cid-wv7whodv="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class extends HTMLElement {
+						connectedCallback() {
+							try {
+								const index = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[index] === 'boolean') details.open = state.open[index];
+							} catch {}
+						}
+					},
+				);
+			} catch {}
+		})();
+	</script><section class="flx-sidebar-section" aria-labelledby="flx-sidebar-API" data-astro-cid-wv7whodv><h2 class="flx-sidebar-heading" id="flx-sidebar-API" data-astro-cid-wv7whodv>API</h2><ul class="top-level" data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>入门</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>简介</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/snowflakes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>雪花 ID</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/contributing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>贡献指南</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/development-environment/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搭建开发环境</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/code-of-conduct/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>行为准则</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/errors/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>错误</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/announcement-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>公告频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/permissions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>角色与权限</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/captcha/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>CAPTCHA 验证处理</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/uploads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>附件上传</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/locales/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>语言区域</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/deployment-availability/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>部署可用性</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>HTTP API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/oauth2/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>OAuth2</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/connections/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>连接</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>用户</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/current-user/" aria-current="page" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>当前用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings-protobuf/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置 Protobuf</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/email-and-password/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>邮箱与密码修改</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/mfa/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>多因素认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/relationships/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>关系</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/notes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户备注</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/private-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>私密频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/push-notifications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>推送通知</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/content/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户内容收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物清单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/data-harvest/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>数据导出</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>消息</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/polls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>投票</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/thread-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/forums/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>论坛频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/read-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>已读状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/favorites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/memes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情包</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>GIF</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/webhooks/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Webhook</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>服务器</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-member-search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员搜索</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-moderation/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审核</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-emojis/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器表情</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-stickers/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/soundboard/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>音板</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/expressions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情与贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-audit-logs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审计日志</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>发现与内容</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/invites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Invites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/unfurl/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Unfurl</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>商业与付费</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/billing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Billing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/premium/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Premium</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gifts</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>实验性与主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/experiments/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Experiments</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/themes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Themes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>举报与安全</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Reports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>网关</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/commands/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>客户端命令</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/events/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关事件</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/event-filtering/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>事件过滤</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/limits-and-rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>限制与速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/opcodes-and-close-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>操作码与关闭码</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>媒体代理</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/routes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>读取与资源路由</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/transformations/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>图片与视频转换</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/upload-relay/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>上传中继</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/responses-and-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>响应与限制</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>管理 API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/api-keys/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理 API 密钥</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/badges/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理徽章</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理举报</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/enforcement/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>处置决定</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/blocklists/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>黑名单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理发现</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/support-resources/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>支持资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/system-dms/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>系统私信</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gift-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物码</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关控制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理语音</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/bulk-jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>批量任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/archives/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>归档</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/search-indexes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搜索索引</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>语音</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/calls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>通话</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/streams/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>直播流</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/stage-instances/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>舞台实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-voice-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器语音状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/entrance-sounds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>入场音效</span></a></li></ul></details></li></ul></section><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			scroller.dataset.restored = '';
+			delete window._starlightScrollRestore;
+		})();
+	</script><script aria-hidden="true">
+		addEventListener('pagehide', () => {
+			try {
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const scroller = document.getElementById('starlight__sidebar');
+				if (!target || !scroller) return;
+				const open = [];
+				for (const point of target.querySelectorAll('sl-sidebar-restore')) {
+					const details = point.closest('details');
+					const index = parseInt(point.dataset.index || '');
+					if (details && !Number.isNaN(index)) open[index] = details.open;
+				}
+				sessionStorage.setItem(
+					'sl-sidebar-state',
+					JSON.stringify({hash: target.dataset.hash, open, scroll: scroller.scrollTop}),
+				);
+			} catch {}
+		});
+	</script></sl-sidebar-state-persist><script aria-hidden="true">
+	(() => {
+		try {
+			const pane = document.getElementById('starlight__sidebar');
+			const link = pane && pane.querySelector('.sidebar-content a[aria-current="page"]');
+			if (!link) return;
+			const restored = pane.dataset.restored !== undefined;
+			delete pane.dataset.restored;
+			const show = () => {
+				const box = pane.getBoundingClientRect();
+				if (box.height === 0) return;
+				const item = link.getBoundingClientRect();
+				if (item.top < box.top || item.bottom > box.bottom) {
+					pane.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
+			};
+			if (!restored) show();
+			pane.addEventListener('beforetoggle', (event) => {
+				if (event.newState === 'open') requestAnimationFrame(show);
+			});
+		} catch {}
+	})();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-h4rxsp2o><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-p6c6kpda><aside class="right-sidebar-container print:hidden" data-astro-cid-p6c6kpda><div class="right-sidebar" data-astro-cid-p6c6kpda><div class="lg:sl-hidden" data-astro-cid-4l6dosu4><mobile-starlight-toc data-astro-cid-j2jlnrjr="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-j2jlnrjr><details id="starlight__mobile-toc" data-astro-cid-j2jlnrjr><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-j2jlnrjr><span class="toggle sl-flex" data-astro-cid-j2jlnrjr>本页内容<svg class="caret" data-astro-cid-j2jlnrjr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-j2jlnrjr>概述</span></summary><div class="dropdown" data-astro-cid-j2jlnrjr><ul class="isMobile" style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-entry-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild entry object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#date-of-birth-result-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Date of birth result object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#email-code-delivery-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Email code delivery object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#claim-result-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Claim result object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-current-user" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get current user</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-current-user" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify current user</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#set-date-of-birth" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Set date of birth</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#skip-date-of-birth" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Skip date of birth</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#claim-an-account" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Claim an account</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#send-an-email-confirmation-code" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Send an email confirmation code</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#confirm-the-email-address" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Confirm the email address</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#forget-authorised-ips" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Forget authorised IPs</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#disable-current-account" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Disable current account</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#schedule-current-account-deletion" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Schedule current account deletion</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#accept-current-policies" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Accept current policies</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#preview-profile-badges" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Preview profile badges</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#reset-current-premium-state" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Reset current premium state</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.E5Rhp4tg.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4l6dosu4><div class="sl-container" data-astro-cid-4l6dosu4><starlight-toc><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页内容</h2><ul style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#guild-entry-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Guild entry object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#date-of-birth-result-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Date of birth result object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#email-code-delivery-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Email code delivery object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#claim-result-object" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Claim result object</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#get-current-user" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Get current user</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#modify-current-user" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Modify current user</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#set-date-of-birth" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Set date of birth</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#skip-date-of-birth" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Skip date of birth</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#claim-an-account" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Claim an account</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#send-an-email-confirmation-code" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Send an email confirmation code</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#confirm-the-email-address" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Confirm the email address</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#forget-authorised-ips" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Forget authorised IPs</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#disable-current-account" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Disable current account</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#schedule-current-account-deletion" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Schedule current account deletion</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#accept-current-policies" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Accept current policies</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#preview-profile-badges" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Preview profile badges</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#reset-current-premium-state" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Reset current premium state</span></a></li></ul></nav></starlight-toc><script aria-hidden="true">
+				(() => {
+					try {
+						const toc = document.currentScript.previousElementSibling;
+						const scroller = toc && toc.closest('.right-sidebar');
+						if (!scroller) return;
+						const key = 'flx-toc-scroll:' + location.pathname;
+						addEventListener('pagehide', () => {
+							try {
+								sessionStorage.setItem(key, String(scroller.scrollTop));
+							} catch {}
+						});
+						const entry = performance.getEntriesByType('navigation')[0];
+						if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) return;
+						if (Number(sessionStorage.getItem(key)) > 0) scroller.style.visibility = 'hidden';
+					} catch {}
+				})();
+			</script><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.C0YoqnIK.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-p6c6kpda><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-a3jjspaa><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="flx-crumbs not-content" data-pagefind-ignore><p>API<span aria-hidden="true"> / </span><span>用户</span></p><p class="flx-crumbs-meta"><span>更新于 <time datetime="2027-01-02T11:02:03.000Z">2 January 2027</time></span><a href="https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/src/content/docs/http-api/users/current-user.mdx" rel="noopener">在 GitHub 上编辑</a></p></div><h1 id="_top" data-pagefind-ignore data-pagefind-meta="title">Current user</h1><p class="sl-flex" data-astro-cid-3dgnje7x><svg data-astro-cid-3dgnje7x="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-color: var(--sl-color-orange-high);--sl-icon-size: 1.5em;" data-astro-cid-l5vqem5g><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg><span data-astro-cid-3dgnje7x>此内容尚不支持你的语言。</span></p></div></div><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="sl-markdown-content"><p>These routes get and change the account that made the request, a <a href="/docs/http-api/users/#user-object">user object</a>. Every route except <a href="#get-current-user">Get current user</a> needs a user session and doesn&#39;t accept bot or OAuth2 tokens. Changing credentials and the account lifecycle routes need <a href="/docs/http-api/users/mfa/#sudo-mode">sudo mode</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="guild-entry-object">Guild entry object</h2><a class="sl-anchor-link" href="#guild-entry-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild entry object&quot;</span></a></div>
+<p>The guild an account joined or is visiting after signing up with an invite.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="guild-entry-object-structure"><span class="sr-only">Guild entry object </span>Structure</h3><a class="sl-anchor-link" href="#guild-entry-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Guild entry object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:34.9%;--flx-col-width-desk:36.5%;--flx-col-width-mid:36.3%;--flx-col-width-wide:32.9%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:31.7%;--flx-col-width-desk:36.1%;--flx-col-width-mid:39.7%;--flx-col-width-wide:47.9%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-guild_id">guild_id<a class="flx-field-anchor" href="#structure-guild_id" aria-label="Link to guild_id" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">snowflake</td><td>The guild the account entered</td></tr><tr><td data-col="name" id="structure-mode">mode<a class="flx-field-anchor" href="#structure-mode" aria-label="Link to mode" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><code class="flx-nowrap" dir="auto">member</code> when the account joined, <code class="flx-nowrap" dir="auto">visit</code> when it is visiting without joining</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="date-of-birth-result-object">Date of birth result object</h2><a class="sl-anchor-link" href="#date-of-birth-result-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Date of birth result object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="date-of-birth-result-object-structure"><span class="sr-only">Date of birth result object </span>Structure</h3><a class="sl-anchor-link" href="#date-of-birth-result-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Date of birth result object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:34.9%;--flx-col-width-desk:36.5%;--flx-col-width-mid:36.3%;--flx-col-width-wide:32.9%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:31.7%;--flx-col-width-desk:36.1%;--flx-col-width-mid:39.7%;--flx-col-width-wide:47.9%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-user">user<a class="flx-field-anchor" href="#structure-user" aria-label="Link to user" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="/docs/http-api/users/#user-object">user</a> object</td><td>The updated account</td></tr><tr><td data-col="name" id="structure-entry">entry<a class="flx-field-anchor" href="#structure-entry" aria-label="Link to entry" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="#guild-entry-object">guild entry</a> object</td><td>The guild to open next, or null</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="email-code-delivery-object">Email code delivery object</h2><a class="sl-anchor-link" href="#email-code-delivery-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Email code delivery object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="email-code-delivery-object-structure"><span class="sr-only">Email code delivery object </span>Structure</h3><a class="sl-anchor-link" href="#email-code-delivery-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Email code delivery object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:34.9%;--flx-col-width-desk:36.5%;--flx-col-width-mid:36.3%;--flx-col-width-wide:32.9%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:31.7%;--flx-col-width-desk:36.1%;--flx-col-width-mid:39.7%;--flx-col-width-wide:47.9%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-code_expires_at">code_expires_at<a class="flx-field-anchor" href="#structure-code_expires_at" aria-label="Link to code_expires_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">ISO8601 timestamp</td><td>When the emailed code stops working, 10 minutes after sending</td></tr><tr><td data-col="name" id="structure-resend_available_at">resend_<wbr/>available_<wbr/>at<a class="flx-field-anchor" href="#structure-resend_available_at" aria-label="Link to resend_available_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">ISO8601 timestamp</td><td>When another code can be requested, 30 seconds after sending</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="claim-result-object">Claim result object</h2><a class="sl-anchor-link" href="#claim-result-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Claim result object&quot;</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="claim-result-object-structure"><span class="sr-only">Claim result object </span>Structure</h3><a class="sl-anchor-link" href="#claim-result-object-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Claim result object Structure&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Structure"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:34.9%;--flx-col-width-desk:36.5%;--flx-col-width-mid:36.3%;--flx-col-width-wide:32.9%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:31.7%;--flx-col-width-desk:36.1%;--flx-col-width-mid:39.7%;--flx-col-width-wide:47.9%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="structure-next_step">next_step<a class="flx-field-anchor" href="#structure-next_step" aria-label="Link to next_step" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td><code class="flx-nowrap" dir="auto">confirm_email</code> when the emailed code still has to be entered, otherwise <code class="flx-nowrap" dir="auto">none</code></td></tr><tr><td data-col="name" id="structure-user-2">user<a class="flx-field-anchor" href="#structure-user-2" aria-label="Link to user" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="/docs/http-api/users/#user-object">user</a> object</td><td>The updated account</td></tr><tr><td data-col="name" id="structure-code_expires_at-2">code_expires_at?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-code_expires_at-2" aria-label="Link to code_expires_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">ISO8601 timestamp</td><td>When the emailed code stops working</td></tr><tr><td data-col="name" id="structure-resend_available_at-2">resend_<wbr/>available_<wbr/>at?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#structure-resend_available_at-2" aria-label="Link to resend_available_at" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">ISO8601 timestamp</td><td>When another code can be requested</td></tr></tbody></table></div>
+<p><sup>1</sup> Present only when <code class="flx-nowrap" dir="auto">next_step</code> is <code class="flx-nowrap" dir="auto">confirm_email</code></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="get-current-user">Get current user</h2><a class="sl-anchor-link" href="#get-current-user"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get current user&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me" aria-label="Copy the path /v1/users/@me"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Accepts a <a href="/docs/authentication/#authorization-schemes">bot token</a> and needs an <a href="/docs/http-api/oauth2/#oauth2-scopes">OAuth2 token</a> with the identify scope.</p></flx-route-header><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`.flx-route-copy`),t=this.querySelector(`.flx-route-copied`);e?.addEventListener(`click`,()=>{let n=e.dataset.copy??``;navigator.clipboard?.writeText(n).then(()=>{e.dataset.copied=`true`,t&&(t.textContent=`Copied`),setTimeout(()=>{delete e.dataset.copied,t&&(t.textContent=``)},1500)})})}};customElements.get(`flx-route-header`)||customElements.define(`flx-route-header`,e);</script>
+<p>Returns the current <a href="/docs/http-api/users/#user-object">user</a> object. An OAuth2 bearer needs the <code class="flx-nowrap" dir="auto">identify</code> <a href="/docs/http-api/oauth2/#oauth2-scopes">scope</a> and gets <code class="flx-nowrap" dir="auto">email</code> only with the <code class="flx-nowrap" dir="auto">email</code> scope.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="get-current-user-response"><span class="sr-only">Get current user </span>Response</h3><a class="sl-anchor-link" href="#get-current-user-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Get current user Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:10.3%;--flx-col-width-mid:10.3%;--flx-col-width-wide:10.3%"/><col style="--flx-col-width:19.5%;--flx-col-width-desk:17.8%;--flx-col-width-mid:17.8%;--flx-col-width-wide:17.8%"/><col style="--flx-col-width:67.9%;--flx-col-width-desk:71.9%;--flx-col-width-mid:71.9%;--flx-col-width-wide:71.9%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-object">user</a> object</td><td>The account was returned</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">MISSING_<wbr/>OAUTH_<wbr/>SCOPE</code></span> when a bearer lacks the <code class="flx-nowrap" dir="auto">identify</code> scope</td></tr></tbody></table></div>
+<p>The rate limit is 40 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">user:settings:get</code> bucket, shared with <a href="/docs/http-api/users/settings/#get-current-user-settings">Get current user settings</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="modify-current-user">Modify current user</h2><a class="sl-anchor-link" href="#modify-current-user"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify current user&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PATCH</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me" aria-label="Copy the path /v1/users/@me"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Changes the account and returns the updated <a href="/docs/http-api/users/#user-object">user</a> object. A different username or discriminator, <code class="flx-nowrap" dir="auto">new_password</code> and <code class="flx-nowrap" dir="auto">email_token</code> need <a href="/docs/http-api/users/mfa/#sudo-mode">sudo verification</a> for a claimed account.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-current-user-json-body"><span class="sr-only">Modify current user </span>JSON body</h3><a class="sl-anchor-link" href="#modify-current-user-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify current user JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:34.9%;--flx-col-width-desk:36.5%;--flx-col-width-mid:36.3%;--flx-col-width-wide:32.9%"/><col style="--flx-col-width:33.4%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:31.7%;--flx-col-width-desk:36.1%;--flx-col-width-mid:39.7%;--flx-col-width-wide:47.9%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-username">username?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#json-body-username" aria-label="Link to username" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Username (1-32 ASCII letters, digits or underscores)</td></tr><tr><td data-col="name" id="json-body-discriminator">discriminator?<sup data-pagefind-ignore>2</sup><a class="flx-field-anchor" href="#json-body-discriminator" aria-label="Link to discriminator" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string | integer</td><td>Discriminator (1-4 decimal digits)</td></tr><tr><td data-col="name" id="json-body-global_name">global_name?<a class="flx-field-anchor" href="#json-body-global_name" aria-label="Link to global_name" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>Display name (1-32 characters), or null to clear</td></tr><tr><td data-col="name" id="json-body-email">email?<sup data-pagefind-ignore>3</sup><a class="flx-field-anchor" href="#json-body-email" aria-label="Link to email" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Always rejected, use <code class="flx-nowrap" dir="auto">email_token</code></td></tr><tr><td data-col="name" id="json-body-new_password">new_password?<sup data-pagefind-ignore>4</sup><a class="flx-field-anchor" href="#json-body-new_password" aria-label="Link to new_password" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>New password (8-256 characters)</td></tr><tr><td data-col="name" id="json-body-password">password?<a class="flx-field-anchor" href="#json-body-password" aria-label="Link to password" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Current password (8-256 characters)</td></tr><tr><td data-col="name" id="json-body-avatar">avatar?<sup data-pagefind-ignore>5</sup><a class="flx-field-anchor" href="#json-body-avatar" aria-label="Link to avatar" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>Base64-encoded avatar image, or null to clear</td></tr><tr><td data-col="name" id="json-body-banner">banner?<sup data-pagefind-ignore>5</sup> <sup data-pagefind-ignore>6</sup><a class="flx-field-anchor" href="#json-body-banner" aria-label="Link to banner" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>Base64-encoded banner image, or null to clear</td></tr><tr><td data-col="name" id="json-body-bio">bio?<sup data-pagefind-ignore>7</sup><a class="flx-field-anchor" href="#json-body-bio" aria-label="Link to bio" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>Biography (1 character up to the <code class="flx-nowrap" dir="auto">max_bio_length</code> limit, 320 by default), or null to clear</td></tr><tr><td data-col="name" id="json-body-pronouns">pronouns?<a class="flx-field-anchor" href="#json-body-pronouns" aria-label="Link to pronouns" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>Pronouns (1-40 characters), or null to clear</td></tr><tr><td data-col="name" id="json-body-accent_color">accent_color?<a class="flx-field-anchor" href="#json-body-accent_color" aria-label="Link to accent_color" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>Packed 24-bit RGB colour (0-16777215), or null to clear</td></tr><tr><td data-col="name" id="json-body-timezone">timezone?<sup data-pagefind-ignore>8</sup><a class="flx-field-anchor" href="#json-body-timezone" aria-label="Link to timezone" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>IANA timezone identifier (1-128 characters), or null to clear</td></tr><tr><td data-col="name" id="json-body-timezone_privacy_flags">timezone_<wbr/>privacy_<wbr/>flags?<a class="flx-field-anchor" href="#json-body-timezone_privacy_flags" aria-label="Link to timezone_privacy_flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td><a href="/docs/http-api/users/#profile-field-privacy-flags">Profile field privacy flags</a> for the timezone</td></tr><tr><td data-col="name" id="json-body-hidden_profile_badges">hidden_<wbr/>profile_<wbr/>badges?<sup data-pagefind-ignore>12</sup><a class="flx-field-anchor" href="#json-body-hidden_profile_badges" aria-label="Link to hidden_profile_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[string]</td><td>The full list of <a href="/docs/http-api/users/#hiding-badges">badge keys</a> to hide from other people, at most 1008</td></tr><tr><td data-col="name" id="json-body-premium_badge_hidden">premium_<wbr/>badge_<wbr/>hidden?<sup data-pagefind-ignore>13</sup><a class="flx-field-anchor" href="#json-body-premium_badge_hidden" aria-label="Link to premium_badge_hidden" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Deprecated. Use the hidden badge list</td></tr><tr><td data-col="name" id="json-body-premium_badge_masked">premium_<wbr/>badge_<wbr/>masked?<a class="flx-field-anchor" href="#json-body-premium_badge_masked" aria-label="Link to premium_badge_masked" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether to show a lifetime badge as an ordinary subscription badge</td></tr><tr><td data-col="name" id="json-body-premium_badge_timestamp_hidden">premium_<wbr/>badge_<wbr/>timestamp_<wbr/>hidden?<a class="flx-field-anchor" href="#json-body-premium_badge_timestamp_hidden" aria-label="Link to premium_badge_timestamp_hidden" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether to hide the premium activation time</td></tr><tr><td data-col="name" id="json-body-premium_badge_sequence_hidden">premium_<wbr/>badge_<wbr/>sequence_<wbr/>hidden?<sup data-pagefind-ignore>13</sup><a class="flx-field-anchor" href="#json-body-premium_badge_sequence_hidden" aria-label="Link to premium_badge_sequence_hidden" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Deprecated. Use the hidden badge list</td></tr><tr><td data-col="name" id="json-body-premium_enabled_override">premium_<wbr/>enabled_<wbr/>override?<sup data-pagefind-ignore>9</sup><a class="flx-field-anchor" href="#json-body-premium_enabled_override" aria-label="Link to premium_enabled_override" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether a staff override grants premium entitlements</td></tr><tr><td data-col="name" id="json-body-has_dismissed_premium_onboarding">has_<wbr/>dismissed_<wbr/>premium_<wbr/>onboarding?<sup data-pagefind-ignore>10</sup><a class="flx-field-anchor" href="#json-body-has_dismissed_premium_onboarding" aria-label="Link to has_dismissed_premium_onboarding" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the premium onboarding flow was dismissed</td></tr><tr><td data-col="name" id="json-body-has_unread_gift_inventory">has_<wbr/>unread_<wbr/>gift_<wbr/>inventory?<sup data-pagefind-ignore>11</sup><a class="flx-field-anchor" href="#json-body-has_unread_gift_inventory" aria-label="Link to has_unread_gift_inventory" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the gift inventory has unread items</td></tr><tr><td data-col="name" id="json-body-mention_flags">mention_flags?<a class="flx-field-anchor" href="#json-body-mention_flags" aria-label="Link to mention_flags" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">integer</td><td>Full <a href="/docs/http-api/users/#reply-mention-preferences">reply mention preference</a> value, one of <code class="flx-nowrap" dir="auto">0</code>, <code class="flx-nowrap" dir="auto">1</code>, <code class="flx-nowrap" dir="auto">2</code>, <code class="flx-nowrap" dir="auto">5</code> or <code class="flx-nowrap" dir="auto">6</code></td></tr><tr><td data-col="name" id="json-body-email_token">email_token?<a class="flx-field-anchor" href="#json-body-email_token" aria-label="Link to email_token" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Email token (1-256 characters) from <a href="/docs/http-api/users/email-and-password/#verify-new-email">verify new email</a></td></tr><tr><td data-col="name" id="json-body-mfa_method">mfa_method?<a class="flx-field-anchor" href="#json-body-mfa_method" aria-label="Link to mfa_method" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Sudo mode method, one of <code class="flx-nowrap" dir="auto">totp</code>, <code class="flx-nowrap" dir="auto">webauthn</code> or <code class="flx-nowrap" dir="auto">email_code</code></td></tr><tr><td data-col="name" id="json-body-mfa_code">mfa_code?<a class="flx-field-anchor" href="#json-body-mfa_code" aria-label="Link to mfa_code" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>Authenticator or backup code (1-32 characters)</td></tr><tr><td data-col="name" id="json-body-webauthn_response">webauthn_<wbr/>response?<a class="flx-field-anchor" href="#json-body-webauthn_response" aria-label="Link to webauthn_response" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type"><a href="/docs/http-api/users/mfa/#webauthn-assertion-object">WebAuthn assertion</a> object</td><td>WebAuthn assertion</td></tr><tr><td data-col="name" id="json-body-webauthn_challenge">webauthn_<wbr/>challenge?<a class="flx-field-anchor" href="#json-body-webauthn_challenge" aria-label="Link to webauthn_challenge" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>WebAuthn challenge (1-256 characters)</td></tr><tr><td data-col="name" id="json-body-email_code_ticket">email_<wbr/>code_<wbr/>ticket?<a class="flx-field-anchor" href="#json-body-email_code_ticket" aria-label="Link to email_code_ticket" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The ticket from <a href="/docs/http-api/users/mfa/#send-a-sudo-email-code">send a sudo email code</a> (1-128 characters)</td></tr><tr><td data-col="name" id="json-body-email_code">email_code?<a class="flx-field-anchor" href="#json-body-email_code" aria-label="Link to email_code" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The 6-digit code from that email</td></tr></tbody></table></div>
+<p><sup>1</sup> Can&#39;t be <code class="flx-nowrap" dir="auto">everyone</code> or <code class="flx-nowrap" dir="auto">here</code> and can&#39;t contain <code class="flx-nowrap" dir="auto">fluxer</code> or <code class="flx-nowrap" dir="auto">system message</code>. On an instance with the <code class="flx-nowrap" dir="auto">none</code> tag style, a name another account has in any letter case returns <code class="flx-nowrap" dir="auto">USERNAME_ALREADY_TAKEN</code></p>
+<p><sup>2</sup> Without a username, needs the custom discriminator entitlement or returns <span class="flx-glue"><code dir="auto">CHANGING_<wbr/>DISCRIMINATOR_<wbr/>REQUIRES_<wbr/>PREMIUM</code>.</span> A taken pair returns <code class="flx-nowrap" dir="auto">TAG_ALREADY_TAKEN</code>. On an instance with the <code class="flx-nowrap" dir="auto">none</code> tag style the discriminator is always <code class="flx-nowrap" dir="auto">0000</code> and any other value returns <span class="flx-glue"><code dir="auto">DISCRIMINATOR_<wbr/>NOT_<wbr/>SUPPORTED_<wbr/>ON_<wbr/>INSTANCE</code></span></p>
+<p><sup>3</sup> Returns <span class="flx-glue"><a href="/docs/http-api/errors/" class="flx-code-link"><code dir="auto">EMAIL_MUST_BE_CHANGED_VIA_TOKEN</code></a>,</span> and <code class="flx-nowrap" dir="auto">INVALID_EMAIL_FORMAT</code> when the value is not an address</p>
+<p><sup>4</sup> A claimed account that already has a password also sends the current <code class="flx-nowrap" dir="auto">password</code> or gets <code class="flx-nowrap" dir="auto">PASSWORD_NOT_SET</code>. A breached password returns <a href="/docs/http-api/errors/" class="flx-code-link"><code class="flx-nowrap" dir="auto">PASSWORD_IS_TOO_COMMON</code></a> when the instance checks for them</p>
+<p><sup>5</sup> Can start with a <code class="flx-nowrap" dir="auto">data:...;base64,</code> prefix</p>
+<p><sup>6</sup> Any non-null value needs the animated banner entitlement or returns <a href="/docs/http-api/errors/" class="flx-code-link"><code class="flx-nowrap" dir="auto">BANNERS_REQUIRE_PREMIUM</code></a></p>
+<p><sup>7</sup> The <code class="flx-nowrap" dir="auto">max_bio_length</code> instance limit also applies, and a longer bio returns <span class="flx-glue"><code dir="auto">CONTENT_EXCEEDS_MAX_LENGTH</code></span> as the error</p>
+<p><sup>8</sup> An unknown identifier returns <span class="flx-glue"><code dir="auto">INVALID_TIMEZONE_IDENTIFIER</code>.</span> A first timezone sent without <code class="flx-nowrap" dir="auto">timezone_privacy_flags</code> is visible to everyone, as with <code class="flx-nowrap" dir="auto">EVERYONE</code></p>
+<p><sup>9</sup> Needs the <a href="/docs/http-api/users/#public-user-flags" class="flx-code-link"><code class="flx-nowrap" dir="auto">STAFF</code></a> flag or returns 403 <a href="/docs/http-api/errors/" class="flx-code-link"><code class="flx-nowrap" dir="auto">MISSING_ACCESS</code></a></p>
+<p><sup>10</sup> Only <code class="flx-nowrap" dir="auto">true</code> has an effect</p>
+<p><sup>11</sup> Only <code class="flx-nowrap" dir="auto">false</code> has an effect</p>
+<p><sup>12</sup> Replaces the saved list. A key that is neither a built-in badge kind nor <code class="flx-nowrap" dir="auto">custom:{id}</code> returns <code class="flx-nowrap" dir="auto">INVALID_FORM_BODY</code>, and keys of custom badges that no longer exist are dropped</p>
+<p><sup>13</sup> <code class="flx-nowrap" dir="auto">true</code> adds the field&#39;s <a href="#deprecated-badge-fields">badge keys</a> to <code class="flx-nowrap" dir="auto">hidden_profile_badges</code> and <code class="flx-nowrap" dir="auto">false</code> removes them. Ignored when the request also sends <code class="flx-nowrap" dir="auto">hidden_profile_badges</code></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="deprecated-badge-fields">Deprecated badge fields</h3><a class="sl-anchor-link" href="#deprecated-badge-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Deprecated badge fields&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Deprecated badge fields"><table class="flx-stack"><colgroup><col style="--flx-col-width:51.9%;--flx-col-width-desk:51.7%;--flx-col-width-mid:51.7%;--flx-col-width-wide:51.7%"/><col style="--flx-col-width:48.1%;--flx-col-width-desk:48.3%;--flx-col-width-mid:48.3%;--flx-col-width-wide:48.3%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th>Badge keys it hides</th></tr></thead><tbody><tr><td data-col="name" id="deprecated-badge-fields-premium_badge_hidden"><span class="flx-glue"><code class="flx-nowrap" dir="auto">premium_<wbr/>badge_<wbr/>hidden</code></span><a class="flx-field-anchor" href="#deprecated-badge-fields-premium_badge_hidden" aria-label="Link to premium_badge_hidden" data-pagefind-ignore>#</a></td><td data-label="Badge keys it hides"><code class="flx-nowrap" dir="auto">plutonium</code>, <code class="flx-nowrap" dir="auto">visionary</code> and <code class="flx-nowrap" dir="auto">premium</code></td></tr><tr><td data-col="name" id="deprecated-badge-fields-premium_badge_sequence_hidden"><code dir="auto">premium_<wbr/>badge_<wbr/>sequence_<wbr/>hidden</code><a class="flx-field-anchor" href="#deprecated-badge-fields-premium_badge_sequence_hidden" aria-label="Link to premium_badge_sequence_hidden" data-pagefind-ignore>#</a></td><td data-label="Badge keys it hides"><code class="flx-nowrap" dir="auto">visionary_number</code></td></tr><tr><td data-col="name" id="deprecated-badge-fields-operator_pass_badge_hidden"><code dir="auto">operator_<wbr/>pass_<wbr/>badge_<wbr/>hidden</code><a class="flx-field-anchor" href="#deprecated-badge-fields-operator_pass_badge_hidden" aria-label="Link to operator_pass_badge_hidden" data-pagefind-ignore>#</a></td><td data-label="Badge keys it hides"><code class="flx-nowrap" dir="auto">operator_pass</code></td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="account-state">Account state</h3><a class="sl-anchor-link" href="#account-state"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Account state&quot;</span></a></div>
+<p>These checks depend on the <a href="/docs/http-api/users/#account-tiers">account tier</a> and the instance.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Account state"><table class="flx-stack"><colgroup><col style="--flx-col-width:60.4%;--flx-col-width-desk:61.1%;--flx-col-width-mid:61.7%;--flx-col-width-wide:62.6%"/><col style="--flx-col-width:39.6%;--flx-col-width-desk:38.9%;--flx-col-width-mid:38.3%;--flx-col-width-wide:37.4%"/></colgroup><thead data-pagefind-ignore><tr><th>Condition</th><th>Result</th></tr></thead><tbody><tr><td>An unverified account changes the username, discriminator, display name, avatar, banner, biography, pronouns, accent colour, timezone, timezone privacy or a premium badge field while <code class="flx-nowrap" dir="auto">interaction_tier</code> is <code class="flx-nowrap" dir="auto">legacy</code></td><td data-label="Result">403 <a href="/docs/http-api/errors/" class="flx-code-link"><code dir="auto">PROFILE_<wbr/>EMAIL_<wbr/>VERIFICATION_<wbr/>REQUIRED</code></a></td></tr><tr><td>An <a href="/docs/http-api/users/#account-tiers">unclaimed</a> account sends a field other than <code class="flx-nowrap" dir="auto">new_password</code>, <code dir="auto">has_<wbr/>dismissed_<wbr/>premium_<wbr/>onboarding</code>, <code dir="auto">has_<wbr/>unread_<wbr/>gift_<wbr/>inventory</code>, <code class="flx-nowrap" dir="auto">email_token</code> and the sudo fields while <code class="flx-nowrap" dir="auto">interaction_tier</code> is <code class="flx-nowrap" dir="auto">legacy</code></td><td data-label="Result"><a href="/docs/http-api/errors/" class="flx-code-link"><code dir="auto">UNCLAIMED_<wbr/>ACCOUNTS_<wbr/>CAN_<wbr/>ONLY_<wbr/>SET_<wbr/>EMAIL_<wbr/>VIA_<wbr/>TOKEN</code></a></td></tr><tr><td>An unclaimed account on an <code class="flx-nowrap" dir="auto">email</code> instance sends <code class="flx-nowrap" dir="auto">new_password</code> without <code class="flx-nowrap" dir="auto">email_token</code> while <code class="flx-nowrap" dir="auto">interaction_tier</code> is <code class="flx-nowrap" dir="auto">enforced</code></td><td data-label="Result">400 <code class="flx-nowrap" dir="auto">USE_CLAIM_ROUTE</code></td></tr><tr><td>A <a href="/docs/http-api/users/#account-limitation">limited account</a> changes a profile field</td><td data-label="Result">403 <a href="/docs/http-api/errors/" class="flx-code-link"><code class="flx-nowrap" dir="auto">ACCOUNT_LIMITED</code></a></td></tr><tr><td>An account linked to the provider sends <code class="flx-nowrap" dir="auto">new_password</code> or <code class="flx-nowrap" dir="auto">email_token</code> while the instance <a href="/docs/authentication/#single-sign-on-enforcement">enforces single sign-on</a></td><td data-label="Result">403 <a href="/docs/http-api/errors/" class="flx-code-link"><code class="flx-nowrap" dir="auto">SSO_REQUIRED</code></a></td></tr></tbody></table></div>
+<p>On an instance where people sign in with a username, <code class="flx-nowrap" dir="auto">new_password</code> can come with <code class="flx-nowrap" dir="auto">username</code> to claim the account in one request.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="images-and-blocklists">Images and blocklists</h3><a class="sl-anchor-link" href="#images-and-blocklists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Images and blocklists&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Images and blocklists"><table class="flx-stack"><colgroup><col style="--flx-col-width:59.1%;--flx-col-width-desk:60.6%;--flx-col-width-mid:62.4%;--flx-col-width-wide:68%"/><col style="--flx-col-width:40.9%;--flx-col-width-desk:39.4%;--flx-col-width-mid:37.6%;--flx-col-width-wide:32%"/></colgroup><thead data-pagefind-ignore><tr><th>Condition</th><th>Error</th></tr></thead><tbody><tr><td>An avatar or banner in a format other than PNG, JPEG, WebP, GIF, APNG, AVIF, HEIC, HEIF, JPEG XL or SVG</td><td data-label="Error"><span class="flx-glue"><code class="flx-nowrap" dir="auto">INVALID_<wbr/>IMAGE_<wbr/>FORMAT</code></span></td></tr><tr><td>An avatar or banner larger than the <code class="flx-nowrap" dir="auto">avatar_max_size</code> limit, 10485760 bytes by default</td><td data-label="Error"><span class="flx-glue"><code class="flx-nowrap" dir="auto">IMAGE_<wbr/>SIZE_<wbr/>EXCEEDS_<wbr/>LIMIT</code></span></td></tr><tr><td>An animated avatar without the animated avatar entitlement</td><td data-label="Error"><code dir="auto">ANIMATED_<wbr/>AVATARS_<wbr/>REQUIRE_<wbr/>PREMIUM</code></td></tr><tr><td>A username, display name, biography or pronouns that matches the instance blocklist</td><td data-label="Error">403 <a href="/docs/http-api/errors/" class="flx-code-link"><code class="flx-nowrap" dir="auto">CONTENT_BLOCKED</code></a></td></tr></tbody></table></div>
+<p><code class="flx-nowrap" dir="auto">STAFF</code> accounts skip the profile blocklist but not the phrase and URL blocklists.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="change-limits">Change limits</h3><a class="sl-anchor-link" href="#change-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Change limits&quot;</span></a></div>
+<p>A denied change returns 400 <code class="flx-nowrap" dir="auto">INVALID_FORM_BODY</code> with the validation code.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Change limits"><table class="flx-stack"><colgroup><col style="--flx-col-width:28.2%;--flx-col-width-desk:28%;--flx-col-width-mid:28%;--flx-col-width-wide:28%"/><col style="--flx-col-width:21.8%;--flx-col-width-desk:20.4%;--flx-col-width-mid:20.4%;--flx-col-width-wide:20.4%"/><col style="--flx-col-width:50%;--flx-col-width-desk:51.6%;--flx-col-width-mid:51.6%;--flx-col-width-wide:51.6%"/></colgroup><thead data-pagefind-ignore><tr><th>Change</th><th>Allowance</th><th>Validation code</th></tr></thead><tbody><tr><td>Username or discriminator</td><td data-label="Allowance">5 per 3 hours</td><td data-label="Validation code"><code dir="auto">USERNAME_<wbr/>CHANGED_<wbr/>TOO_<wbr/>MANY_<wbr/>TIMES</code></td></tr><tr><td>Biography</td><td data-label="Allowance">25 per 30 minutes</td><td data-label="Validation code"><code dir="auto">BIO_<wbr/>CHANGED_<wbr/>TOO_<wbr/>MANY_<wbr/>TIMES</code></td></tr><tr><td>Pronouns</td><td data-label="Allowance">25 per 30 minutes</td><td data-label="Validation code"><code dir="auto">PRONOUNS_<wbr/>CHANGED_<wbr/>TOO_<wbr/>MANY_<wbr/>TIMES</code></td></tr><tr><td>Accent colour</td><td data-label="Allowance">25 per 30 minutes</td><td data-label="Validation code"><code dir="auto">ACCENT_<wbr/>COLOR_<wbr/>CHANGED_<wbr/>TOO_<wbr/>MANY_<wbr/>TIMES</code></td></tr><tr><td>Avatar</td><td data-label="Allowance">25 per 30 minutes</td><td data-label="Validation code"><code dir="auto">AVATAR_<wbr/>CHANGED_<wbr/>TOO_<wbr/>MANY_<wbr/>TIMES</code></td></tr><tr><td>Banner</td><td data-label="Allowance">25 per 30 minutes</td><td data-label="Validation code"><code dir="auto">BANNER_<wbr/>CHANGED_<wbr/>TOO_<wbr/>MANY_<wbr/>TIMES</code></td></tr></tbody></table></div>
+<aside aria-label="A password change replaces the session" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>A password change replaces the session</p><div class="starlight-aside__content"><p>Sending <code class="flx-nowrap" dir="auto">new_password</code> on a claimed account deletes every other session and issues a new token for the request. The response then has the fields of the <a href="/docs/http-api/users/email-and-password/#password-change-completion-object">password change completion object</a>.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="modify-current-user-response"><span class="sr-only">Modify current user </span>Response</h3><a class="sl-anchor-link" href="#modify-current-user-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Modify current user Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:28.5%;--flx-col-width-desk:27.6%;--flx-col-width-mid:27.9%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:58.9%;--flx-col-width-desk:62.5%;--flx-col-width-mid:63.5%;--flx-col-width-wide:64.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-object">user</a> object</td><td>The account was updated</td></tr><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-object">user</a> object with the <a href="/docs/http-api/users/email-and-password/#password-change-completion-object">password change completion</a> fields</td><td>A password change replaced the session</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The body, image, tag, password, entitlement, change limit or sudo proof is invalid</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>Email verification, sudo verification or <code class="flx-nowrap" dir="auto">STAFF</code> is needed, or content is blocked</td></tr></tbody></table></div>
+<p>ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a> to the account.</p>
+<p>The rate limit is 20 requests per minute, on the <code class="flx-nowrap" dir="auto">user:update</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="set-date-of-birth">Set date of birth</h2><a class="sl-anchor-link" href="#set-date-of-birth"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Set date of birth&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PUT</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">date-of-birth</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/date-of-birth" aria-label="Copy the path /v1/users/@me/date-of-birth"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Sets the date of birth of an account that has none and returns a <a href="#date-of-birth-result-object">date of birth result</a> object. A date of birth can&#39;t be changed once set.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="set-date-of-birth-json-body"><span class="sr-only">Set date of birth </span>JSON body</h3><a class="sl-anchor-link" href="#set-date-of-birth-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Set date of birth JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:30.5%;--flx-col-width-desk:30.5%;--flx-col-width-mid:30.5%;--flx-col-width-wide:30.5%"/><col style="--flx-col-width:14.5%;--flx-col-width-desk:14.5%;--flx-col-width-mid:14.5%;--flx-col-width-wide:14.5%"/><col style="--flx-col-width:55%;--flx-col-width-desk:55%;--flx-col-width-mid:55%;--flx-col-width-wide:55%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-date_of_birth">date_of_birth<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#json-body-date_of_birth" aria-label="Link to date_of_birth" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The date of birth as <code class="flx-nowrap" dir="auto"><span class="flx-nowrap">YYYY-MM-DD</span></code></td></tr></tbody></table></div>
+<p><sup>1</sup> A date that doesn&#39;t exist or is more than 120 years ago returns the field code <span class="flx-glue"><code dir="auto">INVALID_DATE_OF_BIRTH_FORMAT</code>.</span> A date less than 5 years ago, including today and later, returns the field code <span class="flx-glue"><code dir="auto">IMPLAUSIBLE_DATE_OF_BIRTH</code></span> and leaves the account as it was</p>
+<p>The minimum age follows the region of the client IP address and the instance&#39;s minimum age, as in <a href="/docs/http-api/authentication/#register-an-account">register an account</a>. A person below it gets 403 <span class="flx-glue"><code dir="auto">ACCOUNT_BELOW_MINIMUM_AGE</code>,</span> and the account is closed and deleted after 72 hours.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="set-date-of-birth-response"><span class="sr-only">Set date of birth </span>Response</h3><a class="sl-anchor-link" href="#set-date-of-birth-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Set date of birth Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:28.5%;--flx-col-width-desk:27.6%;--flx-col-width-mid:27.9%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:58.9%;--flx-col-width-desk:62.5%;--flx-col-width-mid:63.5%;--flx-col-width-wide:64.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#date-of-birth-result-object">date of birth result</a> object</td><td>The date of birth was set</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The date is invalid</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The person is below the minimum age</td></tr><tr><td>404</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The instance doesn&#39;t <a href="/docs/http-api/instance/#public-registration-fields-object">collect date of birth</a></td></tr><tr><td>409</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The account already has a date of birth</td></tr></tbody></table></div>
+<p>ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>, and <a href="/docs/gateway/events/#user-settings-update">User Settings Update</a> when settings still on their defaults change to match the age.</p>
+<p>The rate limit is 5 requests per hour, on the <code class="flx-nowrap" dir="auto">user:date_of_birth</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="skip-date-of-birth">Skip date of birth</h2><a class="sl-anchor-link" href="#skip-date-of-birth"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Skip date of birth&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">date-of-birth/</span><wbr><span class="flx-route-segment">skip</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/date-of-birth/skip" aria-label="Copy the path /v1/users/@me/date-of-birth/skip"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Skips the date of birth for an account that has none, when the instance asks for a date of birth but lets people skip it, and returns a <a href="#date-of-birth-result-object">date of birth result</a> object. The account is not asked again and is treated as an adult until it sets a date of birth.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="skip-date-of-birth-response"><span class="sr-only">Skip date of birth </span>Response</h3><a class="sl-anchor-link" href="#skip-date-of-birth-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Skip date of birth Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:28.5%;--flx-col-width-desk:27.6%;--flx-col-width-mid:27.9%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:58.9%;--flx-col-width-desk:62.5%;--flx-col-width-mid:63.5%;--flx-col-width-wide:64.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#date-of-birth-result-object">date of birth result</a> object</td><td>The date of birth was skipped</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">DATE_<wbr/>OF_<wbr/>BIRTH_<wbr/>REQUIRED</code></span> when the instance requires a date of birth</td></tr><tr><td>404</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The instance doesn&#39;t <a href="/docs/http-api/instance/#public-registration-fields-object">collect date of birth</a></td></tr><tr><td>409</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The account already has a date of birth</td></tr></tbody></table></div>
+<p>ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>, and <a href="/docs/gateway/events/#user-settings-update">User Settings Update</a> when settings still on their defaults change to the adult defaults.</p>
+<p>The rate limit is 5 requests per hour, on the <code class="flx-nowrap" dir="auto">user:date_of_birth</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="claim-an-account">Claim an account</h2><a class="sl-anchor-link" href="#claim-an-account"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Claim an account&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">claim</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/claim" aria-label="Copy the path /v1/users/@me/claim"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Adds an email address, and optionally a password, to an unclaimed account so it can sign in from another device. Returns a <a href="#claim-result-object">claim result</a> object.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="claim-an-account-json-body"><span class="sr-only">Claim an account </span>JSON body</h3><a class="sl-anchor-link" href="#claim-an-account-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Claim an account JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:30.5%;--flx-col-width-desk:30.5%;--flx-col-width-mid:30.5%;--flx-col-width-wide:30.5%"/><col style="--flx-col-width:14.5%;--flx-col-width-desk:14.5%;--flx-col-width-mid:14.5%;--flx-col-width-wide:14.5%"/><col style="--flx-col-width:55%;--flx-col-width-desk:55%;--flx-col-width-mid:55%;--flx-col-width-wide:55%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-email-2">email?<sup data-pagefind-ignore>1</sup><a class="flx-field-anchor" href="#json-body-email-2" aria-label="Link to email" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The email address to add</td></tr><tr><td data-col="name" id="json-body-password-2">password?<sup data-pagefind-ignore>2</sup><a class="flx-field-anchor" href="#json-body-password-2" aria-label="Link to password" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The password to set (8-256 characters)</td></tr></tbody></table></div>
+<p><sup>1</sup> Needed on an <code class="flx-nowrap" dir="auto">email</code> instance or the field code <code class="flx-nowrap" dir="auto">EMAIL_IS_REQUIRED</code> is returned. Ignored on a <code class="flx-nowrap" dir="auto">username</code> instance. An address already on another account returns <code class="flx-nowrap" dir="auto">EMAIL_ALREADY_IN_USE</code> as the field code</p>
+<p><sup>2</sup> Needed when the instance uses usernames to sign in, sends no email or has <code class="flx-nowrap" dir="auto">verification_basis</code> set to <code class="flx-nowrap" dir="auto">local_credential</code>, unless the account has a passkey. Without it the route returns 400 <span class="flx-glue"><code dir="auto">PASSWORD_REQUIRED_TO_CLAIM</code>.</span> A breached password returns <code class="flx-nowrap" dir="auto">PASSWORD_IS_TOO_COMMON</code></p>
+<p>On an instance that sends email, the address waits for <a href="#confirm-the-email-address">confirm the email address</a>. Otherwise it is confirmed at once and <code class="flx-nowrap" dir="auto">next_step</code> is <code class="flx-nowrap" dir="auto">none</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="claim-an-account-response"><span class="sr-only">Claim an account </span>Response</h3><a class="sl-anchor-link" href="#claim-an-account-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Claim an account Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:28.5%;--flx-col-width-desk:27.6%;--flx-col-width-mid:27.9%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:58.9%;--flx-col-width-desk:62.5%;--flx-col-width-mid:63.5%;--flx-col-width-wide:64.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#claim-result-object">claim result</a> object</td><td>The account was claimed or the address waits for its code</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The input is invalid, or <span class="flx-glue"><code class="flx-nowrap" dir="auto">ACCOUNT_<wbr/>ALREADY_<wbr/>CLAIMED</code></span></td></tr><tr><td>409</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">CONFLICT</code> when the email address or password changed during the request</td></tr></tbody></table></div>
+<p>ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>, and emails the code when <code class="flx-nowrap" dir="auto">next_step</code> is <code class="flx-nowrap" dir="auto">confirm_email</code>.</p>
+<p>The rate limit is 5 requests per hour, on the <code class="flx-nowrap" dir="auto">user:claim</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="send-an-email-confirmation-code">Send an email confirmation code</h2><a class="sl-anchor-link" href="#send-an-email-confirmation-code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Send an email confirmation code&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">email-verification/</span><wbr><span class="flx-route-segment">send</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/email-verification/send" aria-label="Copy the path /v1/users/@me/email-verification/send"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Emails a 6-digit code to the unconfirmed address of the account and returns an <a href="#email-code-delivery-object">email code delivery</a> object.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="send-an-email-confirmation-code-response"><span class="sr-only">Send an email confirmation code </span>Response</h3><a class="sl-anchor-link" href="#send-an-email-confirmation-code-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Send an email confirmation code Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:28.5%;--flx-col-width-desk:27.6%;--flx-col-width-mid:27.9%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:58.9%;--flx-col-width-desk:62.5%;--flx-col-width-mid:63.5%;--flx-col-width-wide:64.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="#email-code-delivery-object">email code delivery</a> object</td><td>The code was sent</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">USE_CLAIM_ROUTE</code> for an unclaimed account or one without an address</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">ACCOUNT_<wbr/>ALREADY_<wbr/>CLAIMED</code></span> for a confirmed address</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">EMAIL_<wbr/>CODES_<wbr/>UNAVAILABLE</code></span> when no code can be sent</td></tr></tbody></table></div>
+<p>The rate limit is 3 requests per 15 minutes, on the <code class="flx-nowrap" dir="auto">user:email_verification</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="confirm-the-email-address">Confirm the email address</h2><a class="sl-anchor-link" href="#confirm-the-email-address"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Confirm the email address&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">email-verification/</span><wbr><span class="flx-route-segment">confirm</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/email-verification/confirm" aria-label="Copy the path /v1/users/@me/email-verification/confirm"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Confirms the address with the emailed code and returns the updated <a href="/docs/http-api/users/#user-object">user</a> object.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="confirm-the-email-address-json-body"><span class="sr-only">Confirm the email address </span>JSON body</h3><a class="sl-anchor-link" href="#confirm-the-email-address-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Confirm the email address JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:30.5%;--flx-col-width-desk:30.5%;--flx-col-width-mid:30.5%;--flx-col-width-wide:30.5%"/><col style="--flx-col-width:14.5%;--flx-col-width-desk:14.5%;--flx-col-width-mid:14.5%;--flx-col-width-wide:14.5%"/><col style="--flx-col-width:55%;--flx-col-width-desk:55%;--flx-col-width-mid:55%;--flx-col-width-wide:55%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-code">code<a class="flx-field-anchor" href="#json-body-code" aria-label="Link to code" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The 6-digit code from the email</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="confirm-the-email-address-response"><span class="sr-only">Confirm the email address </span>Response</h3><a class="sl-anchor-link" href="#confirm-the-email-address-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Confirm the email address Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:6.9%"/><col style="--flx-col-width:28.5%;--flx-col-width-desk:27.6%;--flx-col-width-mid:27.9%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:58.9%;--flx-col-width-desk:62.5%;--flx-col-width-mid:63.5%;--flx-col-width-wide:64.7%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-object">user</a> object</td><td>The address was confirmed</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">INVALID_<wbr/>SIGN_<wbr/>IN_<wbr/>CODE</code></span> for a wrong code, <span class="flx-glue"><code class="flx-nowrap" dir="auto">SIGN_<wbr/>IN_<wbr/>CODE_<wbr/>EXPIRED</code></span> after 5 wrong tries, 10 minutes or an address change</td></tr></tbody></table></div>
+<p>ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>.</p>
+<p>The rate limit is 10 requests per minute, on the <span class="flx-glue"><code dir="auto">user:email_verification:confirm</code></span> bucket.</p>
+<a id="forget-authorized-ips"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="forget-authorised-ips">Forget authorised IPs</h2><a class="sl-anchor-link" href="#forget-authorised-ips"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Forget authorised IPs&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">DELETE</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">authorized-ips</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/authorized-ips" aria-label="Copy the path /v1/users/@me/authorized-ips"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Needs <a href="/docs/http-api/users/mfa/">two-factor authentication</a> for this action.</p></flx-route-header>
+<p>Deletes every authorised IP record, and the next sign-in from any address needs fresh authorisation. Needs <a href="/docs/http-api/users/mfa/#sudo-mode">sudo verification</a>.</p>
+<a id="forget-authorized-ips-json-body"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="forget-authorised-ips-json-body"><span class="sr-only">Forget authorised IPs </span>JSON body</h3><a class="sl-anchor-link" href="#forget-authorised-ips-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Forget authorised IPs JSON body&quot;</span></a></div>
+<p>The <a href="/docs/http-api/users/mfa/#sudo-verification-object">sudo verification object</a>, which can be empty when you send a sudo token.</p>
+<a id="forget-authorized-ips-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="forget-authorised-ips-response"><span class="sr-only">Forget authorised IPs </span>Response</h3><a class="sl-anchor-link" href="#forget-authorised-ips-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Forget authorised IPs Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table class="flx-stack"><colgroup><col style="--flx-col-width:17.8%;--flx-col-width-desk:17.8%;--flx-col-width-mid:17.8%;--flx-col-width-wide:17.8%"/><col style="--flx-col-width:31%;--flx-col-width-desk:31%;--flx-col-width-mid:31%;--flx-col-width-wide:31%"/><col style="--flx-col-width:51.2%;--flx-col-width-desk:51.2%;--flx-col-width-mid:51.2%;--flx-col-width-wide:51.2%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>204</td><td data-label="Body">empty</td><td>The records were deleted</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">SUDO_<wbr/>MODE_<wbr/>REQUIRED</code></span></td></tr></tbody></table></div>
+<p>The rate limit is 10 requests per minute, on the <span class="flx-glue"><code dir="auto">user:authorized_ips:forget</code></span> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="disable-current-account">Disable current account</h2><a class="sl-anchor-link" href="#disable-current-account"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Disable current account&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">disable</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/disable" aria-label="Copy the path /v1/users/@me/disable"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Needs <a href="/docs/http-api/users/mfa/">two-factor authentication</a> for this action.</p></flx-route-header>
+<p>Disables the account and keeps its data. Needs <a href="/docs/http-api/users/mfa/#sudo-mode">sudo verification</a>, and the response has no <code class="flx-nowrap" dir="auto">X-Fluxer-Sudo-Mode-JWT</code> header.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="disable-current-account-json-body"><span class="sr-only">Disable current account </span>JSON body</h3><a class="sl-anchor-link" href="#disable-current-account-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Disable current account JSON body&quot;</span></a></div>
+<p>The <a href="/docs/http-api/users/mfa/#sudo-verification-object">sudo verification object</a>, which can be empty when you send a sudo token.</p>
+<aside aria-label="Every session ends" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Every session ends</p><div class="starlight-aside__content"><p>Disabling deletes every session of the account, including the one that made the request. Signing in again enables the account unless a temporary suspension disabled it.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="disable-current-account-response"><span class="sr-only">Disable current account </span>Response</h3><a class="sl-anchor-link" href="#disable-current-account-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Disable current account Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:8.2%"/><col style="--flx-col-width:46.5%;--flx-col-width-desk:50%;--flx-col-width-mid:51.5%;--flx-col-width-wide:51.9%"/><col style="--flx-col-width:40.9%;--flx-col-width-desk:40.1%;--flx-col-width-mid:39.9%;--flx-col-width-wide:39.9%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>204</td><td data-label="Body">empty</td><td>The account was disabled</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">SUDO_<wbr/>MODE_<wbr/>REQUIRED</code></span></td></tr></tbody></table></div>
+<p>The rate limit is 5 requests per hour, on the <code class="flx-nowrap" dir="auto">user:account:disable</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="schedule-current-account-deletion">Schedule current account deletion</h2><a class="sl-anchor-link" href="#schedule-current-account-deletion"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Schedule current account deletion&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">delete</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/delete" aria-label="Copy the path /v1/users/@me/delete"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Needs <a href="/docs/http-api/users/mfa/">two-factor authentication</a> for this action.</p></flx-route-header>
+<p>Schedules deletion of the account and deletes every session. Needs <a href="/docs/http-api/users/mfa/#sudo-mode">sudo verification</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="schedule-current-account-deletion-json-body"><span class="sr-only">Schedule current account deletion </span>JSON body</h3><a class="sl-anchor-link" href="#schedule-current-account-deletion-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Schedule current account deletion JSON body&quot;</span></a></div>
+<p>The <a href="/docs/http-api/users/mfa/#sudo-verification-object">sudo verification object</a>, which can be empty when you send a sudo token, together with these fields.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table class="flx-stack"><colgroup><col style="--flx-col-width:31.4%;--flx-col-width-desk:24.7%;--flx-col-width-mid:21.6%;--flx-col-width-wide:17.3%"/><col style="--flx-col-width:15%;--flx-col-width-desk:11.8%;--flx-col-width-mid:10.3%;--flx-col-width-wide:8.2%"/><col style="--flx-col-width:53.6%;--flx-col-width-desk:63.5%;--flx-col-width-mid:68.1%;--flx-col-width-wide:74.5%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-immediate">immediate?<a class="flx-field-anchor" href="#json-body-immediate" aria-label="Link to immediate" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Delete the account now instead of after the grace period</td></tr><tr><td data-col="name" id="json-body-delete_messages">delete_messages?<a class="flx-field-anchor" href="#json-body-delete_messages" aria-label="Link to delete_messages" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Delete every message the account sent along with the account. Otherwise the messages stay, with the author removed</td></tr></tbody></table></div>
+<aside aria-label="Signing in cancels the deletion" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>Signing in cancels the deletion</p><div class="starlight-aside__content"><p>The deletion happens 14 days later by default, or within about a minute with <code class="flx-nowrap" dir="auto">immediate</code>. Signing in before then cancels it, together with the message deletion. Once erasure has started, it can&#39;t be cancelled any more.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="schedule-current-account-deletion-response"><span class="sr-only">Schedule current account deletion </span>Response</h3><a class="sl-anchor-link" href="#schedule-current-account-deletion-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Schedule current account deletion Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table class="flx-stack"><colgroup><col style="--flx-col-width:12.6%;--flx-col-width-desk:9.9%;--flx-col-width-mid:8.6%;--flx-col-width-wide:8.2%"/><col style="--flx-col-width:46.5%;--flx-col-width-desk:50%;--flx-col-width-mid:51.5%;--flx-col-width-wide:51.9%"/><col style="--flx-col-width:40.9%;--flx-col-width-desk:40.1%;--flx-col-width-mid:39.9%;--flx-col-width-wide:39.9%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">object with <span class="flx-glue"><code class="flx-nowrap" dir="auto">pending_<wbr/>deletion_<wbr/>at</code>,</span> an ISO 8601 timestamp</td><td>The deletion was scheduled for that time</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The account owns a guild, <code class="flx-nowrap" dir="auto">USER_OWNS_GUILDS</code></td></tr><tr><td>409</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">CONFLICT</code> when erasure has started</td></tr></tbody></table></div>
+<p>ReOverChat emails the account when it has an address, once when the deletion is scheduled for later and once when the deletion is done.</p>
+<p>The rate limit is 5 requests per hour, on the <code class="flx-nowrap" dir="auto">user:account:delete</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="accept-current-policies">Accept current policies</h2><a class="sl-anchor-link" href="#accept-current-policies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Accept current policies&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">terms-acceptance</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/terms-acceptance" aria-label="Copy the path /v1/users/@me/terms-acceptance"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Records acceptance of the current terms of service and that the privacy policy was shown, and returns the updated <a href="/docs/http-api/users/#user-object">user</a> object.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="accept-current-policies-json-body"><span class="sr-only">Accept current policies </span>JSON body</h3><a class="sl-anchor-link" href="#accept-current-policies-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Accept current policies JSON body&quot;</span></a></div>
+<p>The body is an empty object.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="accept-current-policies-response"><span class="sr-only">Accept current policies </span>Response</h3><a class="sl-anchor-link" href="#accept-current-policies-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Accept current policies Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:13.9%;--flx-col-width-desk:13.9%;--flx-col-width-mid:13.9%;--flx-col-width-wide:13.9%"/><col style="--flx-col-width:24.3%;--flx-col-width-desk:24.3%;--flx-col-width-mid:24.3%;--flx-col-width-wide:24.3%"/><col style="--flx-col-width:61.8%;--flx-col-width-desk:61.8%;--flx-col-width-mid:61.8%;--flx-col-width-wide:61.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body"><a href="/docs/http-api/users/#user-object">user</a> object</td><td>The acceptance was recorded</td></tr><tr><td>400</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td>The body is not a JSON object</td></tr></tbody></table></div>
+<p>ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>.</p>
+<p>The rate limit is 20 requests per minute, on the <code class="flx-nowrap" dir="auto">user:update</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="preview-profile-badges">Preview profile badges</h2><a class="sl-anchor-link" href="#preview-profile-badges"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Preview profile badges&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">profile-badges/</span><wbr><span class="flx-route-segment">preview</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/profile-badges/preview" aria-label="Copy the path /v1/users/@me/profile-badges/preview"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Returns the account&#39;s <a href="/docs/http-api/users/#profile-badge-object">profile badges</a> as others would see them with the given settings, and every badge the account has with whether those settings hide it. Nothing is saved.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="preview-profile-badges-json-body"><span class="sr-only">Preview profile badges </span>JSON body</h3><a class="sl-anchor-link" href="#preview-profile-badges-json-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Preview profile badges JSON body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:27%;--flx-col-width-desk:35.2%;--flx-col-width-mid:35.7%;--flx-col-width-wide:34%"/><col style="--flx-col-width:27%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:46%;--flx-col-width-desk:37.4%;--flx-col-width-mid:40.3%;--flx-col-width-wide:46.8%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="json-body-hidden_profile_badges-2">hidden_<wbr/>profile_<wbr/>badges?<a class="flx-field-anchor" href="#json-body-hidden_profile_badges-2" aria-label="Link to hidden_profile_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[string]</td><td>Preview with these <a href="/docs/http-api/users/#hiding-badges">badge keys</a> hidden</td></tr><tr><td data-col="name" id="json-body-premium_badge_masked-2">premium_<wbr/>badge_<wbr/>masked?<a class="flx-field-anchor" href="#json-body-premium_badge_masked-2" aria-label="Link to premium_badge_masked" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Preview with the premium badge masked</td></tr><tr><td data-col="name" id="json-body-premium_badge_timestamp_hidden-2">premium_<wbr/>badge_<wbr/>timestamp_<wbr/>hidden?<a class="flx-field-anchor" href="#json-body-premium_badge_timestamp_hidden-2" aria-label="Link to premium_badge_timestamp_hidden" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Preview with the premium badge date hidden</td></tr><tr><td data-col="name" id="json-body-operator_pass_badge_timestamp_hidden">operator_<wbr/>pass_<wbr/>badge_<wbr/>timestamp_<wbr/>hidden?<a class="flx-field-anchor" href="#json-body-operator_pass_badge_timestamp_hidden" aria-label="Link to operator_pass_badge_timestamp_hidden" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Preview with the date the Operator Pass was first held hidden</td></tr><tr><td data-col="name" id="json-body-operator_pass_badge_count_hidden">operator_<wbr/>pass_<wbr/>badge_<wbr/>count_<wbr/>hidden?<a class="flx-field-anchor" href="#json-body-operator_pass_badge_count_hidden" aria-label="Link to operator_pass_badge_count_hidden" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Preview with the number of Operator Passes hidden</td></tr></tbody></table></div>
+<p>A field you leave out keeps the saved value. The deprecated <code class="flx-nowrap" dir="auto">premium_badge_hidden</code>, <span class="flx-glue"><code dir="auto">premium_badge_sequence_hidden</code></span> and <span class="flx-glue"><code dir="auto">operator_pass_badge_hidden</code></span> fields work as in <a href="#modify-current-user">Modify current user</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="response-body">Response body</h3><a class="sl-anchor-link" href="#response-body"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Response body&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response body"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:27%;--flx-col-width-desk:35.2%;--flx-col-width-mid:35.7%;--flx-col-width-wide:34%"/><col style="--flx-col-width:27%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:46%;--flx-col-width-desk:37.4%;--flx-col-width-mid:40.3%;--flx-col-width-wide:46.8%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="response-body-profile_badges">profile_badges<a class="flx-field-anchor" href="#response-body-profile_badges" aria-label="Link to profile_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[<wbr/><a href="/docs/http-api/users/#profile-badge-object">profile badge</a> object]</td><td>The badges other people would see, in display order</td></tr><tr><td data-col="name" id="response-body-own_badges">own_badges<a class="flx-field-anchor" href="#response-body-own_badges" aria-label="Link to own_badges" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">array[<wbr/><a href="#own-profile-badge-object">own profile badge</a> object]</td><td>Every badge the account holds, in display order</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="own-profile-badge-object">Own profile badge object</h3><a class="sl-anchor-link" href="#own-profile-badge-object"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Own profile badge object&quot;</span></a></div>
+<p>A <a href="/docs/http-api/users/#profile-badge-object">profile badge</a> with a <code class="flx-nowrap" dir="auto">hidden</code> field. A masked Visionary badge is listed as <code class="flx-nowrap" dir="auto">visionary</code> here, because that is the key you hide.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Own profile badge object"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:27%;--flx-col-width-desk:35.2%;--flx-col-width-mid:35.7%;--flx-col-width-wide:34%"/><col style="--flx-col-width:27%;--flx-col-width-desk:27.4%;--flx-col-width-mid:24%;--flx-col-width-wide:19.2%"/><col style="--flx-col-width:46%;--flx-col-width-desk:37.4%;--flx-col-width-mid:40.3%;--flx-col-width-wide:46.8%"/></colgroup><thead data-pagefind-ignore><tr><th data-col="name">Field</th><th data-col="terse">Type</th><th>Description</th></tr></thead><tbody><tr><td data-col="name" id="own-profile-badge-object-key">key<a class="flx-field-anchor" href="#own-profile-badge-object-key" aria-label="Link to key" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The badge&#39;s identity, and the value to put in <span class="flx-glue"><code class="flx-nowrap" dir="auto">hidden_<wbr/>profile_<wbr/>badges</code></span></td></tr><tr><td data-col="name" id="own-profile-badge-object-kind">kind<a class="flx-field-anchor" href="#own-profile-badge-object-kind" aria-label="Link to kind" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The badge type</td></tr><tr><td data-col="name" id="own-profile-badge-object-label">label<a class="flx-field-anchor" href="#own-profile-badge-object-label" aria-label="Link to label" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The badge description in your locale</td></tr><tr><td data-col="name" id="own-profile-badge-object-asset">asset<a class="flx-field-anchor" href="#own-profile-badge-object-asset" aria-label="Link to asset" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The badge image hash, or null for a text badge, a custom badge or a built-in badge with a replaced image</td></tr><tr><td data-col="name" id="own-profile-badge-object-asset_url">asset_url<a class="flx-field-anchor" href="#own-profile-badge-object-asset_url" aria-label="Link to asset_url" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The image URL of a custom badge or of a built-in badge with a replaced image</td></tr><tr><td data-col="name" id="own-profile-badge-object-aspect_ratio">aspect_ratio<a class="flx-field-anchor" href="#own-profile-badge-object-aspect_ratio" aria-label="Link to aspect_ratio" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?number</td><td>The image width divided by its height</td></tr><tr><td data-col="name" id="own-profile-badge-object-caption">caption<a class="flx-field-anchor" href="#own-profile-badge-object-caption" aria-label="Link to caption" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The short badge text, such as <code class="flx-nowrap" dir="auto">#42</code></td></tr><tr><td data-col="name" id="own-profile-badge-object-href">href<a class="flx-field-anchor" href="#own-profile-badge-object-href" aria-label="Link to href" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The URL a click opens</td></tr><tr><td data-col="name" id="own-profile-badge-object-small_asset">small_asset?<a class="flx-field-anchor" href="#own-profile-badge-object-small_asset" aria-label="Link to small_asset" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">string</td><td>The image hash for 20 pixels and smaller</td></tr><tr><td data-col="name" id="own-profile-badge-object-count">count?<a class="flx-field-anchor" href="#own-profile-badge-object-count" aria-label="Link to count" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?integer</td><td>The number of Operator Passes the badge stands for</td></tr><tr><td data-col="name" id="own-profile-badge-object-accessible_label">accessible_<wbr/>label?<a class="flx-field-anchor" href="#own-profile-badge-object-accessible_label" aria-label="Link to accessible_label" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?string</td><td>The label for screen readers</td></tr><tr><td data-col="name" id="own-profile-badge-object-details">details?<a class="flx-field-anchor" href="#own-profile-badge-object-details" aria-label="Link to details" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">?<a href="/docs/http-api/users/#badge-details-object">badge details</a> object</td><td>The tooltip content</td></tr><tr><td data-col="name" id="own-profile-badge-object-hidden">hidden<a class="flx-field-anchor" href="#own-profile-badge-object-hidden" aria-label="Link to hidden" data-pagefind-ignore>#</a></td><td data-col="terse" data-label="Type">boolean</td><td>Whether the badge key is in the previewed <span class="flx-glue"><code class="flx-nowrap" dir="auto">hidden_<wbr/>profile_<wbr/>badges</code></span></td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="preview-profile-badges-response"><span class="sr-only">Preview profile badges </span>Response</h3><a class="sl-anchor-link" href="#preview-profile-badges-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Preview profile badges Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:13.9%;--flx-col-width-desk:13.9%;--flx-col-width-mid:13.9%;--flx-col-width-wide:13.9%"/><col style="--flx-col-width:24.3%;--flx-col-width-desk:24.3%;--flx-col-width-mid:24.3%;--flx-col-width-wide:24.3%"/><col style="--flx-col-width:61.8%;--flx-col-width-desk:61.8%;--flx-col-width-mid:61.8%;--flx-col-width-wide:61.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>200</td><td data-label="Body">response body</td><td>The badges were returned</td></tr></tbody></table></div>
+<p>The rate limit is 100 requests per 10 seconds, on the <code class="flx-nowrap" dir="auto">user:profile::target_id</code> bucket.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="reset-current-premium-state">Reset current premium state</h2><a class="sl-anchor-link" href="#reset-current-premium-state"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Reset current premium state&quot;</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">premium/</span><wbr><span class="flx-route-segment">reset</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/premium/reset" aria-label="Copy the path /v1/users/@me/premium/reset"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>Clears every premium field on the account. You need the <a href="/docs/http-api/users/#public-user-flags" class="flx-code-link"><code class="flx-nowrap" dir="auto">STAFF</code></a> flag.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="reset-current-premium-state-response"><span class="sr-only">Reset current premium state </span>Response</h3><a class="sl-anchor-link" href="#reset-current-premium-state-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">Section titled &quot;Reset current premium state Response&quot;</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Response"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:13.9%;--flx-col-width-desk:13.9%;--flx-col-width-mid:13.9%;--flx-col-width-wide:13.9%"/><col style="--flx-col-width:24.3%;--flx-col-width-desk:24.3%;--flx-col-width-mid:24.3%;--flx-col-width-wide:24.3%"/><col style="--flx-col-width:61.8%;--flx-col-width-desk:61.8%;--flx-col-width-mid:61.8%;--flx-col-width-wide:61.8%"/></colgroup><thead data-pagefind-ignore><tr><th>Status</th><th>Body</th><th>Condition</th></tr></thead><tbody><tr><td>204</td><td data-label="Body">empty</td><td>The premium state was cleared</td></tr><tr><td>403</td><td data-label="Body"><a href="/docs/http-api/#error-response">error response</a></td><td><code class="flx-nowrap" dir="auto">MISSING_ACCESS</code> without the <code class="flx-nowrap" dir="auto">STAFF</code> flag</td></tr></tbody></table></div>
+<p>ReOverChat sends <a href="/docs/gateway/events/#user-update">User Update</a>.</p>
+<p>The rate limit is 20 requests per minute, on the <code class="flx-nowrap" dir="auto">user:update</code> bucket.</p></div><footer class="sl-flex"><nav class="pagination-links print:hidden" aria-label="本节页面"><a href="/docs/zh-cn/http-api/users/" rel="prev">上一页<span class="link-title">用户</span></a><a href="/docs/zh-cn/http-api/users/settings/" rel="next">下一页<span class="link-title">用户设置</span></a></nav><p class="flx-attribution not-content" data-pagefind-ignore>ReOverChat 文档 · 基于 <a href="https://github.com/fluxerapp/fluxer" rel="noopener">Fluxer 文档</a> 修改 ·<a href="https://github.com/TY-China/ReOverChat/blob/main/LICENSE" rel="noopener">AGPL-3.0-or-later</a> ·<a href="https://github.com/TY-China/ReOverChat/blob/main/reoverchat_docs/UPSTREAM.md" rel="noopener">上游出处</a></p></footer><script id="flx-content-end" aria-hidden="true">
+	(() => {
+		try {
+			const entry = performance.getEntriesByType('navigation')[0];
+			const type = entry ? entry.type : 'navigate';
+			const restoring = type === 'reload' || type === 'back_forward';
+			const key = 'flx-scroll:' + location.pathname;
+			addEventListener('pagehide', () => {
+				try {
+					sessionStorage.setItem(key, String(Math.round(scrollY)));
+				} catch {}
+			});
+			if (restoring) {
+				const y = Number(sessionStorage.getItem(key));
+				if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+				const scroller = document.querySelector('.right-sidebar');
+				if (scroller) {
+					const top = Number(sessionStorage.getItem('flx-toc-scroll:' + location.pathname));
+					if (top > 0) scroller.scrollTop = top;
+					scroller.style.removeProperty('visibility');
+				}
+			}
+			if (!restoring && location.hash.length < 2) return;
+			const header = document.querySelector('header');
+			const navHeight = header ? header.getBoundingClientRect().height : 0;
+			for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+				const summary = toc.querySelector('summary');
+				const line = navHeight + (summary ? summary.getBoundingClientRect().height : 0) + 172;
+				const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+				let match = restoring ? undefined : links.find((link) => link.hash === location.hash);
+				if (!match) {
+					match = links[0];
+					for (const link of links) {
+						const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+						if (!heading) continue;
+						if (heading.getBoundingClientRect().top > line) break;
+						match = link;
+					}
+				}
+				if (!match) continue;
+				for (const link of toc.querySelectorAll('a[aria-current]')) link.removeAttribute('aria-current');
+				match.setAttribute('aria-current', 'true');
+				const label = toc.querySelector('.display-current');
+				if (label) label.textContent = match.textContent;
+			}
+		} catch {}
+	})();
+</script></div></div></main></div></div></div></div></body></html>

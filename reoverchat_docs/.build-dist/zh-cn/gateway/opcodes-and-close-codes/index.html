@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-a3jjspaa><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>操作码与关闭码 | ReOverChat 文档</title><link rel="canonical" href="https://chat.leatiny.icu/docs/zh-cn/gateway/opcodes-and-close-codes/"/><link rel="alternate" hreflang="en" href="https://chat.leatiny.icu/docs/gateway/opcodes-and-close-codes/"/><link rel="alternate" hreflang="zh-CN" href="https://chat.leatiny.icu/docs/zh-cn/gateway/opcodes-and-close-codes/"/><link rel="alternate" hreflang="x-default" href="https://chat.leatiny.icu/docs/gateway/opcodes-and-close-codes/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon-32x32.png" type="image/png"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="操作码与关闭码"/><meta property="og:type" content="article"/><meta property="og:url" content="https://chat.leatiny.icu/docs/zh-cn/gateway/opcodes-and-close-codes/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="主网关发送与接受的操作码，以及它使用的关闭码与原因。"/><meta property="og:site_name" content="ReOverChat 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="主网关发送与接受的操作码，以及它使用的关闭码与原因。"/><link rel="expect" href="#flx-content-end" blocking="render"><script>
+	(() => {
+		try {
+			if (location.hash.length < 2) return;
+			const entry = performance.getEntriesByType('navigation')[0];
+			if (entry && entry.type !== 'navigate') return;
+			const id = decodeURIComponent(location.hash.slice(1));
+			const styled = () =>
+				Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])')).every((link) => link.sheet);
+			const observer = new MutationObserver(() => {
+				const target = document.getElementById(id);
+				if (!target || !styled()) return;
+				const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+				if (Math.abs(target.getBoundingClientRect().top - padding) > 1) target.scrollIntoView();
+			});
+			const stop = () => observer.disconnect();
+			observer.observe(document.documentElement, {childList: true, subtree: true});
+			addEventListener('DOMContentLoaded', stop, {once: true});
+			for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+				addEventListener(name, stop, {once: true, passive: true});
+			}
+		} catch {}
+	})();
+</script><meta name="robots" content="index,follow"><meta name="darkreader-lock"><script type="module">var e=`.flx-table-scroll`;function t(e){return e.dataset.scrollLabel??`Scrollable content`}function n(e){e.scrollWidth>e.clientWidth+1?(e.tabIndex=0,e.setAttribute(`role`,`region`),e.setAttribute(`aria-label`,t(e))):(e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`))}var r=new ResizeObserver(t=>{for(let r of t){let t=r.target.closest(e);t!==null&&n(t)}});for(let t of document.querySelectorAll(e))n(t),r.observe(t),t.firstElementChild!==null&&r.observe(t.firstElementChild);</script><script>
+	window.StarlightThemeProvider = (() => {
+		let storedTheme = null;
+		try {
+			storedTheme = localStorage.getItem('starlight-theme');
+		} catch {}
+		const resolveTheme = () => {
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		};
+		document.documentElement.dataset.theme = resolveTheme();
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('flx-theme-switch button[data-theme-value]').forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+				});
+			},
+		};
+	})();
+</script><link rel="stylesheet" href="/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.ZP7jaXfc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-l5vqem5g]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-ygut5gyi]{display:block}.tablist-wrapper[data-astro-cid-ygut5gyi]{overflow-x:auto}[data-astro-cid-ygut5gyi][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-ygut5gyi]{display:flex}.tab[data-astro-cid-ygut5gyi]>[data-astro-cid-ygut5gyi][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-ygut5gyi] [data-astro-cid-ygut5gyi][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-ygut5gyi]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+</style><script type="module" src="/docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-a3jjspaa><a class="sl-skip-link" href="#_top" data-astro-cid-3zb5gluq>跳转到内容</a><div class="page sl-flex" data-astro-cid-h4rxsp2o><header class="header" data-astro-cid-h4rxsp2o><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.Dy844cyC.js"></script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`;function n(){try{return t(localStorage.getItem(e))}catch{return`auto`}}function r(t){try{localStorage.setItem(e,t)}catch{}}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{connectedCallback(){a(n());for(let e of this.querySelectorAll(`button[data-theme-value]`))e.addEventListener(`click`,()=>a(t(e.dataset.themeValue)))}};customElements.get(`flx-theme-switch`)||customElements.define(`flx-theme-switch`,o);</script><flx-header><a class="flx-brand" href="/docs/zh-cn/"><span class="flx-mark"><span class="flx-logo" role="img" aria-label="ReOverChat"></span></span><span class="sr-only">文档</span></a><nav class="flx-header-nav" aria-label="文档分区"><ul class="flx-header-links"><li><a class="flx-header-link" href="/docs/zh-cn/http-api/" aria-current="true">API</a></li><li><a class="flx-header-link" href="/docs/zh-cn/operator/">自托管</a></li><li><a class="flx-header-link" href="/docs/zh-cn/downloads/overview/">下载</a></li><li class="flx-header-home"><a class="flx-header-link" href="https://chat.leatiny.icu" rel="noopener">chat.leatiny.icu<svg class="flx-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 0.875rem;" data-astro-cid-l5vqem5g><path d="M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z"/><path d="M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z"/></svg><span class="sr-only">（离开文档）</span></a></li></ul></nav><div class="flx-header-tools"><a class="flx-header-link flx-header-support" href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a><a class="flx-header-pass" href="https://chat.leatiny.icu" rel="noopener">打开 ReOverChat</a><div class="flx-header-search"><site-search data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}" data-astro-cid-7n473m3y="true"><button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" data-astro-cid-7n473m3y><svg data-astro-cid-7n473m3y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-7n473m3y>搜索</span><kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true" data-astro-cid-7n473m3y><kbd data-astro-cid-7n473m3y>Ctrl</kbd><kbd data-astro-cid-7n473m3y>K</kbd></kbd></button><dialog style="padding: 0" aria-label="搜索" data-astro-cid-7n473m3y><div class="dialog-frame sl-flex" data-astro-cid-7n473m3y><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-7n473m3y>取消</button><div class="search-container" data-astro-cid-7n473m3y><div id="starlight__search" data-astro-cid-7n473m3y></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script></div><a class="flx-header-icon" href="https://github.com/TY-China/ReOverChat" rel="noopener" aria-label="ReOverChat on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><div class="flx-header-lang"><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/gateway/opcodes-and-close-codes/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/gateway/opcodes-and-close-codes/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-header></header><nav class="sidebar print:hidden" aria-label="主要" data-astro-cid-h4rxsp2o><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eafxhecl><svg class="open-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eafxhecl>菜单</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-h4rxsp2o="true"><div class="sidebar-content sl-flex" data-astro-cid-h4rxsp2o><flx-sidebar-mobile class="md:sl-hidden" data-astro-cid-wv7whodv="true"><nav aria-label="文档分区" data-astro-cid-wv7whodv><ul class="flx-mobile-links" data-astro-cid-wv7whodv><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/http-api/" aria-current="true" data-astro-cid-wv7whodv>API</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/operator/" data-astro-cid-wv7whodv>自托管</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/downloads/overview/" data-astro-cid-wv7whodv>下载</a></li><li data-astro-cid-wv7whodv><a href="https://chat.leatiny.icu" rel="noopener" data-astro-cid-wv7whodv>打开 ReOverChat</a></li><li data-astro-cid-wv7whodv><a href="https://github.com/TY-China/ReOverChat" rel="noopener" data-astro-cid-wv7whodv>GitHub</a></li></ul></nav><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>语言</span><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/gateway/opcodes-and-close-codes/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/gateway/opcodes-and-close-codes/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>外观</span><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-sidebar-mobile><sl-sidebar-state-persist data-hash="1neijj8" data-astro-cid-wv7whodv="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class extends HTMLElement {
+						connectedCallback() {
+							try {
+								const index = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[index] === 'boolean') details.open = state.open[index];
+							} catch {}
+						}
+					},
+				);
+			} catch {}
+		})();
+	</script><section class="flx-sidebar-section" aria-labelledby="flx-sidebar-API" data-astro-cid-wv7whodv><h2 class="flx-sidebar-heading" id="flx-sidebar-API" data-astro-cid-wv7whodv>API</h2><ul class="top-level" data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>入门</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>简介</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/snowflakes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>雪花 ID</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/contributing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>贡献指南</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/development-environment/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搭建开发环境</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/code-of-conduct/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>行为准则</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/errors/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>错误</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/announcement-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>公告频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/permissions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>角色与权限</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/captcha/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>CAPTCHA 验证处理</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/uploads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>附件上传</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/locales/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>语言区域</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/deployment-availability/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>部署可用性</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>HTTP API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/oauth2/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>OAuth2</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/connections/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>连接</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>用户</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/current-user/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>当前用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings-protobuf/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置 Protobuf</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/email-and-password/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>邮箱与密码修改</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/mfa/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>多因素认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/relationships/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>关系</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/notes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户备注</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/private-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>私密频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/push-notifications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>推送通知</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/content/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户内容收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物清单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/data-harvest/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>数据导出</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>消息</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/polls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>投票</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/thread-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/forums/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>论坛频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/read-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>已读状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/favorites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/memes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情包</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>GIF</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/webhooks/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Webhook</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>服务器</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-member-search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员搜索</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-moderation/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审核</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-emojis/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器表情</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-stickers/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/soundboard/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>音板</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/expressions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情与贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-audit-logs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审计日志</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>发现与内容</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/invites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Invites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/unfurl/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Unfurl</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>商业与付费</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/billing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Billing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/premium/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Premium</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gifts</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>实验性与主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/experiments/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Experiments</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/themes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Themes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>举报与安全</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Reports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>网关</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/commands/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>客户端命令</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/events/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关事件</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/event-filtering/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>事件过滤</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/limits-and-rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>限制与速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/opcodes-and-close-codes/" aria-current="page" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>操作码与关闭码</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>媒体代理</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/routes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>读取与资源路由</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/transformations/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>图片与视频转换</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/upload-relay/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>上传中继</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/responses-and-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>响应与限制</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>管理 API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/api-keys/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理 API 密钥</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/badges/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理徽章</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理举报</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/enforcement/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>处置决定</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/blocklists/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>黑名单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理发现</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/support-resources/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>支持资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/system-dms/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>系统私信</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gift-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物码</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关控制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理语音</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/bulk-jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>批量任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/archives/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>归档</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/search-indexes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搜索索引</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>语音</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/calls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>通话</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/streams/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>直播流</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/stage-instances/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>舞台实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-voice-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器语音状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/entrance-sounds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>入场音效</span></a></li></ul></details></li></ul></section><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			scroller.dataset.restored = '';
+			delete window._starlightScrollRestore;
+		})();
+	</script><script aria-hidden="true">
+		addEventListener('pagehide', () => {
+			try {
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const scroller = document.getElementById('starlight__sidebar');
+				if (!target || !scroller) return;
+				const open = [];
+				for (const point of target.querySelectorAll('sl-sidebar-restore')) {
+					const details = point.closest('details');
+					const index = parseInt(point.dataset.index || '');
+					if (details && !Number.isNaN(index)) open[index] = details.open;
+				}
+				sessionStorage.setItem(
+					'sl-sidebar-state',
+					JSON.stringify({hash: target.dataset.hash, open, scroll: scroller.scrollTop}),
+				);
+			} catch {}
+		});
+	</script></sl-sidebar-state-persist><script aria-hidden="true">
+	(() => {
+		try {
+			const pane = document.getElementById('starlight__sidebar');
+			const link = pane && pane.querySelector('.sidebar-content a[aria-current="page"]');
+			if (!link) return;
+			const restored = pane.dataset.restored !== undefined;
+			delete pane.dataset.restored;
+			const show = () => {
+				const box = pane.getBoundingClientRect();
+				if (box.height === 0) return;
+				const item = link.getBoundingClientRect();
+				if (item.top < box.top || item.bottom > box.bottom) {
+					pane.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
+			};
+			if (!restored) show();
+			pane.addEventListener('beforetoggle', (event) => {
+				if (event.newState === 'open') requestAnimationFrame(show);
+			});
+		} catch {}
+	})();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-h4rxsp2o><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-p6c6kpda><aside class="right-sidebar-container print:hidden" data-astro-cid-p6c6kpda><div class="right-sidebar" data-astro-cid-p6c6kpda><div class="lg:sl-hidden" data-astro-cid-4l6dosu4><mobile-starlight-toc data-astro-cid-j2jlnrjr="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-j2jlnrjr><details id="starlight__mobile-toc" data-astro-cid-j2jlnrjr><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-j2jlnrjr><span class="toggle sl-flex" data-astro-cid-j2jlnrjr>本页内容<svg class="caret" data-astro-cid-j2jlnrjr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-j2jlnrjr>概述</span></summary><div class="dropdown" data-astro-cid-j2jlnrjr><ul class="isMobile" style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#操作码" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>操作码</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#网关错误" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>网关错误</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#关闭码" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>关闭码</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#关闭原因" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>关闭原因</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.E5Rhp4tg.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4l6dosu4><div class="sl-container" data-astro-cid-4l6dosu4><starlight-toc><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页内容</h2><ul style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#操作码" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>操作码</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#网关错误" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>网关错误</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#关闭码" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>关闭码</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#关闭原因" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>关闭原因</span></a></li></ul></nav></starlight-toc><script aria-hidden="true">
+				(() => {
+					try {
+						const toc = document.currentScript.previousElementSibling;
+						const scroller = toc && toc.closest('.right-sidebar');
+						if (!scroller) return;
+						const key = 'flx-toc-scroll:' + location.pathname;
+						addEventListener('pagehide', () => {
+							try {
+								sessionStorage.setItem(key, String(scroller.scrollTop));
+							} catch {}
+						});
+						const entry = performance.getEntriesByType('navigation')[0];
+						if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) return;
+						if (Number(sessionStorage.getItem(key)) > 0) scroller.style.visibility = 'hidden';
+					} catch {}
+				})();
+			</script><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.C0YoqnIK.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-p6c6kpda><main data-pagefind-body lang="zh-CN" dir="ltr" data-astro-cid-a3jjspaa><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="flx-crumbs not-content" data-pagefind-ignore><p>API<span aria-hidden="true"> / </span><span>网关</span></p><p class="flx-crumbs-meta"><span>更新于 <time datetime="2027-01-02T11:02:03.000Z">2 January 2027</time></span><a href="https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/src/content/docs/zh-cn/gateway/opcodes-and-close-codes.md" rel="noopener">在 GitHub 上编辑</a></p></div><h1 id="_top" data-pagefind-ignore data-pagefind-meta="title">操作码与关闭码</h1></div></div><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="sl-markdown-content"><p>每个<a href="/docs/zh-cn/gateway/overview/#gateway-payload">网关负载</a>都有一个操作码，而<a href="/docs/zh-cn/gateway/overview/">网关</a>以关闭码结束连接。</p>
+<p><a id="opcodes"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="操作码">操作码</h2><a class="sl-anchor-link" href="#操作码"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「操作码」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="操作码">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:8%;--flx-col-width-desk:6.3%;--flx-col-width-mid:5.5%;--flx-col-width-wide:5.4%"><col style="--flx-col-width:30.4%;--flx-col-width-desk:29.5%;--flx-col-width-mid:29.7%;--flx-col-width-wide:29.8%"><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.2%;--flx-col-width-mid:64.8%;--flx-col-width-wide:64.8%"></colgroup><thead data-pagefind-ignore=""><tr><th>Op</th><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>0</td><td data-label="名称">Dispatch</td><td data-label="说明">服务端→客户端。一个事件，其名称在 <code class="flx-nowrap" dir="auto">t</code> 中、序号在 <code class="flx-nowrap" dir="auto">s</code> 中。用于 Identify 的 <a href="/docs/zh-cn/gateway/events/#rate-limited">Rate Limited</a> 事件没有 <code class="flx-nowrap" dir="auto">s</code></td></tr><tr><td>1</td><td data-label="名称">Heartbeat</td><td data-label="说明">双向。客户端在 <code class="flx-nowrap" dir="auto">d</code> 中发送其最后一个序号或 <code class="flx-nowrap" dir="auto">null</code>。收到服务端心跳时立即回复</td></tr><tr><td>2</td><td data-label="名称">Identify</td><td data-label="说明">客户端→服务端。用 <a href="/docs/zh-cn/gateway/commands/#identify">Identify 对象</a>启动会话</td></tr><tr><td>3</td><td data-label="名称">Presence Update</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#presence-update">Presence Update 对象</a></td></tr><tr><td>4</td><td data-label="名称">Voice State Update</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#voice-state-update">Voice State Update 对象</a></td></tr><tr><td>5</td><td data-label="名称">Voice Server Ping</td><td data-label="说明">保留。网关会关闭发送它的客户端</td></tr><tr><td>6</td><td data-label="名称">Resume</td><td data-label="说明">客户端→服务端。用 <a href="/docs/zh-cn/gateway/commands/#resume">Resume 对象</a>恢复会话</td></tr><tr><td>7</td><td data-label="名称">Reconnect</td><td data-label="说明">服务端→客户端，不带 <code class="flx-nowrap" dir="auto">d</code>，随后以 <code class="flx-nowrap" dir="auto">4000</code> 关闭。请 Reconnect 并<a href="/docs/zh-cn/gateway/commands/#resume">恢复</a>；如果套接字尚无会话则重新 Identify</td></tr><tr><td>8</td><td data-label="名称">Request Guild Members</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#request-guild-members">Request Guild Members 对象</a></td></tr><tr><td>9</td><td data-label="名称">Invalid Session</td><td data-label="说明">服务端→客户端，始终带 <code class="flx-nowrap" dir="auto">d: false</code>。请用 Identify 开始新会话</td></tr><tr><td>10</td><td data-label="名称">Hello</td><td data-label="说明">服务端→客户端，带 <span class="flx-glue"><code class="flx-nowrap" dir="auto">heartbeat_<wbr>interval</code>；</span>WebSocket 打开后立即发送</td></tr><tr><td>11</td><td data-label="名称">Heartbeat ACK</td><td data-label="说明">服务端→客户端，不带 <code class="flx-nowrap" dir="auto">d</code>；每接受一次心跳发送一条</td></tr><tr><td>12</td><td data-label="名称">Gateway Error</td><td data-label="说明">服务端→客户端。一个<a href="#gateway-error">被拒绝的语音加入或更新</a></td></tr><tr><td>13</td><td data-label="名称">Voice Signal</td><td data-label="说明">客户端→服务端。发给另一个语音连接的 <a href="/docs/zh-cn/gateway/commands/#voice-signal">Voice Signal 对象</a></td></tr><tr><td>14</td><td data-label="名称">Lazy Request</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#lazy-request">Lazy Request 对象</a></td></tr><tr><td>15</td><td data-label="名称">Request Guild Counts</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#request-guild-counts">Request Guild Counts 对象</a></td></tr><tr><td>16</td><td data-label="名称">Request Channel Member Counts</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#request-channel-member-counts">Request Channel Member Counts 对象</a></td></tr><tr><td>18</td><td data-label="名称">Stream Create</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#stream-create">Stream Create 对象</a></td></tr><tr><td>19</td><td data-label="名称">Stream Delete</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#stream-delete">Stream Delete 对象</a></td></tr><tr><td>20</td><td data-label="名称">Stream Watch</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#stream-watch">Stream Watch 对象</a></td></tr><tr><td>21</td><td data-label="名称">Stream Ping</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#stream-ping">Stream Ping 对象</a></td></tr><tr><td>22</td><td data-label="名称">Stream Set Paused</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#stream-set-paused">Stream Set Paused 对象</a></td></tr><tr><td>28</td><td data-label="名称">Request Forum Unreads</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/threads/#request-forum-unreads">Request Forum Unreads 对象</a></td></tr><tr><td>31</td><td data-label="名称">Request Soundboard Sounds</td><td data-label="说明">客户端→服务端。<a href="/docs/zh-cn/gateway/commands/#request-soundboard-sounds">Request Soundboard Sounds 对象</a></td></tr></tbody></table></div>
+<p>不在上表中的服务端操作码请忽略。</p>
+<p><a id="gateway-error"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="网关错误">网关错误</h2><a class="sl-anchor-link" href="#网关错误"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「网关错误」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">12</code> 告知发送 <a href="/docs/zh-cn/gateway/commands/#voice-state-update">Voice State Update</a> 的会话：ReOverChat 拒绝了它。它没有 <code class="flx-nowrap" dir="auto">s</code> 或 <code class="flx-nowrap" dir="auto">t</code>，连接保持打开。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="网关错误">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:22.6%;--flx-col-width-desk:21.2%;--flx-col-width-mid:13.9%;--flx-col-width-wide:13%"><col style="--flx-col-width:15.8%;--flx-col-width-desk:14.6%;--flx-col-width-mid:9.7%;--flx-col-width-wide:9%"><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.2%;--flx-col-width-mid:76.4%;--flx-col-width-wide:78%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>code</td><td data-label="类型">string</td><td data-label="说明">拒绝码</td></tr><tr><td>message</td><td data-label="类型">string</td><td data-label="说明">供日志使用的可读描述</td></tr><tr><td>fluxer_voice?</td><td data-label="类型">boolean</td><td data-label="说明">只有当拒绝针对 <a href="/docs/zh-cn/voice/#fluxer-voice">ReOverChat 语音服务器</a>时才以 <code class="flx-nowrap" dir="auto">true</code> 发送。两个 <span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>E2EE_<wbr>REQUIRED</code></span> 原因共用同一个码，请用该字段区分</td></tr></tbody></table></div>
+<div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.ohs3n.css"><script type="module" src="/docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:73ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">12</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">code</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">VOICE_</span><wbr><span style="--0:#A3D4B4;--1:#2C6A43">P2P_</span><wbr><span style="--0:#A3D4B4;--1:#2C6A43">CONSENT_</span><wbr><span style="--0:#A3D4B4;--1:#2C6A43">REQUIRED</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">message</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">This</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">call</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">is</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span class="ec-glue"><span style="--0:#A3D4B4;--1:#2C6A43">peer-to-peer</span></span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">and</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">requires</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">agreement</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">to</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">join</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 12,  &#x22;d&#x22;: {    &#x22;code&#x22;: &#x22;VOICE_P2P_CONSENT_REQUIRED&#x22;,    &#x22;message&#x22;: &#x22;This call is peer-to-peer and requires agreement to join&#x22;  }}"><div></div></button></div></figure></div>
+<p>被拒绝的语音加入或更新会得到以下码之一。请向用户说明失败原因。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="网关错误">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:25.1%;--flx-col-width-desk:33.8%;--flx-col-width-mid:33.9%;--flx-col-width-wide:32.4%"><col style="--flx-col-width:25.1%;--flx-col-width-desk:28.3%;--flx-col-width-mid:25.2%;--flx-col-width-wide:21%"><col style="--flx-col-width:49.8%;--flx-col-width-desk:37.9%;--flx-col-width-mid:40.9%;--flx-col-width-wide:46.6%"></colgroup><thead data-pagefind-ignore=""><tr><th>码</th><th>消息</th><th>起因</th></tr></thead><tbody><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>PERMISSION_<wbr>DENIED</code></span></td><td data-label="消息">缺少语音权限</td><td data-label="起因">成员缺少 VIEW_CHANNEL 或 CONNECT</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>MEMBER_<wbr>TIMED_<wbr>OUT</code></span></td><td data-label="消息">语音成员处于禁言状态</td><td data-label="起因">该成员处于有效的禁言（timeout）中</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>CHANNEL_<wbr>FULL</code></span></td><td data-label="消息">语音频道已满</td><td data-label="起因">频道已达其 <code class="flx-nowrap" dir="auto">user_limit</code>（在 <a href="/docs/zh-cn/voice/#fluxer-voice">ReOverChat 语音服务器</a>上的房间中，仅对无频道 <code class="flx-nowrap" dir="auto">MOVE_MEMBERS</code> 权限且非舞台主持人的成员生效）；LiveKit 房间中有人开摄像头时已达 25 人；对等通话已满；或 ReOverChat 语音服务器上的房间已达到其服务器报告的连接或加密组上限</td></tr><tr><td><code dir="auto">VOICE_<wbr>CONNECTION_<wbr>LIMIT_<wbr>REACHED</code></td><td data-label="消息">已达语音连接上限</td><td data-label="起因">用户在该频道已有 <span class="flx-glue"><code class="flx-nowrap" dir="auto">voice_<wbr>connection_<wbr>limit</code></span> 个连接</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>CAMERA_<wbr>USER_<wbr>LIMIT</code></span></td><td data-label="消息">频道内用户过多，无法开启摄像头</td><td data-label="起因">LiveKit 房间中已有 25 名成员开启摄像头。ReOverChat 语音服务器上的房间不会拒绝摄像头，而是降低视频质量</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>UNCLAIMED_<wbr>ACCOUNT</code></span></td><td data-label="消息">认领账号后才能加入语音</td><td data-label="起因">未认领账号加入一对一通话，或加入它并不拥有的服务器中的语音频道</td></tr><tr><td><code dir="auto">VOICE_<wbr>ACCOUNT_<wbr>VERIFICATION_<wbr>REQUIRED</code></td><td data-label="消息">确认邮箱地址后才能加入语音</td><td data-label="起因">实例的 <code class="flx-nowrap" dir="auto">interaction_tier</code> 为 <code class="flx-nowrap" dir="auto">enforced</code> 且账号未<a href="/docs/zh-cn/http-api/users/#account-tiers">验证</a></td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>AGE_<wbr>RESTRICTED</code></span></td><td data-label="消息">必须年满 18 岁才能加入此频道</td><td data-label="起因">未满 18 岁的账号加入或被移入 18+ 的语音或舞台频道，或 18+ 服务器中的任何语音或舞台频道</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>E2EE_<wbr>REQUIRED</code></span></td><td data-label="消息">此语音频道采用端到端加密，需要支持 E2EE 的客户端</td><td data-label="起因">语音加密已开启，频道内所有人均 <code class="flx-nowrap" dir="auto">e2ee_capable</code>，而该会话（非机器人）未在 Identify 中声明支持</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>E2EE_<wbr>REQUIRED</code></span></td><td data-label="消息">此通话使用 ReOverChat 的新语音系统，当前应用尚无法加入</td><td data-label="起因">频道或通话位于（或即将启动于）<a href="/docs/zh-cn/voice/#fluxer-voice">ReOverChat 语音服务器</a>，而加入时未发送 <code class="flx-nowrap" dir="auto">fluxer_voice: true</code></td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>ENGINE_<wbr>UNAVAILABLE</code></span></td><td data-label="消息">新语音系统当前不可用，请稍后重试。</td><td data-label="起因">加入时发送了 <code class="flx-nowrap" dir="auto">fluxer_voice: true</code>，目标频道或通话位于（或即将启动于）ReOverChat 语音服务器，但当前没有可承接的 ReOverChat 语音服务器。规则见 <a href="/docs/zh-cn/gateway/events/#fluxer-voice">ReOverChat 语音</a></td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>NOT_<wbr>CONFIGURED</code></span></td><td data-label="消息">此实例尚未配置语音。</td><td data-label="起因">通话将启动于 LiveKit，实例没有 LiveKit 服务器，且其 ReOverChat 语音配置中 <code class="flx-nowrap" dir="auto">enabled</code> 为开。若 <code class="flx-nowrap" dir="auto">enabled</code> 为关，此类加入会以 <span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>TOKEN_<wbr>FAILED</code></span> 失败</td></tr><tr><td><code dir="auto">VOICE_<wbr>P2P_<wbr>CONSENT_<wbr>REQUIRED</code></td><td data-label="消息">此通话是对等通话，加入需征得同意</td><td data-label="起因">通话为对等通话且加入时未发送 <code class="flx-nowrap" dir="auto">p2p: true</code>。询问用户后带 <code class="flx-nowrap" dir="auto">p2p: true</code> 重新加入，参见<a href="/docs/zh-cn/gateway/events/#peer-to-peer-voice">对等语音</a></td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>P2P_<wbr>UNAVAILABLE</code></span></td><td data-label="消息">本次加入无法使用对等语音</td><td data-label="起因">网关拒绝了本次加入的对等语音</td></tr><tr><td><code dir="auto">VOICE_<wbr>P2P_<wbr>NATIVE_<wbr>REQUIRED</code></td><td data-label="消息">此频道让大家直连，请使用桌面应用加入。</td><td data-label="起因">该语音频道具有 <code class="flx-nowrap" dir="auto">rtc_p2p</code>，正在或将以直接网状（mesh）方式运行于 <a href="/docs/zh-cn/voice/#fluxer-voice">ReOverChat 语音服务器</a>上，且加入并非来自能打开直连的桌面应用。参见<a href="/docs/zh-cn/admin-api/fluxer-voice/#peer-to-peer-channels">对等频道</a></td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">VOICE_<wbr>TOKEN_<wbr>FAILED</code></span></td><td data-label="消息">获取语音令牌失败</td><td data-label="起因">ReOverChat 无法签发语音令牌。请稍后重试加入</td></tr><tr><td><code class="flx-nowrap" dir="auto">STAGE_FULL</code></td><td data-label="消息">此舞台已满</td><td data-label="起因">舞台已达其 <code class="flx-nowrap" dir="auto">user_limit</code> 或实例上限，或该服务器的舞台已达到实例的观众上限</td></tr><tr><td><span class="flx-glue"><code class="flx-nowrap" dir="auto">STAGE_<wbr>CLIENT_<wbr>UNSUPPORTED</code></span></td><td data-label="消息">请更新应用后再加入舞台</td><td data-label="起因">会话加入舞台频道时未携带 <code class="flx-nowrap" dir="auto">STAGE_CHANNELS</code> <a href="/docs/zh-cn/gateway/commands/#session-flags">会话标志</a></td></tr><tr><td><code dir="auto">STAGE_<wbr>CHANNELS_<wbr>UNAVAILABLE</code></td><td data-label="消息">此社区不可用舞台频道</td><td data-label="起因">该服务器具有 <span class="flx-glue"><code class="flx-nowrap" dir="auto">STAGE_<wbr>CHANNELS_<wbr>DISABLED</code></span></td></tr></tbody></table></div>
+<p>ReOverChat 会静默丢弃其他无效更新而不返回网关错误，例如未知或不属于你的 <code class="flx-nowrap" dir="auto">connection_id</code>、与更新不匹配的 <code class="flx-nowrap" dir="auto">viewer_stream_keys</code> 项，或不存在的频道/成员。</p>
+<p>连接到 ReOverChat 语音服务器的连接是另一条独立的 WebSocket，有自己的操作码与关闭码，本页不涉及。</p>
+<p><a id="close-codes"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="关闭码">关闭码</h2><a class="sl-anchor-link" href="#关闭码"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「关闭码」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="关闭码">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:10.9%;--flx-col-width-desk:8.6%;--flx-col-width-mid:7.5%;--flx-col-width-wide:6%"><col style="--flx-col-width:24.3%;--flx-col-width-desk:20.2%;--flx-col-width-mid:18.5%;--flx-col-width-wide:16.1%"><col style="--flx-col-width:64.8%;--flx-col-width-desk:71.2%;--flx-col-width-mid:74%;--flx-col-width-wide:77.9%"></colgroup><thead data-pagefind-ignore=""><tr><th>关闭码</th><th>名称</th><th>含义</th></tr></thead><tbody><tr><td>4000</td><td data-label="名称">Unknown error</td><td data-label="含义">紧接其前是操作码 7；会话创建失败；或 Resume 中的会话无响应</td></tr><tr><td>4001</td><td data-label="名称">Unknown opcode</td><td data-label="含义">未定义或仅服务端的操作码；不带 <code class="flx-nowrap" dir="auto">d</code> 且非 Identify/Resume 的负载；操作码 28 但无<a href="/docs/zh-cn/gateway/threads/#session-flag">子区访问权限</a>或 <code class="flx-nowrap" dir="auto">d</code> 不是对象；实例关闭 ReOverChat 语音时的操作码 18 至 22；或实例关闭音板时的操作码 31</td></tr><tr><td>4002</td><td data-label="名称">Decode error</td><td data-label="含义">负载大小、压缩、编码或命令字段无效</td></tr><tr><td>4003</td><td data-label="名称">Not authenticated</td><td data-label="含义">在 Identify 或 Resume 之前收到命令，或在 Hello 之后一个心跳间隔内未收到 Identify 或 Resume</td></tr><tr><td>4004</td><td data-label="名称">Authentication failed</td><td data-label="含义">令牌无效，或在 Resume 中该令牌不拥有该会话</td></tr><tr><td>4005</td><td data-label="名称">Already authenticated</td><td data-label="含义">已附加会话时又收到 Identify 或 Resume，或缺少 <code class="flx-nowrap" dir="auto">d</code></td></tr><tr><td>4007</td><td data-label="名称">Invalid sequence</td><td data-label="含义">心跳的 <code class="flx-nowrap" dir="auto">d</code> 不是整数或 <code class="flx-nowrap" dir="auto">null</code>，或 Resume 的 <code class="flx-nowrap" dir="auto">seq</code> <a href="#invalid-sequence">超出范围</a></td></tr><tr><td>4008</td><td data-label="名称">Rate limited</td><td data-label="含义">超出了连接、负载、源 IP 或会话预算</td></tr><tr><td>4009</td><td data-label="名称">Session timeout</td><td data-label="含义">在<a href="/docs/zh-cn/gateway/limits-and-rate-limits/#session-lifecycle">心跳超时</a>内未确认任何心跳</td></tr><tr><td>4010</td><td data-label="名称">Invalid shard</td><td data-label="含义">Identify 的 <code class="flx-nowrap" dir="auto">shard</code> 不是合法的 <code class="flx-nowrap" dir="auto">[shard_id, shard_count]</code> 对<sup>1</sup></td></tr><tr><td>4011</td><td data-label="名称">Sharding required</td><td data-label="含义">单个机器人会话所属的服务器超过 2,500 个<sup>2</sup></td></tr><tr><td>4012</td><td data-label="名称">Invalid API version</td><td data-label="含义">缺少 <code class="flx-nowrap" dir="auto">v</code> 连接参数，或它不是 <code class="flx-nowrap" dir="auto">1</code></td></tr></tbody></table></div>
+<p><sup>1</sup> <code class="flx-nowrap" dir="auto">shard_count</code> 为 1 到 16,384，<code class="flx-nowrap" dir="auto">shard_id</code> 是小于它的非负整数</p>
+<p><sup>2</sup> 网关在分片过滤后统计服务器数。请提高 <code class="flx-nowrap" dir="auto">shard_count</code>，直到每个分片至多 2,500 个。</p>
+<p>如果连接已有会话，在网络故障或除 <code class="flx-nowrap" dir="auto">1000</code>、<code class="flx-nowrap" dir="auto">1001</code> 以外的任何关闭之后 60,000 毫秒内都可以 <a href="/docs/zh-cn/gateway/commands/#resume">Resume</a>。客户端以 <code class="flx-nowrap" dir="auto">1000</code> 或 <code class="flx-nowrap" dir="auto">1001</code> 关闭会立即结束会话；计划恢复时请用其他关闭码（如 <code class="flx-nowrap" dir="auto">4000</code>）。当 Resume 以 <code class="flx-nowrap" dir="auto">4004</code> 或 <code class="flx-nowrap" dir="auto">4007</code> 关闭时会话仍然保留，可以重试。Resume 只会重放仍在<a href="/docs/zh-cn/gateway/limits-and-rate-limits/#replay-and-backpressure">重放缓冲区</a>中的事件。</p>
+<p>在收到 <code class="flx-nowrap" dir="auto">4004</code>、<code class="flx-nowrap" dir="auto">4010</code> 或 <code class="flx-nowrap" dir="auto">4012</code> 之后，请在重新连接前修改令牌、分片对或版本。</p>
+<p><a id="invalid-sequence"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="无效序列">无效序列</h3><a class="sl-anchor-link" href="#无效序列"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「无效序列」的链接</span></a></div>
+<p>心跳只有在已附加会话之后才会以 <code class="flx-nowrap" dir="auto">4007</code> 关闭。</p>
+<p>Resume 在 <code class="flx-nowrap" dir="auto">seq</code> 为负数、高于会话最后一个已派发序号或低于最后一个已确认序号时以 <code class="flx-nowrap" dir="auto">4007</code> 关闭。<code class="flx-nowrap" dir="auto">seq</code> 在这两个边界之内但早于重放缓冲区中最旧事件时，会得到 <code class="flx-nowrap" dir="auto">d: false</code> 的操作码 9，会话仍可用。</p>
+<p><a id="close-reasons"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="关闭原因">关闭原因</h2><a class="sl-anchor-link" href="#关闭原因"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「关闭原因」的链接</span></a></div>
+<p>每个 4000 段关闭码的关闭都有原因。请按关闭码分支处理，并把原因写入日志。以下原因比其关闭码说明了更多信息。其他关闭码以关闭码本身的名称作为原因。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="关闭原因">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:38.8%;--flx-col-width-desk:38.4%;--flx-col-width-mid:35.7%;--flx-col-width-wide:32.8%"><col style="--flx-col-width:10.9%;--flx-col-width-desk:8.6%;--flx-col-width-mid:7.5%;--flx-col-width-wide:6%"><col style="--flx-col-width:50.3%;--flx-col-width-desk:53%;--flx-col-width-mid:56.8%;--flx-col-width-wide:61.2%"></colgroup><thead data-pagefind-ignore=""><tr><th>原因</th><th class="num">关闭码</th><th>起因</th></tr></thead><tbody><tr><td><code class="flx-nowrap" dir="auto">Failed to start session</code></td><td class="num" data-label="关闭码"><span class="flx-num">4000</span></td><td data-label="起因">会话创建因未归类的原因失败</td></tr><tr><td><code class="flx-nowrap" dir="auto">Session unavailable</code></td><td class="num" data-label="关闭码"><span class="flx-num">4000</span></td><td data-label="起因">Resume 期间会话无响应</td></tr><tr><td><code dir="auto">Session drain requested; reconnect to continue</code></td><td class="num" data-label="关闭码"><span class="flx-num">4000</span></td><td data-label="起因">紧接关闭之前收到操作码 7</td></tr><tr><td><code dir="auto">Compression failed: <span class="flx-nowrap">zstd-stream</span></code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">zstd 连接上 Hello 无法被压缩</td></tr><tr><td><code class="flx-nowrap" dir="auto">Payload too large</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">消息超过 16,384 字节（线路传输或解压后）</td></tr><tr><td><code class="flx-nowrap" dir="auto">Decompression failed</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">压缩消息无法解压</td></tr><tr><td><code class="flx-nowrap" dir="auto">Decode failed</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">负载不是合法 JSON 或不是对象</td></tr><tr><td><code class="flx-nowrap" dir="auto">Invalid payload</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">解码后的对象没有 <code class="flx-nowrap" dir="auto">op</code></td></tr><tr><td><code class="flx-nowrap" dir="auto">Invalid identify payload</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">Identify 缺少 <code class="flx-nowrap" dir="auto">token</code> 或 <code class="flx-nowrap" dir="auto">properties</code>，或 <code class="flx-nowrap" dir="auto">properties</code>、<code class="flx-nowrap" dir="auto">ignored_events</code>、<code class="flx-nowrap" dir="auto">flags</code> 无效（例如 <code class="flx-nowrap" dir="auto">ignored_events</code> 超过 256 个或 <code class="flx-nowrap" dir="auto">flags</code> 为负）</td></tr><tr><td><code class="flx-nowrap" dir="auto">Invalid resume payload</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">Resume 缺少 <code class="flx-nowrap" dir="auto">token</code>、<code class="flx-nowrap" dir="auto">session_id</code> 或整数 <code class="flx-nowrap" dir="auto">seq</code>，或字段类型错误</td></tr><tr><td><code class="flx-nowrap" dir="auto">Invalid presence payload</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">Presence Update 不是对象、没有 <code class="flx-nowrap" dir="auto">status</code>，或 <code class="flx-nowrap" dir="auto">status</code> 为非空字符串但不在允许的集合内</td></tr><tr><td><code class="flx-nowrap" dir="auto">Invalid voice payload</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">Voice State Update 的 <code class="flx-nowrap" dir="auto">d</code> 不是对象</td></tr><tr><td><code dir="auto">Invalid soundboard sounds payload</code></td><td class="num" data-label="关闭码"><span class="flx-num">4002</span></td><td data-label="起因">Request Soundboard Sounds 的 <code class="flx-nowrap" dir="auto">d</code> 不是对象</td></tr><tr><td><code class="flx-nowrap" dir="auto">Invalid token</code></td><td class="num" data-label="关闭码"><span class="flx-num">4004</span></td><td data-label="起因">Identify 的令牌不是 1 到 256 字节且至少含一个可见字符的字符串、被后端拒绝，或 Resume 的令牌不拥有该会话</td></tr><tr><td><code class="flx-nowrap" dir="auto">Too many connections</code></td><td class="num" data-label="关闭码"><span class="flx-num">4008</span></td><td data-label="起因">源 IP 已有 256 个并发连接</td></tr><tr><td><code class="flx-nowrap" dir="auto">Rate limited</code></td><td class="num" data-label="关闭码"><span class="flx-num">4008</span></td><td data-label="起因">超出 WebSocket、会话或源 IP 的负载预算，或在 Ready/Resumed 之前排队的命令超过 64 条</td></tr><tr><td><code class="flx-nowrap" dir="auto">Too many sessions</code></td><td class="num" data-label="关闭码"><span class="flx-num">4008</span></td><td data-label="起因">该用户已有 100 个活跃会话；机器人没有限制</td></tr><tr><td><code dir="auto">Session starts rate limited, retry after &#x3C;N>s</code></td><td class="num" data-label="关闭码"><span class="flx-num">4008</span></td><td data-label="起因">该机器人在最近 60 秒内为此分片启动了 6 次会话。关闭前会先收到带有精确 <code class="flx-nowrap" dir="auto">retry_after</code> 的 <a href="/docs/zh-cn/gateway/events/#rate-limited">Rate Limited</a> 事件</td></tr><tr><td><code class="flx-nowrap" dir="auto">Identify rate limited</code></td><td class="num" data-label="关闭码"><span class="flx-num">4008</span></td><td data-label="起因">源 IP 在 60 秒窗口内发送了超过 300 条 Identify 与 Resume 命令</td></tr><tr><td><code class="flx-nowrap" dir="auto">Resume rate limited</code></td><td class="num" data-label="关闭码"><span class="flx-num">4008</span></td><td data-label="起因">同一每 IP 预算被 Resume 耗尽</td></tr><tr><td><code class="flx-nowrap" dir="auto">Heartbeat timeout</code></td><td class="num" data-label="关闭码"><span class="flx-num">4009</span></td><td data-label="起因">在<a href="/docs/zh-cn/gateway/limits-and-rate-limits/#session-lifecycle">心跳超时</a>内未确认任何心跳</td></tr></tbody></table></div>
+<p>网关会静默丢弃<a href="/docs/zh-cn/gateway/commands/">部分超出配额的命令</a>（如 Presence Update 和 Voice Signal），而不会关闭连接。</p></div><footer class="sl-flex"><nav class="pagination-links print:hidden" aria-label="本节页面"><a href="/docs/zh-cn/gateway/limits-and-rate-limits/" rel="prev">上一页<span class="link-title">限制与速率限制</span></a><a href="/docs/zh-cn/media-proxy/overview/" rel="next">下一页<span class="link-title">概览</span></a></nav><p class="flx-attribution not-content" data-pagefind-ignore>ReOverChat 文档 · 基于 <a href="https://github.com/fluxerapp/fluxer" rel="noopener">Fluxer 文档</a> 修改 ·<a href="https://github.com/TY-China/ReOverChat/blob/main/LICENSE" rel="noopener">AGPL-3.0-or-later</a> ·<a href="https://github.com/TY-China/ReOverChat/blob/main/reoverchat_docs/UPSTREAM.md" rel="noopener">上游出处</a></p></footer><script id="flx-content-end" aria-hidden="true">
+	(() => {
+		try {
+			const entry = performance.getEntriesByType('navigation')[0];
+			const type = entry ? entry.type : 'navigate';
+			const restoring = type === 'reload' || type === 'back_forward';
+			const key = 'flx-scroll:' + location.pathname;
+			addEventListener('pagehide', () => {
+				try {
+					sessionStorage.setItem(key, String(Math.round(scrollY)));
+				} catch {}
+			});
+			if (restoring) {
+				const y = Number(sessionStorage.getItem(key));
+				if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+				const scroller = document.querySelector('.right-sidebar');
+				if (scroller) {
+					const top = Number(sessionStorage.getItem('flx-toc-scroll:' + location.pathname));
+					if (top > 0) scroller.scrollTop = top;
+					scroller.style.removeProperty('visibility');
+				}
+			}
+			if (!restoring && location.hash.length < 2) return;
+			const header = document.querySelector('header');
+			const navHeight = header ? header.getBoundingClientRect().height : 0;
+			for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+				const summary = toc.querySelector('summary');
+				const line = navHeight + (summary ? summary.getBoundingClientRect().height : 0) + 172;
+				const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+				let match = restoring ? undefined : links.find((link) => link.hash === location.hash);
+				if (!match) {
+					match = links[0];
+					for (const link of links) {
+						const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+						if (!heading) continue;
+						if (heading.getBoundingClientRect().top > line) break;
+						match = link;
+					}
+				}
+				if (!match) continue;
+				for (const link of toc.querySelectorAll('a[aria-current]')) link.removeAttribute('aria-current');
+				match.setAttribute('aria-current', 'true');
+				const label = toc.querySelector('.display-current');
+				if (label) label.textContent = match.textContent;
+			}
+		} catch {}
+	})();
+</script></div></div></main></div></div></div></div></body></html>

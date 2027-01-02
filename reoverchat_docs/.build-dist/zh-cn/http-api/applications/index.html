@@ -1,0 +1,1003 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-a3jjspaa><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>应用 | ReOverChat 文档</title><link rel="canonical" href="https://chat.leatiny.icu/docs/zh-cn/http-api/applications/"/><link rel="alternate" hreflang="en" href="https://chat.leatiny.icu/docs/http-api/applications/"/><link rel="alternate" hreflang="zh-CN" href="https://chat.leatiny.icu/docs/zh-cn/http-api/applications/"/><link rel="alternate" hreflang="x-default" href="https://chat.leatiny.icu/docs/http-api/applications/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon-32x32.png" type="image/png"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="应用"/><meta property="og:type" content="article"/><meta property="og:url" content="https://chat.leatiny.icu/docs/zh-cn/http-api/applications/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="应用与机器人对象，以及创建、更新、轮换与删除它们的路由。"/><meta property="og:site_name" content="ReOverChat 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="应用与机器人对象，以及创建、更新、轮换与删除它们的路由。"/><link rel="expect" href="#flx-content-end" blocking="render"><script>
+	(() => {
+		try {
+			if (location.hash.length < 2) return;
+			const entry = performance.getEntriesByType('navigation')[0];
+			if (entry && entry.type !== 'navigate') return;
+			const id = decodeURIComponent(location.hash.slice(1));
+			const styled = () =>
+				Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])')).every((link) => link.sheet);
+			const observer = new MutationObserver(() => {
+				const target = document.getElementById(id);
+				if (!target || !styled()) return;
+				const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+				if (Math.abs(target.getBoundingClientRect().top - padding) > 1) target.scrollIntoView();
+			});
+			const stop = () => observer.disconnect();
+			observer.observe(document.documentElement, {childList: true, subtree: true});
+			addEventListener('DOMContentLoaded', stop, {once: true});
+			for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+				addEventListener(name, stop, {once: true, passive: true});
+			}
+		} catch {}
+	})();
+</script><meta name="robots" content="index,follow"><meta name="darkreader-lock"><script type="module">var e=`.flx-table-scroll`;function t(e){return e.dataset.scrollLabel??`Scrollable content`}function n(e){e.scrollWidth>e.clientWidth+1?(e.tabIndex=0,e.setAttribute(`role`,`region`),e.setAttribute(`aria-label`,t(e))):(e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`))}var r=new ResizeObserver(t=>{for(let r of t){let t=r.target.closest(e);t!==null&&n(t)}});for(let t of document.querySelectorAll(e))n(t),r.observe(t),t.firstElementChild!==null&&r.observe(t.firstElementChild);</script><script>
+	window.StarlightThemeProvider = (() => {
+		let storedTheme = null;
+		try {
+			storedTheme = localStorage.getItem('starlight-theme');
+		} catch {}
+		const resolveTheme = () => {
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		};
+		document.documentElement.dataset.theme = resolveTheme();
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('flx-theme-switch button[data-theme-value]').forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+				});
+			},
+		};
+	})();
+</script><link rel="stylesheet" href="/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.ZP7jaXfc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-l5vqem5g]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-ygut5gyi]{display:block}.tablist-wrapper[data-astro-cid-ygut5gyi]{overflow-x:auto}[data-astro-cid-ygut5gyi][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-ygut5gyi]{display:flex}.tab[data-astro-cid-ygut5gyi]>[data-astro-cid-ygut5gyi][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-ygut5gyi] [data-astro-cid-ygut5gyi][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-ygut5gyi]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+</style><script type="module" src="/docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-a3jjspaa><a class="sl-skip-link" href="#_top" data-astro-cid-3zb5gluq>跳转到内容</a><div class="page sl-flex" data-astro-cid-h4rxsp2o><header class="header" data-astro-cid-h4rxsp2o><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.Dy844cyC.js"></script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`;function n(){try{return t(localStorage.getItem(e))}catch{return`auto`}}function r(t){try{localStorage.setItem(e,t)}catch{}}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{connectedCallback(){a(n());for(let e of this.querySelectorAll(`button[data-theme-value]`))e.addEventListener(`click`,()=>a(t(e.dataset.themeValue)))}};customElements.get(`flx-theme-switch`)||customElements.define(`flx-theme-switch`,o);</script><flx-header><a class="flx-brand" href="/docs/zh-cn/"><span class="flx-mark"><span class="flx-logo" role="img" aria-label="ReOverChat"></span></span><span class="sr-only">文档</span></a><nav class="flx-header-nav" aria-label="文档分区"><ul class="flx-header-links"><li><a class="flx-header-link" href="/docs/zh-cn/http-api/" aria-current="true">API</a></li><li><a class="flx-header-link" href="/docs/zh-cn/operator/">自托管</a></li><li><a class="flx-header-link" href="/docs/zh-cn/downloads/overview/">下载</a></li><li class="flx-header-home"><a class="flx-header-link" href="https://chat.leatiny.icu" rel="noopener">chat.leatiny.icu<svg class="flx-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 0.875rem;" data-astro-cid-l5vqem5g><path d="M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z"/><path d="M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z"/></svg><span class="sr-only">（离开文档）</span></a></li></ul></nav><div class="flx-header-tools"><a class="flx-header-link flx-header-support" href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a><a class="flx-header-pass" href="https://chat.leatiny.icu" rel="noopener">打开 ReOverChat</a><div class="flx-header-search"><site-search data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}" data-astro-cid-7n473m3y="true"><button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" data-astro-cid-7n473m3y><svg data-astro-cid-7n473m3y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-7n473m3y>搜索</span><kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true" data-astro-cid-7n473m3y><kbd data-astro-cid-7n473m3y>Ctrl</kbd><kbd data-astro-cid-7n473m3y>K</kbd></kbd></button><dialog style="padding: 0" aria-label="搜索" data-astro-cid-7n473m3y><div class="dialog-frame sl-flex" data-astro-cid-7n473m3y><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-7n473m3y>取消</button><div class="search-container" data-astro-cid-7n473m3y><div id="starlight__search" data-astro-cid-7n473m3y></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script></div><a class="flx-header-icon" href="https://github.com/TY-China/ReOverChat" rel="noopener" aria-label="ReOverChat on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><div class="flx-header-lang"><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/applications/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/applications/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-header></header><nav class="sidebar print:hidden" aria-label="主要" data-astro-cid-h4rxsp2o><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eafxhecl><svg class="open-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eafxhecl>菜单</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-h4rxsp2o="true"><div class="sidebar-content sl-flex" data-astro-cid-h4rxsp2o><flx-sidebar-mobile class="md:sl-hidden" data-astro-cid-wv7whodv="true"><nav aria-label="文档分区" data-astro-cid-wv7whodv><ul class="flx-mobile-links" data-astro-cid-wv7whodv><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/http-api/" aria-current="true" data-astro-cid-wv7whodv>API</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/operator/" data-astro-cid-wv7whodv>自托管</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/downloads/overview/" data-astro-cid-wv7whodv>下载</a></li><li data-astro-cid-wv7whodv><a href="https://chat.leatiny.icu" rel="noopener" data-astro-cid-wv7whodv>打开 ReOverChat</a></li><li data-astro-cid-wv7whodv><a href="https://github.com/TY-China/ReOverChat" rel="noopener" data-astro-cid-wv7whodv>GitHub</a></li></ul></nav><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>语言</span><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/http-api/applications/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/http-api/applications/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>外观</span><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-sidebar-mobile><sl-sidebar-state-persist data-hash="1neijj8" data-astro-cid-wv7whodv="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class extends HTMLElement {
+						connectedCallback() {
+							try {
+								const index = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[index] === 'boolean') details.open = state.open[index];
+							} catch {}
+						}
+					},
+				);
+			} catch {}
+		})();
+	</script><section class="flx-sidebar-section" aria-labelledby="flx-sidebar-API" data-astro-cid-wv7whodv><h2 class="flx-sidebar-heading" id="flx-sidebar-API" data-astro-cid-wv7whodv>API</h2><ul class="top-level" data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>入门</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>简介</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/snowflakes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>雪花 ID</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/contributing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>贡献指南</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/development-environment/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搭建开发环境</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/code-of-conduct/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>行为准则</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/errors/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>错误</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/announcement-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>公告频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/permissions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>角色与权限</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/captcha/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>CAPTCHA 验证处理</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/uploads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>附件上传</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/locales/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>语言区域</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/deployment-availability/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>部署可用性</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>HTTP API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/oauth2/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>OAuth2</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/applications/" aria-current="page" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/connections/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>连接</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>用户</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/current-user/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>当前用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings-protobuf/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置 Protobuf</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/email-and-password/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>邮箱与密码修改</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/mfa/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>多因素认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/relationships/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>关系</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/notes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户备注</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/private-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>私密频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/push-notifications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>推送通知</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/content/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户内容收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物清单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/data-harvest/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>数据导出</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>消息</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/polls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>投票</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/thread-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/forums/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>论坛频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/read-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>已读状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/favorites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/memes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情包</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>GIF</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/webhooks/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Webhook</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>服务器</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-member-search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员搜索</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-moderation/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审核</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-emojis/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器表情</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-stickers/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/soundboard/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>音板</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/expressions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情与贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-audit-logs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审计日志</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>发现与内容</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/invites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Invites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/unfurl/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Unfurl</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>商业与付费</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/billing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Billing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/premium/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Premium</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gifts</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>实验性与主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/experiments/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Experiments</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/themes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Themes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>举报与安全</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Reports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>网关</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/commands/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>客户端命令</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/events/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关事件</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/event-filtering/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>事件过滤</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/limits-and-rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>限制与速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/opcodes-and-close-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>操作码与关闭码</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>媒体代理</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/routes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>读取与资源路由</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/transformations/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>图片与视频转换</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/upload-relay/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>上传中继</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/responses-and-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>响应与限制</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>管理 API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/api-keys/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理 API 密钥</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/badges/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理徽章</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理举报</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/enforcement/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>处置决定</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/blocklists/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>黑名单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理发现</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/support-resources/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>支持资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/system-dms/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>系统私信</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gift-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物码</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关控制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理语音</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/bulk-jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>批量任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/archives/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>归档</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/search-indexes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搜索索引</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>语音</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/calls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>通话</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/streams/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>直播流</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/stage-instances/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>舞台实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-voice-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器语音状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/entrance-sounds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>入场音效</span></a></li></ul></details></li></ul></section><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			scroller.dataset.restored = '';
+			delete window._starlightScrollRestore;
+		})();
+	</script><script aria-hidden="true">
+		addEventListener('pagehide', () => {
+			try {
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const scroller = document.getElementById('starlight__sidebar');
+				if (!target || !scroller) return;
+				const open = [];
+				for (const point of target.querySelectorAll('sl-sidebar-restore')) {
+					const details = point.closest('details');
+					const index = parseInt(point.dataset.index || '');
+					if (details && !Number.isNaN(index)) open[index] = details.open;
+				}
+				sessionStorage.setItem(
+					'sl-sidebar-state',
+					JSON.stringify({hash: target.dataset.hash, open, scroll: scroller.scrollTop}),
+				);
+			} catch {}
+		});
+	</script></sl-sidebar-state-persist><script aria-hidden="true">
+	(() => {
+		try {
+			const pane = document.getElementById('starlight__sidebar');
+			const link = pane && pane.querySelector('.sidebar-content a[aria-current="page"]');
+			if (!link) return;
+			const restored = pane.dataset.restored !== undefined;
+			delete pane.dataset.restored;
+			const show = () => {
+				const box = pane.getBoundingClientRect();
+				if (box.height === 0) return;
+				const item = link.getBoundingClientRect();
+				if (item.top < box.top || item.bottom > box.bottom) {
+					pane.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
+			};
+			if (!restored) show();
+			pane.addEventListener('beforetoggle', (event) => {
+				if (event.newState === 'open') requestAnimationFrame(show);
+			});
+		} catch {}
+	})();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-h4rxsp2o><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-p6c6kpda><aside class="right-sidebar-container print:hidden" data-astro-cid-p6c6kpda><div class="right-sidebar" data-astro-cid-p6c6kpda><div class="lg:sl-hidden" data-astro-cid-4l6dosu4><mobile-starlight-toc data-astro-cid-j2jlnrjr="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-j2jlnrjr><details id="starlight__mobile-toc" data-astro-cid-j2jlnrjr><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-j2jlnrjr><span class="toggle sl-flex" data-astro-cid-j2jlnrjr>本页内容<svg class="caret" data-astro-cid-j2jlnrjr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-j2jlnrjr>概述</span></summary><div class="dropdown" data-astro-cid-j2jlnrjr><ul class="isMobile" style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#应用对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>应用对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#应用机器人对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>应用机器人对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#公开应用对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>公开应用对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#当前机器人应用对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>当前机器人应用对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#机器人资料对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>机器人资料对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#机器人标志" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>机器人标志</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#机器人令牌重置对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>机器人令牌重置对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#列出拥有的应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>列出拥有的应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取当前应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取当前应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取机器人应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取机器人应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取公开应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取公开应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#创建应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>创建应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#更新应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>更新应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#更新机器人资料" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>更新机器人资料</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#重置机器人令牌" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>重置机器人令牌</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#重置客户端密钥" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>重置客户端密钥</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#删除应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>删除应用</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.E5Rhp4tg.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4l6dosu4><div class="sl-container" data-astro-cid-4l6dosu4><starlight-toc><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页内容</h2><ul style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#应用对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>应用对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#应用机器人对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>应用机器人对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#公开应用对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>公开应用对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#当前机器人应用对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>当前机器人应用对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#机器人资料对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>机器人资料对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#机器人标志" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>机器人标志</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#机器人令牌重置对象" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>机器人令牌重置对象</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#列出拥有的应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>列出拥有的应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取当前应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取当前应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取机器人应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取机器人应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取公开应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取公开应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#创建应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>创建应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#获取应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>获取应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#更新应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>更新应用</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#更新机器人资料" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>更新机器人资料</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#重置机器人令牌" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>重置机器人令牌</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#重置客户端密钥" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>重置客户端密钥</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#删除应用" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>删除应用</span></a></li></ul></nav></starlight-toc><script aria-hidden="true">
+				(() => {
+					try {
+						const toc = document.currentScript.previousElementSibling;
+						const scroller = toc && toc.closest('.right-sidebar');
+						if (!scroller) return;
+						const key = 'flx-toc-scroll:' + location.pathname;
+						addEventListener('pagehide', () => {
+							try {
+								sessionStorage.setItem(key, String(scroller.scrollTop));
+							} catch {}
+						});
+						const entry = performance.getEntriesByType('navigation')[0];
+						if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) return;
+						if (Number(sessionStorage.getItem(key)) > 0) scroller.style.visibility = 'hidden';
+					} catch {}
+				})();
+			</script><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.C0YoqnIK.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-p6c6kpda><main data-pagefind-body lang="zh-CN" dir="ltr" data-astro-cid-a3jjspaa><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="flx-crumbs not-content" data-pagefind-ignore><p>API<span aria-hidden="true"> / </span><span>HTTP API</span></p><p class="flx-crumbs-meta"><span>更新于 <time datetime="2027-01-02T11:02:03.000Z">2 January 2027</time></span><a href="https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/src/content/docs/zh-cn/http-api/applications.mdx" rel="noopener">在 GitHub 上编辑</a></p></div><h1 id="_top" data-pagefind-ignore data-pagefind-meta="title">应用</h1></div></div><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="sl-markdown-content"><p>应用是一个带单个机器人账号的 OAuth2 客户端，一个用户最多可以拥有 25 个。除非特别说明，本页的路由需要用户会话。机器人或 OAuth2 bearer 令牌使用这些路由会得到 403 <code class="flx-nowrap" dir="auto">ACCESS_DENIED</code>。接受应用 ID 的路由在应用不存在时返回 404 <code class="flx-nowrap" dir="auto">UNKNOWN_APPLICATION</code>，在你不是所有者时返回 403 <code class="flx-nowrap" dir="auto">ACCESS_DENIED</code>。应用通过<a href="/docs/zh-cn/http-api/oauth2/">授权流程</a>获取用户的令牌。</p>
+<a id="application-object"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="应用对象">应用对象</h2><a class="sl-anchor-link" href="#应用对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「应用对象」的链接</span></a></div>
+<p>你拥有的应用的路由返回此对象。</p>
+<a id="application-object-structure"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="应用对象-结构"><span class="sr-only">应用对象 </span>结构</h3><a class="sl-anchor-link" href="#应用对象-结构"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「应用对象 结构」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="结构"><table class="flx-stack"><colgroup><col style="--flx-col-width:35.8%;--flx-col-width-desk:35.8%;--flx-col-width-mid:35.8%;--flx-col-width-wide:35.8%"/><col style="--flx-col-width:21%;--flx-col-width-desk:21%;--flx-col-width-mid:21%;--flx-col-width-wide:21%"/><col style="--flx-col-width:43.2%;--flx-col-width-desk:43.2%;--flx-col-width-mid:43.2%;--flx-col-width-wide:43.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td data-label="类型">snowflake</td><td data-label="说明">应用的 ID</td></tr><tr><td>name</td><td data-label="类型">string</td><td data-label="说明">应用的名称（1-100 个字符）</td></tr><tr><td>redirect_uris</td><td data-label="类型">array[string]</td><td data-label="说明">为该应用注册的 redirect URI</td></tr><tr><td>bot_public</td><td data-label="类型">boolean</td><td data-label="说明">是否任何符合条件的用户都可以安装该机器人</td></tr><tr><td>bot_require_code_grant</td><td data-label="类型">boolean</td><td data-label="说明">安装该机器人是否需要 OAuth2 授权码许可</td></tr><tr><td>client_secret?<sup data-pagefind-ignore>1</sup></td><td data-label="类型">string</td><td data-label="说明">用于令牌交换、内省与吊销的客户端密钥</td></tr><tr><td>bot?<sup data-pagefind-ignore>2</sup></td><td data-label="类型"><a href="#application-bot-object">应用机器人</a> 对象</td><td data-label="说明">应用拥有的机器人账号</td></tr></tbody></table></div>
+<p><sup>1</sup> 仅由<a href="#create-application">创建应用</a>与<a href="#reset-client-secret">重置客户端密钥</a>返回</p>
+<p><sup>2</sup> <a href="#reset-client-secret">重置客户端密钥</a>不返回</p>
+<a id="example"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="示例">示例</h3><a class="sl-anchor-link" href="#示例"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「示例」的链接</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.ohs3n.css"/><script type="module" src="/docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:52ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">id</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A3D4B4;--1:#2C6A43">1501314400000098182</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">name</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A3D4B4;--1:#2C6A43">Party</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">Parrot</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">redirect_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">uris</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">[</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A3D4B4;--1:#2C6A43">https://example.com/</span><wbr/><span style="--0:#A3D4B4;--1:#2C6A43">callback</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">],</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">bot_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">public</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">true</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#E2E0E8;--1:#2B2F3A">bot_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">require_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">code_</span><wbr/><span style="--0:#E2E0E8;--1:#2B2F3A">grant</span><span style="--0:#A29DAF;--1:#5D6270">&quot;</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &quot;id&quot;: &quot;1501314400000098182&quot;,  &quot;name&quot;: &quot;Party Parrot&quot;,  &quot;redirect_uris&quot;: [&quot;https://example.com/callback&quot;],  &quot;bot_public&quot;: true,  &quot;bot_require_code_grant&quot;: false}"><div></div></button></div></figure></div>
+<a id="application-bot-object"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="应用机器人对象">应用机器人对象</h2><a class="sl-anchor-link" href="#应用机器人对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「应用机器人对象」的链接</span></a></div>
+<p>每个应用有一个机器人账号，机器人的用户 ID 与应用 ID 相同。</p>
+<a id="application-bot-object-structure"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="应用机器人对象-结构"><span class="sr-only">应用机器人对象 </span>结构</h3><a class="sl-anchor-link" href="#应用机器人对象-结构"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「应用机器人对象 结构」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="结构"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td data-label="类型">snowflake</td><td data-label="说明">机器人用户的 ID</td></tr><tr><td>username</td><td data-label="类型">string</td><td data-label="说明">机器人账号的用户名</td></tr><tr><td>discriminator</td><td data-label="类型">string</td><td data-label="说明">机器人账号的四位 discriminator</td></tr><tr><td>avatar?</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的头像哈希</td></tr><tr><td>banner?</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的横幅哈希</td></tr><tr><td>bio</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的个人简介</td></tr><tr><td>token?<sup data-pagefind-ignore>1</sup></td><td data-label="类型">string</td><td data-label="说明"><a href="/docs/zh-cn/authentication/#token-formats">机器人令牌</a></td></tr><tr><td>mfa_enabled?</td><td data-label="类型">boolean</td><td data-label="说明">机器人账号是否启用了验证器</td></tr><tr><td>authenticator_types?</td><td data-label="类型">array[integer]</td><td data-label="说明">机器人账号上的<a href="/docs/zh-cn/http-api/users/#authenticator-types">验证器类型</a></td></tr><tr><td>flags</td><td data-label="类型">integer</td><td data-label="说明">该账号的<a href="/docs/zh-cn/http-api/users/#public-user-flags">公开用户标志</a>，包括<a href="#bot-flags">机器人标志</a></td></tr></tbody></table></div>
+<p><sup>1</sup> 仅由<a href="#create-application">创建应用</a>返回</p>
+<a id="public-application-object"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="公开应用对象">公开应用对象</h2><a class="sl-anchor-link" href="#公开应用对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「公开应用对象」的链接</span></a></div>
+<p>任何人都可以查看这个版本的应用（无论是否携带凭据）。</p>
+<a id="public-application-object-structure"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="公开应用对象-结构"><span class="sr-only">公开应用对象 </span>结构</h3><a class="sl-anchor-link" href="#公开应用对象-结构"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「公开应用对象 结构」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="结构"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td data-label="类型">snowflake</td><td data-label="说明">应用的 ID</td></tr><tr><td>name</td><td data-label="类型">string</td><td data-label="说明">应用的名称</td></tr><tr><td>icon</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的头像哈希</td></tr><tr><td>description</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的简介</td></tr><tr><td>redirect_uris</td><td data-label="类型">array[string]</td><td data-label="说明">为该应用注册的 redirect URI</td></tr><tr><td>scopes</td><td data-label="类型">array[string]</td><td data-label="说明">该应用可被授权的 <a href="/docs/zh-cn/http-api/oauth2/#oauth2-scopes">OAuth2 scope</a></td></tr><tr><td>bot_public<sup data-pagefind-ignore>1</sup></td><td data-label="类型">boolean</td><td data-label="说明">请求者是否可以安装该机器人</td></tr><tr><td>bot</td><td data-label="类型">?<a href="#application-bot-object">应用机器人</a> 对象</td><td data-label="说明">机器人账号，不含 <code class="flx-nowrap" dir="auto">token</code>、<code class="flx-nowrap" dir="auto">mfa_enabled</code> 或 <span class="flx-glue"><code class="flx-nowrap" dir="auto">authenticator_<wbr/>types</code></span></td></tr><tr><td>current_user?</td><td data-label="类型">?<a href="/docs/zh-cn/http-api/users/#partial-user-object">部分用户</a> 对象</td><td data-label="说明">请求者账号，无凭据时为 null</td></tr></tbody></table></div>
+<p><sup>1</sup> 对应用所有者始终为 true</p>
+<a id="current-bot-application-object"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="当前机器人应用对象">当前机器人应用对象</h2><a class="sl-anchor-link" href="#当前机器人应用对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「当前机器人应用对象」的链接</span></a></div>
+<p>这是签发本次请求所用机器人令牌的应用。</p>
+<a id="current-bot-application-object-structure"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="当前机器人应用对象-结构"><span class="sr-only">当前机器人应用对象 </span>结构</h3><a class="sl-anchor-link" href="#当前机器人应用对象-结构"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「当前机器人应用对象 结构」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="结构"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td data-label="类型">snowflake</td><td data-label="说明">应用的 ID</td></tr><tr><td>name</td><td data-label="类型">string</td><td data-label="说明">应用的名称</td></tr><tr><td>icon</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的头像哈希</td></tr><tr><td>description</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的个人简介</td></tr><tr><td>bot_public</td><td data-label="类型">boolean</td><td data-label="说明">是否任何符合条件的用户都可以安装该机器人</td></tr><tr><td>bot_require_code_grant</td><td data-label="类型">boolean</td><td data-label="说明">安装该机器人是否需要 OAuth2 授权码许可</td></tr><tr><td>verify_key</td><td data-label="类型">string</td><td data-label="说明">64 个 <code class="flx-nowrap" dir="auto">0</code> 字符的占位符</td></tr><tr><td>owner</td><td data-label="类型"><a href="/docs/zh-cn/http-api/users/#partial-user-object">部分用户</a>对象</td><td data-label="说明">拥有该应用的账号</td></tr><tr><td>bot?</td><td data-label="类型"><a href="#application-bot-object">应用机器人</a> 对象</td><td data-label="说明">机器人账号，不含 <code class="flx-nowrap" dir="auto">token</code></td></tr><tr><td>redirect_uris?</td><td data-label="类型">array[string]</td><td data-label="说明">为该应用注册的 redirect URI</td></tr></tbody></table></div>
+<a id="bot-profile-object"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="机器人资料对象">机器人资料对象</h2><a class="sl-anchor-link" href="#机器人资料对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「机器人资料对象」的链接</span></a></div>
+<p><a href="#update-bot-profile">更新机器人资料</a>返回此对象。</p>
+<a id="bot-profile-object-structure"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="机器人资料对象-结构"><span class="sr-only">机器人资料对象 </span>结构</h3><a class="sl-anchor-link" href="#机器人资料对象-结构"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「机器人资料对象 结构」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="结构"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td data-label="类型">snowflake</td><td data-label="说明">机器人用户的 ID</td></tr><tr><td>username</td><td data-label="类型">string</td><td data-label="说明">机器人账号的用户名</td></tr><tr><td>discriminator</td><td data-label="类型">string</td><td data-label="说明">机器人账号的四位 discriminator</td></tr><tr><td>avatar</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的头像哈希</td></tr><tr><td>banner</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的横幅哈希</td></tr><tr><td>bio</td><td data-label="类型">?string</td><td data-label="说明">机器人账号的个人简介</td></tr><tr><td>flags</td><td data-label="类型">integer</td><td data-label="说明">该账号的公开用户标志，包括<a href="#bot-flags">机器人标志</a></td></tr></tbody></table></div>
+<a id="bot-flags"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="机器人标志">机器人标志</h2><a class="sl-anchor-link" href="#机器人标志"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「机器人标志」的链接</span></a></div>
+<p>这些位位于机器人账号的 <code class="flx-nowrap" dir="auto">flags</code> 中，通过<a href="#update-bot-profile">更新机器人资料</a>中的 <code class="flx-nowrap" dir="auto">bot_flags</code> 设置。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="机器人标志"><table class="flx-stack"><colgroup><col style="--flx-col-width:12.5%;--flx-col-width-desk:12.5%;--flx-col-width-mid:12.5%;--flx-col-width-wide:12.5%"/><col style="--flx-col-width:56.4%;--flx-col-width-desk:56.4%;--flx-col-width-mid:56.4%;--flx-col-width-wide:56.4%"/><col style="--flx-col-width:31.1%;--flx-col-width-desk:31.1%;--flx-col-width-mid:31.1%;--flx-col-width-wide:31.1%"/></colgroup><thead data-pagefind-ignore><tr><th>值</th><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>1 &lt;&lt; 4</td><td data-label="名称">FRIENDLY_BOT</td><td data-label="说明">机器人接受用户的好友请求</td></tr><tr><td>1 &lt;&lt; 5</td><td data-label="名称">FRIENDLY_BOT_MANUAL_APPROVAL</td><td data-label="说明">机器人的好友请求需要手动批准</td></tr></tbody></table></div>
+<a id="bot-token-reset-object"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="机器人令牌重置对象">机器人令牌重置对象</h2><a class="sl-anchor-link" href="#机器人令牌重置对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「机器人令牌重置对象」的链接</span></a></div>
+<p><a href="#reset-bot-token">重置机器人令牌</a>返回此对象。</p>
+<a id="bot-token-reset-object-structure"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="机器人令牌重置对象-结构"><span class="sr-only">机器人令牌重置对象 </span>结构</h3><a class="sl-anchor-link" href="#机器人令牌重置对象-结构"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「机器人令牌重置对象 结构」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="结构"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>token</td><td data-label="类型">string</td><td data-label="说明">新的机器人令牌</td></tr><tr><td>bot</td><td data-label="类型"><a href="#application-bot-object">应用机器人</a> 对象</td><td data-label="说明">机器人账号，不含 <code class="flx-nowrap" dir="auto">token</code></td></tr></tbody></table></div>
+<a id="list-owned-applications"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="列出拥有的应用">列出拥有的应用</h2><a class="sl-anchor-link" href="#列出拥有的应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「列出拥有的应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">users/</span><wbr><span class="flx-route-segment">@me/</span><wbr><span class="flx-route-segment">applications</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/users/@me/applications" aria-label="Copy the path /v1/users/@me/applications"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`.flx-route-copy`),t=this.querySelector(`.flx-route-copied`);e?.addEventListener(`click`,()=>{let n=e.dataset.copy??``;navigator.clipboard?.writeText(n).then(()=>{e.dataset.copied=`true`,t&&(t.textContent=`Copied`),setTimeout(()=>{delete e.dataset.copied,t&&(t.textContent=``)},1500)})})}};customElements.get(`flx-route-header`)||customElements.define(`flx-route-header`,e);</script>
+<p>返回当前用户拥有的每个<a href="#application-object">应用</a>，不含客户端密钥与机器人令牌。</p>
+<a id="list-owned-applications-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="列出拥有的应用-响应"><span class="sr-only">列出拥有的应用 </span>响应</h3><a class="sl-anchor-link" href="#列出拥有的应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「列出拥有的应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:9.3%;--flx-col-width-desk:7.3%;--flx-col-width-mid:7.3%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:29.1%;--flx-col-width-desk:28.4%;--flx-col-width-mid:28.4%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.3%;--flx-col-width-mid:64.3%;--flx-col-width-wide:64.3%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体">array[<a href="#application-object">应用</a> 对象]</td><td data-label="条件">已返回应用列表</td></tr></tbody></table></div>
+<p>速率限制为每分钟 60 次请求，分桶 <code class="flx-nowrap" dir="auto">oauth_dev:clients:list</code>。</p>
+<a id="get-current-application"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="获取当前应用">获取当前应用</h2><a class="sl-anchor-link" href="#获取当前应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取当前应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment">@me</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/@me" aria-label="Copy the path /v1/oauth2/applications/@me"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Accepts a <a href="/docs/authentication/#authorization-schemes">bot token</a>.</p></flx-route-header>
+<p>对用户会话返回与<a href="#list-owned-applications">列出拥有的应用</a>相同的数组；对机器人令牌返回<a href="#current-bot-application-object">当前机器人应用</a>对象。OAuth2 bearer 令牌会得到 403 <code class="flx-nowrap" dir="auto">ACCESS_DENIED</code>。</p>
+<a id="get-current-application-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="获取当前应用-响应"><span class="sr-only">获取当前应用 </span>响应</h3><a class="sl-anchor-link" href="#获取当前应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取当前应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:9.3%;--flx-col-width-desk:7.3%;--flx-col-width-mid:7.3%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:29.1%;--flx-col-width-desk:28.4%;--flx-col-width-mid:28.4%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.3%;--flx-col-width-mid:64.3%;--flx-col-width-wide:64.3%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体">array[<a href="#application-object">应用</a> 对象] | <a href="#current-bot-application-object">当前机器人应用</a> 对象</td><td data-label="条件">已返回当前应用数据</td></tr></tbody></table></div>
+<p>速率限制为每分钟 60 次请求，分桶 <code class="flx-nowrap" dir="auto">oauth_dev:clients:list</code>。</p>
+<a id="get-bot-application"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="获取机器人应用">获取机器人应用</h2><a class="sl-anchor-link" href="#获取机器人应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取机器人应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment">@me</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/applications/@me" aria-label="Copy the path /v1/applications/@me"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Accepts a <a href="/docs/authentication/#authorization-schemes">bot token</a>.</p></flx-route-header>
+<p>为 <code class="flx-nowrap" dir="auto">Authorization</code> 头中的机器人令牌返回<a href="#current-bot-application-object">当前机器人应用</a>对象。</p>
+<a id="get-bot-application-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="获取机器人应用-响应"><span class="sr-only">获取机器人应用 </span>响应</h3><a class="sl-anchor-link" href="#获取机器人应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取机器人应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:9.3%;--flx-col-width-desk:7.3%;--flx-col-width-mid:7.3%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:29.1%;--flx-col-width-desk:28.4%;--flx-col-width-mid:28.4%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.3%;--flx-col-width-mid:64.3%;--flx-col-width-wide:64.3%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#current-bot-application-object">当前机器人应用</a>对象</td><td data-label="条件">已返回应用</td></tr><tr><td>401</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">头缺失、不是机器人令牌或应用已删除时 <code class="flx-nowrap" dir="auto">INVALID_TOKEN</code></td></tr></tbody></table></div>
+<p>速率限制为每分钟 60 次请求，分桶 <code class="flx-nowrap" dir="auto">oauth_dev:clients:list</code>。</p>
+<a id="get-public-application"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="获取公开应用">获取公开应用</h2><a class="sl-anchor-link" href="#获取公开应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取公开应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{id}</span>/</span><wbr><span class="flx-route-segment">public</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/{id}/public" aria-label="Copy the path /v1/oauth2/applications/{id}/public"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Works without <a href="/docs/authentication/">signing in</a>.</p></flx-route-header>
+<p>为任意应用返回<a href="#public-application-object">公开应用</a>对象。</p>
+<a id="get-public-application-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="获取公开应用-响应"><span class="sr-only">获取公开应用 </span>响应</h3><a class="sl-anchor-link" href="#获取公开应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取公开应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:9.3%;--flx-col-width-desk:7.3%;--flx-col-width-mid:7.3%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:29.1%;--flx-col-width-desk:28.4%;--flx-col-width-mid:28.4%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.3%;--flx-col-width-mid:64.3%;--flx-col-width-wide:64.3%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#public-application-object">公开应用</a>对象</td><td data-label="条件">已返回应用</td></tr></tbody></table></div>
+<p>速率限制为每分钟 60 次请求，分桶 <code class="flx-nowrap" dir="auto">oauth_dev:clients:list</code>。</p>
+<a id="create-application"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="创建应用">创建应用</h2><a class="sl-anchor-link" href="#创建应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「创建应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications" aria-label="Copy the path /v1/oauth2/applications"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>创建一个应用及其机器人账号，并返回带客户端密钥与机器人令牌的<a href="#application-object">应用</a>对象。此后只有重置类路由才会再返回它们。机器人的用户名在可用时取应用名，否则取随机名。</p>
+<a id="request-headers"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="请求头">请求头</h3><a class="sl-anchor-link" href="#请求头"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「请求头」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="请求头"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>X-Captcha-Token?</td><td data-label="类型">string</td><td data-label="说明">已解出的 <a href="/docs/zh-cn/topics/captcha/">CAPTCHA</a> 令牌</td></tr></tbody></table></div>
+<a id="create-application-json-body"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="创建应用-json-请求体"><span class="sr-only">创建应用 </span>JSON 请求体</h3><a class="sl-anchor-link" href="#创建应用-json-请求体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「创建应用 JSON 请求体」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON 请求体"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>name</td><td data-label="类型">string</td><td data-label="说明">应用的名称（1-100 个字符）</td></tr><tr><td>redirect_uris?<sup data-pagefind-ignore>1</sup></td><td data-label="类型">?array[string]</td><td data-label="说明">要注册的 redirect URI（最多 10 个，每个 1-256 个字符）</td></tr><tr><td>bot_public?</td><td data-label="类型">boolean</td><td data-label="说明">是否任何符合条件的用户都可以安装该机器人（默认 true）</td></tr><tr><td>bot_require_code_grant?</td><td data-label="类型">boolean</td><td data-label="说明">安装该机器人是否需要 OAuth2 授权码许可（默认 false）</td></tr></tbody></table></div>
+<p><sup>1</sup> 每个 URI 必须是绝对的 HTTPS URL。<code class="flx-nowrap" dir="auto">localhost</code>、<code class="flx-nowrap" dir="auto">*.localhost</code> 与 IP 字面量允许 HTTP</p>
+<a id="create-application-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="创建应用-响应"><span class="sr-only">创建应用 </span>响应</h3><a class="sl-anchor-link" href="#创建应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「创建应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:9.3%;--flx-col-width-desk:7.3%;--flx-col-width-mid:7.3%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:29.1%;--flx-col-width-desk:28.4%;--flx-col-width-mid:28.4%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.3%;--flx-col-width-mid:64.3%;--flx-col-width-wide:64.3%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#application-object">应用</a>对象</td><td data-label="条件">应用及其机器人已创建</td></tr><tr><td>400</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">你已拥有 25 个应用时 <code class="flx-nowrap" dir="auto">MAX_APPLICATIONS</code></td></tr><tr><td>403</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">你的账号未认领<sup>2</sup></td></tr><tr><td>403</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">实例需要已验证账号而你的账号未验证时 <code dir="auto">ACCOUNT_<wbr/>VERIFICATION_<wbr/>REQUIRED</code></td></tr><tr><td>403</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">名称、redirect URI 或机器人用户名被屏蔽时 <code class="flx-nowrap" dir="auto">CONTENT_BLOCKED</code></td></tr><tr><td>500</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">没有可用的机器人用户名时 <code dir="auto">BOT_<wbr/>USER_<wbr/>GENERATION_<wbr/>FAILED</code></td></tr></tbody></table></div>
+<p><sup>2</sup> 错误码为 <span class="flx-glue"><code dir="auto">UNCLAIMED_<wbr/>ACCOUNT_<wbr/>CANNOT_<wbr/>CREATE_<wbr/>APPLICATIONS</code></span></p>
+<p>速率限制为每小时 10 次请求，分桶 <code class="flx-nowrap" dir="auto">oauth_dev:clients:create</code>。</p>
+<a id="get-application"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="获取应用">获取应用</h2><a class="sl-anchor-link" href="#获取应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">GET</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{id}</span></span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/{id}" aria-label="Copy the path /v1/oauth2/applications/{id}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>返回你拥有的一个<a href="#application-object">应用</a>对象。</p>
+<a id="get-application-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="获取应用-响应"><span class="sr-only">获取应用 </span>响应</h3><a class="sl-anchor-link" href="#获取应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「获取应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:9.3%;--flx-col-width-desk:7.3%;--flx-col-width-mid:7.3%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:29.1%;--flx-col-width-desk:28.4%;--flx-col-width-mid:28.4%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.3%;--flx-col-width-mid:64.3%;--flx-col-width-wide:64.3%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#application-object">应用</a>对象</td><td data-label="条件">已返回应用</td></tr></tbody></table></div>
+<p>速率限制为每分钟 60 次请求，分桶 <code class="flx-nowrap" dir="auto">oauth_dev:clients:list</code>。</p>
+<a id="update-application"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="更新应用">更新应用</h2><a class="sl-anchor-link" href="#更新应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「更新应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PATCH</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{id}</span></span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/{id}" aria-label="Copy the path /v1/oauth2/applications/{id}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>更新你拥有的应用并返回<a href="#application-object">应用</a>对象。</p>
+<a id="update-application-json-body"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="更新应用-json-请求体"><span class="sr-only">更新应用 </span>JSON 请求体</h3><a class="sl-anchor-link" href="#更新应用-json-请求体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「更新应用 JSON 请求体」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON 请求体"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>name?</td><td data-label="类型">string</td><td data-label="说明">应用的名称（1-100 个字符）</td></tr><tr><td>redirect_uris?<sup data-pagefind-ignore>1</sup></td><td data-label="类型">?array[string]</td><td data-label="说明">要注册的 redirect URI（最多 10 个）</td></tr><tr><td>bot_public?</td><td data-label="类型">boolean</td><td data-label="说明">是否任何符合条件的用户都可以安装该机器人</td></tr><tr><td>bot_require_code_grant?</td><td data-label="类型">boolean</td><td data-label="说明">安装该机器人是否需要 OAuth2 授权码许可</td></tr></tbody></table></div>
+<p><sup>1</sup> 该数组替换整个集合，null 表示清空。每个 URI 遵循<a href="#create-application">创建应用</a>中的相同规则</p>
+<a id="update-application-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="更新应用-响应"><span class="sr-only">更新应用 </span>响应</h3><a class="sl-anchor-link" href="#更新应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「更新应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:9.3%;--flx-col-width-desk:7.3%;--flx-col-width-mid:7.3%;--flx-col-width-wide:7.3%"/><col style="--flx-col-width:29.1%;--flx-col-width-desk:28.4%;--flx-col-width-mid:28.4%;--flx-col-width-wide:28.4%"/><col style="--flx-col-width:61.6%;--flx-col-width-desk:64.3%;--flx-col-width-mid:64.3%;--flx-col-width-wide:64.3%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#application-object">应用</a>对象</td><td data-label="条件">应用已更新</td></tr><tr><td>403</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">名称或某个 redirect URI 被屏蔽时 <code class="flx-nowrap" dir="auto">CONTENT_BLOCKED</code></td></tr></tbody></table></div>
+<p><span class="flx-glue"><code dir="auto">oauth_<wbr/>dev:<wbr/>clients:<wbr/>update::client_<wbr/>id</code></span> 分桶每分钟允许 30 次请求。</p>
+<a id="update-bot-profile"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="更新机器人资料">更新机器人资料</h2><a class="sl-anchor-link" href="#更新机器人资料"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「更新机器人资料」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">PATCH</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{id}</span>/</span><wbr><span class="flx-route-segment">bot</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/{id}/bot" aria-label="Copy the path /v1/oauth2/applications/{id}/bot"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line></flx-route-header>
+<p>更新你拥有的应用的机器人账号并返回<a href="#bot-profile-object">机器人资料</a>对象。省略的字段保持不变，null 表示清空。该更新还会清除机器人的显示名，ReOverChat 会向机器人的会话发送 <a href="/docs/zh-cn/gateway/events/#user-update">User Update</a>。</p>
+<a id="update-bot-profile-json-body"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="更新机器人资料-json-请求体"><span class="sr-only">更新机器人资料 </span>JSON 请求体</h3><a class="sl-anchor-link" href="#更新机器人资料-json-请求体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「更新机器人资料 JSON 请求体」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="JSON 请求体"><table data-aligned class="flx-stack"><colgroup><col style="--flx-col-width:33.5%;--flx-col-width-desk:26.8%;--flx-col-width-mid:24.9%;--flx-col-width-wide:24.9%"/><col style="--flx-col-width:21%;--flx-col-width-desk:16.9%;--flx-col-width-mid:15.9%;--flx-col-width-wide:15.9%"/><col style="--flx-col-width:45.5%;--flx-col-width-desk:56.3%;--flx-col-width-mid:59.2%;--flx-col-width-wide:59.2%"/></colgroup><thead data-pagefind-ignore><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>username?<sup data-pagefind-ignore>1</sup></td><td data-label="类型">string</td><td data-label="说明">机器人账号的用户名（1-32 个字母、数字或下划线）</td></tr><tr><td>discriminator?<sup data-pagefind-ignore>2</sup></td><td data-label="类型">string | integer</td><td data-label="说明">机器人账号当前的 discriminator</td></tr><tr><td>avatar?<sup data-pagefind-ignore>3</sup></td><td data-label="类型">?string</td><td data-label="说明">Base64 编码的头像图片</td></tr><tr><td>banner?<sup data-pagefind-ignore>3</sup></td><td data-label="类型">?string</td><td data-label="说明">Base64 编码的横幅图片</td></tr><tr><td>bio?</td><td data-label="类型">?string</td><td data-label="说明">个人简介（0-1024 个字符）</td></tr><tr><td>bot_flags?<sup data-pagefind-ignore>4</sup></td><td data-label="类型">integer</td><td data-label="说明"><a href="#bot-flags">机器人标志</a></td></tr></tbody></table></div>
+<p><sup>1</sup> 改变姓名大小写以外的用户名会给机器人分配新的随机 discriminator。每 3 小时可改 5 次用户名，之后请求以 <span class="flx-glue"><code dir="auto">USERNAME_CHANGED_TOO_MANY_TIMES</code></span> 失败</p>
+<p><sup>2</sup> 值不是当前 discriminator 时返回 <span class="flx-glue"><code dir="auto">BOT_<wbr/>DISCRIMINATOR_<wbr/>CANNOT_<wbr/>BE_<wbr/>CHANGED</code></span></p>
+<p><sup>3</sup> 图片必须符合 <code class="flx-nowrap" dir="auto">avatar_max_size</code> <a href="/docs/zh-cn/http-api/instance/#limit-keys">限制</a></p>
+<p><sup>4</sup> ReOverChat 只设置或清除机器人标志位，忽略其他位</p>
+<a id="update-bot-profile-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="更新机器人资料-响应"><span class="sr-only">更新机器人资料 </span>响应</h3><a class="sl-anchor-link" href="#更新机器人资料-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「更新机器人资料 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table class="flx-stack"><colgroup><col style="--flx-col-width:9.4%;--flx-col-width-desk:9.4%;--flx-col-width-mid:9.4%;--flx-col-width-wide:9.4%"/><col style="--flx-col-width:16.1%;--flx-col-width-desk:16.1%;--flx-col-width-mid:16.1%;--flx-col-width-wide:16.1%"/><col style="--flx-col-width:74.5%;--flx-col-width-desk:74.5%;--flx-col-width-mid:74.5%;--flx-col-width-wide:74.5%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#bot-profile-object">机器人资料</a>对象</td><td data-label="条件">资料已更新</td></tr><tr><td>400</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">该用户名没有空闲 discriminator 时 <span class="flx-glue"><code class="flx-nowrap" dir="auto">USERNAME_<wbr/>NOT_<wbr/>AVAILABLE</code></span></td></tr><tr><td>403</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">用户名或简介被屏蔽时 <code class="flx-nowrap" dir="auto">CONTENT_BLOCKED</code></td></tr><tr><td>404</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">应用没有机器人账号时 <span class="flx-glue"><code class="flx-nowrap" dir="auto">BOT_<wbr/>USER_<wbr/>NOT_<wbr/>FOUND</code></span></td></tr></tbody></table></div>
+<p><span class="flx-glue"><code dir="auto">oauth_<wbr/>dev:<wbr/>clients:<wbr/>update::client_<wbr/>id</code></span> 分桶每分钟允许 30 次请求。</p>
+<a id="reset-bot-token"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="重置机器人令牌">重置机器人令牌</h2><a class="sl-anchor-link" href="#重置机器人令牌"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「重置机器人令牌」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{id}</span>/</span><wbr><span class="flx-route-segment">bot/</span><wbr><span class="flx-route-segment">reset-token</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/{id}/bot/reset-token" aria-label="Copy the path /v1/oauth2/applications/{id}/bot/reset-token"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Needs <a href="/docs/http-api/users/mfa/">two-factor authentication</a> for this action.</p></flx-route-header>
+<p>为你拥有的应用签发新的机器人令牌并返回<a href="#bot-token-reset-object">机器人令牌重置</a>对象。需要 <a href="/docs/zh-cn/http-api/users/mfa/#sudo-mode">sudo 模式</a>。</p>
+<aside aria-label="旧令牌立即失效" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>旧令牌立即失效</p><div class="starlight-aside__content"><p>机器人的每个网关会话都会结束；它只能用新令牌重新连接。</p></div></aside>
+<a id="reset-bot-token-json-body"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="重置机器人令牌-json-请求体"><span class="sr-only">重置机器人令牌 </span>JSON 请求体</h3><a class="sl-anchor-link" href="#重置机器人令牌-json-请求体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「重置机器人令牌 JSON 请求体」的链接</span></a></div>
+<p>请求体是一个 <a href="/docs/zh-cn/http-api/users/mfa/#sudo-verification-object">sudo 验证</a>对象。</p>
+<a id="reset-bot-token-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="重置机器人令牌-响应"><span class="sr-only">重置机器人令牌 </span>响应</h3><a class="sl-anchor-link" href="#重置机器人令牌-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「重置机器人令牌 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table class="flx-stack"><colgroup><col style="--flx-col-width:11.2%;--flx-col-width-desk:11.2%;--flx-col-width-mid:11.2%;--flx-col-width-wide:11.2%"/><col style="--flx-col-width:23.1%;--flx-col-width-desk:23.1%;--flx-col-width-mid:23.1%;--flx-col-width-wide:23.1%"/><col style="--flx-col-width:65.7%;--flx-col-width-desk:65.7%;--flx-col-width-mid:65.7%;--flx-col-width-wide:65.7%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#bot-token-reset-object">机器人令牌重置</a>对象</td><td data-label="条件">令牌已轮换</td></tr><tr><td>404</td><td data-label="响应体"><a href="/docs/zh-cn/http-api/#error-response">错误响应</a></td><td data-label="条件">应用没有机器人账号时 <span class="flx-glue"><code class="flx-nowrap" dir="auto">BOT_<wbr/>USER_<wbr/>NOT_<wbr/>FOUND</code></span></td></tr></tbody></table></div>
+<p><span class="flx-glue"><code dir="auto">oauth_<wbr/>dev:<wbr/>clients:<wbr/>rotate_<wbr/>secret::client_<wbr/>id</code></span> 分桶每个应用每小时允许 10 次请求。</p>
+<a id="reset-client-secret"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="重置客户端密钥">重置客户端密钥</h2><a class="sl-anchor-link" href="#重置客户端密钥"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「重置客户端密钥」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">POST</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{id}</span>/</span><wbr><span class="flx-route-segment">client-secret/</span><wbr><span class="flx-route-segment">reset</span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/{id}/client-secret/reset" aria-label="Copy the path /v1/oauth2/applications/{id}/client-secret/reset"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Needs <a href="/docs/http-api/users/mfa/">two-factor authentication</a> for this action.</p></flx-route-header>
+<p>为你拥有的应用签发新的客户端密钥，并返回携带它的<a href="#application-object">应用</a>对象。需要 <a href="/docs/zh-cn/http-api/users/mfa/#sudo-mode">sudo 模式</a>。旧密钥立即失效，已签发的访问令牌与刷新令牌保持有效。</p>
+<a id="reset-client-secret-json-body"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="重置客户端密钥-json-请求体"><span class="sr-only">重置客户端密钥 </span>JSON 请求体</h3><a class="sl-anchor-link" href="#重置客户端密钥-json-请求体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「重置客户端密钥 JSON 请求体」的链接</span></a></div>
+<p>请求体是一个 <a href="/docs/zh-cn/http-api/users/mfa/#sudo-verification-object">sudo 验证</a>对象。</p>
+<a id="reset-client-secret-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="重置客户端密钥-响应"><span class="sr-only">重置客户端密钥 </span>响应</h3><a class="sl-anchor-link" href="#重置客户端密钥-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「重置客户端密钥 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table class="flx-stack"><colgroup><col style="--flx-col-width:11.2%;--flx-col-width-desk:11.2%;--flx-col-width-mid:11.2%;--flx-col-width-wide:11.2%"/><col style="--flx-col-width:23.1%;--flx-col-width-desk:23.1%;--flx-col-width-mid:23.1%;--flx-col-width-wide:23.1%"/><col style="--flx-col-width:65.7%;--flx-col-width-desk:65.7%;--flx-col-width-mid:65.7%;--flx-col-width-wide:65.7%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>200</td><td data-label="响应体"><a href="#application-object">应用</a>对象</td><td data-label="条件">客户端密钥已轮换</td></tr></tbody></table></div>
+<p><span class="flx-glue"><code dir="auto">oauth_<wbr/>dev:<wbr/>clients:<wbr/>rotate_<wbr/>secret::client_<wbr/>id</code></span> 分桶每个应用每小时允许 10 次请求。</p>
+<a id="delete-application"></a>
+<div class="sl-heading-wrapper level-h2"><h2 id="删除应用">删除应用</h2><a class="sl-anchor-link" href="#删除应用"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「删除应用」的链接</span></a></div>
+<flx-route-header class="not-content"><flx-route-line><code class="flx-route-code"><span class="flx-route-method">DELETE</span> <span class="flx-route-path"><span class="flx-route-segment">/v1/</span><wbr><span class="flx-route-segment">oauth2/</span><wbr><span class="flx-route-segment">applications/</span><wbr><span class="flx-route-segment"><span class="flx-route-param">{id}</span></span></span></code><button class="flx-route-copy" type="button" data-copy="/v1/oauth2/applications/{id}" aria-label="Copy the path /v1/oauth2/applications/{id}"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="flx-route-copied" aria-live="polite"></span></button></flx-route-line><p class="flx-route-notes">Needs <a href="/docs/http-api/users/mfa/">two-factor authentication</a> for this action.</p></flx-route-header>
+<p>删除你拥有的应用。需要 <a href="/docs/zh-cn/http-api/users/mfa/#sudo-mode">sudo 模式</a>。</p>
+<aside aria-label="删除无法撤销" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"></path></svg>删除无法撤销</p><div class="starlight-aside__content"><p>客户端密钥与机器人令牌会失效。机器人会离开所有服务器（在每个服务器发送 <a href="/docs/zh-cn/gateway/events/#guild-member-remove">Guild Member Remove</a>），其账号变为 <code class="flx-nowrap" dir="auto">DeletedUser#0000</code>。</p></div></aside>
+<a id="delete-application-json-body"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="删除应用-json-请求体"><span class="sr-only">删除应用 </span>JSON 请求体</h3><a class="sl-anchor-link" href="#删除应用-json-请求体"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「删除应用 JSON 请求体」的链接</span></a></div>
+<p>请求体是一个 <a href="/docs/zh-cn/http-api/users/mfa/#sudo-verification-object">sudo 验证</a>对象。</p>
+<a id="delete-application-response"></a>
+<div class="sl-heading-wrapper level-h3"><h3 id="删除应用-响应"><span class="sr-only">删除应用 </span>响应</h3><a class="sl-anchor-link" href="#删除应用-响应"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="true">本节标题「删除应用 响应」的链接</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="响应"><table class="flx-stack"><colgroup><col style="--flx-col-width:29.1%;--flx-col-width-desk:29.1%;--flx-col-width-mid:29.1%;--flx-col-width-wide:29.1%"/><col style="--flx-col-width:30.5%;--flx-col-width-desk:30.5%;--flx-col-width-mid:30.5%;--flx-col-width-wide:30.5%"/><col style="--flx-col-width:40.4%;--flx-col-width-desk:40.4%;--flx-col-width-mid:40.4%;--flx-col-width-wide:40.4%"/></colgroup><thead data-pagefind-ignore><tr><th>状态</th><th>响应体</th><th>条件</th></tr></thead><tbody><tr><td>204</td><td data-label="响应体">空</td><td data-label="条件">应用已删除</td></tr></tbody></table></div>
+<p><span class="flx-glue"><code dir="auto">oauth_<wbr/>dev:<wbr/>clients:<wbr/>delete::client_<wbr/>id</code></span> 分桶每小时允许 10 次请求。</p></div><footer class="sl-flex"><nav class="pagination-links print:hidden" aria-label="本节页面"><a href="/docs/zh-cn/http-api/oauth2/" rel="prev">上一页<span class="link-title">OAuth2</span></a><a href="/docs/zh-cn/http-api/connections/" rel="next">下一页<span class="link-title">连接</span></a></nav><p class="flx-attribution not-content" data-pagefind-ignore>ReOverChat 文档 · 基于 <a href="https://github.com/fluxerapp/fluxer" rel="noopener">Fluxer 文档</a> 修改 ·<a href="https://github.com/TY-China/ReOverChat/blob/main/LICENSE" rel="noopener">AGPL-3.0-or-later</a> ·<a href="https://github.com/TY-China/ReOverChat/blob/main/reoverchat_docs/UPSTREAM.md" rel="noopener">上游出处</a></p></footer><script id="flx-content-end" aria-hidden="true">
+	(() => {
+		try {
+			const entry = performance.getEntriesByType('navigation')[0];
+			const type = entry ? entry.type : 'navigate';
+			const restoring = type === 'reload' || type === 'back_forward';
+			const key = 'flx-scroll:' + location.pathname;
+			addEventListener('pagehide', () => {
+				try {
+					sessionStorage.setItem(key, String(Math.round(scrollY)));
+				} catch {}
+			});
+			if (restoring) {
+				const y = Number(sessionStorage.getItem(key));
+				if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+				const scroller = document.querySelector('.right-sidebar');
+				if (scroller) {
+					const top = Number(sessionStorage.getItem('flx-toc-scroll:' + location.pathname));
+					if (top > 0) scroller.scrollTop = top;
+					scroller.style.removeProperty('visibility');
+				}
+			}
+			if (!restoring && location.hash.length < 2) return;
+			const header = document.querySelector('header');
+			const navHeight = header ? header.getBoundingClientRect().height : 0;
+			for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+				const summary = toc.querySelector('summary');
+				const line = navHeight + (summary ? summary.getBoundingClientRect().height : 0) + 172;
+				const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+				let match = restoring ? undefined : links.find((link) => link.hash === location.hash);
+				if (!match) {
+					match = links[0];
+					for (const link of links) {
+						const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+						if (!heading) continue;
+						if (heading.getBoundingClientRect().top > line) break;
+						match = link;
+					}
+				}
+				if (!match) continue;
+				for (const link of toc.querySelectorAll('a[aria-current]')) link.removeAttribute('aria-current');
+				match.setAttribute('aria-current', 'true');
+				const label = toc.querySelector('.display-current');
+				if (label) label.textContent = match.textContent;
+			}
+		} catch {}
+	})();
+</script></div></div></main></div></div></div></div></body></html>

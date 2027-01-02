@@ -1,0 +1,1240 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-a3jjspaa><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>客户端命令 | ReOverChat 文档</title><link rel="canonical" href="https://chat.leatiny.icu/docs/zh-cn/gateway/commands/"/><link rel="alternate" hreflang="en" href="https://chat.leatiny.icu/docs/gateway/commands/"/><link rel="alternate" hreflang="zh-CN" href="https://chat.leatiny.icu/docs/zh-cn/gateway/commands/"/><link rel="alternate" hreflang="x-default" href="https://chat.leatiny.icu/docs/gateway/commands/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><link rel="shortcut icon" href="/docs/favicon-32x32.png" type="image/png"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="客户端命令"/><meta property="og:type" content="article"/><meta property="og:url" content="https://chat.leatiny.icu/docs/zh-cn/gateway/commands/"/><meta property="og:locale" content="zh-CN"/><meta property="og:description" content="客户端发送的网关命令，包括负载、结果与关闭行为。"/><meta property="og:site_name" content="ReOverChat 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="客户端发送的网关命令，包括负载、结果与关闭行为。"/><link rel="expect" href="#flx-content-end" blocking="render"><script>
+	(() => {
+		try {
+			if (location.hash.length < 2) return;
+			const entry = performance.getEntriesByType('navigation')[0];
+			if (entry && entry.type !== 'navigate') return;
+			const id = decodeURIComponent(location.hash.slice(1));
+			const styled = () =>
+				Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([media="print"])')).every((link) => link.sheet);
+			const observer = new MutationObserver(() => {
+				const target = document.getElementById(id);
+				if (!target || !styled()) return;
+				const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+				if (Math.abs(target.getBoundingClientRect().top - padding) > 1) target.scrollIntoView();
+			});
+			const stop = () => observer.disconnect();
+			observer.observe(document.documentElement, {childList: true, subtree: true});
+			addEventListener('DOMContentLoaded', stop, {once: true});
+			for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+				addEventListener(name, stop, {once: true, passive: true});
+			}
+		} catch {}
+	})();
+</script><meta name="robots" content="index,follow"><meta name="darkreader-lock"><script type="module">var e=`.flx-table-scroll`;function t(e){return e.dataset.scrollLabel??`Scrollable content`}function n(e){e.scrollWidth>e.clientWidth+1?(e.tabIndex=0,e.setAttribute(`role`,`region`),e.setAttribute(`aria-label`,t(e))):(e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`))}var r=new ResizeObserver(t=>{for(let r of t){let t=r.target.closest(e);t!==null&&n(t)}});for(let t of document.querySelectorAll(e))n(t),r.observe(t),t.firstElementChild!==null&&r.observe(t.firstElementChild);</script><script>
+	window.StarlightThemeProvider = (() => {
+		let storedTheme = null;
+		try {
+			storedTheme = localStorage.getItem('starlight-theme');
+		} catch {}
+		const resolveTheme = () => {
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				return storedTheme;
+			}
+			return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		};
+		document.documentElement.dataset.theme = resolveTheme();
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('flx-theme-switch button[data-theme-value]').forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+				});
+			},
+		};
+	})();
+</script><link rel="stylesheet" href="/docs/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.ZP7jaXfc.css"><style>@layer starlight.components.icon{svg[data-astro-cid-l5vqem5g]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs[data-astro-cid-ygut5gyi]{display:block}.tablist-wrapper[data-astro-cid-ygut5gyi]{overflow-x:auto}[data-astro-cid-ygut5gyi][role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab[data-astro-cid-ygut5gyi]{display:flex}.tab[data-astro-cid-ygut5gyi]>[data-astro-cid-ygut5gyi][role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab[data-astro-cid-ygut5gyi] [data-astro-cid-ygut5gyi][role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper[data-astro-cid-ygut5gyi]~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+</style><script type="module" src="/docs/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-a3jjspaa><a class="sl-skip-link" href="#_top" data-astro-cid-3zb5gluq>跳转到内容</a><div class="page sl-flex" data-astro-cid-h4rxsp2o><header class="header" data-astro-cid-h4rxsp2o><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.Dy844cyC.js"></script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`;function n(){try{return t(localStorage.getItem(e))}catch{return`auto`}}function r(t){try{localStorage.setItem(e,t)}catch{}}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{connectedCallback(){a(n());for(let e of this.querySelectorAll(`button[data-theme-value]`))e.addEventListener(`click`,()=>a(t(e.dataset.themeValue)))}};customElements.get(`flx-theme-switch`)||customElements.define(`flx-theme-switch`,o);</script><flx-header><a class="flx-brand" href="/docs/zh-cn/"><span class="flx-mark"><span class="flx-logo" role="img" aria-label="ReOverChat"></span></span><span class="sr-only">文档</span></a><nav class="flx-header-nav" aria-label="文档分区"><ul class="flx-header-links"><li><a class="flx-header-link" href="/docs/zh-cn/http-api/" aria-current="true">API</a></li><li><a class="flx-header-link" href="/docs/zh-cn/operator/">自托管</a></li><li><a class="flx-header-link" href="/docs/zh-cn/downloads/overview/">下载</a></li><li class="flx-header-home"><a class="flx-header-link" href="https://chat.leatiny.icu" rel="noopener">chat.leatiny.icu<svg class="flx-external" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 0.875rem;" data-astro-cid-l5vqem5g><path d="M19.33 10.18a1 1 0 0 1-.77 0 1 1 0 0 1-.62-.93l.01-1.83-8.2 8.2a1 1 0 0 1-1.41-1.42l8.2-8.2H14.7a1 1 0 0 1 0-2h4.25a1 1 0 0 1 1 1v4.25a1 1 0 0 1-.62.93Z"/><path d="M11 4a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4a1 1 0 1 1 2 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4Z"/></svg><span class="sr-only">（离开文档）</span></a></li></ul></nav><div class="flx-header-tools"><a class="flx-header-link flx-header-support" href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a><a class="flx-header-pass" href="https://chat.leatiny.icu" rel="noopener">打开 ReOverChat</a><div class="flx-header-search"><site-search data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}" data-astro-cid-7n473m3y="true"><button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" data-astro-cid-7n473m3y><svg data-astro-cid-7n473m3y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-7n473m3y>搜索</span><kbd class="sl-hidden md:sl-flex" style="display: none" aria-hidden="true" data-astro-cid-7n473m3y><kbd data-astro-cid-7n473m3y>Ctrl</kbd><kbd data-astro-cid-7n473m3y>K</kbd></kbd></button><dialog style="padding: 0" aria-label="搜索" data-astro-cid-7n473m3y><div class="dialog-frame sl-flex" data-astro-cid-7n473m3y><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-7n473m3y>取消</button><div class="search-container" data-astro-cid-7n473m3y><div id="starlight__search" data-astro-cid-7n473m3y></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script></div><a class="flx-header-icon" href="https://github.com/TY-China/ReOverChat" rel="noopener" aria-label="ReOverChat on GitHub"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><div class="flx-header-lang"><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/gateway/commands/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/gateway/commands/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-header></header><nav class="sidebar print:hidden" aria-label="主要" data-astro-cid-h4rxsp2o><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eafxhecl><svg class="open-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eafxhecl="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eafxhecl>菜单</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-h4rxsp2o="true"><div class="sidebar-content sl-flex" data-astro-cid-h4rxsp2o><flx-sidebar-mobile class="md:sl-hidden" data-astro-cid-wv7whodv="true"><nav aria-label="文档分区" data-astro-cid-wv7whodv><ul class="flx-mobile-links" data-astro-cid-wv7whodv><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/http-api/" aria-current="true" data-astro-cid-wv7whodv>API</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/operator/" data-astro-cid-wv7whodv>自托管</a></li><li data-astro-cid-wv7whodv><a href="/docs/zh-cn/downloads/overview/" data-astro-cid-wv7whodv>下载</a></li><li data-astro-cid-wv7whodv><a href="https://chat.leatiny.icu" rel="noopener" data-astro-cid-wv7whodv>打开 ReOverChat</a></li><li data-astro-cid-wv7whodv><a href="https://github.com/TY-China/ReOverChat" rel="noopener" data-astro-cid-wv7whodv>GitHub</a></li></ul></nav><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>语言</span><starlight-lang-select><label style="--sl-select-width: 7em" data-astro-cid-frmtpmlz><span class="sr-only" data-astro-cid-frmtpmlz>选择语言</span><span class="icon label-icon" data-astro-cid-frmtpmlz><svg data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-frmtpmlz><option value="/docs/gateway/commands/" data-astro-cid-frmtpmlz>English</option><option value="/docs/zh-cn/gateway/commands/" selected data-astro-cid-frmtpmlz>简体中文</option></select><svg class="icon caret" data-astro-cid-frmtpmlz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-l5vqem5g><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div><div class="flx-mobile-theme" data-astro-cid-wv7whodv><span class="flx-mobile-theme-label" aria-hidden="true" data-astro-cid-wv7whodv>外观</span><flx-theme-switch role="group" aria-label="Theme"><button type="button" data-theme-value="light" aria-pressed="false" title="Light"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><span class="sr-only">Light</span></button><button type="button" data-theme-value="dark" aria-pressed="false" title="Dark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><span class="sr-only">Dark</span></button><button type="button" data-theme-value="auto" aria-pressed="false" title="System"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><span class="sr-only">System</span></button></flx-theme-switch><script>
+	StarlightThemeProvider.updatePickers();
+</script></div></flx-sidebar-mobile><sl-sidebar-state-persist data-hash="1neijj8" data-astro-cid-wv7whodv="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class extends HTMLElement {
+						connectedCallback() {
+							try {
+								const index = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[index] === 'boolean') details.open = state.open[index];
+							} catch {}
+						}
+					},
+				);
+			} catch {}
+		})();
+	</script><section class="flx-sidebar-section" aria-labelledby="flx-sidebar-API" data-astro-cid-wv7whodv><h2 class="flx-sidebar-heading" id="flx-sidebar-API" data-astro-cid-wv7whodv>API</h2><ul class="top-level" data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>入门</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>简介</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/snowflakes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>雪花 ID</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/contributing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>贡献指南</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/development-environment/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搭建开发环境</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/code-of-conduct/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>行为准则</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/errors/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>错误</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/announcement-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>公告频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/permissions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>角色与权限</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/captcha/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>CAPTCHA 验证处理</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/uploads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>附件上传</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/topics/locales/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>语言区域</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/deployment-availability/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>部署可用性</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>HTTP API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/authentication/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>认证资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/oauth2/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>OAuth2</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/connections/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>连接</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>用户</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/current-user/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>当前用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/settings-protobuf/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户设置 Protobuf</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/email-and-password/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>邮箱与密码修改</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/mfa/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>多因素认证</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/relationships/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>关系</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/notes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户备注</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/private-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>私密频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/push-notifications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>推送通知</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/content/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>用户内容收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物清单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/users/data-harvest/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>数据导出</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>消息</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/polls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>投票</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/thread-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>子区成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/forums/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>论坛频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/read-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>已读状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/favorites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>收藏</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/memes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情包</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>GIF</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/webhooks/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Webhook</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>服务器</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-channels/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器频道</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-members/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-member-search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器成员搜索</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-moderation/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审核</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-emojis/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器表情</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-stickers/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/soundboard/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>音板</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/expressions/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>表情与贴纸</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-audit-logs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器审计日志</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>发现与内容</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Discovery</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/invites/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Invites</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/search/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Search</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/unfurl/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Unfurl</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>商业与付费</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/billing/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Billing</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/premium/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Premium</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/gifts/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Gifts</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>实验性与主题</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/experiments/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Experiments</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/themes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Themes</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>举报与安全</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>Reports</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>网关</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/commands/" aria-current="page" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>客户端命令</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/events/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关事件</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/event-filtering/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>事件过滤</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/limits-and-rate-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>限制与速率限制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/gateway/opcodes-and-close-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>操作码与关闭码</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>媒体代理</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/overview/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/routes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>读取与资源路由</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/transformations/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>图片与视频转换</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/upload-relay/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>上传中继</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/media-proxy/responses-and-limits/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>响应与限制</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>管理 API</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/api-keys/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理 API 密钥</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/users/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理用户</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/guilds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理服务器</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/badges/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理徽章</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/threads/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理子区</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/applications/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理应用</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/reports/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理举报</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/enforcement/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>处置决定</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/messages/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理消息</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/blocklists/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>黑名单</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/discovery/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理发现</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/support-resources/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>支持资源</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/system-dms/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>系统私信</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/instance/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gift-codes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>礼物码</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/gateway/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>网关控制</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>管理语音</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/bulk-jobs/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>批量任务</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/archives/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>归档</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/admin-api/search-indexes/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>搜索索引</span></a></li></ul></details></li><li data-astro-cid-ti4sx25l><details open data-astro-cid-ti4sx25l><summary data-astro-cid-ti4sx25l><span class="group-label" data-astro-cid-ti4sx25l><span class="large" data-astro-cid-ti4sx25l>语音</span></span><svg class="caret" data-astro-cid-ti4sx25l="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-ti4sx25l><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/voice/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>概览</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/calls/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>通话</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/streams/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>直播流</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/stage-instances/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>舞台实例</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/guild-voice-states/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>服务器语音状态</span></a></li><li data-astro-cid-ti4sx25l><a href="/docs/zh-cn/http-api/entrance-sounds/" data-astro-cid-ti4sx25l><span data-astro-cid-ti4sx25l>入场音效</span></a></li></ul></details></li></ul></section><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			scroller.dataset.restored = '';
+			delete window._starlightScrollRestore;
+		})();
+	</script><script aria-hidden="true">
+		addEventListener('pagehide', () => {
+			try {
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const scroller = document.getElementById('starlight__sidebar');
+				if (!target || !scroller) return;
+				const open = [];
+				for (const point of target.querySelectorAll('sl-sidebar-restore')) {
+					const details = point.closest('details');
+					const index = parseInt(point.dataset.index || '');
+					if (details && !Number.isNaN(index)) open[index] = details.open;
+				}
+				sessionStorage.setItem(
+					'sl-sidebar-state',
+					JSON.stringify({hash: target.dataset.hash, open, scroll: scroller.scrollTop}),
+				);
+			} catch {}
+		});
+	</script></sl-sidebar-state-persist><script aria-hidden="true">
+	(() => {
+		try {
+			const pane = document.getElementById('starlight__sidebar');
+			const link = pane && pane.querySelector('.sidebar-content a[aria-current="page"]');
+			if (!link) return;
+			const restored = pane.dataset.restored !== undefined;
+			delete pane.dataset.restored;
+			const show = () => {
+				const box = pane.getBoundingClientRect();
+				if (box.height === 0) return;
+				const item = link.getBoundingClientRect();
+				if (item.top < box.top || item.bottom > box.bottom) {
+					pane.scrollTop += item.top - box.top - (box.height - item.height) / 2;
+				}
+			};
+			if (!restored) show();
+			pane.addEventListener('beforetoggle', (event) => {
+				if (event.newState === 'open') requestAnimationFrame(show);
+			});
+		} catch {}
+	})();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-h4rxsp2o><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-p6c6kpda><aside class="right-sidebar-container print:hidden" data-astro-cid-p6c6kpda><div class="right-sidebar" data-astro-cid-p6c6kpda><div class="lg:sl-hidden" data-astro-cid-4l6dosu4><mobile-starlight-toc data-astro-cid-j2jlnrjr="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-j2jlnrjr><details id="starlight__mobile-toc" data-astro-cid-j2jlnrjr><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-j2jlnrjr><span class="toggle sl-flex" data-astro-cid-j2jlnrjr>本页内容<svg class="caret" data-astro-cid-j2jlnrjr="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-l5vqem5g><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-j2jlnrjr>概述</span></summary><div class="dropdown" data-astro-cid-j2jlnrjr><ul class="isMobile" style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#命令列表" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>命令列表</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#格式错误的命令" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>格式错误的命令</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#heartbeat" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Heartbeat</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#identify" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Identify</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#resume" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Resume</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#presence-update" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Presence Update</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#voice-state-update" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Voice State Update</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#voice-signal" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Voice Signal</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-guild-members" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Guild Members</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#lazy-request" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Lazy Request</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-guild-counts" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Guild Counts</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-channel-member-counts" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Channel Member Counts</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-soundboard-sounds" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Soundboard Sounds</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#go-live-流" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Go Live 流</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.E5Rhp4tg.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4l6dosu4><div class="sl-container" data-astro-cid-4l6dosu4><starlight-toc><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页内容</h2><ul style="--depth: 0;" data-astro-cid-ov7mtcut><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#_top" aria-current="true" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>概述</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#命令列表" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>命令列表</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#格式错误的命令" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>格式错误的命令</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#heartbeat" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Heartbeat</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#identify" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Identify</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#resume" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Resume</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#presence-update" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Presence Update</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#voice-state-update" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Voice State Update</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#voice-signal" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Voice Signal</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-guild-members" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Guild Members</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#lazy-request" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Lazy Request</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-guild-counts" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Guild Counts</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-channel-member-counts" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Channel Member Counts</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#request-soundboard-sounds" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Request Soundboard Sounds</span></a></li><li style="--depth: 0;" data-astro-cid-ov7mtcut><a href="#go-live-流" style="--depth: 0;" data-astro-cid-ov7mtcut><span style="--depth: 0;" data-astro-cid-ov7mtcut>Go Live 流</span></a></li></ul></nav></starlight-toc><script aria-hidden="true">
+				(() => {
+					try {
+						const toc = document.currentScript.previousElementSibling;
+						const scroller = toc && toc.closest('.right-sidebar');
+						if (!scroller) return;
+						const key = 'flx-toc-scroll:' + location.pathname;
+						addEventListener('pagehide', () => {
+							try {
+								sessionStorage.setItem(key, String(scroller.scrollTop));
+							} catch {}
+						});
+						const entry = performance.getEntriesByType('navigation')[0];
+						if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) return;
+						if (Number(sessionStorage.getItem(key)) > 0) scroller.style.visibility = 'hidden';
+					} catch {}
+				})();
+			</script><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.C0YoqnIK.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-p6c6kpda><main data-pagefind-body lang="zh-CN" dir="ltr" data-astro-cid-a3jjspaa><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="flx-crumbs not-content" data-pagefind-ignore><p>API<span aria-hidden="true"> / </span><span>网关</span></p><p class="flx-crumbs-meta"><span>更新于 <time datetime="2027-01-02T11:02:03.000Z">2 January 2027</time></span><a href="https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/src/content/docs/zh-cn/gateway/commands.md" rel="noopener">在 GitHub 上编辑</a></p></div><h1 id="_top" data-pagefind-ignore data-pagefind-meta="title">客户端命令</h1></div></div><div class="content-panel" data-astro-cid-i2qkam56><div class="sl-container" data-astro-cid-i2qkam56><div class="sl-markdown-content"><p>客户端经<a href="/docs/zh-cn/gateway/overview/">网关</a> WebSocket 以 JSON 发送命令：<code class="flx-nowrap" dir="auto">op</code> 中为<a href="/docs/zh-cn/gateway/opcodes-and-close-codes/#opcodes">操作码</a>，<code class="flx-nowrap" dir="auto">d</code> 中为数据。</p>
+<p><a id="command-list"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="命令列表">命令列表</h2><a class="sl-anchor-link" href="#命令列表"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「命令列表」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="命令列表">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:9.6%;--flx-col-width-desk:7.5%;--flx-col-width-mid:6.9%;--flx-col-width-wide:6.9%"><col style="--flx-col-width:31.5%;--flx-col-width-desk:31.4%;--flx-col-width-mid:31.9%;--flx-col-width-wide:31.9%"><col style="--flx-col-width:58.9%;--flx-col-width-desk:61.1%;--flx-col-width-mid:61.2%;--flx-col-width-wide:61.2%"></colgroup><thead data-pagefind-ignore=""><tr><th>操作码</th><th>命令</th><th>结果</th></tr></thead><tbody><tr><td>1</td><td data-label="命令"><a href="#heartbeat">Heartbeat</a></td><td data-label="结果">操作码 <code class="flx-nowrap" dir="auto">11</code> Heartbeat ACK</td></tr><tr><td>2</td><td data-label="命令"><a href="#identify">Identify</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#ready">Ready</a>；来自排空节点的操作码 <code class="flx-nowrap" dir="auto">7</code>；关闭帧；或在网关将 Identify 排队期间无响应</td></tr><tr><td>3</td><td data-label="命令"><a href="#presence-update">Presence Update</a></td><td data-label="结果">无</td></tr><tr><td>4</td><td data-label="命令"><a href="#voice-state-update">Voice State Update</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#voice-state-update">Voice State Update</a> 与 <a href="/docs/zh-cn/gateway/events/#voice-server-update">Voice Server Update</a>，舞台则为 <a href="/docs/zh-cn/gateway/events/#voice-join-queued">Voice Join Queued</a></td></tr><tr><td>6</td><td data-label="命令"><a href="#resume">Resume</a></td><td data-label="结果">重放的 Dispatch 与 <a href="/docs/zh-cn/gateway/events/#resumed">Resumed</a>、Invalid Session，或关闭帧</td></tr><tr><td>8</td><td data-label="命令"><a href="#request-guild-members">Request Guild Members</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#guild-members-chunk">Guild Members Chunk</a></td></tr><tr><td>13</td><td data-label="命令"><a href="#voice-signal">Voice Signal</a></td><td data-label="结果">发往目标连接的 <a href="/docs/zh-cn/gateway/events/#voice-signal">Voice Signal</a></td></tr><tr><td>14</td><td data-label="命令"><a href="#lazy-request">Lazy Request</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#guild-sync">Guild Sync</a>，以及成员列表、子区列表与舞台观众列表更新</td></tr><tr><td>15</td><td data-label="命令"><a href="#request-guild-counts">Request Guild Counts</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#guild-counts-update">Guild Counts Update</a></td></tr><tr><td>16</td><td data-label="命令"><a href="#request-channel-member-counts">Request Channel Member Counts</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#channel-member-counts-update">Channel Member Counts Update</a></td></tr><tr><td>18</td><td data-label="命令"><a href="#stream-create">Stream Create</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#stream-create">Stream Create</a> 与 <a href="/docs/zh-cn/gateway/events/#stream-server-update">Stream Server Update</a>，或 <a href="/docs/zh-cn/gateway/events/#stream-delete">Stream Delete</a></td></tr><tr><td>19</td><td data-label="命令"><a href="#stream-delete">Stream Delete</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#stream-delete">Stream Delete</a></td></tr><tr><td>20</td><td data-label="命令"><a href="#stream-watch">Stream Watch</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#stream-create">Stream Create</a> 与 <a href="/docs/zh-cn/gateway/events/#stream-server-update">Stream Server Update</a>，或 <a href="/docs/zh-cn/gateway/events/#stream-delete">Stream Delete</a></td></tr><tr><td>21</td><td data-label="命令"><a href="#stream-ping">Stream Ping</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#stream-server-update">Stream Server Update</a> 或无</td></tr><tr><td>22</td><td data-label="命令"><a href="#stream-set-paused">Stream Set Paused</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#stream-update">Stream Update</a></td></tr><tr><td>28</td><td data-label="命令"><a href="/docs/zh-cn/gateway/threads/#request-forum-unreads">Request Forum Unreads</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/threads/#forum-unreads">Forum Unreads</a></td></tr><tr><td>31</td><td data-label="命令"><a href="#request-soundboard-sounds">Request Soundboard Sounds</a></td><td data-label="结果"><a href="/docs/zh-cn/gateway/events/#soundboard-sounds">Soundboard Sounds</a></td></tr></tbody></table></div>
+<p>每条命令都计入<a href="/docs/zh-cn/gateway/limits-and-rate-limits/#connection-and-command-rate-limits">负载预算</a>。</p>
+<p><a id="malformed-commands"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="格式错误的命令">格式错误的命令</h2><a class="sl-anchor-link" href="#格式错误的命令"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「格式错误的命令」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="格式错误的命令">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:52.8%;--flx-col-width-desk:61.1%;--flx-col-width-mid:61.4%;--flx-col-width-wide:61.4%"><col style="--flx-col-width:12.1%;--flx-col-width-desk:9.5%;--flx-col-width-mid:9.4%;--flx-col-width-wide:9.4%"><col style="--flx-col-width:35.1%;--flx-col-width-desk:29.4%;--flx-col-width-mid:29.2%;--flx-col-width-wide:29.2%"></colgroup><thead data-pagefind-ignore=""><tr><th>负载</th><th class="num">关闭码</th><th>原因</th></tr></thead><tbody><tr><td>在 Identify 或 Resume 之前发送 Heartbeat、Identify、Resume 以外的命令</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4003</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Not authenticated</code></td></tr><tr><td>Hello 之后一个心跳间隔内未发送 Identify 或 Resume</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4003</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Not authenticated</code></td></tr><tr><td>Identify 与 Ready 之间，或 Resume 与 Resumed 之间命令超过 64 条</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4008</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Rate limited</code></td></tr><tr><td>解码后不是对象的帧</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4002</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Decode failed</code></td></tr><tr><td>没有 <code class="flx-nowrap" dir="auto">op</code> 的对象</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4002</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Invalid payload</code></td></tr><tr><td>会话认证后出现的未知操作码</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4001</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Unknown opcode</code></td></tr><tr><td>带 <code class="flx-nowrap" dir="auto">op</code> 但无 <code class="flx-nowrap" dir="auto">d</code> 的负载（Identify 与 Resume 除外）</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4001</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Unknown opcode</code></td></tr><tr><td>无 <code class="flx-nowrap" dir="auto">d</code> 的 Identify 或 Resume，或在已认证会话上再次发送</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4005</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Already authenticated</code></td></tr></tbody></table></div>
+<p>Request Guild Members、Lazy Request、Request Guild Counts 与 Request Channel Member Counts 在带有 <code class="flx-nowrap" dir="auto">d</code> 时从不关闭连接，并跳过无法解析的输入。<a href="/docs/zh-cn/gateway/threads/#request-forum-unreads">Request Forum Unreads</a> 的 <code class="flx-nowrap" dir="auto">d</code> 不是对象时以 <code class="flx-nowrap" dir="auto">4001</code> 关闭；<a href="#request-soundboard-sounds">Request Soundboard Sounds</a> 以 <code class="flx-nowrap" dir="auto">4002</code> 关闭，原因为 <code dir="auto">Invalid soundboard sounds payload</code>。</p>
+<p><a id="heartbeat"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="heartbeat">Heartbeat</h2><a class="sl-anchor-link" href="#heartbeat"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Heartbeat」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">1</code> 发送客户端已处理的最后一个 Dispatch 序号，第一个 Dispatch 之前为 <code class="flx-nowrap" dir="auto">null</code>。在<a href="/docs/zh-cn/gateway/limits-and-rate-limits/#session-lifecycle">心跳超时</a>内没有确认时以 <code class="flx-nowrap" dir="auto">4009</code> 关闭连接。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Heartbeat">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:13.2%;--flx-col-width-desk:13.2%;--flx-col-width-mid:13.2%;--flx-col-width-wide:13.2%"><col style="--flx-col-width:24.2%;--flx-col-width-desk:24.2%;--flx-col-width-mid:24.2%;--flx-col-width-wide:24.2%"><col style="--flx-col-width:62.6%;--flx-col-width-desk:62.6%;--flx-col-width-mid:62.6%;--flx-col-width-wide:62.6%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>d</td><td data-label="类型">?integer</td><td data-label="说明">客户端已处理的最后一个 Dispatch 序号</td></tr></tbody></table></div>
+<div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.ohs3n.css"><script type="module" src="/docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:10ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">1</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">42</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 1,  &#x22;d&#x22;: 42}"><div></div></button></div></figure></div>
+<p>认证之后，<code class="flx-nowrap" dir="auto">d</code> 既不是 <code class="flx-nowrap" dir="auto">null</code> 也不是整数时以 <code class="flx-nowrap" dir="auto">4007</code> 关闭，原因为 <code class="flx-nowrap" dir="auto">Invalid sequence</code>。</p>
+<p><a id="identify"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="identify">Identify</h2><a class="sl-anchor-link" href="#identify"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Identify」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">2</code> 进行认证并新建会话。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Identify">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:27.3%;--flx-col-width-desk:27.3%;--flx-col-width-mid:27.3%;--flx-col-width-wide:27.3%"><col style="--flx-col-width:23.5%;--flx-col-width-desk:23.5%;--flx-col-width-mid:23.5%;--flx-col-width-wide:23.5%"><col style="--flx-col-width:49.2%;--flx-col-width-desk:49.2%;--flx-col-width-mid:49.2%;--flx-col-width-wide:49.2%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>token</td><td data-label="类型">string</td><td data-label="说明">账号或机器人令牌，不带 HTTP 认证前缀</td></tr><tr><td>properties</td><td data-label="类型"><a href="#identify-properties-object">identify 属性</a>对象</td><td data-label="说明">连接客户端的软件与能力</td></tr><tr><td>presence?<sup>1</sup></td><td data-label="类型">?<a href="#initial-presence-object">初始在线状态</a>对象</td><td data-label="说明">会话启动时发布的在线状态</td></tr><tr><td>ignored_events?<sup>2</sup></td><td data-label="类型">?array[string]</td><td data-label="说明">该会话不需要的 Dispatch 事件名（最多 256 个）</td></tr><tr><td>flags?</td><td data-label="类型">integer</td><td data-label="说明">非负的<a href="#session-flags">会话标志</a>位域（默认 <code class="flx-nowrap" dir="auto">0</code>）</td></tr><tr><td>initial_guild_id?<sup>3</sup></td><td data-label="类型">?snowflake</td><td data-label="说明">会话以活跃状态加入的一个服务器的<a href="/docs/zh-cn/snowflakes/">雪花 ID</a></td></tr><tr><td>shard?<sup>4</sup></td><td data-label="类型">?array[integer]</td><td data-label="说明"><code class="flx-nowrap" dir="auto">[shard_id, shard_count]</code> 对</td></tr></tbody></table></div>
+<p><sup>1</sup> null 与省略该键都会使用账号已保存的状态与自定义状态</p>
+<p><sup>2</sup> 被忽略的 Message Create 在直接提及、<code class="flx-nowrap" dir="auto">@here</code> 或 <code class="flx-nowrap" dir="auto">@everyone</code> 提及时仍会到达；被丢弃的事件不占序号</p>
+<p><sup>3</sup> 会话在该服务器中即为<a href="/docs/zh-cn/gateway/event-filtering/#active-and-passive-guilds">活跃</a>，无需 <a href="#lazy-request">Lazy Request</a>，也不会收到初始 <a href="/docs/zh-cn/gateway/events/#guild-sync">Guild Sync</a>。无效值会被忽略</p>
+<p><sup>4</sup> <code class="flx-nowrap" dir="auto">shard_id</code> 至少为 0 且小于 <code class="flx-nowrap" dir="auto">shard_count</code>，后者为 1 到 16,384</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:45ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">2</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">token</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">...</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">properties</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">os</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">Linux</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">browser</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">Fluxer</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">Client</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">device</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">desktop</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">},</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">presence</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">status</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">online</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">afk</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">mobile</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">},</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">ignored_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">events</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">[</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">TYPING_</span><wbr><span style="--0:#A3D4B4;--1:#2C6A43">START</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">],</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">flags</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">2</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">initial_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">guild_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 2,  &#x22;d&#x22;: {    &#x22;token&#x22;: &#x22;...&#x22;,    &#x22;properties&#x22;: {      &#x22;os&#x22;: &#x22;Linux&#x22;,      &#x22;browser&#x22;: &#x22;Fluxer Client&#x22;,      &#x22;device&#x22;: &#x22;desktop&#x22;    },    &#x22;presence&#x22;: {      &#x22;status&#x22;: &#x22;online&#x22;,      &#x22;afk&#x22;: false,      &#x22;mobile&#x22;: false    },    &#x22;ignored_events&#x22;: [&#x22;TYPING_START&#x22;],    &#x22;flags&#x22;: 2,    &#x22;initial_guild_id&#x22;: &#x22;1189375200000092608&#x22;  }}"><div></div></button></div></figure></div>
+<p>Identify 遇到以下故障时关闭连接。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Identify">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:52%;--flx-col-width-desk:57.6%;--flx-col-width-mid:62.9%;--flx-col-width-wide:63.9%"><col style="--flx-col-width:12.1%;--flx-col-width-desk:9.5%;--flx-col-width-mid:8.3%;--flx-col-width-wide:8.1%"><col style="--flx-col-width:35.9%;--flx-col-width-desk:32.9%;--flx-col-width-mid:28.8%;--flx-col-width-wide:28%"></colgroup><thead data-pagefind-ignore=""><tr><th>故障</th><th class="num">关闭码</th><th>原因</th></tr></thead><tbody><tr><td>缺少 <code class="flx-nowrap" dir="auto">token</code> 或 <code class="flx-nowrap" dir="auto">properties</code>，或 <code class="flx-nowrap" dir="auto">properties</code>、<code class="flx-nowrap" dir="auto">ignored_events</code>、<code class="flx-nowrap" dir="auto">flags</code> 无效</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4002</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Invalid identify payload</code></td></tr><tr><td><code class="flx-nowrap" dir="auto">token</code> 不是 1 到 256 字节且至少含一个可见字符的字符串</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4004</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Invalid token</code></td></tr><tr><td><code class="flx-nowrap" dir="auto">shard</code> 格式错误</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4010</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Invalid shard</code></td></tr><tr><td>经 <code class="flx-nowrap" dir="auto">shard</code> 过滤后机器人会话的服务器超过 2,500 个</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4011</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Sharding required</code></td></tr><tr><td>后端拒绝该令牌</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4004</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Invalid token</code></td></tr><tr><td>非机器人账号已有 100 个活跃会话</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4008</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Too many sessions</code></td></tr><tr><td>该套接字已有会话</td><td class="num" data-label="关闭码"><code class="flx-nowrap" dir="auto"><span class="flx-num">4005</span></code></td><td data-label="原因"><code class="flx-nowrap" dir="auto">Already authenticated</code></td></tr></tbody></table></div>
+<p><a id="session-flags"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="会话标志">会话标志</h3><a class="sl-anchor-link" href="#会话标志"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「会话标志」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="会话标志">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:8.1%;--flx-col-width-desk:6.7%;--flx-col-width-mid:6.2%;--flx-col-width-wide:5.6%"><col style="--flx-col-width:36.1%;--flx-col-width-desk:34.6%;--flx-col-width-mid:32.6%;--flx-col-width-wide:26%"><col style="--flx-col-width:55.8%;--flx-col-width-desk:58.7%;--flx-col-width-mid:61.2%;--flx-col-width-wide:68.4%"></colgroup><thead data-pagefind-ignore=""><tr><th>值</th><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>1 &#x3C;&#x3C; 1</td><td data-label="名称">DEBOUNCE_MESSAGE_REACTIONS</td><td data-label="说明">把连续的回应合并为 <a href="/docs/zh-cn/gateway/events/#message-reaction-add-many">Message Reaction Add Many</a>，把连续的投票合并为 <a href="/docs/zh-cn/gateway/events/#message-poll-vote-add-many">Message Poll Vote Add Many</a> 与 <a href="/docs/zh-cn/gateway/events/#message-poll-vote-remove-many">Message Poll Vote Remove Many</a></td></tr><tr><td>1 &#x3C;&#x3C; 2</td><td data-label="名称"><a href="/docs/zh-cn/gateway/threads/#session-flag">CHANNEL_THREADS</a></td><td data-label="说明">客户端能解析子区、论坛与媒体频道</td></tr><tr><td>1 &#x3C;&#x3C; 3</td><td data-label="名称">GUILD_VISITS</td><td data-label="说明">会话接收该账号<a href="/docs/zh-cn/http-api/guilds/#visiting-guilds">访问中</a>的服务器</td></tr><tr><td>1 &#x3C;&#x3C; 4</td><td data-label="名称">STAGE_CHANNELS</td><td data-label="说明">客户端支持<a href="/docs/zh-cn/voice/#client-support">舞台频道</a></td></tr><tr><td>1 &#x3C;&#x3C; 5</td><td data-label="名称">FAVORITES</td><td data-label="说明">客户端读取<a href="/docs/zh-cn/http-api/favorites/">收藏</a>。Ready 带 <code class="flx-nowrap" dir="auto">favorites</code>，且 <code class="flx-nowrap" dir="auto">favorite_memes</code> 为空。请把三个 <code class="flx-nowrap" dir="auto">FAVORITE_MEME_*</code> 事件放入 <code class="flx-nowrap" dir="auto">ignored_events</code></td></tr><tr><td>1 &#x3C;&#x3C; 6</td><td data-label="名称">STAGE_VOICE_STATES</td><td data-label="说明">会话获得<a href="/docs/zh-cn/gateway/event-filtering/#stage-voice-states">每个舞台语音状态</a>（含观众）。除非会话 Identify 时实例的 ReOverChat 语音配置中 <code class="flx-nowrap" dir="auto">enabled</code> 为开，否则 ReOverChat 会忽略它</td></tr></tbody></table></div>
+<p>未定义的位会被忽略。</p>
+<p><a id="identify-properties-object"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="identify-属性对象">Identify 属性对象</h3><a class="sl-anchor-link" href="#identify-属性对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Identify 属性对象」的链接</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="结构">结构</h4><a class="sl-anchor-link" href="#结构"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「结构」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Identify 属性对象">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:29.2%;--flx-col-width-desk:29.2%;--flx-col-width-mid:29.2%;--flx-col-width-wide:29.2%"><col style="--flx-col-width:29.3%;--flx-col-width-desk:29.3%;--flx-col-width-mid:29.3%;--flx-col-width-wide:29.3%"><col style="--flx-col-width:41.5%;--flx-col-width-desk:41.5%;--flx-col-width-mid:41.5%;--flx-col-width-wide:41.5%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>os</td><td data-label="类型">string</td><td data-label="说明">客户端运行的操作系统</td></tr><tr><td>browser</td><td data-label="类型">string</td><td data-label="说明">客户端库标识</td></tr><tr><td>device</td><td data-label="类型">string</td><td data-label="说明">设备或应用标识</td></tr><tr><td>e2ee_capable?<sup>1</sup></td><td data-label="类型">boolean</td><td data-label="说明">客户端能否以加密通话媒体参与语音</td></tr><tr><td>mobile?<sup>2</sup></td><td data-label="类型">boolean</td><td data-label="说明">会话是否为移动端（默认 false）</td></tr><tr><td>latitude?<sup>3</sup></td><td data-label="类型">number 或 string</td><td data-label="说明">客户端纬度，字符串时最多 32 个字符</td></tr><tr><td>longitude?<sup>3</sup></td><td data-label="类型">number 或 string</td><td data-label="说明">客户端经度，字符串时最多 32 个字符</td></tr></tbody></table></div>
+<p><sup>1</sup> 没有它且非机器人的会话，在加入一个使用加密通话媒体且其中所有人都具备该能力的语音频道或通话时会得到 <code class="flx-nowrap" dir="auto">VOICE_E2EE_REQUIRED</code>。舞台不需要它</p>
+<p><sup>2</sup> 仅在 <code class="flx-nowrap" dir="auto">presence</code> 缺省或为 null 时使用，否则由<a href="#initial-presence-object">初始在线状态对象</a>决定</p>
+<p><sup>3</sup> 两者都发送时，Ready 的 <code class="flx-nowrap" dir="auto">rtc_regions</code> 数组按距离排序</p>
+<p><a id="initial-presence-object"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="初始在线状态对象">初始在线状态对象</h3><a class="sl-anchor-link" href="#初始在线状态对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「初始在线状态对象」的链接</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="结构-1">结构</h4><a class="sl-anchor-link" href="#结构-1"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「结构」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="初始在线状态对象">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:25.1%;--flx-col-width-desk:21.3%;--flx-col-width-mid:21.3%;--flx-col-width-wide:21.3%"><col style="--flx-col-width:17.4%;--flx-col-width-desk:14.8%;--flx-col-width-mid:14.8%;--flx-col-width-wide:14.8%"><col style="--flx-col-width:57.5%;--flx-col-width-desk:63.9%;--flx-col-width-mid:63.9%;--flx-col-width-wide:63.9%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>status?<sup>1</sup></td><td data-label="类型">string</td><td data-label="说明">初始状态：<code class="flx-nowrap" dir="auto">online</code>、<code class="flx-nowrap" dir="auto">idle</code>、<code class="flx-nowrap" dir="auto">dnd</code>、<code class="flx-nowrap" dir="auto">invisible</code> 或 <code class="flx-nowrap" dir="auto">offline</code> 之一</td></tr><tr><td>afk?</td><td data-label="类型">boolean</td><td data-label="说明">会话是否离开（默认 false）</td></tr><tr><td>mobile?</td><td data-label="类型">boolean</td><td data-label="说明">该状态是否来自移动端（默认 false）</td></tr><tr><td>custom_status?<sup>2</sup></td><td data-label="类型">?<a href="#custom-status-object">自定义状态</a>对象</td><td data-label="说明">该会话发布的自定义状态</td></tr></tbody></table></div>
+<p><sup>1</sup> 当 <code class="flx-nowrap" dir="auto">status</code> 缺失、为空或不在上述取值中，以及其为 <code class="flx-nowrap" dir="auto">online</code> 但已保存状态是其他值时，ReOverChat 使用账号已保存的状态</p>
+<p><sup>2</sup> 仅在账号没有已保存的自定义状态时使用，并按发送内容存储</p>
+<p>状态为 <code class="flx-nowrap" dir="auto">offline</code> 或 <code class="flx-nowrap" dir="auto">invisible</code> 的会话，对其他用户显示为离线且无自定义状态。</p>
+<p><a id="custom-status-object"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="自定义状态对象">自定义状态对象</h3><a class="sl-anchor-link" href="#自定义状态对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「自定义状态对象」的链接</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="结构-2">结构</h4><a class="sl-anchor-link" href="#结构-2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「结构」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="自定义状态对象">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:29.1%;--flx-col-width-desk:29.1%;--flx-col-width-mid:29.1%;--flx-col-width-wide:29.1%"><col style="--flx-col-width:28.2%;--flx-col-width-desk:28.2%;--flx-col-width-mid:28.2%;--flx-col-width-wide:28.2%"><col style="--flx-col-width:42.7%;--flx-col-width-desk:42.7%;--flx-col-width-mid:42.7%;--flx-col-width-wide:42.7%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>text?</td><td data-label="类型">?string</td><td data-label="说明">自定义状态的文本（1-128 个字符）</td></tr><tr><td>expires_at?<sup>1</sup></td><td data-label="类型">?ISO8601 时间戳</td><td data-label="说明">自定义状态过期时间</td></tr><tr><td>emoji_id?<sup>2</sup></td><td data-label="类型">?snowflake</td><td data-label="说明">自定义表情的<a href="/docs/zh-cn/snowflakes/">雪花 ID</a></td></tr><tr><td>emoji_name?<sup>3</sup></td><td data-label="类型">?string</td><td data-label="说明">Unicode 表情（1-32 个字符）</td></tr></tbody></table></div>
+<p><sup>1</sup> 必须在将来</p>
+<p><sup>2</sup> 必须是已存在的表情。账号没有全局表情权益时 ReOverChat 会丢弃该字段</p>
+<p><sup>3</sup> 单个 Unicode 表情；发送了 <code class="flx-nowrap" dir="auto">emoji_id</code> 时它会被忽略</p>
+<p><a href="/docs/zh-cn/gateway/events/#presence-update">Presence Update</a> 事件也包含 <code class="flx-nowrap" dir="auto">emoji_animated</code>。</p>
+<p><a id="resume"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="resume">Resume</h2><a class="sl-anchor-link" href="#resume"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Resume」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">6</code> 恢复一个保留的会话。所有字段必填，缺失或类型错误会以 <code class="flx-nowrap" dir="auto">4002</code> 关闭，原因为 <code class="flx-nowrap" dir="auto">Invalid resume payload</code>。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Resume">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:24.5%;--flx-col-width-desk:20.4%;--flx-col-width-mid:20.4%;--flx-col-width-wide:20.4%"><col style="--flx-col-width:17.4%;--flx-col-width-desk:14.5%;--flx-col-width-mid:14.5%;--flx-col-width-wide:14.5%"><col style="--flx-col-width:58.1%;--flx-col-width-desk:65.1%;--flx-col-width-mid:65.1%;--flx-col-width-wide:65.1%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>token</td><td data-label="类型">string</td><td data-label="说明">拥有该保留会话的令牌</td></tr><tr><td>session_id</td><td data-label="类型">string</td><td data-label="说明"><a href="/docs/zh-cn/gateway/events/#ready">Ready</a> 中的会话 ID</td></tr><tr><td>seq</td><td data-label="类型">integer</td><td data-label="说明">客户端已处理的最后一个 Dispatch 序号</td></tr></tbody></table></div>
+<p>请在新套接字上发送 Resume。ReOverChat 会按顺序重放 <code class="flx-nowrap" dir="auto">seq</code> 之后所有保留的 Dispatch，然后发送 <a href="/docs/zh-cn/gateway/events/#resumed">Resumed</a>。若另一个套接字仍持有该会话，它会收到操作码 <code class="flx-nowrap" dir="auto">7</code> 并被关闭。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Resume">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:41%;--flx-col-width-desk:41%;--flx-col-width-mid:41%;--flx-col-width-wide:41%"><col style="--flx-col-width:59%;--flx-col-width-desk:59%;--flx-col-width-mid:59%;--flx-col-width-wide:59%"></colgroup><thead data-pagefind-ignore=""><tr><th>情况</th><th>结果</th></tr></thead><tbody><tr><td>会话未知或已过期</td><td data-label="结果">操作码 <code class="flx-nowrap" dir="auto">9</code>，<code class="flx-nowrap" dir="auto">d: false</code></td></tr><tr><td><code class="flx-nowrap" dir="auto">seq</code> 低于<a href="/docs/zh-cn/gateway/limits-and-rate-limits/#replay-and-backpressure">重放下限</a></td><td data-label="结果">操作码 <code class="flx-nowrap" dir="auto">9</code>，<code class="flx-nowrap" dir="auto">d: false</code></td></tr><tr><td>令牌不拥有该会话</td><td data-label="结果">关闭码 <code class="flx-nowrap" dir="auto">4004</code>，原因 <code class="flx-nowrap" dir="auto">Invalid token</code></td></tr><tr><td><code class="flx-nowrap" dir="auto">seq</code> 为负、高于会话序号或低于已确认序号</td><td data-label="结果">关闭码 <code class="flx-nowrap" dir="auto">4007</code>，原因 <code class="flx-nowrap" dir="auto">Invalid sequence</code></td></tr><tr><td>会话当前无法恢复</td><td data-label="结果">关闭码 <code class="flx-nowrap" dir="auto">4000</code>，原因 <code class="flx-nowrap" dir="auto">Session unavailable</code></td></tr><tr><td>套接字已有会话</td><td data-label="结果">关闭码 <code class="flx-nowrap" dir="auto">4005</code>，原因 <code class="flx-nowrap" dir="auto">Already authenticated</code></td></tr></tbody></table></div>
+<p><a id="presence-update"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="presence-update">Presence Update</h2><a class="sl-anchor-link" href="#presence-update"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Presence Update」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">3</code> 替换当前会话的在线状态。超出 <a href="/docs/zh-cn/gateway/limits-and-rate-limits/#connection-and-command-rate-limits">Presence Update 限制</a>的更新会被丢弃而不会关闭连接。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Presence Update">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:24.5%;--flx-col-width-desk:20.4%;--flx-col-width-mid:20.4%;--flx-col-width-wide:20.4%"><col style="--flx-col-width:17.4%;--flx-col-width-desk:14.5%;--flx-col-width-mid:14.5%;--flx-col-width-wide:14.5%"><col style="--flx-col-width:58.1%;--flx-col-width-desk:65.1%;--flx-col-width-mid:65.1%;--flx-col-width-wide:65.1%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>status</td><td data-label="类型">string</td><td data-label="说明">要发布的状态：<code class="flx-nowrap" dir="auto">online</code>、<code class="flx-nowrap" dir="auto">idle</code>、<code class="flx-nowrap" dir="auto">dnd</code>、<code class="flx-nowrap" dir="auto">invisible</code> 或 <code class="flx-nowrap" dir="auto">offline</code> 之一</td></tr><tr><td>afk?</td><td data-label="类型">boolean</td><td data-label="说明">会话是否离开（默认 false）</td></tr><tr><td>mobile?</td><td data-label="类型">boolean</td><td data-label="说明">会话是否为移动端（默认 false）</td></tr><tr><td>custom_status?<sup>1</sup></td><td data-label="类型">?<a href="#custom-status-object">自定义状态</a>对象</td><td data-label="说明">替换当前自定义状态的新状态</td></tr></tbody></table></div>
+<p><sup>1</sup> 省略该键保持当前自定义状态，<code class="flx-nowrap" dir="auto">null</code> 清空它。被拒绝的对象（例如来自<a href="/docs/zh-cn/http-api/users/#account-limitation">受限账号</a>的）不会产生改动</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:34ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">3</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">status</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">idle</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">afk</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">true</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">mobile</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">custom_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">status</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">text</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">away</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">from</span></span><span style="--0:#A3D4B4;--1:#2C6A43"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">keyboard</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 3,  &#x22;d&#x22;: {    &#x22;status&#x22;: &#x22;idle&#x22;,    &#x22;afk&#x22;: true,    &#x22;mobile&#x22;: false,    &#x22;custom_status&#x22;: {      &#x22;text&#x22;: &#x22;away from keyboard&#x22;    }  }}"><div></div></button></div></figure></div>
+<p>不是对象、没有 <code class="flx-nowrap" dir="auto">status</code>，或 <code class="flx-nowrap" dir="auto">status</code> 为非空字符串但不在取值集合中的负载会以 <code class="flx-nowrap" dir="auto">4002</code> 关闭，原因为 <code class="flx-nowrap" dir="auto">Invalid presence payload</code>。空字符串或不是字符串的 <code class="flx-nowrap" dir="auto">status</code> 按 <code class="flx-nowrap" dir="auto">online</code> 处理，<code class="flx-nowrap" dir="auto">offline</code> 状态按 <code class="flx-nowrap" dir="auto">invisible</code> 存储。</p>
+<p><a id="voice-state-update"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="voice-state-update">Voice State Update</h2><a class="sl-anchor-link" href="#voice-state-update"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Voice State Update」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">4</code> 加入、移动、更新或离开当前会话的语音成员关系。所有字段均为可选。<code class="flx-nowrap" dir="auto">d</code> 不是对象时以 <code class="flx-nowrap" dir="auto">4002</code> 关闭，原因为 <code class="flx-nowrap" dir="auto">Invalid voice payload</code>；其他无效更新会被丢弃。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Voice State Update">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:31.5%;--flx-col-width-desk:29.1%;--flx-col-width-mid:29.1%;--flx-col-width-wide:29.1%"><col style="--flx-col-width:22.4%;--flx-col-width-desk:21.6%;--flx-col-width-mid:21.6%;--flx-col-width-wide:21.6%"><col style="--flx-col-width:46.1%;--flx-col-width-desk:49.3%;--flx-col-width-mid:49.3%;--flx-col-width-wide:49.3%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>guild_id?</td><td data-label="类型">?snowflake</td><td data-label="说明">语音频道所在的服务器；null 表示私信与群组私信的通话上下文</td></tr><tr><td>channel_id?</td><td data-label="类型">?snowflake</td><td data-label="说明">要加入或移动到的频道；null 表示离开成员关系</td></tr><tr><td>connection_id?<sup>1</sup></td><td data-label="类型">?string</td><td data-label="说明">该更新所作用于的已有语音连接</td></tr><tr><td>self_mute?<sup>2</sup></td><td data-label="类型">boolean</td><td data-label="说明">客户端是否已静音麦克风（默认 false）</td></tr><tr><td>self_deaf?<sup>2</sup></td><td data-label="类型">boolean</td><td data-label="说明">客户端是否已关闭收听（默认 false）</td></tr><tr><td>self_video?<sup>2</sup></td><td data-label="类型">boolean</td><td data-label="说明">客户端是否发布摄像头画面（默认 false）</td></tr><tr><td>self_stream?<sup>3</sup></td><td data-label="类型">boolean</td><td data-label="说明">该连接是否宣告一个屏幕共享轨（默认 false）</td></tr><tr><td>is_mobile?<sup>2</sup></td><td data-label="类型">boolean</td><td data-label="说明">是否为移动端语音客户端（默认 false）</td></tr><tr><td>viewer_stream_keys?<sup>4</sup></td><td data-label="类型">?array[string]</td><td data-label="说明">该连接观看的流 key；省略该键保持列表，null 清空它</td></tr><tr><td>latitude?</td><td data-label="类型">number 或 string</td><td data-label="说明">客户端纬度，用于选择语音区域</td></tr><tr><td>longitude?</td><td data-label="类型">number 或 string</td><td data-label="说明">客户端经度，用于选择语音区域</td></tr><tr><td>p2p?<sup>5</sup></td><td data-label="类型">boolean</td><td data-label="说明">客户端是否同意新连接使用对等媒体，或在已有连接上离开网状模式</td></tr><tr><td>fluxer_voice?<sup>6</sup></td><td data-label="类型">boolean</td><td data-label="说明">该连接能否加入 <a href="/docs/zh-cn/voice/#fluxer-voice">ReOverChat 语音服务器</a>上的房间</td></tr></tbody></table></div>
+<p><sup>1</sup> 带 <code class="flx-nowrap" dir="auto">channel_id</code> 而无 <code class="flx-nowrap" dir="auto">connection_id</code> 会打开新连接；带 <code class="flx-nowrap" dir="auto">connection_id</code> 则更新或移动该连接。用 <code class="flx-nowrap" dir="auto">channel_id: null</code> 且无 <code class="flx-nowrap" dir="auto">connection_id</code> 离开服务器会断开该会话在此服务器中的所有连接</p>
+<p><sup>2</sup> 只有 <code class="flx-nowrap" dir="auto">true</code> 与字符串 <code class="flx-nowrap" dir="auto">"true"</code> 会设置该标志</p>
+<p><sup>3</sup> 与其他标志同样设置；成员在该频道缺少 <code class="flx-nowrap" dir="auto">STREAM</code> 时会发布 <code class="flx-nowrap" dir="auto">false</code>。它不会发送 <a href="/docs/zh-cn/gateway/events/#voice-server-update">Voice Server Update</a>。ReOverChat 语音服务器上的连接忽略 <code class="flx-nowrap" dir="auto">self_stream</code> 与 <code class="flx-nowrap" dir="auto">viewer_stream_keys</code>，改用 <a href="#go-live-streams">Go Live 流命令</a></p>
+<p><sup>4</sup> 每项都必须是一个活跃连接的流 key，且与该更新的范围、服务器与频道匹配。含其他条目的更新会被丢弃</p>
+<p><sup>5</sup> 只有 JSON 布尔值 <code class="flx-nowrap" dir="auto">true</code> 表示同意。在已有连接上，<code class="flx-nowrap" dir="auto">false</code> 会把整个频道或通话<a href="/docs/zh-cn/gateway/events/#peer-to-peer-voice">迁移到 LiveKit</a>，但设置了 <code class="flx-nowrap" dir="auto">rtc_p2p</code> 的服务器语音频道除外。机器人会话永远不会同意</p>
+<p><sup>6</sup> 只有当客户端能运行 ReOverChat 语音引擎时才发送 <code class="flx-nowrap" dir="auto">true</code>，且只有 JSON 布尔值 <code class="flx-nowrap" dir="auto">true</code> 有效。没有它的会话会被 ReOverChat 语音房间以 <code class="flx-nowrap" dir="auto">VOICE_E2EE_REQUIRED</code> 拒绝。参见 <a href="/docs/zh-cn/gateway/events/#fluxer-voice">ReOverChat 语音</a></p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:40ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">4</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">channel_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092610</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">self_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">mute</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">self_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">deaf</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">self_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">video</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">self_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">stream</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">false</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 4,  &#x22;d&#x22;: {    &#x22;guild_id&#x22;: &#x22;1189375200000092608&#x22;,    &#x22;channel_id&#x22;: &#x22;1189375200000092610&#x22;,    &#x22;self_mute&#x22;: false,    &#x22;self_deaf&#x22;: false,    &#x22;self_video&#x22;: false,    &#x22;self_stream&#x22;: false  }}"><div></div></button></div></figure></div>
+<p><code class="flx-nowrap" dir="auto">guild_id: null</code> 且 <code class="flx-nowrap" dir="auto">channel_id: null</code> 并带 <code class="flx-nowrap" dir="auto">connection_id</code> 会离开该私信或群组私信的通话连接。不带 <code class="flx-nowrap" dir="auto">connection_id</code> 则会断开会话的所有语音成员关系。</p>
+<p>加入或移动会向你发送 <a href="/docs/zh-cn/gateway/events/#voice-server-update">Voice Server Update</a>，并向每一个能看见该频道的会话发送 <a href="/docs/zh-cn/gateway/events/#voice-state-update">Voice State Update</a>。被拒绝的加入会以带拒绝码的<a href="/docs/zh-cn/gateway/opcodes-and-close-codes/#gateway-error">网关错误</a>返回。<code class="flx-nowrap" dir="auto">channel_id</code> 为服务器中非语音、非舞台频道的更新会被丢弃。</p>
+<p>在<a href="/docs/zh-cn/voice/#stage-channels">舞台频道</a>中，你作为观众时只有你自己会收到你的 Voice State Update，且 <code class="flx-nowrap" dir="auto">self_video</code> 与 <code class="flx-nowrap" dir="auto">self_stream</code> 保持 false。许多人同时加入时，ReOverChat 可能在发送放行之前等待最多 3 秒。等待更久的加入会收到 <a href="/docs/zh-cn/gateway/events/#voice-join-queued">Voice Join Queued</a>，再次发送相同的加入会以新的放行返回同一个观众房间。</p>
+<p>超出 <a href="/docs/zh-cn/gateway/limits-and-rate-limits/#connection-and-command-rate-limits">Voice State Update 限制</a>的更新会排队，同一 <code class="flx-nowrap" dir="auto">guild_id</code> 与 <code class="flx-nowrap" dir="auto">connection_id</code> 的较新更新会替换仍在等待的那条。</p>
+<p><a id="voice-signal"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="voice-signal">Voice Signal</h2><a class="sl-anchor-link" href="#voice-signal"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Voice Signal」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">13</code> 向<a href="/docs/zh-cn/gateway/events/#peer-to-peer-voice">对等</a>语音频道或通话中的另一个连接发送一条信令消息。在带 <code class="flx-nowrap" dir="auto">p2p: true</code> 的 <a href="/docs/zh-cn/gateway/events/#voice-server-update">Voice Server Update</a> 之后发送。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Voice Signal">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:18.8%;--flx-col-width-desk:18.8%;--flx-col-width-mid:18.8%;--flx-col-width-wide:18.8%"><col style="--flx-col-width:19.7%;--flx-col-width-desk:19.7%;--flx-col-width-mid:19.7%;--flx-col-width-wide:19.7%"><col style="--flx-col-width:61.5%;--flx-col-width-desk:61.5%;--flx-col-width-mid:61.5%;--flx-col-width-wide:61.5%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>guild_id?</td><td data-label="类型">?snowflake</td><td data-label="说明">语音频道所在的服务器；null 或省略表示私信与群组私信的通话上下文</td></tr><tr><td>channel_id</td><td data-label="类型">snowflake</td><td data-label="说明">两个连接都在其中的语音频道或通话频道</td></tr><tr><td>to</td><td data-label="类型">string</td><td data-label="说明">信令所发往的语音状态的 <code class="flx-nowrap" dir="auto">connection_id</code></td></tr><tr><td>data</td><td data-label="类型">object</td><td data-label="说明">信令消息，ReOverChat 原样转发</td></tr></tbody></table></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:40ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">13</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">channel_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092610</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">to</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">b7f3c2a94e1d4c0f</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">data</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">type</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">offer</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">sdp</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">v=</span><wbr><span style="--0:#A3D4B4;--1:#2C6A43">0...</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 13,  &#x22;d&#x22;: {    &#x22;guild_id&#x22;: &#x22;1189375200000092608&#x22;,    &#x22;channel_id&#x22;: &#x22;1189375200000092610&#x22;,    &#x22;to&#x22;: &#x22;b7f3c2a94e1d4c0f&#x22;,    &#x22;data&#x22;: {      &#x22;type&#x22;: &#x22;offer&#x22;,      &#x22;sdp&#x22;: &#x22;v=0...&#x22;    }  }}"><div></div></button></div></figure></div>
+<p>当发送者与 <code class="flx-nowrap" dir="auto">to</code> 连接在该频道中都有 <code class="flx-nowrap" dir="auto">p2p: true</code> 的语音状态时，ReOverChat 才转发该信令。只有目标连接的会话会收到 <a href="/docs/zh-cn/gateway/events/#voice-signal">Voice Signal</a>。其他任何信令都会被丢弃，不产生事件也不关闭连接。</p>
+<p><a id="request-guild-members"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="request-guild-members">Request Guild Members</h2><a class="sl-anchor-link" href="#request-guild-members"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Request Guild Members」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">8</code> 请求一个或多个服务器的成员分块。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Request Guild Members">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:23.4%;--flx-col-width-desk:23.4%;--flx-col-width-mid:23.4%;--flx-col-width-wide:23.4%"><col style="--flx-col-width:28.7%;--flx-col-width-desk:28.7%;--flx-col-width-mid:28.7%;--flx-col-width-wide:28.7%"><col style="--flx-col-width:47.9%;--flx-col-width-desk:47.9%;--flx-col-width-mid:47.9%;--flx-col-width-wide:47.9%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>guild_id?<sup>1</sup></td><td data-label="类型">snowflake</td><td data-label="说明">要查询的单个服务器 ID</td></tr><tr><td>guild_ids?<sup>1</sup></td><td data-label="类型">array[snowflake]</td><td data-label="说明">要查询的服务器 ID 的非空数组</td></tr><tr><td>query?<sup>2</sup></td><td data-label="类型">string</td><td data-label="说明">要匹配的显示名前缀（默认空字符串）</td></tr><tr><td>limit?<sup>3</sup></td><td data-label="类型">integer</td><td data-label="说明">结果上限（0-100，默认 0）</td></tr><tr><td>user_ids?<sup>4</sup></td><td data-label="类型">array[snowflake]</td><td data-label="说明">要选中的显式用户 ID（最多 100 个，默认空）</td></tr><tr><td>presences?<sup>5</sup></td><td data-label="类型">boolean</td><td data-label="说明">结果是否包含在线状态（默认 false）</td></tr><tr><td>nonce?</td><td data-label="类型">string</td><td data-label="说明">最多 32 字节的值，会在每个分块中原样回显</td></tr></tbody></table></div>
+<p><sup>1</sup> 仅当 <code class="flx-nowrap" dir="auto">guild_ids</code> 缺省或为空时才使用 <code class="flx-nowrap" dir="auto">guild_id</code>。仅当请求只含一个服务器时才回显 nonce</p>
+<p><sup>2</sup> 依次与服务器昵称、全局显示名、用户名进行不区分大小写的匹配</p>
+<p><sup>3</sup> <code class="flx-nowrap" dir="auto">limit</code> 为 <code class="flx-nowrap" dir="auto">0</code> 且 <code class="flx-nowrap" dir="auto">query</code> 非空时给出 25 条结果；<code class="flx-nowrap" dir="auto">limit</code> 为 <code class="flx-nowrap" dir="auto">0</code> 且 <code class="flx-nowrap" dir="auto">query</code> 为空时请求完整成员列表，最多 100,000 条</p>
+<p><sup>4</sup> 非空数组会选中这些成员并忽略 <code class="flx-nowrap" dir="auto">query</code> 与 <code class="flx-nowrap" dir="auto">limit</code>。超过 100 项则放弃该请求</p>
+<p><sup>5</sup> 离线与隐身的在线状态会被省略</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:38ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">8</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">query</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">ann</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">limit</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">50</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">presences</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">true</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">nonce</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">a1b2c3</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 8,  &#x22;d&#x22;: {    &#x22;guild_id&#x22;: &#x22;1189375200000092608&#x22;,    &#x22;query&#x22;: &#x22;ann&#x22;,    &#x22;limit&#x22;: 50,    &#x22;presences&#x22;: true,    &#x22;nonce&#x22;: &#x22;a1b2c3&#x22;  }}"><div></div></button></div></figure></div>
+<p>会话未连接的服务器会被跳过；没有任何已连接服务器的请求不会得到分块。用户会话请求完整成员列表需要同时具备 <code class="flx-nowrap" dir="auto">MANAGE_ROLES</code>、<code class="flx-nowrap" dir="auto">KICK_MEMBERS</code> 与 <code class="flx-nowrap" dir="auto">BAN_MEMBERS</code>，所有者与 <code class="flx-nowrap" dir="auto">ADMINISTRATOR</code> 自动满足。否则请求会被静默丢弃。机器人不需要权限。</p>
+<p>机器人请求若在 <code class="flx-nowrap" dir="auto">guild_ids</code> 中列出多个服务器会被丢弃且无分块。机器人请求完整列表时每个服务器每 30 秒只接受一次，该窗口内的其他请求会收到 <a href="/docs/zh-cn/gateway/events/#rate-limited">Rate Limited</a> 且无分块。</p>
+<p>结果以 <a href="/docs/zh-cn/gateway/events/#guild-members-chunk">Guild Members Chunk</a> 分页到达，每页最多 1,000 名成员，并带 <code class="flx-nowrap" dir="auto">chunk_index</code> 与 <code class="flx-nowrap" dir="auto">chunk_count</code>。分块不会在 Resume 时重放。</p>
+<p><a id="lazy-request"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="lazy-request">Lazy Request</h2><a class="sl-anchor-link" href="#lazy-request"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Lazy Request」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">14</code> 设置按服务器划分的订阅，它们决定成员列表、输入状态、同步与<a href="/docs/zh-cn/gateway/threads/#lazy-request-thread-options">子区</a>流量。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Lazy Request">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:33.4%;--flx-col-width-desk:26.9%;--flx-col-width-mid:26.9%;--flx-col-width-wide:26.9%"><col style="--flx-col-width:31.8%;--flx-col-width-desk:38.3%;--flx-col-width-mid:38.3%;--flx-col-width-wide:38.3%"><col style="--flx-col-width:34.8%;--flx-col-width-desk:34.8%;--flx-col-width-mid:34.8%;--flx-col-width-wide:34.8%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>subscriptions<sup>1</sup></td><td data-label="类型">map[snowflake, <a href="#guild-subscription-object">服务器订阅</a>对象]</td><td data-label="说明">每个服务器的订阅选项，以服务器 ID 为键</td></tr></tbody></table></div>
+<p><sup>1</sup> 当会话稍后连接到某服务器时，ReOverChat 会再次应用该服务器的选项；对于会话尚未连接的服务器，最多保留 10 个服务器的选项</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:42ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">14</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">subscriptions</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:10ch"><div class="code"><span class="indent">        </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">active</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">true</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:10ch"><div class="code"><span class="indent">        </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">typing</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">true</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:10ch"><div class="code"><span class="indent">        </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">member_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">list_</span><wbr><span style="--0:#E2E0E8;--1:#2B2F3A">channels</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:12ch"><div class="code"><span class="indent">          </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">1189375200000092610</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">[[</span><span style="--0:#A3D4B4;--1:#2C6A43">0</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">99</span><span style="--0:#A29DAF;--1:#5D6270">]]</span></span></div></div><div class="ec-line" style="--ecIndent:10ch"><div class="code"><span class="indent">        </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:8ch"><div class="code"><span class="indent">      </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 14,  &#x22;d&#x22;: {    &#x22;subscriptions&#x22;: {      &#x22;1189375200000092608&#x22;: {        &#x22;active&#x22;: true,        &#x22;typing&#x22;: true,        &#x22;member_list_channels&#x22;: {          &#x22;1189375200000092610&#x22;: [[0, 99]]        }      }    }  }}"><div></div></button></div></figure></div>
+<p><a id="guild-subscription-object"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="服务器订阅对象">服务器订阅对象</h3><a class="sl-anchor-link" href="#服务器订阅对象"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「服务器订阅对象」的链接</span></a></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="结构-3">结构</h4><a class="sl-anchor-link" href="#结构-3"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「结构」的链接</span></a></div>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="服务器订阅对象">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:33.4%;--flx-col-width-desk:26.9%;--flx-col-width-mid:26.9%;--flx-col-width-wide:26.9%"><col style="--flx-col-width:31.8%;--flx-col-width-desk:38.3%;--flx-col-width-mid:38.3%;--flx-col-width-wide:38.3%"><col style="--flx-col-width:34.8%;--flx-col-width-desk:34.8%;--flx-col-width-mid:34.8%;--flx-col-width-wide:34.8%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>active?<sup>1</sup></td><td data-label="类型">boolean</td><td data-label="说明">该服务器是否对本会话活跃</td></tr><tr><td>sync?<sup>1</sup></td><td data-label="类型">boolean</td><td data-label="说明">会话是否为该服务器请求 <a href="/docs/zh-cn/gateway/events/#guild-sync">Guild Sync</a></td></tr><tr><td>typing?</td><td data-label="类型">boolean</td><td data-label="说明">该服务器是否投递 <a href="/docs/zh-cn/gateway/events/#typing-start">Typing Start</a>，覆盖活跃标志</td></tr><tr><td>member_list_channels?<sup>2</sup></td><td data-label="类型">map[snowflake, array[array[integer]]]</td><td data-label="说明">要订阅的成员列表窗口，以频道 ID 为键</td></tr><tr><td>members?</td><td data-label="类型">array[snowflake]</td><td data-label="说明">要订阅的显式成员 ID（最多 1,000 个）</td></tr><tr><td>focused_channel_id?<sup>3</sup></td><td data-label="类型">?snowflake 或 array[snowflake]</td><td data-label="说明">访问会话已打开的频道或公开子区（最多 2 个）</td></tr><tr><td>stage_audience?<sup>4</sup></td><td data-label="类型">map[snowflake, array[array[integer]]]</td><td data-label="说明">要订阅的舞台观众列表窗口，以舞台频道 ID 为键</td></tr><tr><td>stage_watch?<sup>5</sup></td><td data-label="类型">array[snowflake]</td><td data-label="说明">会话已打开的舞台频道</td></tr></tbody></table></div>
+<p><sup>1</sup> 非布尔值会被忽略</p>
+<p><sup>2</sup> 每个范围是 <code class="flx-nowrap" dir="auto">[start, end]</code>，<code class="flx-nowrap" dir="auto">start</code> 至少为 0，<code class="flx-nowrap" dir="auto">end</code> 至少为 <code class="flx-nowrap" dir="auto">start</code> 且至多 100,000，<code class="flx-nowrap" dir="auto">end - start</code> 至多 99。无效范围会被丢弃，每个频道保留前 10 个</p>
+<p><sup>3</sup> 只用于会话正在访问的服务器，且此时它是唯一生效的选项。null 清空它，不可读的频道会被丢弃。访问会话只收到这些频道的消息与表情回应，其他频道一概没有</p>
+<p><sup>4</sup> 一个舞台频道、最多 3 个范围，每个 <code class="flx-nowrap" dir="auto">[start, end]</code> 的 <code class="flx-nowrap" dir="auto">end - start</code> 至多 99。会话的用户必须在该舞台中，或是能查看它的<a href="/docs/zh-cn/http-api/stage-instances/#stage-moderators">舞台主持人</a>，否则该字段被忽略。ReOverChat 在每次更新前会再次检查，条件不再成立就丢弃该订阅。空 map 丢弃该订阅。没有 <code class="flx-nowrap" dir="auto">STAGE_CHANNELS</code> 标志的会话不能使用它</p>
+<p><sup>5</sup> 最多 2 个会话能查看的舞台频道。每次请求替换列表，空数组清空它。在<a href="/docs/zh-cn/gateway/event-filtering/#stages">大服务器</a>中，舞台的发言者语音状态只发送给关注该舞台的会话，开始关注时会发送 <a href="/docs/zh-cn/gateway/events/#stage-voice-states-sync">Stage Voice States Sync</a>。没有 <code class="flx-nowrap" dir="auto">STAGE_CHANNELS</code> 标志的会话不能使用它</p>
+<p>在成员超过 250 人的服务器中，用户会话在该服务器的 <code class="flx-nowrap" dir="auto">active</code> 为 <code class="flx-nowrap" dir="auto">true</code> 之前是被动的（Identify 的 <code class="flx-nowrap" dir="auto">initial_guild_id</code> 除外），而<a href="/docs/zh-cn/gateway/event-filtering/#active-and-passive-guilds">被动会话只收到部分事件</a>。</p>
+<p>在被动与活跃之间切换服务器会发送 <a href="/docs/zh-cn/gateway/events/#guild-sync">Guild Sync</a>，除非会话已持有该服务器的同步。转为被动还会清除 <a href="/docs/zh-cn/gateway/threads/#lazy-request-thread-options" class="flx-code-link"><code class="flx-nowrap" dir="auto">threads</code></a> 订阅，下一次切回活跃会再次同步。</p>
+<p>只有当你在频道中同时拥有 <code class="flx-nowrap" dir="auto">VIEW_CHANNEL</code> 与 <code class="flx-nowrap" dir="auto">VIEW_CHANNEL_MEMBERS</code> 时，该频道才会收到 <a href="/docs/zh-cn/gateway/events/#guild-member-list-update">Guild Member List Update</a>。此处的子区 ID 不会订阅任何内容，请使用 <a href="/docs/zh-cn/gateway/threads/#lazy-request-thread-options" class="flx-code-link"><code class="flx-nowrap" dir="auto">thread_member_lists</code></a>。把某个频道订阅到某个范围，会丢弃会话在其他频道或服务器中的成员列表。</p>
+<p><a id="request-guild-counts"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="request-guild-counts">Request Guild Counts</h2><a class="sl-anchor-link" href="#request-guild-counts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Request Guild Counts」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">15</code> 请求服务器的成员数与在线数。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Request Guild Counts">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:19.4%;--flx-col-width-desk:19.4%;--flx-col-width-mid:19.4%;--flx-col-width-wide:19.4%"><col style="--flx-col-width:31.8%;--flx-col-width-desk:31.8%;--flx-col-width-mid:31.8%;--flx-col-width-wide:31.8%"><col style="--flx-col-width:48.8%;--flx-col-width-desk:48.8%;--flx-col-width-mid:48.8%;--flx-col-width-wide:48.8%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>guild_ids</td><td data-label="类型">array[snowflake]</td><td data-label="说明">要查询的服务器 ID，去重后截断到 100 个</td></tr><tr><td>nonce?</td><td data-label="类型">string</td><td data-label="说明">1-64 字节的值，会在结果中原样回显</td></tr></tbody></table></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:41ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">15</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_ids</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">[</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">],</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">nonce</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span class="ec-glue"><span style="--0:#A3D4B4;--1:#2C6A43">counts-1</span></span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 15,  &#x22;d&#x22;: {    &#x22;guild_ids&#x22;: [&#x22;1189375200000092608&#x22;],    &#x22;nonce&#x22;: &#x22;counts-1&#x22;  }}"><div></div></button></div></figure></div>
+<p>会话未连接的服务器会被跳过。结果以一个 <a href="/docs/zh-cn/gateway/events/#guild-counts-update">Guild Counts Update</a> 送达，2,000 毫秒内未响应的服务器会被略去。</p>
+<p><a id="request-channel-member-counts"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="request-channel-member-counts">Request Channel Member Counts</h2><a class="sl-anchor-link" href="#request-channel-member-counts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Request Channel Member Counts」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">16</code> 请求某个服务器中各频道的成员数与在线数。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Request Channel Member Counts">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:25.4%;--flx-col-width-desk:25.4%;--flx-col-width-mid:25.4%;--flx-col-width-wide:25.4%"><col style="--flx-col-width:30.8%;--flx-col-width-desk:30.8%;--flx-col-width-mid:30.8%;--flx-col-width-wide:30.8%"><col style="--flx-col-width:43.8%;--flx-col-width-desk:43.8%;--flx-col-width-mid:43.8%;--flx-col-width-wide:43.8%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>guild_id</td><td data-label="类型">snowflake</td><td data-label="说明">要查询其频道的服务器 ID</td></tr><tr><td>channel_ids?</td><td data-label="类型">array[snowflake]</td><td data-label="说明">要查询的频道 ID，去重后截断到 25 个</td></tr><tr><td>channel_id?<sup>1</sup></td><td data-label="类型">snowflake</td><td data-label="说明">要查询的单个频道 ID</td></tr><tr><td>nonce?</td><td data-label="类型">string</td><td data-label="说明">1-64 字节的值，会在结果中原样回显</td></tr></tbody></table></div>
+<p><sup>1</sup> 仅当 <code class="flx-nowrap" dir="auto">channel_ids</code> 缺省或不是数组时使用</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:43ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">16</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">channel_ids</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">[</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092610</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">],</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">nonce</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span class="ec-glue"><span style="--0:#A3D4B4;--1:#2C6A43">channel-counts-1</span></span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 16,  &#x22;d&#x22;: {    &#x22;guild_id&#x22;: &#x22;1189375200000092608&#x22;,    &#x22;channel_ids&#x22;: [&#x22;1189375200000092610&#x22;],    &#x22;nonce&#x22;: &#x22;channel-counts-1&#x22;  }}"><div></div></button></div></figure></div>
+<p>无效或未连接的服务器会给出空结果。结果以一个 <a href="/docs/zh-cn/gateway/events/#channel-member-counts-update">Channel Member Counts Update</a> 送达；只有非子区且你拥有 <code class="flx-nowrap" dir="auto">VIEW_CHANNEL</code> 与 <code class="flx-nowrap" dir="auto">VIEW_CHANNEL_MEMBERS</code> 的频道才会计数。</p>
+<p><a id="request-soundboard-sounds"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="request-soundboard-sounds">Request Soundboard Sounds</h2><a class="sl-anchor-link" href="#request-soundboard-sounds"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Request Soundboard Sounds」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">31</code> 请求服务器的音板音效。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Request Soundboard Sounds">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:23%;--flx-col-width-desk:23%;--flx-col-width-mid:23%;--flx-col-width-wide:23%"><col style="--flx-col-width:37.6%;--flx-col-width-desk:37.6%;--flx-col-width-mid:37.6%;--flx-col-width-wide:37.6%"><col style="--flx-col-width:39.4%;--flx-col-width-desk:39.4%;--flx-col-width-mid:39.4%;--flx-col-width-wide:39.4%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>guild_ids</td><td data-label="类型">array[snowflake]</td><td data-label="说明">要获取音板音效的服务器 ID</td></tr></tbody></table></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:40ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">31</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_ids</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">[</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">]</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 31,  &#x22;d&#x22;: {    &#x22;guild_ids&#x22;: [&#x22;1189375200000092608&#x22;]  }}"><div></div></button></div></figure></div>
+<p>你作为成员的每个服务器都会以一个 <a href="/docs/zh-cn/gateway/events/#soundboard-sounds">Soundboard Sounds</a> 事件应答。你不是成员的服务器（包括仅在访问的服务器）会被跳过，不含服务器 ID 的请求什么也不做。</p>
+<p>操作码 <code class="flx-nowrap" dir="auto">31</code> 仅在实例的 ReOverChat 语音配置中 <code class="flx-nowrap" dir="auto">enabled</code> 与 <code class="flx-nowrap" dir="auto">soundboard_enabled</code> 都为开时可用。任一为关时，网关会像处理未知操作码一样以 <code class="flx-nowrap" dir="auto">4001</code> 关闭连接。未通过 <a href="/docs/zh-cn/admin-api/fluxer-voice/#soundboard">ReOverChat 语音推出</a>启用音板的服务器会以空列表应答。网关在数秒内应用变更。服务器开启音板约 30 秒后，ReOverChat 会以 <a href="/docs/zh-cn/gateway/events/#guild-soundboard-sounds-update">Guild Soundboard Sounds Update</a> 发送其存储的音效。</p>
+<p><a id="go-live-streams"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="go-live-流">Go Live 流</h2><a class="sl-anchor-link" href="#go-live-流"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Go Live 流」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">18</code> 至 <code class="flx-nowrap" dir="auto">22</code> 在 ReOverChat 新语音系统上的语音频道与通话中开始、观看和结束 Go Live 流。仅在实例的 ReOverChat 语音配置中 <code class="flx-nowrap" dir="auto">enabled</code> 为开时可用；为关时网关像处理未知操作码一样以 <code class="flx-nowrap" dir="auto">4001</code> 关闭连接。开启时，旧语音系统上的语音连接改为通过 <a href="#voice-state-update">Voice State Update</a> 的 <code class="flx-nowrap" dir="auto">self_stream</code> 与 <code class="flx-nowrap" dir="auto">viewer_stream_keys</code> 字段共享屏幕，网关对其流命令以原因 <code class="flx-nowrap" dir="auto">unauthorized</code> 的 <a href="/docs/zh-cn/gateway/events/#stream-delete">Stream Delete</a> 应答。</p>
+<p>流 key 标识一条流，因此每个用户在每个频道中最多一条流：</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Go Live 流">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack-prose flx-stack"><colgroup><col style="--flx-col-width:21.4%;--flx-col-width-desk:21.4%;--flx-col-width-mid:21.4%;--flx-col-width-wide:21.4%"><col style="--flx-col-width:78.6%;--flx-col-width-desk:78.6%;--flx-col-width-mid:78.6%;--flx-col-width-wide:78.6%"></colgroup><thead data-pagefind-ignore=""><tr><th>流</th><th>键</th></tr></thead><tbody><tr><td>服务器语音频道</td><td data-label="键"><code dir="auto">guild:<wbr>{guild_id}:<wbr>{channel_id}:<wbr>{owner_id}</code></td></tr><tr><td>私信或群组私信通话</td><td data-label="键"><code dir="auto">call:{channel_<wbr>id}:{owner_<wbr>id}</code></td></tr></tbody></table></div>
+<p><code class="flx-nowrap" dir="auto">d</code> 不是对象的命令会以 <code class="flx-nowrap" dir="auto">4002</code> 关闭。格式不符的 key 会得到原因 <code class="flx-nowrap" dir="auto">parse_failed</code> 的 Stream Delete。这五条命令共用每 10 秒 20 条的预算。</p>
+<p><a id="stream-create"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="stream-create">Stream Create</h3><a class="sl-anchor-link" href="#stream-create"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Stream Create」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">18</code> 在会话所连接的语音频道或通话中开始你的流。服务器频道中你需要 <code class="flx-nowrap" dir="auto">STREAM</code> 权限；在舞台上你必须是发言者。从另一台设备开始流会结束你在那里已有的流。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Stream Create">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:27.8%;--flx-col-width-desk:27.8%;--flx-col-width-mid:27.8%;--flx-col-width-wide:27.8%"><col style="--flx-col-width:19.5%;--flx-col-width-desk:19.5%;--flx-col-width-mid:19.5%;--flx-col-width-wide:19.5%"><col style="--flx-col-width:52.7%;--flx-col-width-desk:52.7%;--flx-col-width-mid:52.7%;--flx-col-width-wide:52.7%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>type</td><td data-label="类型">string</td><td data-label="说明"><code class="flx-nowrap" dir="auto">guild</code> 或 <code class="flx-nowrap" dir="auto">call</code></td></tr><tr><td>guild_id?</td><td data-label="类型">?snowflake</td><td data-label="说明"><code class="flx-nowrap" dir="auto">guild</code> 时为服务器，<code class="flx-nowrap" dir="auto">call</code> 时为 <code class="flx-nowrap" dir="auto">null</code> 或缺省</td></tr><tr><td>channel_id</td><td data-label="类型">snowflake</td><td data-label="说明">语音频道或通话</td></tr><tr><td>preferred_region?</td><td data-label="类型">?string</td><td data-label="说明">接受但忽略。流运行在频道所属的语音服务器上</td></tr></tbody></table></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:39ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">18</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">type</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">guild</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">guild_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092608</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">channel_id</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">1189375200000092610</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 18,  &#x22;d&#x22;: {    &#x22;type&#x22;: &#x22;guild&#x22;,    &#x22;guild_id&#x22;: &#x22;1189375200000092608&#x22;,    &#x22;channel_id&#x22;: &#x22;1189375200000092610&#x22;  }}"><div></div></button></div></figure></div>
+<p>你的语音状态会得到 <code class="flx-nowrap" dir="auto">self_stream: true</code>，并收到 <a href="/docs/zh-cn/gateway/events/#stream-create">Stream Create</a> 与 <a href="/docs/zh-cn/gateway/events/#stream-server-update">Stream Server Update</a>。</p>
+<p><a id="stream-delete"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="stream-delete">Stream Delete</h3><a class="sl-anchor-link" href="#stream-delete"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Stream Delete」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">19</code> 结束你自己的流，或停止观看他人的流。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Stream Delete">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:44.9%;--flx-col-width-desk:44.9%;--flx-col-width-mid:44.9%;--flx-col-width-wide:44.9%"><col style="--flx-col-width:28.1%;--flx-col-width-desk:28.1%;--flx-col-width-mid:28.1%;--flx-col-width-wide:28.1%"><col style="--flx-col-width:27%;--flx-col-width-desk:27%;--flx-col-width-mid:27%;--flx-col-width-wide:27%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>stream_key</td><td data-label="类型">string</td><td data-label="说明">流 key</td></tr></tbody></table></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:85ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">19</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">stream_key</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">guild:1189375200000092608:1189375200000092610:1189375200000092611</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 19,  &#x22;d&#x22;: {    &#x22;stream_key&#x22;: &#x22;guild:1189375200000092608:1189375200000092610:1189375200000092611&#x22;  }}"><div></div></button></div></figure></div>
+<p><a id="stream-watch"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="stream-watch">Stream Watch</h3><a class="sl-anchor-link" href="#stream-watch"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Stream Watch」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">20</code> 在会话所连接的语音频道或通话中开始观看一条流。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Stream Watch">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:44.9%;--flx-col-width-desk:44.9%;--flx-col-width-mid:44.9%;--flx-col-width-wide:44.9%"><col style="--flx-col-width:28.1%;--flx-col-width-desk:28.1%;--flx-col-width-mid:28.1%;--flx-col-width-wide:28.1%"><col style="--flx-col-width:27%;--flx-col-width-desk:27%;--flx-col-width-mid:27%;--flx-col-width-wide:27%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>stream_key</td><td data-label="类型">string</td><td data-label="说明">流 key</td></tr></tbody></table></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json" class="wrap" style="--ecMaxLine:64ch"><code><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">op</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A3D4B4;--1:#2C6A43">20</span><span style="--0:#A29DAF;--1:#5D6270">,</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">d</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">{</span></span></div></div><div class="ec-line" style="--ecIndent:6ch"><div class="code"><span class="indent">    </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#E2E0E8;--1:#2B2F3A">stream_key</span><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A29DAF;--1:#5D6270">:</span></span><span style="--0:#E2E0E8;--1:#2B2F3A"> </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">"</span><span style="--0:#A3D4B4;--1:#2C6A43">call:1189375200000092620:1189375200000092611</span><span style="--0:#A29DAF;--1:#5D6270">"</span></span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">  </span><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="ec-tok"><span style="--0:#A29DAF;--1:#5D6270">}</span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="复制成功！" data-code="{  &#x22;op&#x22;: 20,  &#x22;d&#x22;: {    &#x22;stream_key&#x22;: &#x22;call:1189375200000092620:1189375200000092611&#x22;  }}"><div></div></button></div></figure></div>
+<p>你会收到 <a href="/docs/zh-cn/gateway/events/#stream-create">Stream Create</a> 与 <a href="/docs/zh-cn/gateway/events/#stream-server-update">Stream Server Update</a>，流主人与其他观看者会收到 <a href="/docs/zh-cn/gateway/events/#stream-update">Stream Update</a>。</p>
+<p><a id="stream-ping"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="stream-ping">Stream Ping</h3><a class="sl-anchor-link" href="#stream-ping"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Stream Ping」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">21</code> 以主人或观看者身份再次请求该流的语音服务器。你会得到带新 <code class="flx-nowrap" dir="auto">token</code> 的 Stream Server Update，或在该服务器不可用时带 <code class="flx-nowrap" dir="auto">endpoint: null</code>。在你的语音连接获得新服务器后，再发送一次该命令。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Stream Ping">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:39.1%;--flx-col-width-desk:39.1%;--flx-col-width-mid:39.1%;--flx-col-width-wide:39.1%"><col style="--flx-col-width:30.2%;--flx-col-width-desk:30.2%;--flx-col-width-mid:30.2%;--flx-col-width-wide:30.2%"><col style="--flx-col-width:30.7%;--flx-col-width-desk:30.7%;--flx-col-width-mid:30.7%;--flx-col-width-wide:30.7%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>stream_key</td><td data-label="类型">string</td><td data-label="说明">流 key</td></tr></tbody></table></div>
+<p><a id="stream-set-paused"></a></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="stream-set-paused">Stream Set Paused</h3><a class="sl-anchor-link" href="#stream-set-paused"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">本节标题「Stream Set Paused」的链接</span></a></div>
+<p>操作码 <code class="flx-nowrap" dir="auto">22</code> 暂停或继续你自己的流。主人与观看者会收到带新 <code class="flx-nowrap" dir="auto">paused</code> 的 <a href="/docs/zh-cn/gateway/events/#stream-update">Stream Update</a>。</p>
+<div class="flx-table-scroll flx-table-stack" data-scroll-label="Stream Set Paused">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="flx-stack"><colgroup><col style="--flx-col-width:39.1%;--flx-col-width-desk:39.1%;--flx-col-width-mid:39.1%;--flx-col-width-wide:39.1%"><col style="--flx-col-width:30.2%;--flx-col-width-desk:30.2%;--flx-col-width-mid:30.2%;--flx-col-width-wide:30.2%"><col style="--flx-col-width:30.7%;--flx-col-width-desk:30.7%;--flx-col-width-mid:30.7%;--flx-col-width-wide:30.7%"></colgroup><thead data-pagefind-ignore=""><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>stream_key</td><td data-label="类型">string</td><td data-label="说明">流 key</td></tr><tr><td>paused</td><td data-label="类型">boolean</td><td data-label="说明">流是否已暂停</td></tr></tbody></table></div></div><footer class="sl-flex"><nav class="pagination-links print:hidden" aria-label="本节页面"><a href="/docs/zh-cn/gateway/overview/" rel="prev">上一页<span class="link-title">概览</span></a><a href="/docs/zh-cn/gateway/events/" rel="next">下一页<span class="link-title">网关事件</span></a></nav><p class="flx-attribution not-content" data-pagefind-ignore>ReOverChat 文档 · 基于 <a href="https://github.com/fluxerapp/fluxer" rel="noopener">Fluxer 文档</a> 修改 ·<a href="https://github.com/TY-China/ReOverChat/blob/main/LICENSE" rel="noopener">AGPL-3.0-or-later</a> ·<a href="https://github.com/TY-China/ReOverChat/blob/main/reoverchat_docs/UPSTREAM.md" rel="noopener">上游出处</a></p></footer><script id="flx-content-end" aria-hidden="true">
+	(() => {
+		try {
+			const entry = performance.getEntriesByType('navigation')[0];
+			const type = entry ? entry.type : 'navigate';
+			const restoring = type === 'reload' || type === 'back_forward';
+			const key = 'flx-scroll:' + location.pathname;
+			addEventListener('pagehide', () => {
+				try {
+					sessionStorage.setItem(key, String(Math.round(scrollY)));
+				} catch {}
+			});
+			if (restoring) {
+				const y = Number(sessionStorage.getItem(key));
+				if (y > 0 && Math.abs(scrollY - y) > 1) scrollTo(0, y);
+				const scroller = document.querySelector('.right-sidebar');
+				if (scroller) {
+					const top = Number(sessionStorage.getItem('flx-toc-scroll:' + location.pathname));
+					if (top > 0) scroller.scrollTop = top;
+					scroller.style.removeProperty('visibility');
+				}
+			}
+			if (!restoring && location.hash.length < 2) return;
+			const header = document.querySelector('header');
+			const navHeight = header ? header.getBoundingClientRect().height : 0;
+			for (const toc of document.querySelectorAll('starlight-toc, mobile-starlight-toc')) {
+				const summary = toc.querySelector('summary');
+				const line = navHeight + (summary ? summary.getBoundingClientRect().height : 0) + 172;
+				const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+				let match = restoring ? undefined : links.find((link) => link.hash === location.hash);
+				if (!match) {
+					match = links[0];
+					for (const link of links) {
+						const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+						if (!heading) continue;
+						if (heading.getBoundingClientRect().top > line) break;
+						match = link;
+					}
+				}
+				if (!match) continue;
+				for (const link of toc.querySelectorAll('a[aria-current]')) link.removeAttribute('aria-current');
+				match.setAttribute('aria-current', 'true');
+				const label = toc.querySelector('.display-current');
+				if (label) label.textContent = match.textContent;
+			}
+		} catch {}
+	})();
+</script></div></div></main></div></div></div></div></body></html>
