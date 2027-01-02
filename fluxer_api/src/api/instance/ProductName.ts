@@ -2,12 +2,17 @@
 
 import {Config} from '@app/api/Config';
 
-const UPSTREAM_PRODUCT_NAME = 'ReOverChat';
+const BRAND_PRODUCT_NAME = 'ReOverChat';
+// Self-hosted instances used to fall back to the bare hostname when the
+// product name was left at the upstream default. ReOverChat is itself a
+// brand, so only an empty name (or the legacy upstream name, which should not
+// be shown to users) counts as unbranded.
+const LEGACY_UNBRANDED_PRODUCT_NAME = 'Fluxer';
 
 let cachedProductName: string | null = null;
 
 export function getDefaultProductName(): string {
-	return Config.instance.branding.productName || UPSTREAM_PRODUCT_NAME;
+	return Config.instance.branding.productName || BRAND_PRODUCT_NAME;
 }
 
 export function getInstanceProductName(): string {
@@ -24,5 +29,5 @@ export function setCachedProductName(productName: string | null): void {
 
 function isUnbrandedProductName(productName: string): boolean {
 	const normalized = productName.trim().toLowerCase();
-	return normalized === '' || normalized === UPSTREAM_PRODUCT_NAME.toLowerCase();
+	return normalized === '' || normalized === LEGACY_UNBRANDED_PRODUCT_NAME.toLowerCase();
 }
