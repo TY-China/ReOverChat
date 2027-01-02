@@ -1,0 +1,30 @@
+{
+	"name": "reoverchat_docs",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "ReOverChat documentation site (基于 Fluxer 文档修改, AGPL-3.0-or-later)",
+	"scripts": {
+		"build": "tsx scripts/BuildDocs.ts",
+		"dev": "astro dev",
+		"preview": "astro preview",
+		"typecheck": "astro check --minimumFailingSeverity warning"
+	},
+	"dependencies": {
+		"@astrojs/markdown-remark": "catalog:",
+		"@astrojs/mdx": "catalog:",
+		"@astrojs/starlight": "catalog:",
+		"@fluxer/config": "workspace:*",
+		"@fluxer/constants": "workspace:*",
+		"astro": "catalog:",
+		"sharp": "catalog:"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:",
+		"@types/hast": "catalog:",
+		"@types/node": "catalog:",
+		"mdast-util-to-hast": "catalog:",
+		"typescript": "catalog:",
+		"tsx": "catalog:"
+	}
+}

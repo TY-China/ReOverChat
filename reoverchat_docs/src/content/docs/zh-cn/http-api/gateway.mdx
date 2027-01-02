@@ -1,0 +1,79 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 网关
+description: 返回网关 URL、分片数量与会话启动限制的机器人端点。
+---
+
+import RouteHeader from '@/components/RouteHeader.astro';
+
+机器人调用此端点获取[网关](/zh-cn/gateway/overview/) WebSocket 的 URL。用户客户端从[实例发现](/zh-cn/http-api/instance/#instance-endpoints-object)中的 `endpoints.gateway` 获取同一个 URL。
+
+<a id="gateway-information-object"></a>
+
+## 网关信息对象
+
+<a id="gateway-information-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| url | string | `ws` 或 `wss` 网关 URL |
+| shards | integer | 建议的分片数量：机器人所在服务器每 2,500 个分一片，向上取整，至少为 `1` |
+| session_start_limit | [会话启动限制](#session-start-limit-object) 对象 | 会话启动值，每次调用都相同 |
+
+连接前，把[连接参数](/zh-cn/gateway/overview/#connection-parameters)加到 `url` 上。若要跨多个分片拆开机器人，请[在 Identify 中传入 `shard`](/zh-cn/gateway/overview/#sharding)。
+
+<a id="example"></a>
+
+### 示例
+
+```json
+{
+  "url": "wss://gateway.example.com",
+  "shards": 1,
+  "session_start_limit": {
+    "total": 1000,
+    "remaining": 999,
+    "reset_after": 14400000,
+    "max_concurrency": 1
+  }
+}
+```
+
+<a id="session-start-limit-object"></a>
+
+## 会话启动限制对象
+
+该 API 每次调用都返回相同的值，网关本身并不使用它们。网关实际执行的限制见[限制与速率限制](/zh-cn/gateway/limits-and-rate-limits/#session-lifecycle)。
+
+<a id="session-start-limit-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| total | integer | 始终为 `1000` |
+| remaining | integer | 始终为 `999` |
+| reset_after | integer | 始终为 `14400000`（四小时，以毫秒计） |
+| max_concurrency | integer | 始终为 `1` |
+
+<a id="get-gateway-information"></a>
+
+## 获取网关信息
+
+<RouteHeader method="GET" path="/v1/gateway/bot" bot />
+
+返回一个[网关信息对象](#gateway-information-object)。`Authorization` 头接受 `Bot <token>`、`Bearer <token>` 或裸令牌。该令牌必须是有效的[机器人令牌](/zh-cn/authentication/#bot-tokens)。
+
+<a id="response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [网关信息](#gateway-information-object)对象 | 令牌是有效的机器人令牌 |
+| 401 | [错误响应](/zh-cn/http-api/#error-response) | 没有令牌时返回 `MISSING_AUTHORIZATION`；令牌不是有效的机器人令牌时返回 `INVALID_AUTH_TOKEN` |
+
+速率限制为每个机器人每分钟 60 次请求；若请求没有有效的 `Bot ` 令牌，则按客户端 IP 地址计，分桶为 `gateway:bot_info`。

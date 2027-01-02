@@ -1,0 +1,614 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: OAuth2
+description: OAuth2 授权码许可、令牌、scope，以及用户管理已授权应用的各个路由。
+---
+
+import RouteHeader from '@/components/RouteHeader.astro';
+
+OAuth2 让用户授予应用访问其账号的权限，同一个同意步骤还可以把应用的机器人安装到服务器或群组私信中。使用[应用](/zh-cn/http-api/applications/)路由创建应用与客户端密钥。
+
+<a id="authorization-code-grant"></a>
+
+<a id="authorisation-code-grant"></a>
+
+## 授权码许可
+
+1. 把用户的浏览器送到[授权应用](#authorize-application)。用户在同意页面批准后，ReOverChat 会带着 `code` 和你的 `state` 把浏览器跳回你的 `redirect_uri`。
+2. 在[交换 OAuth2 令牌](#exchange-oauth2-token)处用客户端凭据交换该 code，获取访问令牌与刷新令牌。每个第三方应用都会得到刷新令牌。
+3. 以 `Authorization: Bearer <token>` 发送访问令牌。在访问令牌过期前，用刷新令牌换取一对新令牌。
+
+| 凭据 | 有效期 |
+| --- | --- |
+| 授权码 | 10 分钟，一次性 |
+| 访问令牌 | 7 天 |
+| 刷新令牌 | 30 天，一次性。每次刷新都会返回新的刷新令牌，再有效 30 天 |
+
+一个授权码只能用于一次令牌交换。你的应用认证通过后，第一次交换就会消耗掉该 code——即使 `redirect_uri` 或 `code_verifier` 有误，因此这类失败后需要重新获取 code。由其他应用发送或客户端密钥错误的 code 不会被消耗。
+
+如果 30 天内没有刷新，刷新令牌会过期，用户必须重新授权你的应用。当用户对你的应用不再持有刷新令牌时，该应用会从用户的已授权应用中移除，且 `prompt=none` 会返回 `consent_required`。
+
+PKCE 仅支持 `S256` 方法。请同时发送 `code_challenge` 与 `code_challenge_method=S256`。ReOverChat 会以校验错误拒绝 `plain`。在[授予 OAuth2 同意](#grant-oauth2-consent)时，有 challenge 但无 method 或反之会得到 `invalid_request`；在 `prompt=none` 下同样的错误会重定向为 `error=consent_required`。如果 code 带有 challenge，令牌交换需要匹配的 `code_verifier`。
+
+令牌、内省（introspect）与吊销路由接受 `application/x-www-form-urlencoded` 或 `multipart/form-data` 请求体。用 HTTP Basic 或 `client_id`、`client_secret` 字段认证应用。若凭据同时出现在 `Authorization` 头与请求体中，内省与吊销会返回 `invalid_request` 错误。
+
+[授予 OAuth2 同意](#grant-oauth2-consent)以及 `/oauth2/@me/authorizations` 之下的路由需要用户自己的令牌。机器人令牌或 OAuth2 访问令牌会得到 403 `ACCESS_DENIED`。
+
+`state`、`redirect_uri`、`code` 等字符串字段最长 256 个字符。
+
+<a id="oauth2-scopes"></a>
+
+## OAuth2 scope
+
+| 值 | 说明 |
+| --- | --- |
+| identify | 通过[获取 OAuth2 用户信息](#get-oauth2-user-information)与[获取当前用户](/zh-cn/http-api/users/current-user/#get-current-user)读取用户账号 |
+| email<sup>1</sup> | 在用户信息中增加 `email` 与 `verified` |
+| guilds | 使用[列出当前用户的服务器](/zh-cn/http-api/guilds/#list-current-user-guilds)、[获取服务器](/zh-cn/http-api/guilds/#get-guild)与[列出服务器角色](/zh-cn/http-api/permissions/#list-guild-roles) |
+| connections | 使用[列出连接](/zh-cn/http-api/connections/#list-connections) |
+| bot<sup>2</sup> | 把应用的机器人安装到服务器或群组私信 |
+
+<sup>1</sup> 只能与 `identify` 一起使用
+
+<sup>2</sup> 该 scope 不会给访问令牌带来任何访问权限
+
+多个 scope 以空格分隔。ReOverChat 会以 `invalid_scope` 拒绝未知的 scope，且响应中 scope 的顺序不固定。
+
+<a id="oauth2-error-response-object"></a>
+
+## OAuth2 错误响应对象
+
+当 grant、客户端、scope、redirect URI 或权限掩码被拒绝时，令牌、同意、内省与吊销路由会返回状态 400 及此响应体。其他失败使用普通的[错误响应](/zh-cn/http-api/#error-response)。
+
+<a id="oauth2-error-response-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| error | string | [OAuth2 错误码](#oauth2-error-codes) |
+| error_description | string | 面向人的描述，不应当解析它 |
+
+<a id="oauth2-error-response-object-example"></a>
+
+### 示例
+
+```json
+{
+  "error": "invalid_grant",
+  "error_description": "The provided authorization grant is invalid, expired, or revoked"
+}
+```
+
+<a id="oauth2-error-codes"></a>
+
+### OAuth2 错误码
+
+| 值 | 说明 |
+| --- | --- |
+| invalid_request | redirect URI、response type、PKCE challenge 或权限掩码有误，或凭据同时出现在两处 |
+| invalid_client | 应用未知，或客户端密钥缺失或错误 |
+| invalid_grant | code、刷新令牌、redirect URI 或 PKCE verifier 不匹配有效的 grant |
+| invalid_scope | 请求的 scope 不在 [OAuth2 scope](#oauth2-scopes) 中 |
+
+<a id="oauth2-token-object"></a>
+
+## OAuth2 令牌对象
+
+一次成功交换返回的令牌对。
+
+<a id="oauth2-token-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| access_token | string | bearer 令牌 |
+| token_type | string | 始终为 `Bearer` |
+| expires_in | integer | 访问令牌有效期（秒），为 604800 |
+| refresh_token | string | 用于下次交换的刷新令牌。每个第三方应用都会得到 |
+| scope | string | 已授予的 scope，以空格分隔 |
+
+<a id="oauth2-token-object-example"></a>
+
+### 示例
+
+```json
+{
+  "access_token": "M2xQb1RkY0hqTmZLc1B2WndBcUx1RWc2WXRJbk9iUmE",
+  "token_type": "Bearer",
+  "expires_in": 604800,
+  "refresh_token": "VGhpc0lzQUZha2VSZWZyZXNoVG9rZW5Gb3JEb2NzMDE",
+  "scope": "identify email"
+}
+```
+
+<a id="oauth2-user-information-object"></a>
+
+## OAuth2 用户信息对象
+
+[获取 OAuth2 用户信息](#get-oauth2-user-information)返回的用户。
+
+<a id="oauth2-user-information-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| sub | snowflake | 用户的 ID，与 `id` 相同 |
+| id | snowflake | 用户的 ID |
+| username | string | 用户名 |
+| discriminator | string | 四位 discriminator |
+| global_name | ?string | 显示名 |
+| avatar | ?string | 头像哈希 |
+| email? | ?string | 邮箱地址，无 `email` scope 时为 null |
+| verified? | ?boolean | 邮箱地址是否已验证，仅在带 `email` scope 时发送 |
+| flags? | integer | [公开用户标志](/zh-cn/http-api/users/#public-user-flags) |
+| avatar_color | ?integer | 默认头像颜色 |
+| bot | boolean | 该账号是否为机器人 |
+| system | boolean | 该账号是否为系统用户 |
+
+<a id="oauth2-introspection-object"></a>
+
+## OAuth2 内省对象
+
+令牌是否有效，以及它授予了什么。
+
+<a id="oauth2-introspection-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| active | boolean | 令牌是否有效且签发给了你的应用 |
+| scope? | string | 已授予的 scope，以空格分隔 |
+| client_id? | snowflake | 应用的 ID |
+| token_type? | string | 令牌类型：访问令牌为 `Bearer`，刷新令牌为 `refresh_token` |
+| exp? | integer | 访问令牌过期时间（Unix 秒） |
+| iat? | integer | 令牌签发时间（Unix 秒） |
+| sub? | snowflake | 用户的 ID |
+
+无效令牌只返回 `active: false`。有效令牌包含其余所有字段，而刷新令牌没有 `exp`。
+
+<a id="current-oauth2-authorization-object"></a>
+
+<a id="current-oauth2-authorisation-object"></a>
+
+## 当前 OAuth2 授权对象
+
+你所发送访问令牌对应的应用、scope 与过期时间。
+
+<a id="current-oauth2-authorization-object-structure"></a>
+
+<a id="current-oauth2-authorisation-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| application | [OAuth2 应用摘要](#oauth2-application-summary-object) 对象 | 令牌签发到的应用 |
+| scopes | array[string] | 已授予的 scope |
+| expires | ISO8601 时间戳 | 访问令牌过期时间 |
+| user? | [OAuth2 已授权用户](#oauth2-authorized-user-object) 对象 | 用户，仅在令牌带 `identify` 时发送 |
+
+<a id="oauth2-application-summary-object"></a>
+
+## OAuth2 应用摘要对象
+
+[当前 OAuth2 授权](#current-oauth2-authorization-object)中的应用。
+
+<a id="oauth2-application-summary-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 应用的 ID |
+| name | string | 应用的名称 |
+| icon | ?string | 应用机器人的头像哈希 |
+| description | ?string | 应用机器人的简介 |
+| bot_public | boolean | 是否任何人都可以安装该机器人 |
+| bot_require_code_grant | boolean | 安装该机器人是否需要完整的授权码许可 |
+
+<a id="oauth2-authorized-user-object"></a>
+
+<a id="oauth2-authorised-user-object"></a>
+
+## OAuth2 已授权用户对象
+
+[当前 OAuth2 授权](#current-oauth2-authorization-object)中的用户。
+
+<a id="oauth2-authorized-user-object-structure"></a>
+
+<a id="oauth2-authorised-user-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 用户的 ID |
+| username | string | 用户名 |
+| discriminator | string | 四位 discriminator |
+| global_name | ?string | 显示名 |
+| avatar | ?string | 头像哈希 |
+| avatar_color | ?integer | 默认头像颜色 |
+| bot | boolean | 该账号是否为机器人 |
+| system | boolean | 该账号是否为系统用户 |
+| flags | integer | [公开用户标志](/zh-cn/http-api/users/#public-user-flags) |
+| email? | ?string | 邮箱地址，无 `email` scope 时为 null |
+| verified? | ?boolean | 邮箱地址是否已验证，仅在带 `email` scope 时发送 |
+| sub | snowflake | 用户的 ID，与 `id` 相同 |
+
+<a id="oauth2-authorization-object"></a>
+
+<a id="oauth2-authorisation-object"></a>
+
+## OAuth2 授权对象
+
+当前用户已授权的一个应用。
+
+<a id="oauth2-authorization-object-structure"></a>
+
+<a id="oauth2-authorisation-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| application | [已授权应用](#authorized-application-object) 对象 | 应用 |
+| scopes<sup>1</sup> | array[string] | 用户授予它的 scope |
+| authorized_at | ISO8601 时间戳 | 该应用最早的当前刷新令牌签发时间 |
+
+<sup>1</sup> 可能包含 `bot` 或你不认识的值，请忽略不认识的值
+
+<a id="authorized-application-object"></a>
+
+<a id="authorised-application-object"></a>
+
+## 已授权应用对象
+
+[OAuth2 授权](#oauth2-authorization-object)中的应用。
+
+<a id="authorized-application-object-structure"></a>
+
+<a id="authorised-application-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 应用的 ID |
+| name | string | 应用的名称 |
+| icon | ?string | 应用机器人的头像哈希 |
+| description | ?string | 应用机器人的简介 |
+| bot_public | boolean | 是否任何人都可以安装该机器人 |
+
+<a id="oauth2-consent-response-object"></a>
+
+## OAuth2 同意响应对象
+
+[授予 OAuth2 同意](#grant-oauth2-consent)返回的回调 URL。
+
+<a id="oauth2-consent-response-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| redirect_to | string | 附加了 `code` 与你的 `state` 的 redirect URI |
+
+<a id="authorize-application"></a>
+
+<a id="authorise-application"></a>
+
+## 授权应用
+
+<RouteHeader method="GET" path="/v1/oauth2/authorize" unauthenticated />
+
+启动许可流程，并以相同参数把浏览器重定向到 ReOverChat 同意页面。
+
+<a id="query-parameters"></a>
+
+### 查询参数
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| response_type? | string | 响应类型，`code` |
+| client_id | snowflake | 应用的 ID |
+| redirect_uri? | string | 在应用上注册的 redirect URI |
+| scope | string | 请求的 [scope](#oauth2-scopes)，以空格分隔 |
+| state? | string | ReOverChat 会在重定向中原样返回的值 |
+| prompt? | string | 提示模式，`consent` 或 `none` |
+| guild_id? | snowflake | 为 `bot` scope 预选的服务器 |
+| channel_id? | snowflake | 为 `bot` scope 预选的群组私信 |
+| permissions? | string | 授予机器人的权限，十进制整数字符串 |
+| disable_guild_select? | string | `true` 表示不允许用户改选其他服务器 |
+| code_challenge? | string | PKCE challenge |
+| code_challenge_method? | string | PKCE 方法，`S256` |
+
+<a id="authorize-application-response"></a>
+
+<a id="authorise-application-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 302 | 空 | `Location` 头指向同意页面或你的回调 |
+
+使用 `prompt=none` 时，只有当请求带有已登录的用户会话，且该用户已为所有请求的 scope 授权过你的应用，ReOverChat 才会跳过同意页面并带着 `code` 重定向到你的 `redirect_uri`。否则会带着 `error` 重定向：
+
+- 没有已登录的用户会话时为 `login_required`。
+- 用户未授权所有请求的 scope，或请求包含 `bot` scope（它总是需要同意页面）时为 `consent_required`。
+- 请求存在同意页面会拒绝的问题时同样为 `consent_required`，例如 `redirect_uri` 缺失或未注册，或有 PKCE challenge 而无 method。
+
+若 `redirect_uri` 未在应用上注册，错误会跳转到 ReOverChat Web 应用。
+
+速率限制为每分钟 60 次请求，分桶 `oauth:authorize`。
+
+<a id="grant-oauth2-consent"></a>
+
+## 授予 OAuth2 同意
+
+<RouteHeader method="POST" path="/v1/oauth2/authorize/consent" />
+
+记录用户的同意，并返回带回调 URL 的 [OAuth2 同意响应](#oauth2-consent-response-object)。带有 `bot` scope 时还会安装机器人。在服务器中你需要 [MANAGE_GUILD 或 ADMINISTRATOR](/zh-cn/http-api/permissions/)，在群组私信中你需要是收件人。
+
+<a id="grant-oauth2-consent-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| response_type? | string | 响应类型，`code`。仅当 scope 只有 `bot` 时忽略 |
+| client_id | snowflake | 应用的 ID |
+| redirect_uri?<sup>1</sup> | string | 在应用上注册的 redirect URI |
+| scope | string | 请求的 [scope](#oauth2-scopes)，以空格分隔 |
+| state? | string | ReOverChat 会加到回调 URL 上的值 |
+| permissions?<sup>2</sup> | string | 授予机器人的权限，十进制整数字符串 |
+| guild_id?<sup>3</sup> | snowflake | 安装机器人的服务器 |
+| channel_id?<sup>3</sup> | snowflake | 安装机器人的群组私信 |
+| code_challenge? | string | PKCE challenge |
+| code_challenge_method? | string | PKCE 方法，`S256` |
+
+<sup>1</sup> 除非 scope 只有 `bot` 且应用未设置 `bot_require_code_grant`，否则必填
+
+<sup>2</sup> 你只能请求自己拥有的权限。子区权限需要[`channel_threads` 客户端能力](/zh-cn/http-api/threads/#client-capability)
+
+<sup>3</sup> 两者择一发送
+
+<a id="grant-oauth2-consent-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [OAuth2 同意响应](#oauth2-consent-response-object)对象 | 同意已记录 |
+| 400 | [OAuth2 错误](#oauth2-error-response-object)对象 | 应用、scope、redirect URI、response type、PKCE challenge 或权限掩码被拒绝 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | `NOT_A_BOT_APPLICATION`、`BOT_ALREADY_IN_GUILD` 或 `INVALID_CHANNEL_TYPE` |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | `MAX_GUILD_MEMBERS`、`MAX_GUILD_ROLES` 或 `MAX_GROUP_DM_RECIPIENTS` |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 你不拥有私有机器人的应用时 `BOT_IS_PRIVATE` |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 缺少服务器权限时 `MISSING_PERMISSIONS`，或不在该群组私信中时 `MISSING_ACCESS` |
+| 404 | [错误响应](/zh-cn/http-api/#error-response) | 群组私信不存在时 `UNKNOWN_CHANNEL` |
+
+当服务器安装的 `permissions` 值非零时，ReOverChat 会以应用名称创建拥有这些权限的角色并授予机器人。服务器安装会发送 [Guild Create](/zh-cn/gateway/events/#guild-create) 与 [Guild Member Add](/zh-cn/gateway/events/#guild-member-add)，群组私信安装会发送 [Channel Recipient Add](/zh-cn/gateway/events/#channel-recipient-add)。如果安装失败，ReOverChat 会删除该 code 并返回错误。
+
+速率限制为每分钟 60 次请求，分桶 `oauth:authorize`。
+
+<a id="exchange-oauth2-token"></a>
+
+## 交换 OAuth2 令牌
+
+<RouteHeader method="POST" path="/v1/oauth2/token" />
+
+用授权码或刷新令牌换取 [OAuth2 令牌](#oauth2-token-object)对象。
+
+:::caution[刷新会消耗刷新令牌]
+如果刷新响应丢失，用户必须重新授权你的应用。先前的访问令牌在过期前仍然有效。
+:::
+
+<a id="exchange-oauth2-token-form-body"></a>
+
+### 表单请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| grant_type | string | 许可类型：`authorization_code` 或 `refresh_token` |
+| code | string | 回调给出的 code，用于 `authorization_code` |
+| redirect_uri | string | 该 code 签发时对应的 redirect URI。ReOverChat 比较规范化后的 URL，因此 `https://example.com` 与 `https://example.com/` 视为一致 |
+| code_verifier? | string | PKCE verifier，当 code 带 challenge 时必填 |
+| refresh_token | string | 刷新令牌，用于 `refresh_token` |
+| client_id? | snowflake | 应用的 ID（若不使用 HTTP Basic） |
+| client_secret? | string | 客户端密钥（若不使用 HTTP Basic） |
+
+<a id="exchange-oauth2-token-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [OAuth2 令牌](#oauth2-token-object)对象 | 已签发令牌对 |
+| 400 | [OAuth2 错误](#oauth2-error-response-object)对象 | 客户端认证或许可失败 |
+
+速率限制为每分钟 120 次请求，分桶 `oauth:token`。
+
+<a id="get-oauth2-user-information"></a>
+
+## 获取 OAuth2 用户信息
+
+<RouteHeader method="GET" path="/v1/oauth2/userinfo" oauth2="identify" />
+
+返回该访问令牌所属用户的 [OAuth2 用户信息](#oauth2-user-information-object)。
+
+<a id="get-oauth2-user-information-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [OAuth2 用户信息](#oauth2-user-information-object)对象 | 已返回该用户 |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 令牌缺少 `identify` 时 `MISSING_OAUTH_SCOPE`，`required_scope` 说明缺少的 scope |
+
+速率限制为每分钟 120 次请求，分桶 `oauth:introspect`。
+
+<a id="introspect-oauth2-token"></a>
+
+## 内省 OAuth2 令牌
+
+<RouteHeader method="POST" path="/v1/oauth2/introspect" />
+
+为访问令牌或刷新令牌返回 [OAuth2 内省](#oauth2-introspection-object)对象。若令牌签发给了其他应用，或其用户无法登录，则令牌为无效。
+
+<a id="introspect-oauth2-token-form-body"></a>
+
+### 表单请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| token | string | 访问令牌或刷新令牌 |
+| client_id? | snowflake | 应用的 ID（若不使用 HTTP Basic） |
+| client_secret? | string | 客户端密钥（若不使用 HTTP Basic） |
+
+<a id="introspect-oauth2-token-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [OAuth2 内省](#oauth2-introspection-object)对象 | 已检查该令牌，包括无效令牌 |
+| 400 | [OAuth2 错误](#oauth2-error-response-object)对象 | 客户端认证失败 |
+
+速率限制为每分钟 120 次请求，分桶 `oauth:introspect`。
+
+<a id="revoke-oauth2-token"></a>
+
+## 吊销 OAuth2 令牌
+
+<RouteHeader method="POST" path="/v1/oauth2/token/revoke" />
+
+删除该令牌所属用户为你的应用持有的全部访问令牌与刷新令牌。
+
+<a id="revoke-oauth2-token-form-body"></a>
+
+### 表单请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| token | string | 访问令牌或刷新令牌 |
+| token_type_hint?<sup>1</sup> | string | 令牌类型，`access_token` 或 `refresh_token` |
+| client_id? | snowflake | 应用的 ID（若不使用 HTTP Basic） |
+| client_secret? | string | 客户端密钥（若不使用 HTTP Basic） |
+
+<sup>1</sup> 当令牌是刷新令牌时必须发送 `refresh_token`，否则 ReOverChat 找不到它
+
+<a id="revoke-oauth2-token-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | 空 | 令牌已删除，或该令牌没有匹配到任何东西 |
+| 400 | [OAuth2 错误](#oauth2-error-response-object)对象 | 客户端认证失败 |
+
+速率限制为每分钟 120 次请求，分桶 `oauth:revoke`。
+
+<a id="get-current-oauth2-authorization"></a>
+
+<a id="get-current-oauth2-authorisation"></a>
+
+## 获取当前 OAuth2 授权
+
+<RouteHeader method="GET" path="/v1/oauth2/@me" />
+
+返回你发送的 OAuth2 访问令牌对应的[当前 OAuth2 授权](#current-oauth2-authorization-object)，不需要任何 scope。
+
+<a id="get-current-oauth2-authorization-response"></a>
+
+<a id="get-current-oauth2-authorisation-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [当前 OAuth2 授权](#current-oauth2-authorization-object)对象 | 已返回授权 |
+| 401 | [错误响应](/zh-cn/http-api/#error-response) | 令牌不是 OAuth2 访问令牌时 `UNAUTHORIZED` |
+
+速率限制为每分钟 120 次请求，分桶 `oauth:introspect`。
+
+<a id="list-oauth2-authorizations"></a>
+
+<a id="list-oauth2-authorisations"></a>
+
+## 列出 OAuth2 授权
+
+<RouteHeader method="GET" path="/v1/oauth2/@me/authorizations" />
+
+返回当前用户以 `bot` 以外的 scope 授权过的应用的 [OAuth2 授权](#oauth2-authorization-object)对象数组。
+
+<a id="list-oauth2-authorizations-response"></a>
+
+<a id="list-oauth2-authorisations-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | array[[OAuth2 授权](#oauth2-authorization-object) 对象] | 已返回授权列表 |
+
+速率限制为每分钟 60 次请求，分桶 `oauth_dev:clients:list`。
+
+<a id="revoke-oauth2-authorization"></a>
+
+<a id="revoke-oauth2-authorisation"></a>
+
+## 撤销 OAuth2 授权
+
+<RouteHeader method="DELETE" path="/v1/oauth2/@me/authorizations/{application_id}" />
+
+删除当前用户对单一应用持有的全部令牌。应用已安装的机器人仍会保留在原处。
+
+<a id="revoke-oauth2-authorization-response"></a>
+
+<a id="revoke-oauth2-authorisation-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 授权已撤销 |
+| 404 | [错误响应](/zh-cn/http-api/#error-response) | 应用不存在时 `UNKNOWN_APPLICATION` |
+
+速率限制为每分钟 120 次请求，分桶 `oauth:introspect`。
+
+<a id="bulk-revoke-oauth2-authorizations"></a>
+
+<a id="bulk-revoke-oauth2-authorisations"></a>
+
+## 批量撤销 OAuth2 授权
+
+<RouteHeader method="POST" path="/v1/oauth2/@me/authorizations/revoke" />
+
+删除当前用户对多个应用持有的全部令牌。若其中任一应用未知，请求返回 404 `UNKNOWN_APPLICATION` 且不撤销任何一项。
+
+<a id="bulk-revoke-oauth2-authorizations-json-body"></a>
+
+<a id="bulk-revoke-oauth2-authorisations-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| application_ids | array[snowflake] | 应用的 ID（1-100 个） |
+
+<a id="bulk-revoke-oauth2-authorizations-response"></a>
+
+<a id="bulk-revoke-oauth2-authorisations-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 授权已撤销 |
+
+速率限制为每分钟 120 次请求，分桶 `oauth:introspect`。

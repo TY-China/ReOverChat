@@ -2220,7 +2220,7 @@ importers:
         specifier: 5.4.4
         version: 5.4.4
 
-  fluxer_docs:
+  reoverchat_docs:
     dependencies:
       '@astrojs/markdown-remark':
         specifier: 'catalog:'
@@ -2228,9 +2228,6 @@ importers:
       '@astrojs/mdx':
         specifier: 'catalog:'
         version: 8.1.6(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
-      '@astrojs/node':
-        specifier: 'catalog:'
-        version: 11.1.15(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(supports-color@7.2.0)
       '@astrojs/starlight':
         specifier: 'catalog:'
         version: 0.43.2(patch_hash=0e0d20c24b5c24d4f6411a6d2e31cb296a1de4650d72837337f9a1fa12670cf0)(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(supports-color@7.2.0)(typescript@6.0.3)
@@ -2243,15 +2240,9 @@ importers:
       astro:
         specifier: 'catalog:'
         version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@7.2.0))(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
-      send:
-        specifier: 'catalog:'
-        version: 1.2.1(supports-color@7.2.0)
       sharp:
         specifier: 'catalog:'
         version: 0.35.6(@types/node@26.6.6)
-      tsx:
-        specifier: 'catalog:'
-        version: 4.23.15
     devDependencies:
       '@astrojs/check':
         specifier: 'catalog:'
@@ -2262,12 +2253,12 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
-      '@types/send':
-        specifier: 'catalog:'
-        version: 1.2.1
       mdast-util-to-hast:
         specifier: 'catalog:'
         version: 13.2.2
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

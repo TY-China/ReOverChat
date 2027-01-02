@@ -11,6 +11,7 @@ packages:
   - fluxer_desktop
   - fluxer_admin
   - fluxer_voice/client
+  - reoverchat_docs
 
 allowBuilds:
   '@bufbuild/buf': true

@@ -33,7 +33,10 @@
 		"openapi:generate": "pnpm --filter @fluxer/openapi generate",
 		"openapi:validate": "pnpm --filter @fluxer/openapi validate",
 		"test": "tools/ci/run.sh ci --step test",
-		"typecheck": "tools/ci/run.sh ci --step typecheck"
+		"typecheck": "tools/ci/run.sh ci --step typecheck",
+		"docs:build": "pnpm --filter reoverchat_docs build",
+		"docs:dev": "pnpm --filter reoverchat_docs dev",
+		"docs:typecheck": "pnpm --filter reoverchat_docs typecheck"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "catalog:",

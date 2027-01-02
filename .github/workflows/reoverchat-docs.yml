@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# ReOverChat documentation site (based on Fluxer docs, AGPL-3.0-or-later).
+#
+# Builds the static docs site from reoverchat_docs/ and:
+#   - uploads it as a workflow artifact (reoverchat-docs-site)
+#   - builds and pushes the lightweight nginx image ghcr.io/<owner>/reoverchat-docs:<tag>
+#
+# The Baota server never builds anything: it pulls the image (or receives the
+# static files) and nginx serves them under /docs/.
+name: reoverchat docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "reoverchat_docs/**"
+      - "docs-site/**"
+      - ".github/workflows/reoverchat-docs.yml"
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Public site URL (base path is derived from it)"
+        type: string
+        required: false
+        default: "https://chat.leatiny.icu/docs"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: reoverchat-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  IMAGE_NAME: reoverchat-docs
+
+jobs:
+  build:
+    name: build docs site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      short: ${{ steps.meta.outputs.short }}
+      owner: ${{ steps.meta.outputs.owner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11.27.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install docs dependencies
+        run: pnpm install --frozen-lockfile --filter "{./reoverchat_docs}"
+
+      - name: Resolve tags
+        id: meta
+        env:
+          INPUT_SITE_URL: ${{ inputs.site_url }}
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y.%-m%d.%H%M%S)"
+          short="$(git rev-parse --short=7 HEAD)"
+          echo "version=${stamp}-${short}" >> "$GITHUB_OUTPUT"
+          echo "short=${short}" >> "$GITHUB_OUTPUT"
+          echo "owner=$(printf '%s' "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+          echo "site_url=${INPUT_SITE_URL:-https://chat.leatiny.icu/docs}" >> "$GITHUB_OUTPUT"
+
+      - name: Build static docs site
+        env:
+          RCD_SITE_URL: ${{ steps.meta.outputs.site_url }}
+          RCD_OUT_DIR: dist
+          FLUXER_DOCS_SEARCH_INDEXING: "true"
+        run: |
+          set -euo pipefail
+          pnpm --filter reoverchat_docs build
+          test -f reoverchat_docs/dist/index.html
+          test -f reoverchat_docs/dist/pagefind/pagefind.js
+          du -sh reoverchat_docs/dist
+
+      - name: Check zh-cn output
+        run: |
+          set -euo pipefail
+          pnpm --filter reoverchat_docs exec tsx scripts/CheckZhCn.ts dist
+
+      - name: Upload the static site artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reoverchat-docs-site
+          path: reoverchat_docs/dist
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Build and push the docs image
+        id: image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: reoverchat_docs
+          file: reoverchat_docs/Dockerfile
+          platforms: linux/amd64
+          push: true
+          provenance: mode=min
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:sha-${{ steps.meta.outputs.short }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:latest
+          labels: |
+            org.opencontainers.image.title=reoverchat-docs
+            org.opencontainers.image.description=ReOverChat documentation site (based on Fluxer docs)
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+            org.opencontainers.image.vendor=ReOverChat
+          build-args: |
+            BUILD_VERSION=${{ steps.meta.outputs.version }}
+            SOURCE_SHA=${{ github.sha }}
+            SOURCE_DATE=${{ github.event.head_commit.timestamp || github.run_started_at }}
+
+      - name: Summary
+        run: |
+          {
+            echo "### ReOverChat docs"
+            echo ""
+            echo "- Site URL: ${{ steps.meta.outputs.site_url }}"
+            echo "- Pushed: \`ghcr.io/${{ steps.meta.outputs.owner }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}\`"
+            echo "- Digest: \`${{ steps.image.outputs.digest }}\`"
+            echo "- Artifact: \`reoverchat-docs-site\`"
+          } >> "$GITHUB_STEP_SUMMARY"

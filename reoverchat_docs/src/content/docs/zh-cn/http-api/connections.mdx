@@ -1,0 +1,379 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 连接
+description: 显示在用户资料上的域名、Bluesky 与提供方连接。
+---
+
+import RouteHeader from '@/components/RouteHeader.astro';
+
+连接把账号关联到一个已验证的域名、一个 Bluesky 账号或实例配置的某个提供方账号。可见的连接会出现在[完整用户资料对象](/zh-cn/http-api/users/#full-user-profile-object)的 `connected_accounts` 中。
+
+连接路由需要用户令牌，机器人令牌与 OAuth2 bearer 会得到 403 `ACCESS_DENIED`。唯一的例外是[列出连接](#list-connections)，它接受带 `connections` [scope](/zh-cn/http-api/oauth2/#oauth2-scopes)的 bearer。
+
+一个账号最多可有 20 个连接，再添加会返回 400 `CONNECTION_LIMIT_REACHED`。
+
+<a id="connection-object"></a>
+
+## 连接对象
+
+连接的[类型](#connection-types)与 `id` 共同标识它。
+
+<a id="connection-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | string | 连接的 ID，在其类型内唯一 |
+| type | string | [连接类型](#connection-types) |
+| name | string | 域名、Bluesky handle 或提供方账号名 |
+| verified | boolean | 连接是否已验证 |
+| visibility_flags | integer | [连接可见性标志](#connection-visibility-flags) |
+| sort_order | integer | 显示顺序（0-2147483647） |
+| provider_id | ?string | 对 `oauth` 类型为提供方的 `id`。其他类型、以及实例已移除或关闭该提供方时为 null |
+| url | ?string | 指向该账号或域名的链接，没有则为 null |
+
+`provider_id` 为 null 的 `oauth` 连接在实例重新开启该提供方之前不会出现在资料中。
+
+<a id="connection-types"></a>
+
+## 连接类型
+
+| 值 | 名称 | 说明 |
+| --- | --- | --- |
+| bsky | BLUESKY | 通过 atproto OAuth 授权的 Bluesky 账号 |
+| domain | DOMAIN | 账号已证明其控制权的域名 |
+| oauth | OAUTH | 实例配置的 OAuth 2.0 或 OpenID Connect 提供方账号 |
+
+<a id="connection-visibility-flags"></a>
+
+## 连接可见性标志
+
+这些标志决定哪些查看者能在主人资料上看到该连接，规则与[资料字段隐私标志](/zh-cn/http-api/users/#profile-field-privacy-flags)相同。新连接默认为 EVERYONE，`0` 表示对任何查看者都隐藏。[列出连接](#list-connections)忽略这些标志。
+
+| 值 | 名称 | 说明 |
+| --- | --- | --- |
+| 1 &lt;&lt; 0 | EVERYONE | 任何能查看该资料的人 |
+| 1 &lt;&lt; 1 | FRIENDS | 好友 |
+| 1 &lt;&lt; 2 | MUTUAL_GUILDS | 共同服务器成员 |
+
+<a id="connection-verification-object"></a>
+
+## 连接验证对象
+
+[发起连接](#initiate-connection)返回此对象。
+
+<a id="connection-verification-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| token | string | 要在域名上发布作为证明的值 |
+| type | string | [连接类型](#connection-types) |
+| id | string | 正在验证的域名 |
+| instructions | string | 放置令牌的说明 |
+| initiation_token | string | 用于[验证并创建连接](#verify-and-create-connection)的签名令牌，有效期 30 分钟 |
+
+<a id="domain-ownership-proof"></a>
+
+## 域名所有权证明
+
+ReOverChat 只在创建连接时检查一次证明。任选一种方法：
+
+- 在 `_fluxer.<domain>` 发布一条 TXT 记录，值中包含 `fluxer-verification=<token>`。
+- 在 `https://<domain>/.well-known/fluxer-verification` 以 2xx 状态单独提供该令牌（不带前缀）。ReOverChat 会在该域名上（带或不带 `www.` 前缀）跟随最多三次指向同一路径的 HTTPS 重定向。
+
+<a id="bluesky-authorization-object"></a>
+
+<a id="bluesky-authorisation-object"></a>
+
+## Bluesky 授权对象
+
+[开始 Bluesky 授权](#start-bluesky-authorization)与[开始提供方授权](#start-provider-authorization)返回此对象。
+
+<a id="bluesky-authorization-object-structure"></a>
+
+<a id="bluesky-authorisation-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| authorize_url | string | 要打开以进行授权的 URL |
+
+<a id="list-connections"></a>
+
+## 列出连接
+
+<RouteHeader method="GET" path="/v1/users/@me/connections" oauth2="connections" />
+
+按 `sort_order` 升序返回该账号的全部[连接对象](#connection-object)。
+
+<a id="list-connections-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | array[[连接](#connection-object) 对象] | 已返回连接列表 |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | bearer 缺少 `connections` scope 时 `MISSING_OAUTH_SCOPE` |
+
+速率限制为每分钟 60 次请求，分桶 `connection:list`。
+
+<a id="initiate-connection"></a>
+
+## 发起连接
+
+<RouteHeader method="POST" path="/v1/users/@me/connections" />
+
+开始域名验证并返回[连接验证对象](#connection-verification-object)，此时尚未创建连接。
+
+<a id="initiate-connection-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| type | string | [连接类型](#connection-types)，始终为 `domain` |
+| identifier | string | 要证明的域名（1-253 个字符） |
+| visibility_flags? | integer | 被忽略。请在[验证并创建连接](#verify-and-create-connection)时传入 |
+
+<a id="initiate-connection-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 201 | [连接验证](#connection-verification-object)对象 | 验证已开始 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | 类型为 bsky 时 `BLUESKY_OAUTH_NOT_ENABLED`，类型为 oauth 时 `CONNECTION_INVALID_TYPE` |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 账号[受限](/zh-cn/http-api/users/#account-limitation)时 `ACCOUNT_LIMITED` |
+| 409 | [错误响应](/zh-cn/http-api/#error-response) | 该标识已关联时 `CONNECTION_ALREADY_EXISTS` |
+
+速率限制为每分钟 5 次请求，分桶 `connection:create`。
+
+<a id="verify-and-create-connection"></a>
+
+## 验证并创建连接
+
+<RouteHeader method="POST" path="/v1/users/@me/connections/verify" />
+
+检查[域名所有权证明](#domain-ownership-proof)并创建连接。ReOverChat 会发送 [User Connections Update](/zh-cn/gateway/events/#user-connections-update)。
+
+<a id="verify-and-create-connection-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| initiation_token | string | [发起连接](#initiate-connection)返回的令牌 |
+| visibility_flags? | integer | [连接可见性标志](#connection-visibility-flags)（0-2147483647） |
+
+<a id="verify-and-create-connection-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 201 | [连接](#connection-object)对象 | 连接已创建 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | 令牌无效、过期或来自其他账号时 `CONNECTION_INITIATION_TOKEN_INVALID` |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 证明失败时 `CONNECTION_VERIFICATION_FAILED`，或 `ACCOUNT_LIMITED` |
+| 409 | [错误响应](/zh-cn/http-api/#error-response) | 域名已关联时 `CONNECTION_ALREADY_EXISTS`，或并发变更时 `CONFLICT` |
+
+速率限制为每分钟 5 次请求，分桶 `connection:verify_and_create`。
+
+<a id="update-connection"></a>
+
+## 更新连接
+
+<RouteHeader method="PATCH" path="/v1/users/@me/connections/{type}/{connection_id}" />
+
+更新连接的可见性或显示顺序。ReOverChat 会发送 [User Connections Update](/zh-cn/gateway/events/#user-connections-update)。
+
+<a id="update-connection-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| visibility_flags? | integer | [连接可见性标志](#connection-visibility-flags)（0-2147483647） |
+| sort_order? | integer | 新的显示顺序（0-2147483647） |
+
+<a id="update-connection-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 连接已更新 |
+| 404 | [错误响应](/zh-cn/http-api/#error-response) | 你没有该连接时 `CONNECTION_NOT_FOUND` |
+| 409 | [错误响应](/zh-cn/http-api/#error-response) | 请求期间连接发生变化时 `CONFLICT` |
+
+速率限制为每分钟 30 次请求，分桶 `connection:update`。
+
+<a id="delete-connection"></a>
+
+## 删除连接
+
+<RouteHeader method="DELETE" path="/v1/users/@me/connections/{type}/{connection_id}" />
+
+删除连接并发送 [User Connections Update](/zh-cn/gateway/events/#user-connections-update)。删除 bsky 连接不会撤销 ReOverChat 在 Bluesky 上的访问授权。
+
+<a id="delete-connection-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 连接已删除 |
+| 404 | [错误响应](/zh-cn/http-api/#error-response) | 你没有该连接时 `CONNECTION_NOT_FOUND` |
+| 409 | [错误响应](/zh-cn/http-api/#error-response) | 请求期间连接列表发生变化时 `CONFLICT` |
+
+速率限制为每分钟 10 次请求，分桶 `connection:delete`。
+
+<a id="reorder-connections"></a>
+
+## 重新排序连接
+
+<RouteHeader method="PATCH" path="/v1/users/@me/connections/reorder" />
+
+把每个列出的连接的 `sort_order` 设为其在数组中的位置。未知的 ID 会被忽略，未列出的连接保持原有顺序。ReOverChat 会发送 [User Connections Update](/zh-cn/gateway/events/#user-connections-update)。
+
+<a id="reorder-connections-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| connection_ids | array[string] | 新顺序下的连接 ID（1-20 项） |
+
+<a id="reorder-connections-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 连接已重新排序 |
+| 409 | [错误响应](/zh-cn/http-api/#error-response) | 请求期间有连接发生变化时 `CONFLICT` |
+
+速率限制为每分钟 30 次请求，分桶 `connection:update`。
+
+<a id="start-bluesky-authorization"></a>
+
+<a id="start-bluesky-authorisation"></a>
+
+## 开始 Bluesky 授权
+
+<RouteHeader method="POST" path="/v1/users/@me/connections/bluesky/authorize" />
+
+开始或续期一个 Bluesky 连接。把用户送到 `authorize_url`，Bluesky 随后通过 `/connections/bluesky/callback` 返回，客户端从不直接调用该回调。
+
+<a id="start-bluesky-authorization-json-body"></a>
+
+<a id="start-bluesky-authorisation-json-body"></a>
+
+### JSON 请求体
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| handle | string | Bluesky handle 或资料 URL（1-253 个字符） |
+
+<a id="start-bluesky-authorization-response"></a>
+
+<a id="start-bluesky-authorisation-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [Bluesky 授权](#bluesky-authorization-object)对象 | 授权已开始 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | `BLUESKY_OAUTH_NOT_ENABLED` 或 `BLUESKY_OAUTH_AUTHORIZATION_FAILED` |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 账号[受限](/zh-cn/http-api/users/#account-limitation)时 `ACCOUNT_LIMITED` |
+
+授权结束后，浏览器会停在 Web 应用中的 `/connection-callback`，带 `status=connected`，或带 `status=error` 及以下某个 `reason`。成功会创建或刷新连接，并发送 [User Connections Update](/zh-cn/gateway/events/#user-connections-update)。
+
+| 值 | 说明 |
+| --- | --- |
+| not_enabled | 实例未启用 Bluesky 连接 |
+| state_invalid | 授权状态无效 |
+| callback_failed | 无法完成授权 |
+| unknown | 无法保存连接 |
+
+速率限制为每分钟 5 次请求，分桶 `connection:create`。
+
+<a id="start-provider-authorization"></a>
+
+<a id="start-provider-authorisation"></a>
+
+## 开始提供方授权
+
+<RouteHeader method="POST" path="/v1/users/@me/connections/oauth/{provider_id}/authorize" />
+
+开始或续期与[服务可用性对象](/zh-cn/http-api/instance/#service-availability-object)中某个 `connection_providers` 的连接。把用户送到 `authorize_url`，提供方随后通过 `/connections/oauth/{provider_id}/callback` 返回，客户端从不直接调用该回调。提供方返回时，发起该请求的会话必须仍处于登录状态。
+
+<a id="start-provider-authorization-response"></a>
+
+<a id="start-provider-authorisation-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [Bluesky 授权](#bluesky-authorization-object)对象 | 授权已开始 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | 账号已有 20 个连接时 `CONNECTION_LIMIT_REACHED` |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 账号[受限](/zh-cn/http-api/users/#account-limitation)时 `ACCOUNT_LIMITED` |
+| 404 | [错误响应](/zh-cn/http-api/#error-response) | 实例未开启该提供方时 `UNKNOWN_CONNECTION_PROVIDER` |
+| 503 | [错误响应](/zh-cn/http-api/#error-response) | 无法获取提供方的发现文档时 `SERVICE_UNAVAILABLE` |
+
+授权结束后，浏览器会停在 Web 应用中的 `/connection-callback`，带 `status=connected`，或带 `status=error` 及以下某个 `reason`。成功会创建连接（或在该账号已连接时刷新其名称），并发送 [User Connections Update](/zh-cn/gateway/events/#user-connections-update)。
+
+| 值 | 说明 |
+| --- | --- |
+| not_enabled | 该提供方未开启 |
+| state_invalid | 授权状态无效、已使用或已过期，或发起它的会话已退出 |
+| denied | 用户在提供方处拒绝允许该连接 |
+| callback_failed | 无法完成授权 |
+| already_connected | 该账号已连接 |
+| limit_reached | 该账号已有 20 个连接 |
+| unknown | 无法保存连接 |
+
+速率限制为每分钟 10 次请求，分桶 `connection:oauth:authorize`。
+
+<a id="get-bluesky-client-metadata"></a>
+
+## 获取 Bluesky 客户端元数据
+
+<RouteHeader method="GET" path="/connections/bluesky/client-metadata.json" unauthenticated />
+
+返回实例的 atproto OAuth 客户端元数据。Bluesky 在授权过程中会获取此文档，因此它必须可公开访问。
+
+<a id="get-bluesky-client-metadata-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | 客户端元数据文档 | Bluesky 连接已启用 |
+| 404 | `{"error": "Bluesky OAuth is not enabled"}` | 实例未启用 Bluesky 连接 |
+
+`connection:bluesky:client_document` 分桶每分钟允许 60 次请求。
+
+<a id="get-bluesky-jwks"></a>
+
+## 获取 Bluesky JWKS
+
+<RouteHeader method="GET" path="/connections/bluesky/jwks.json" unauthenticated />
+
+以 JSON Web Key Set 形式返回实例的公共 OAuth 签名密钥。
+
+<a id="get-bluesky-jwks-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | JSON Web Key Set | Bluesky 连接已启用 |
+| 404 | `{"error": "Bluesky OAuth is not enabled"}` | 实例未启用 Bluesky 连接 |
+
+`connection:bluesky:client_document` 分桶每分钟允许 60 次请求。
