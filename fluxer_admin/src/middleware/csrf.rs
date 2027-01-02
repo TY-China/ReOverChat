@@ -73,6 +73,7 @@ pub async fn csrf_protection(
     }
 
     let mut response = next.run(request).await;
+    response = inject_csrf_token_into_html(response, &token).await;
 
     let secure = if secure_cookies { "; Secure" } else { "" };
     let cookie_value = format!(
@@ -91,6 +92,39 @@ pub async fn csrf_protection(
     }
 
     response
+}
+
+/// Many page layouts render action forms with an empty hidden `_csrf` field
+/// because the token is only threaded into detail fragments. Fill those
+/// placeholders with the request token so every rendered form stays submittable.
+async fn inject_csrf_token_into_html(response: Response, token: &str) -> Response {
+    if token.is_empty() {
+        return response;
+    }
+    let is_html = response
+        .headers()
+        .get(header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .is_some_and(|value| value.to_ascii_lowercase().starts_with("text/html"));
+    if !is_html {
+        return response;
+    }
+    let (mut parts, body) = response.into_parts();
+    let Ok(bytes) = to_bytes(body, 64 * 1024 * 1024).await else {
+        return Response::from_parts(parts, Body::empty());
+    };
+    let placeholder = "name=\"_csrf\" value=\"\"";
+    if !bytes
+        .windows(placeholder.len())
+        .any(|window| window == placeholder.as_bytes())
+    {
+        return Response::from_parts(parts, Body::from(bytes));
+    }
+    let text = String::from_utf8_lossy(&bytes);
+    let replacement = format!("name=\"_csrf\" value=\"{token}\"");
+    let updated = text.replace(placeholder, &replacement);
+    parts.headers.remove(header::CONTENT_LENGTH);
+    Response::from_parts(parts, Body::from(updated))
 }
 
 fn extract_csrf_cookie(request: &Request, secure: bool) -> Option<String> {
