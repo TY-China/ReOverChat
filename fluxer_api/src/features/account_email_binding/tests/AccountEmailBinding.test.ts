@@ -105,6 +105,16 @@ describe('Hybrid account identity (username instances): email binding and email-
 			.execute();
 	}
 
+	it('lets an account without a verified email sign in with its username from a new IP', async () => {
+		const account = await registerUsernameAccount();
+		const login = await createBuilderWithoutAuth<LoginSuccessResponse>(harness)
+			.post('/auth/login')
+			.header('x-forwarded-for', '203.0.113.77')
+			.body({login: account.username, password: account.password})
+			.execute();
+		expect(login.token.length).toBeGreaterThan(0);
+	});
+
 	it('binds a verified email and then accepts it as a sign-in identifier', async () => {
 		const account = await registerUsernameAccount();
 		const email = createUniqueEmail('bind');

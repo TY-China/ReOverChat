@@ -388,7 +388,15 @@ export async function login(
 				instanceConfigRepository.getInstanceIntegrationsConfig(),
 				instanceConfigRepository.getEffectiveEmailConfig(),
 			]);
-			if (integrationsConfig.email.disable_new_ip_authorization || !effectiveEmailConfig.enabled) {
+			// Hybrid identity: accounts without a verified email cannot complete
+			// email-based IP authorization, so they are authorized on the spot
+			// like on stock username instances (where email is always off).
+			const canAuthorizeByEmail = currentUser.email !== null && currentUser.emailVerified;
+			if (
+				integrationsConfig.email.disable_new_ip_authorization ||
+				!effectiveEmailConfig.enabled ||
+				!canAuthorizeByEmail
+			) {
 				await users.createAuthorizedIp(currentUser, clientIp);
 			} else {
 				const pendingKey = getPendingTicketKey(currentUser.id.toString(), clientIp);
