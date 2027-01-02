@@ -7,10 +7,7 @@ import {createSignInLink} from '@app/api/auth/SignInLinks';
 import {createUserID} from '@app/api/BrandedTypes';
 import {Config} from '@app/api/Config';
 import {enforcementActor} from '@app/api/enforcement/EnforcementActor';
-import {
-	RequireEmailAccountIdentity,
-	RequireUsernameAccountIdentity,
-} from '@app/api/middleware/AccountIdentityMiddleware';
+import {RequireUsernameAccountIdentity} from '@app/api/middleware/AccountIdentityMiddleware';
 import {hasAdminACL, requireAdminACL, requireGrantedAdminACLs} from '@app/api/middleware/AdminMiddleware';
 import {RateLimitMiddleware} from '@app/api/middleware/RateLimitMiddleware';
 import {OpenAPI} from '@app/api/middleware/ResponseTypeMiddleware';
@@ -876,7 +873,6 @@ export function UserAdminController(app: HonoApp) {
 		'/admin/users/:user_id/email',
 		RateLimitMiddleware(RateLimitConfigs.ADMIN_USER_MODIFY),
 		requireAdminACL(AdminACLs.USER_UPDATE_EMAIL),
-		RequireEmailAccountIdentity,
 		Validator('param', UserIdParam),
 		Validator('json', AdminUserEmailUpdateRequest),
 		OpenAPI({
@@ -908,7 +904,6 @@ export function UserAdminController(app: HonoApp) {
 		'/admin/users/:user_id/email-verification',
 		RateLimitMiddleware(RateLimitConfigs.ADMIN_USER_MODIFY),
 		requireAdminACL(AdminACLs.USER_UPDATE_EMAIL),
-		RequireEmailAccountIdentity,
 		Validator('param', UserIdParam),
 		OpenAPI({
 			operationId: 'verify_admin_user_email',
@@ -939,7 +934,6 @@ export function UserAdminController(app: HonoApp) {
 		'/admin/users/:user_id/email-bounce',
 		RateLimitMiddleware(RateLimitConfigs.ADMIN_USER_MODIFY),
 		requireAdminACL(AdminACLs.USER_UPDATE_EMAIL_BOUNCE),
-		RequireEmailAccountIdentity,
 		Validator('param', UserIdParam),
 		OpenAPI({
 			operationId: 'clear_admin_user_email_bounce',
@@ -973,7 +967,6 @@ export function UserAdminController(app: HonoApp) {
 		'/admin/users/:user_id/verification-email',
 		RateLimitMiddleware(RateLimitConfigs.ADMIN_USER_MODIFY),
 		requireAdminACL(AdminACLs.USER_UPDATE_EMAIL),
-		RequireEmailAccountIdentity,
 		Validator('param', UserIdParam),
 		OpenAPI({
 			operationId: 'resend_admin_user_verification_email',
@@ -1001,7 +994,6 @@ export function UserAdminController(app: HonoApp) {
 		'/admin/users/:user_id/password-reset',
 		RateLimitMiddleware(RateLimitConfigs.ADMIN_USER_MODIFY),
 		requireAdminACL(AdminACLs.USER_UPDATE_EMAIL),
-		RequireEmailAccountIdentity,
 		RequireEmailDeliveryOn,
 		Validator('param', UserIdParam),
 		OpenAPI({
@@ -1031,7 +1023,6 @@ export function UserAdminController(app: HonoApp) {
 		'/admin/users/:user_id/data-packages',
 		RateLimitMiddleware(RateLimitConfigs.ADMIN_USER_MODIFY),
 		requireAdminACL(AdminACLs.USER_UPDATE_EMAIL),
-		RequireEmailAccountIdentity,
 		RequireEmailDeliveryOn,
 		Validator('param', UserIdParam),
 		OpenAPI({

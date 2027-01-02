@@ -14,6 +14,7 @@ mod guild_tabs;
 pub mod guilds;
 pub mod jobs;
 mod limit_config_actions;
+mod locale;
 mod message_actions;
 pub mod messages;
 pub mod registrations;
@@ -83,6 +84,7 @@ pub fn build_router(config: AdminConfig) -> anyhow::Result<Router> {
         .merge(voice_ops::router())
         .merge(badges::router())
         .merge(admin::router())
+        .merge(locale::router())
         .route("/", get(dashboard))
         .route("/dashboard", get(dashboard))
         .layer(from_fn_with_state(

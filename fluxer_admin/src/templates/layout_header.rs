@@ -2,6 +2,7 @@
 
 use crate::{
     config::AdminConfig,
+    i18n::Locale,
     middleware::auth::AuthContext,
     templates::components::media::user_avatar_url,
     utils::{bigint::format_discriminator, user_tag::user_tag},
@@ -48,6 +49,19 @@ pub fn render_header(config: &AdminConfig, auth: &AuthContext, csrf_token: &str)
                 }
             }
             div class="flex flex-shrink-0 items-center gap-2" {
+                form method="post" action={(base) "/locale"} class="flex-shrink-0" hx-boost="false" {
+                    input type="hidden" name="_csrf" value=(csrf_token);
+                    label class="sr-only" for="admin-locale-select" { "Language" }
+                    select
+                        id="admin-locale-select"
+                        name="locale"
+                        aria-label="Language"
+                        onchange="this.form.submit()"
+                        class="h-11 rounded border border-neutral-300 bg-white px-2 text-neutral-700 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" {
+                        option value="zh-CN" selected[auth.locale == Locale::ZhCn] { "简体中文" }
+                        option value="en-US" selected[auth.locale == Locale::EnUs] { "English" }
+                    }
+                }
                 button type="button" data-theme-toggle="" aria-label="Switch between light and dark theme" title="Switch between light and dark theme" class="inline-flex h-11 w-11 items-center justify-center rounded border border-neutral-300 text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" {
                     svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="theme-toggle-to-light h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {
                         circle cx="12" cy="12" r="4" {}

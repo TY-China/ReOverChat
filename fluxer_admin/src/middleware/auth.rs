@@ -2,6 +2,7 @@
 
 use crate::{
     api::types::{AdminUser, AdminUserMeResponse, PremiumBranding},
+    i18n::{self, Locale},
     middleware::{flash, htmx},
     session::{self, Session},
     state::AppState,
@@ -20,6 +21,7 @@ pub struct AuthContext {
     pub pending_registration_count: Option<u32>,
     pub api_keys_enabled: bool,
     pub branding: Option<PremiumBranding>,
+    pub locale: Locale,
 }
 
 impl AuthContext {
@@ -70,15 +72,22 @@ pub async fn require_auth(
             ),
             AdminFetchResult::None => (None, None, false),
         };
+    let locale_cookie = i18n::cookie_value(request.headers(), i18n::LOCALE_COOKIE_NAME);
+    let locale = i18n::resolve_locale(
+        locale_cookie.as_deref(),
+        admin_user.as_ref().and_then(|user| user.locale.as_deref()),
+    );
+    let secure_cookies = config.secure_cookies();
     request.extensions_mut().insert(AuthContext {
         session,
         admin_user,
         pending_registration_count,
         api_keys_enabled,
         branding: state.self_hosted_branding().await,
+        locale,
     });
 
-    let had_flash = flash::extract_flash(&request, config.secure_cookies());
+    let had_flash = flash::extract_flash(&request, secure_cookies);
     if let Some(ref fd) = had_flash {
         request.extensions_mut().insert(fd.clone());
     }
@@ -86,10 +95,10 @@ pub async fn require_auth(
     let mut response = next.run(request).await;
 
     if had_flash.is_some() {
-        flash::clear_flash_cookie(&mut response, config.secure_cookies());
+        flash::clear_flash_cookie(&mut response, secure_cookies);
     }
 
-    response
+    i18n::localize_response(response, locale).await
 }
 
 fn remember_return_to(

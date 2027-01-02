@@ -1,0 +1,376 @@
+# English source text<TAB>Simplified Chinese translation
+Skip to main content	跳到主要内容
+Open navigation menu	打开导航菜单
+Close sidebar	关闭侧栏
+Admin navigation	后台导航
+Admin sections	后台分区
+New	新
+Logout	退出登录
+Log out	退出登录
+Log in	登录
+Logged in as: 	当前登录：
+Switch between light and dark theme	在浅色与深色主题间切换
+Language	语言
+Loading...	加载中…
+Lookup	查询
+Moderation	审核
+Content Tools	内容工具
+User Bans	用户封禁
+Content Blocklists	内容黑名单
+Observability	可观测性
+Platform	平台
+Configuration	配置
+Premium	高级版
+Users	用户
+Guilds	服务器
+Applications	应用
+Reports	举报
+Decisions	处理决定
+Explore review	发现页审核
+Pending Registrations	待审核注册
+Bulk Actions	批量操作
+Message Tools	消息工具
+System DMs	系统私信
+Archives	归档
+IP Bans	IP 封禁
+Email Bans	邮箱封禁
+Phrase Bans	词句封禁
+IP Block Exemptions	IP 拦截豁免
+URL Blocklist	URL 黑名单
+URL Domain Blocklist	URL 域名黑名单
+File SHA Blocklist	文件 SHA 黑名单
+Avatar Hash Blocklist	头像哈希黑名单
+Profile Substring Blocklist	个人简介子串黑名单
+Gateway	网关
+Audit Logs	审计日志
+Jobs	任务
+Search Index	搜索索引
+Voice Regions	语音区域
+Voice Servers	语音服务器
+Voice quality	语音质量
+Voice operations	语音运维
+Updates	更新
+Instance Config	实例配置
+Limit Config	限流配置
+Badges	徽章
+Admin API Keys	管理员 API 密钥
+Gift Codes	礼品码
+Search	搜索
+Clear	清除
+Filter	筛选
+Filters	筛选条件
+Reset	重置
+Apply	应用
+Save	保存
+Cancel	取消
+Delete	删除
+Remove	移除
+Edit	编辑
+View	查看
+Details	详情
+Close	关闭
+Confirm	确认
+Submit	提交
+Copy	复制
+Copy URL	复制 URL
+Copy IDs	复制 ID
+Back	返回
+Go back	返回
+Not Found	未找到
+Page Not Found	页面不存在
+The page you are looking for does not exist.	你访问的页面不存在。
+Scrollable table	可滚动表格
+← Previous	← 上一页
+Next →	下一页 →
+Actions	操作
+Action	操作
+Status	状态
+ID	ID
+User	用户
+Guild	服务器
+Channel	频道
+Channel ID	频道 ID
+Message	消息
+Messages	消息
+Message ID	消息 ID
+Report	举报
+Created	创建时间
+Updated	更新时间
+Reason	原因
+Type	类型
+Name	名称
+Description	描述
+Email	邮箱
+Username	用户名
+Display Name	显示名称
+Role	角色
+Roles	角色
+Permissions	权限
+Yes	是
+No	否
+Unknown	未知
+Enabled	已启用
+Disabled	已禁用
+Active	活跃
+Pending	待处理
+Resolved	已处理
+Approved	已通过
+Rejected	已拒绝
+Open	打开
+Closed	已关闭
+Failed	失败
+Completed	已完成
+In Progress	进行中
+Bot	机器人
+IP	IP
+Applicant	申请人
+Requested	申请时间
+Approve	通过
+Reject	拒绝
+No results found.	未找到结果。
+No users yet	暂无用户
+No pending registrations.	暂无待审核注册。
+No messages found.	未找到消息。
+No messages found in this channel.	该频道内未找到消息。
+No messages found for this lookup.	该查询未找到消息。
+No guilds found matching your search.	未找到匹配的服务器。
+The user list could not be loaded.	无法加载用户列表。
+Failed to load pending registrations.	无法加载待审核注册。
+Every account is listed, oldest first. Type to narrow the list.	列出所有账号（最早创建的在最前），输入关键字可缩小范围。
+Search by user ID, username, or Stripe ID...	按用户 ID、用户名或 Stripe ID 搜索…
+Search by user ID, username, tag#0000, or Stripe ID...	按用户 ID、用户名、tag#0000 或 Stripe ID 搜索…
+Exact email address...	精确邮箱地址…
+Last active IP address...	最近活跃 IP 地址…
+Peek user	快速查看用户
+Search by ID, guild name, or vanity URL...	按 ID、服务器名称或自定义链接搜索…
+Send a system DM	发送系统私信
+Sent from the official	以官方身份发送
+Browse Channel	浏览频道
+Browse Channel:	浏览频道：
+Lookup Message	查询消息
+Lookup Message by Attachment	按附件查询消息
+Lookup by Attachment	按附件查询
+Attachment ID	附件 ID
+Filename	文件名
+Context Limit (messages before and after)	上下文数量（前后各取多少条消息）
+Delete message	删除消息
+Search messages	搜索消息
+Search message content...	搜索消息内容…
+Back to Browse	返回浏览
+Lookup Result	查询结果
+Lookup Result:	查询结果：
+Approve or reject accounts waiting for a registration decision. Rejecting deletes the account.	通过或拒绝等待审核的注册申请，拒绝会删除该账号。
+Registration URL	注册链接
+Reject this registration and delete the account?	拒绝此注册并删除该账号？
+For a message that broke a rule, use Take action instead, so a decision records the removal and the user is told.	对于违规消息，请改用“采取措施”，这样处理决定会记录下架操作并通知用户。
+Take action	采取措施
+Basis	依据
+Choose a basis	选择依据
+The account holder asked	账号持有人要求
+Housekeeping	日常维护
+Internal note (optional)	内部备注（可选）
+Signing in with your ReOverChat account is turned off here. Use single sign-on.	此实例已关闭 ReOverChat 账号登录，请使用单点登录。
+Authentication failed. Please try again.	身份验证失败，请重试。
+Admin access check denied	后台访问检查被拒绝
+Admin access check failed	后台访问检查失败
+Could not reach the sign-on provider. Try again in a moment.	无法连接单点登录提供方，请稍后重试。
+Single sign-on failed. Try again.	单点登录失败，请重试。
+Invalid form data	表单数据无效
+User not found.	未找到用户。
+Failed to load user data.	无法加载用户数据。
+Report queue	举报队列
+Opens the oldest pending report, highest priority first. When you resolve it or skip it, the next one opens.	打开最早且优先级最高的待处理举报；处理或跳过后会打开下一条。
+The queue follows the view you pick above.	队列跟随上方选择的视图。
+Your queue includes every topic.	队列包含所有主题。
+Your queue leaves out:	队列排除了：
+Pending Applications	待审核申请
+Listed Guilds	已收录服务器
+Gaming	游戏
+Music	音乐
+Entertainment	娱乐
+Education	教育
+Science & Technology	科学与技术
+Content Creator	内容创作者
+Anime & Manga	动漫
+Movies & TV	影视
+Other	其他
+Adult	成人内容
+Age-restricted	年龄限制
+No tags	无标签
+Mature content" is on.	成人内容已开启。
+Members:	成员：
+Owner:	所有者：
+Category	分类
+Primary Language	主要语言
+Unspecified	未指定
+Tags	标签
+Applied	申请时间
+Approved	已通过
+1 day	1 天
+7 days	7 天
+30 days	30 天
+1 year	1 年
+IP Address or CIDR	IP 地址或 CIDR
+Block a network	封禁网段
+For accounts, block networks from the account's suspension or closure instead.	如需封禁账号所在网络，请在账号停用或关闭流程中操作。
+Email Address or Domain	邮箱地址或域名
+An address stays banned for 1 year from when it is added. A domain entry has no end date.	邮箱地址自添加起封禁 1 年；域名条目长期有效。
+any substring to ban	要封禁的任意子串
+User IDs (one per line)	用户 ID（每行一个）
+Audit Log Reason (optional)	审计日志原因（可选）
+Reason for this bulk operation	本次批量操作的原因
+Perform bulk operations on users and guilds	对用户和服务器执行批量操作
+Bulk Update User Flags	批量更新用户标记
+Flags to Add	添加的标记
+Flags to Remove	移除的标记
+Update User Flags	更新用户标记
+Find badges	查找徽章
+Name or ID	名称或 ID
+Bulk Update User Badges	批量更新用户徽章
+More badges match. Search to narrow the list.	匹配的徽章较多，请搜索缩小范围。
+You need the badge list permission to pick badges.	需要“徽章列表”权限才能选择徽章。
+No user badges match the search.	未找到匹配的用户徽章。
+No user badges yet.	暂无用户徽章。
+Open badges	打开徽章管理
+Badges to Add	添加的徽章
+Badges to Remove	移除的徽章
+Other badges each user has stay. A user who would go over the badge limit is skipped and listed as failed.	用户已有的其他徽章会保留；超出徽章上限的用户会被跳过并记为失败。
+Update User Badges	更新用户徽章
+Bulk Update Guild Features	批量更新服务器特性
+Guild IDs (one per line)	服务器 ID（每行一个）
+Features to Add	添加的特性
+Features to Remove	移除的特性
+Custom features to add	自定义添加的特性
+Comma-separated list of custom features not in the standard set.	逗号分隔的自定义特性（不在标准集合内）。
+All entries	全部记录
+Writes only	仅写入
+Reads only	仅读取
+Created at	创建时间
+Relevance	相关度
+Newest first	最新优先
+Oldest first	最早优先
+Search by action, reason, or metadata...	按操作、原因或元数据搜索…
+Target ID	目标 ID
+Filter by target ID...	按目标 ID 筛选…
+Admin User ID	管理员用户 ID
+Filter by admin user ID...	按管理员用户 ID 筛选…
+Target type	目标类型
+Access	访问类型
+Sort by	排序方式
+Order	顺序
+Page size	每页数量
+No audit logs found. Try adjusting your filters.	未找到审计日志，请调整筛选条件。
+Failed to load audit logs.	无法加载审计日志。
+Queued	排队中
+Running	运行中
+Succeeded	已成功
+Canceled	已取消
+Dead-letter	死信
+Task type	任务类型
+Scheduled by (admin user ID)	计划创建者（管理员用户 ID）
+Snowflake	雪花 ID
+Lookback (days)	回溯天数
+No background jobs match these filters within the lookback window.	回溯窗口内没有符合筛选条件的后台任务。
+owned by	归属
+Look up by application ID	按应用 ID 查询
+Application ID (snowflake)	应用 ID（雪花 ID）
+List applications owned by user	列出该用户拥有的应用
+User ID (snowflake)	用户 ID（雪花 ID）
+Application not found.	未找到应用。
+No applications found.	未找到应用。
+1 hour	1 小时
+12 hours	12 小时
+1 week	1 周
+2 weeks	2 周
+3 days	3 天
+5 days	5 天
+Access Restrictions	访问限制
+Account Deleted	账号已删除
+Account restricted	账号已受限
+Add a note	添加备注
+Add note	添加备注
+Adult content (18+)	成人内容（18+）
+Allowed Guild IDs	允许的服务器 ID
+Allowed Guilds:	允许的服务器：
+Child safety	儿童安全
+Child safety concerns	儿童安全问题
+Child safety report	儿童安全举报
+Clear custom status	清除自定义状态
+Content removed	内容已移除
+Content warning	内容警告
+Current custom status	当前自定义状态
+Download	下载
+Expired	已过期
+Expires	到期时间
+Extremist community	极端主义社群
+Filled in from the report. Each one opens a short review before anything is sent.	已根据举报预填；每项发送前都会打开简短确认。
+Graphic or glorified violence	血腥或宣扬暴力
+Harassment or bullying	骚扰或霸凌
+Hate speech	仇恨言论
+Illegal activity	违法活动
+Impersonation	冒充他人
+Inappropriate profile	不当个人资料
+Include attachments	包含附件
+Incoming	传入
+Malicious links	恶意链接
+Malware distribution	传播恶意软件
+More information	更多信息
+NSFW policy violation	NSFW 政策违规
+No custom status is set right now.	当前未设置自定义状态。
+No notes.	暂无备注。
+No violation	未违规
+Nobody joined.	无人加入。
+Notes	备注
+One report at a time	逐条处理举报
+Open the full forms	打开完整表单
+Other action taken	已采取其他措施
+Queue view	队列视图
+Quick actions	快捷操作
+Raid coordination	串联骚扰（Raid）
+Reported content	被举报内容
+Requested At	请求时间
+Required Features:	必需特性：
+Required Guild Features	必需的服务器特性
+Self-harm or suicide	自残或自杀
+Separate features with commas.	多个特性用逗号分隔。
+Separate guild IDs with commas.	多个服务器 ID 用逗号分隔。
+Sexual content	色情内容
+Sharing personal information	泄露个人信息
+Show details	显示详情
+Spam	垃圾信息
+Spam account	垃圾账号
+Staff only. Saved in the audit log.	仅工作人员可见，会写入审计日志。
+Support offered	已提供支持
+Terrorism or violent extremism	恐怖主义或暴力极端主义
+The account holder asked	账号持有人要求
+The current custom status could not be loaded.	无法加载当前自定义状态。
+The current status is saved as evidence before it is cleared. The cleared status is the fact, so evidence and a note to the user are optional.	清除前会先把当前状态保存为证据；清除动作本身即为事实，因此证据与通知用户均为可选。
+This contains sensitive content.	此内容包含敏感信息。
+This status has expired and other users no longer see it, so there is nothing to clear.	该状态已过期，其他用户已看不到，无需清除。
+Trigger Archive	触发归档
+Underage user	未成年用户
+VIP Only	仅 VIP
+Violent extremism report	暴力极端主义举报
+Violent or graphic content	暴力或血腥内容
+Warning given	已警告
+A decision can resolve at most 100 reports. Remove 30 and resolve them separately.	一次处理决定最多可解决 100 条举报，请移除 30 条后单独处理。
+A rule was broken	违反规则
+There are no quick actions for child safety. Use the full forms, which ask for the required confirmations. Don't open media unless you have to.	儿童安全没有快捷操作，请使用需要必要确认的完整表单；除非必要，请勿查看媒体内容。
+There are no quick actions for violent extremism. Use the full forms, which ask for the required confirmations.	暴力极端主义没有快捷操作，请使用需要必要确认的完整表单。
+Subject	主题
+Requested By	请求人
+Archive ID: 	归档 ID：
+Not ready	未就绪
+All	全部
+Subject ID (user or guild)	主体 ID（用户或服务器）
+Jobs page	任务页面
+Recipient user IDs	接收用户 ID
+One per line. Snowflake IDs only, or a single * to send to every user.	每行一个，仅限雪花 ID；填写单个 * 表示发送给所有用户。
+Content	内容
+Queue send	加入发送队列
+Archives	归档
+Sent from the official 	以官方名义发送：
+Refresh	刷新
+Previous	上一页
+Next	下一页
+Go	前往
