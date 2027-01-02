@@ -32,6 +32,7 @@ const FIXTURE: {[K in EmailTemplateKey]: EmailTemplateVariables[K]} = {
 	email_change_original: {minutes: 10},
 	email_change_revert: {},
 	email_verification: {},
+	email_bind_code: {minutes: 10},
 	email_verification_code: {minutes: 10},
 	enforcement_ended: {
 		outcome: 'reversed',
@@ -61,6 +62,7 @@ const FIXTURE: {[K in EmailTemplateKey]: EmailTemplateVariables[K]} = {
 	ip_authorization: {},
 	mfa_backup_codes_view: {minutes: 10},
 	password_change_verification: {minutes: 10},
+	password_reset_code: {minutes: 10},
 	password_reset: {},
 	payment_dispute_warning: {
 		appeals_email: 'appeals@fluxer.com',

@@ -53,6 +53,14 @@
 		"signoff": "{product_name} 안전팀 드림",
 		"subject": "DSA 신고용 {product_name} 코드"
 	},
+	"email_bind_code": {
+		"expiry": "이 코드는 {minutes, plural, other {#분}} 후에 만료됩니다.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} 팀 드림",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "이 코드는 {minutes, plural, other {#분}} 후에 만료됩니다.",
 		"footer_reason": "이 이메일은 이 주소가 {product_name} 계정의 새 이메일로 입력되었기 때문에 발송되었습니다.",
@@ -189,6 +197,14 @@
 		"note": "요청하지 않으셨다면 이 이메일을 무시해도 됩니다.\n이 이메일에 답장하지 않으셔도 됩니다.",
 		"signoff": "{product_name} 팀 드림",
 		"subject": "{product_name} 비밀번호 재설정"
+	},
+	"password_reset_code": {
+		"expiry": "이 코드는 {minutes, plural, other {#분}} 후에 만료됩니다.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} 팀 드림",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "분쟁 금액",

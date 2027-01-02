@@ -53,6 +53,14 @@
 		"signoff": "{product_name} drošības komanda",
 		"subject": "Tavs {product_name} kods DSA ziņojumam"
 	},
+	"email_bind_code": {
+		"expiry": "Šī koda derīgums beigsies pēc {minutes, plural, zero {# minūtēm} one {# minūtes} other {# minūtēm}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} komanda",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Šī koda derīgums beigsies pēc {minutes, plural, zero {# minūtēm} one {# minūtes} other {# minūtēm}}.",
 		"footer_reason": "Tu saņēmi šo e-pastu, jo šī adrese tika ievadīta kā jaunā e-pasta adrese {product_name} kontam.",
@@ -189,6 +197,14 @@
 		"note": "Ja tu to nepieprasīji, vari ignorēt šo e-pastu.\nUz šo e-pastu nav jāatbild.",
 		"signoff": "{product_name} komanda",
 		"subject": "Atiestati savu {product_name} paroli"
+	},
+	"password_reset_code": {
+		"expiry": "Šī koda derīgums beigsies pēc {minutes, plural, zero {# minūtēm} one {# minūtes} other {# minūtēm}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} komanda",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Apstrīdētā summa",

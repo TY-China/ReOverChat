@@ -53,6 +53,14 @@
 		"signoff": "A equipa de segurança do {product_name}",
 		"subject": "O teu código do {product_name} para uma denúncia ao abrigo do RSD"
 	},
+	"email_bind_code": {
+		"expiry": "Este código expira daqui a {minutes, plural, one {# minuto} many {# minutos} other {# minutos}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "A equipa do {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Este código expira daqui a {minutes, plural, one {# minuto} many {# minutos} other {# minutos}}.",
 		"footer_reason": "Recebeste este e-mail porque este endereço foi introduzido como o novo e-mail de uma conta do {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Se não pediste isto, podes ignorar este e-mail.\nNão precisas de responder a este e-mail.",
 		"signoff": "A equipa do {product_name}",
 		"subject": "Repõe a tua palavra-passe do {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Este código expira daqui a {minutes, plural, one {# minuto} many {# minutos} other {# minutos}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "A equipa do {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Valor contestado",

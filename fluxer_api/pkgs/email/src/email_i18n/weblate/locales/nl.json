@@ -53,6 +53,14 @@
 		"signoff": "Het veiligheidsteam van {product_name}",
 		"subject": "Je {product_name}-code voor een DSA-melding"
 	},
+	"email_bind_code": {
+		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Het team van {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
 		"footer_reason": "Je hebt deze e-mail ontvangen omdat dit adres is opgegeven als het nieuwe e-mailadres voor een {product_name}-account.",
@@ -189,6 +197,14 @@
 		"note": "Als je hier niet om hebt gevraagd, kun je deze e-mail negeren.\nJe hoeft niet op deze e-mail te reageren.",
 		"signoff": "Het team van {product_name}",
 		"subject": "Stel je {product_name}-wachtwoord opnieuw in"
+	},
+	"password_reset_code": {
+		"expiry": "Deze code verloopt over {minutes, plural, one {# minuut} other {# minuten}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Het team van {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Betwist bedrag",

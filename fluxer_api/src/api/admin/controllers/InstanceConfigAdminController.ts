@@ -614,9 +614,6 @@ async function assertConsistentInstanceConfig(
 		);
 	}
 	const deliveryField = emailDeliveryPatchField(integrationsPatch?.email);
-	if (usernameMode && deliveryField !== null) {
-		throw InputValidationError.fromCode(deliveryField, ValidationErrorCodes.EMAIL_DELIVERY_REQUIRES_EMAIL_IDENTITY);
-	}
 	if (deliveryField !== null && !(await repository.previewEffectiveSmtpConfig(integrationsPatch ?? {})).host.trim()) {
 		throw InputValidationError.fromCode('integrations.email.smtp.host', ValidationErrorCodes.SMTP_HOST_REQUIRED);
 	}

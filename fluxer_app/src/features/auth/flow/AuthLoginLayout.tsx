@@ -1023,15 +1023,24 @@ export const AuthLoginLayout = observer(function AuthLoginLayout({
 	const renderCredentialStep = (): ReactNode => {
 		const forgotPasswordLink =
 			identifierField === 'login'
-				? (forgotPasswordAction ?? (
-						<AuthRouterLink
-							to={Routes.RECOVER_ACCOUNT}
-							className={authStepStyles.textButton}
-							data-flx="auth.flow.auth-login-layout.link.recover"
-						>
-							{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
-						</AuthRouterLink>
-					))
+				? (forgotPasswordAction ??
+						(emailsEnabled ? (
+							<AuthRouterLink
+								to={Routes.FORGOT_PASSWORD}
+								className={authStepStyles.textButton}
+								data-flx="auth.flow.auth-login-layout.link.forgot"
+							>
+								{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
+							</AuthRouterLink>
+						) : (
+							<AuthRouterLink
+								to={Routes.RECOVER_ACCOUNT}
+								className={authStepStyles.textButton}
+								data-flx="auth.flow.auth-login-layout.link.recover"
+							>
+								{i18n._(FORGOT_YOUR_PASSWORD_DESCRIPTOR)}
+							</AuthRouterLink>
+						)))
 				: resolveForgotPasswordLink(
 						emailsEnabled,
 						forgotPasswordAction,

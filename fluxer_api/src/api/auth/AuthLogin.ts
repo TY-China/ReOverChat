@@ -487,21 +487,40 @@ async function resolveLoginIdentifier(ctx: ApiContext, data: LoginRequest): Prom
 		const field = data.email !== undefined ? 'email' : 'login';
 		const input = (field === 'email' ? data.email : data.login) ?? '';
 		const handle = field === 'email' ? parseOlderAppLoginHandle(ctx, input) : parseLoginHandle(input);
+		// Hybrid identity: on username instances a verified email address bound to
+		// an account is also accepted as a sign-in identifier. Username lookup
+		// always runs first so an existing username never loses to an email.
+		const trimmedInput = input.trim();
+		let emailCandidate: string | null = null;
+		if (!(field === 'email' && handle !== null) && EmailType.safeParse(trimmedInput).success) {
+			emailCandidate = trimmedInput;
+		}
+		const rateLimitIdentity = (handle ? handle.username : (emailCandidate ?? input)).toLowerCase();
+		const hasRateLimitIdentity = handle !== null || emailCandidate !== null;
 		return {
 			field,
 			rateLimits: [],
 			sourceRateLimits: (sourceKey) => {
-				if (!handle) {
+				if (!hasRateLimitIdentity) {
 					return [{identifier: `login:id-unparsed:${sourceKey}`, maxAttempts: 5, windowMs: ms('15 minutes')}];
 				}
-				const lowered = handle.username.toLowerCase();
-				return [{identifier: `login:id:${lowered}:${sourceKey}`, maxAttempts: 5, windowMs: ms('15 minutes')}];
+				return [{identifier: `login:id:${rateLimitIdentity}:${sourceKey}`, maxAttempts: 5, windowMs: ms('15 minutes')}];
 			},
-			failureRateLimit: handle
-				? {identifier: `login:id:${handle.username.toLowerCase()}`, maxAttempts: 100, windowMs: ms('1 hour')}
+			failureRateLimit: hasRateLimitIdentity
+				? {identifier: `login:id:${rateLimitIdentity}`, maxAttempts: 100, windowMs: ms('1 hour')}
 				: null,
 			invalidCode: ValidationErrorCodes.INVALID_LOGIN_OR_PASSWORD,
-			lookup: async () => (handle ? await findPersonByLoginHandle(users, handle) : null),
+			lookup: async () => {
+				if (handle) {
+					const byHandle = await findPersonByLoginHandle(users, handle);
+					if (byHandle) return byHandle;
+				}
+				if (emailCandidate) {
+					const byEmail = await users.findByEmail(emailCandidate);
+					if (byEmail && byEmail.emailVerified) return byEmail;
+				}
+				return null;
+			},
 		};
 	}
 	if (data.email !== undefined) {

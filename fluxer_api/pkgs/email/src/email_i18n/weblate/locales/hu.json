@@ -53,6 +53,14 @@
 		"signoff": "{product_name} biztonsági csapata",
 		"subject": "A(z) {product_name}-kódod egy DSA-bejelentéshez"
 	},
+	"email_bind_code": {
+		"expiry": "Ez a kód {minutes, plural, one {# perc} other {# perc}} múlva lejár.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} csapata",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Ez a kód {minutes, plural, one {# perc} other {# perc}} múlva lejár.",
 		"footer_reason": "Ezt az e-mailt azért kaptad, mert ezt a címet adták meg új e-mailként egy {product_name}-fiókhoz.",
@@ -189,6 +197,14 @@
 		"note": "Ha nem te kérted, figyelmen kívül hagyhatod ezt az e-mailt.\nErre az e-mailre nem kell válaszolnod.",
 		"signoff": "{product_name} csapata",
 		"subject": "Állítsd vissza a(z) {product_name}-fiókod jelszavát"
+	},
+	"password_reset_code": {
+		"expiry": "Ez a kód {minutes, plural, one {# perc} other {# perc}} múlva lejár.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} csapata",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Vitatott összeg",

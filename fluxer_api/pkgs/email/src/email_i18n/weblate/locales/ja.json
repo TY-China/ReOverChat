@@ -53,6 +53,14 @@
 		"signoff": "{product_name}安全チーム",
 		"subject": "DSA報告用の{product_name}コード"
 	},
+	"email_bind_code": {
+		"expiry": "このコードは{minutes, plural, other {#分}}後に期限切れになります。",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name}チーム",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "このコードは{minutes, plural, other {#分}}後に期限切れになります。",
 		"footer_reason": "このメールは、お客様のメールアドレスが{product_name}アカウントの新しいメールアドレスとして入力されたためお送りしています。",
@@ -189,6 +197,14 @@
 		"note": "リクエストしていない場合は、このメールを無視してかまいません。\nこのメールに返信する必要はありません。",
 		"signoff": "{product_name}チーム",
 		"subject": "{product_name}のパスワードをリセット"
+	},
+	"password_reset_code": {
+		"expiry": "このコードは{minutes, plural, other {#分}}後に期限切れになります。",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name}チーム",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "チャージバックの対象金額",

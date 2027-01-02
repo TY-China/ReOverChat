@@ -53,6 +53,14 @@
 		"signoff": "Il team per la sicurezza di {product_name}",
 		"subject": "Il tuo codice {product_name} per una segnalazione DSA"
 	},
+	"email_bind_code": {
+		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Il team di {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
 		"footer_reason": "Hai ricevuto questa email perché questo indirizzo è stato inserito come nuovo indirizzo email per un account {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Se non l'hai chiesto tu, puoi ignorare questa email.\nNon è necessario rispondere a questa email.",
 		"signoff": "Il team di {product_name}",
 		"subject": "Reimposta la password di {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Questo codice scade tra {minutes, plural, one {# minuto} other {# minuti}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Il team di {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Importo contestato",

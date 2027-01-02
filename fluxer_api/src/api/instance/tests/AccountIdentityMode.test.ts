@@ -142,7 +142,7 @@ describe('Account identity mode', () => {
 		expect(await readStoredRow()).toMatchObject({mode: AccountIdentityModes.EMAIL, source: 'existing_instance'});
 	});
 
-	it('forces the effective email config off in username mode', async () => {
+	it('keeps the effective email config on in username mode when SMTP is configured', async () => {
 		useFreshSelfHostedInstance();
 		await repository.setInstanceIntegrationsConfig({
 			email: {
@@ -155,10 +155,10 @@ describe('Account identity mode', () => {
 		await repository.setAccountIdentityMode(AccountIdentityModes.EMAIL, 'setup');
 		expect(await repository.isEmailEnabled()).toBe(true);
 		await repository.setAccountIdentityMode(AccountIdentityModes.USERNAME, 'setup');
-		expect((await repository.getEffectiveEmailConfig()).enabled).toBe(false);
-		expect(await repository.isEmailEnabled()).toBe(false);
-		expect((await repository.getInstanceIntegrationsAdminConfig()).email.effective_enabled).toBe(false);
-		expect((await fetchDiscovery()).features.emails_enabled).toBe(false);
+		expect((await repository.getEffectiveEmailConfig()).enabled).toBe(true);
+		expect(await repository.isEmailEnabled()).toBe(true);
+		expect((await repository.getInstanceIntegrationsAdminConfig()).email.effective_enabled).toBe(true);
+		expect((await fetchDiscovery()).features.emails_enabled).toBe(true);
 	});
 
 	describe('setup choice', () => {

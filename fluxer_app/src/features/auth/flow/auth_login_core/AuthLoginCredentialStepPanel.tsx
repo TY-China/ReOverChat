@@ -6,11 +6,7 @@ import {AuthFormStatus} from '@app/features/auth/flow/AuthFormStatus';
 import sharedStyles from '@app/features/auth/flow/AuthPageStyles.module.css';
 import {AuthActions, AuthStep, type AuthStepIdentity} from '@app/features/auth/flow/AuthStep';
 import {QuietButton} from '@app/features/auth/flow/QuietButton';
-import {
-	EMAIL_DESCRIPTOR,
-	PASSWORD_DESCRIPTOR,
-	USERNAME_DESCRIPTOR,
-} from '@app/features/i18n/utils/CommonMessageDescriptors';
+import {EMAIL_DESCRIPTOR, PASSWORD_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {Button} from '@app/features/ui/button/Button';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
@@ -21,17 +17,22 @@ const USE_EMAIL_AND_PASSWORD_DESCRIPTOR = msg({
 	message: 'Use your email and password.',
 	comment: 'Text under the heading of the sign-in form that asks for an email and a password.',
 });
-const USE_USERNAME_AND_PASSWORD_DESCRIPTOR = msg({
-	message: 'Use your username and password.',
-	comment: 'Text under the heading of the sign-in form that asks for a username and a password.',
+const USE_USERNAME_OR_EMAIL_AND_PASSWORD_DESCRIPTOR = msg({
+	message: 'Use your username or email and password.',
+	comment:
+		'Text under the heading of the sign-in form on username instances, where a bound email address also works for signing in.',
+});
+const USERNAME_OR_EMAIL_DESCRIPTOR = msg({
+	message: 'Username or email',
+	comment: 'Label of the sign-in identifier field on username instances when a bound email can also be used.',
+});
+const ENTER_YOUR_USERNAME_OR_EMAIL_DESCRIPTOR = msg({
+	message: 'Enter your username or email.',
+	comment: 'Error under the identifier field on the sign-in form when it was left empty on username instances.',
 });
 const USERNAME_WITH_TAG_HINT_DESCRIPTOR = msg({
 	message: 'Include your tag, like alex#4821.',
 	comment: 'Hint under the username field on the sign-in form of an instance where usernames have tags.',
-});
-const ENTER_YOUR_USERNAME_DESCRIPTOR = msg({
-	message: 'Enter your username.',
-	comment: 'Error under the username field on the sign-in form when it was left empty.',
 });
 const ENTER_YOUR_PASSWORD_DESCRIPTOR = msg({
 	message: 'Enter your password.',
@@ -114,7 +115,11 @@ export function AuthLoginCredentialStepPanel({
 		form.getError(identifierField) ||
 		fieldErrors?.get(identifierField) ||
 		(emptyFields.has('identifier')
-			? i18n._(identifierField === 'email' ? ENTER_YOUR_EMAIL_DESCRIPTOR : ENTER_YOUR_USERNAME_DESCRIPTOR)
+			? i18n._(
+					identifierField === 'email'
+						? ENTER_YOUR_EMAIL_DESCRIPTOR
+						: ENTER_YOUR_USERNAME_OR_EMAIL_DESCRIPTOR,
+				)
 			: undefined);
 	const passwordError =
 		form.getError('password') ||
@@ -141,7 +146,9 @@ export function AuthLoginCredentialStepPanel({
 				identity === null
 					? (subtitle ??
 						i18n._(
-							identifierField === 'email' ? USE_EMAIL_AND_PASSWORD_DESCRIPTOR : USE_USERNAME_AND_PASSWORD_DESCRIPTOR,
+							identifierField === 'email'
+								? USE_EMAIL_AND_PASSWORD_DESCRIPTOR
+								: USE_USERNAME_OR_EMAIL_AND_PASSWORD_DESCRIPTOR,
 						))
 					: identity.meta
 			}
@@ -176,7 +183,7 @@ export function AuthLoginCredentialStepPanel({
 						spellCheck={false}
 						data-step-focus="true"
 						required
-						label={i18n._(identifierField === 'email' ? EMAIL_DESCRIPTOR : USERNAME_DESCRIPTOR)}
+						label={i18n._(identifierField === 'email' ? EMAIL_DESCRIPTOR : USERNAME_OR_EMAIL_DESCRIPTOR)}
 						aria-describedby={showHint ? hintId : undefined}
 						value={form.getValue(identifierField)}
 						onChange={(value) => {

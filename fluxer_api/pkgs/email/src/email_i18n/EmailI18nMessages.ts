@@ -98,6 +98,14 @@ export const EMAIL_I18N_MESSAGES = {
 		signoff: 'The {product_name} team',
 		footer_reason: 'You received this email because this address was used for a {product_name} account.',
 	},
+	email_bind_code: {
+		subject: 'Your {product_name} email binding code',
+		intro: 'Enter this code in {product_name} to bind this email address to your account.',
+		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
+		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		signoff: 'The {product_name} team',
+		footer_reason: 'You received this email because this address was requested to be bound to a {product_name} account.',
+	},
 	email_verification_code: {
 		subject: 'Your {product_name} email confirmation code',
 		intro: 'Enter this code in the app to confirm your email address.',
@@ -188,6 +196,14 @@ export const EMAIL_I18N_MESSAGES = {
 		signoff: 'The {product_name} team',
 		footer_reason:
 			'You received this email because someone asked to view the backup codes on your {product_name} account.',
+	},
+	password_reset_code: {
+		subject: 'Your {product_name} password reset code',
+		intro: 'Enter this code in {product_name} to reset your password.',
+		expiry: 'This code expires in {minutes, plural, one {# minute} other {# minutes}}.',
+		note: "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		signoff: 'The {product_name} team',
+		footer_reason: 'You received this email because someone asked to reset the password of a {product_name} account.',
 	},
 	password_change_verification: {
 		subject: 'Confirm your {product_name} password change',

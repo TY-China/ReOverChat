@@ -275,7 +275,9 @@ export function resolveEmailDeliveryState(params: {
 	smtpComplete: boolean;
 	fromAddress: string | null;
 }): EmailDeliveryState {
-	if (params.identityMode === AccountIdentityModes.USERNAME) return EmailDeliveryStates.OFF_USERNAME_MODE;
+	// Hybrid identity: username instances can still deliver email (email binding,
+	// password reset codes, notifications). Delivery only depends on whether SMTP
+	// is configured; `identityMode` is kept in the signature for callers.
 	if (params.delivery === EmailDeliveryModes.OFF) return EmailDeliveryStates.OFF_DISABLED;
 	if (!params.smtpComplete || !params.fromAddress?.trim()) return EmailDeliveryStates.OFF_INCOMPLETE;
 	return EmailDeliveryStates.ON;

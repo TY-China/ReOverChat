@@ -270,6 +270,30 @@ export async function resetPassword(
 	};
 }
 
+export async function completeEmailPasswordReset({
+	ticket,
+	code,
+	password,
+	target,
+}: {
+	ticket: string;
+	code: string;
+	password: string;
+	target: InstanceHTTPTarget;
+}): Promise<PasswordResetResult> {
+	const response = await AuthenticationCommands.completeEmailPasswordReset(ticket, code, password, target);
+	if ('token' in response) {
+		return {
+			type: 'success',
+			payload: toLoginSuccessPayload(response),
+		};
+	}
+	return {
+		type: 'mfa',
+		challenge: mfaChallengeFromResponse(response),
+	};
+}
+
 interface IssuedRecoveryKit {
 	recoveryKey: string;
 	createdAt: string;

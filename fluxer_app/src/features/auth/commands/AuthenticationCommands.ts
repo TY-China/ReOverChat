@@ -125,6 +125,53 @@ export function isRegistrationPendingApprovalResponse(
 
 export type ResetPasswordResponse = AuthTokenResponse | MfaLoginResponse;
 
+export interface EmailPasswordResetStartResponse {
+	ticket: string;
+	email: string;
+	code_expires_at: string;
+	resend_available_at: string;
+}
+
+export async function startEmailPasswordReset(
+	login: string,
+	target: InstanceHTTPTarget,
+): Promise<EmailPasswordResetStartResponse> {
+	try {
+		const response = await instanceRequest<EmailPasswordResetStartResponse>({
+			method: 'POST',
+			path: Endpoints.AUTH_PASSWORD_RESET_EMAIL_START,
+			target,
+			body: {login},
+			headers: withAuthLocaleHeader(),
+		});
+		return response.body;
+	} catch (error) {
+		logger.error('Email password reset request failed', error);
+		throw error;
+	}
+}
+
+export async function completeEmailPasswordReset(
+	ticket: string,
+	code: string,
+	password: string,
+	target: InstanceHTTPTarget,
+): Promise<ResetPasswordResponse> {
+	try {
+		const response = await instanceRequest<ResetPasswordResponse>({
+			method: 'POST',
+			path: Endpoints.AUTH_PASSWORD_RESET_EMAIL_COMPLETE,
+			target,
+			body: {ticket, code, password},
+			headers: withAuthLocaleHeader(),
+		});
+		return response.body;
+	} catch (error) {
+		logger.error('Email password reset completion failed', error);
+		throw error;
+	}
+}
+
 interface RecoveryKitIssued {
 	recovery_key: string;
 	recovery_kit_created_at: string;

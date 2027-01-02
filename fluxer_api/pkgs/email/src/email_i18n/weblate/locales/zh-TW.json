@@ -53,6 +53,14 @@
 		"signoff": "{product_name} 安全團隊",
 		"subject": "您的 {product_name} DSA 檢舉驗證碼"
 	},
+	"email_bind_code": {
+		"expiry": "此驗證碼將在 {minutes, plural, other {# 分鐘}}後過期。",
+		"footer_reason": "你收到此郵件是因為有人要求將此電子郵件地址綁定到某個 {product_name} 帳號。",
+		"intro": "在 {product_name} 中輸入此驗證碼，將此電子郵件地址綁定到你的帳號。",
+		"note": "請勿與任何人分享此驗證碼。{product_name} 工作人員絕不會向你索取此驗證碼。如果你沒有要求綁定此電子郵件地址，可以忽略此郵件。\n你不需要回覆此郵件。",
+		"signoff": "{product_name} 團隊",
+		"subject": "你的 {product_name} 電子郵件綁定驗證碼"
+	},
 	"email_change_new": {
 		"expiry": "此驗證碼將在 {minutes, plural, other {# 分鐘}}後到期。",
 		"footer_reason": "您收到此電子郵件，是因為此地址被填寫為某個 {product_name} 帳號的新電子郵件。",
@@ -189,6 +197,14 @@
 		"note": "如果您沒有提出這項要求，可以忽略這封電子郵件。\n您不需要回覆這封電子郵件。",
 		"signoff": "{product_name} 團隊",
 		"subject": "重設您的 {product_name} 密碼"
+	},
+	"password_reset_code": {
+		"expiry": "此驗證碼將在 {minutes, plural, other {# 分鐘}}後過期。",
+		"footer_reason": "你收到此郵件是因為有人要求重設某個 {product_name} 帳號的密碼。",
+		"intro": "在 {product_name} 中輸入此驗證碼以重設密碼。",
+		"note": "請勿與任何人分享此驗證碼。{product_name} 工作人員絕不會向你索取此驗證碼。如果你沒有要求重設密碼，可以忽略此郵件，你的密碼不會改變。\n你不需要回覆此郵件。",
+		"signoff": "{product_name} 團隊",
+		"subject": "你的 {product_name} 密碼重設驗證碼"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "爭議金額",

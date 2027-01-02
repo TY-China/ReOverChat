@@ -105,6 +105,12 @@ export class TestEmailService implements IEmailService {
 		email_verification_code: async (email, {code, expiresAt}) => {
 			return this.record(email, 'email_verification_code', {code, expires_at: expiresAt.toISOString()});
 		},
+		email_bind_code: async (email, {code, expiresAt}) => {
+			return this.record(email, 'email_bind_code', {code, expires_at: expiresAt.toISOString()});
+		},
+		password_reset_code: async (email, {code, expiresAt}) => {
+			return this.record(email, 'password_reset_code', {code, expires_at: expiresAt.toISOString()});
+		},
 		reauth_code: async (email, {code, expiresAt}) => {
 			return this.record(email, 'reauth_code', {code, expires_at: expiresAt.toISOString()});
 		},

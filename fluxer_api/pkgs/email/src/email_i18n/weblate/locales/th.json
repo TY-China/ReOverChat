@@ -53,6 +53,14 @@
 		"signoff": "ทีมความปลอดภัย {product_name}",
 		"subject": "รหัส {product_name} สำหรับรายงาน DSA ของคุณ"
 	},
+	"email_bind_code": {
+		"expiry": "รหัสนี้จะหมดอายุใน {minutes, plural, other {# นาที}}",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "ทีม {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "รหัสนี้จะหมดอายุใน {minutes, plural, other {# นาที}}",
 		"footer_reason": "คุณได้รับอีเมลนี้เนื่องจากที่อยู่นี้ถูกป้อนเป็นอีเมลใหม่สำหรับบัญชี {product_name}",
@@ -189,6 +197,14 @@
 		"note": "หากคุณไม่ได้ขอเรื่องนี้ คุณไม่ต้องสนใจอีเมลนี้\nคุณไม่จำเป็นต้องตอบกลับอีเมลนี้",
 		"signoff": "ทีม {product_name}",
 		"subject": "รีเซ็ตรหัสผ่านสำหรับ {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "รหัสนี้จะหมดอายุใน {minutes, plural, other {# นาที}}",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "ทีม {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "จำนวนเงินที่โต้แย้ง",

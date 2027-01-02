@@ -53,6 +53,14 @@
 		"signoff": "{product_name} 安全团队",
 		"subject": "你的 {product_name} DSA 举报验证码"
 	},
+	"email_bind_code": {
+		"expiry": "此验证码将在 {minutes, plural, other {# 分钟}}后过期。",
+		"footer_reason": "你收到此邮件是因为有人请求将此邮箱地址绑定到某个 {product_name} 账号。",
+		"intro": "在 {product_name} 中输入此验证码，将此邮箱地址绑定到你的账号。",
+		"note": "请勿与任何人分享此验证码。{product_name} 工作人员绝不会向你索要此验证码。如果你没有请求绑定此邮箱地址，可以忽略此邮件。\n你无需回复此邮件。",
+		"signoff": "{product_name} 团队",
+		"subject": "你的 {product_name} 邮箱绑定验证码"
+	},
 	"email_change_new": {
 		"expiry": "此验证码将在 {minutes, plural, other {# 分钟}}后过期。",
 		"footer_reason": "你收到此邮件是因为此地址被填写为某个 {product_name} 账号的新邮箱。",
@@ -189,6 +197,14 @@
 		"note": "如果你没有提出此请求，可以忽略此邮件。\n你无需回复此邮件。",
 		"signoff": "{product_name} 团队",
 		"subject": "重置你的 {product_name} 账号密码"
+	},
+	"password_reset_code": {
+		"expiry": "此验证码将在 {minutes, plural, other {# 分钟}}后过期。",
+		"footer_reason": "你收到此邮件是因为有人请求重置某个 {product_name} 账号的密码。",
+		"intro": "在 {product_name} 中输入此验证码以重置密码。",
+		"note": "请勿与任何人分享此验证码。{product_name} 工作人员绝不会向你索要此验证码。如果你没有请求重置密码，可以忽略此邮件，你的密码不会改变。\n你无需回复此邮件。",
+		"signoff": "{product_name} 团队",
+		"subject": "你的 {product_name} 密码重置验证码"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "争议金额",

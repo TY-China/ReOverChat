@@ -2351,13 +2351,16 @@ export class InstanceConfigRepository {
 		await this.compareAndSetStoredValue(cache, ACCOUNT_IDENTITY_CONFIG_KEY, () => ({value, result: undefined}));
 		setCachedAccountIdentity(identity);
 		if (identity.mode === AccountIdentityModes.USERNAME) {
-			await this.compareAndSetStoredValue(cache, INSTANCE_INTEGRATIONS_CONFIG_KEY, (raw) =>
-				this.nextIntegrationsValue(raw, {email: {delivery: EmailDeliveryModes.OFF}}),
-			);
+			// Hybrid identity: username instances keep email delivery available
+			// for optional email binding and password reset codes; only
+			// identifier-first sign-in stays off because it is email-only.
 			await this.compareAndSetStoredValue(cache, AUTH_CONFIG_KEY, (raw) =>
 				this.nextAuthValue(raw, {identifier_first: IdentifierFirstModes.OFF}),
 			);
-			setCachedEmailDeliveryState(EmailDeliveryStates.OFF_USERNAME_MODE);
+			const storedIntegrations = parseStoredInstanceIntegrationsConfig(
+				await this.getConfig(INSTANCE_INTEGRATIONS_CONFIG_KEY),
+			);
+			setCachedEmailDeliveryState(resolveEffectiveEmailConfig(storedIntegrations, identity.mode).state);
 		}
 		await this.publishRefresh(cache.sourceId);
 	}

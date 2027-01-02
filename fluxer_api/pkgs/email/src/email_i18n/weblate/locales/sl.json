@@ -53,6 +53,14 @@
 		"signoff": "Varnostna ekipa {product_name}",
 		"subject": "Tvoja koda {product_name} za prijavo po aktu o digitalnih storitvah"
 	},
+	"email_bind_code": {
+		"expiry": "Ta koda poteče čez {minutes, plural, one {# minuto} two {# minuti} few {# minute} other {# minut}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Ekipa {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Ta koda poteče čez {minutes, plural, one {# minuto} two {# minuti} few {# minute} other {# minut}}.",
 		"footer_reason": "To sporočilo prejemaš, ker je bil ta naslov vnesen kot novi e-poštni naslov za račun {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Če to ni bila tvoja zahteva, lahko to e-poštno sporočilo prezreš.\nNa to e-poštno sporočilo ti ni treba odgovoriti.",
 		"signoff": "Ekipa {product_name}",
 		"subject": "Ponastavi geslo za {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Ta koda poteče čez {minutes, plural, one {# minuto} two {# minuti} few {# minute} other {# minut}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Ekipa {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Sporni znesek",

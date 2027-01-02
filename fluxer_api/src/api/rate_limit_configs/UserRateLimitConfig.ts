@@ -64,6 +64,14 @@ export const UserRateLimitConfigs = {
 		bucket: 'user:email_change:bounced:verify_new',
 		config: {limit: 20, windowMs: ms('1 minute')},
 	} as RouteRateLimitConfig,
+	USER_EMAIL_BIND_START: {
+		bucket: 'user:email_bind:start',
+		config: {limit: 10, windowMs: ms('1 minute')},
+	} as RouteRateLimitConfig,
+	USER_EMAIL_BIND_VERIFY: {
+		bucket: 'user:email_bind:verify',
+		config: {limit: 20, windowMs: ms('1 minute')},
+	} as RouteRateLimitConfig,
 	USER_PASSWORD_CHANGE_START: {
 		bucket: 'user:password_change:start',
 		config: {limit: 10, windowMs: ms('1 minute')},

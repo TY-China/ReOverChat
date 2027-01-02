@@ -53,6 +53,14 @@
 		"signoff": "Đội ngũ an toàn {product_name}",
 		"subject": "Mã {product_name} cho báo cáo DSA của bạn"
 	},
+	"email_bind_code": {
+		"expiry": "Mã này sẽ hết hạn sau {minutes, plural, other {# phút}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Đội ngũ {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Mã này sẽ hết hạn sau {minutes, plural, other {# phút}}.",
 		"footer_reason": "Bạn nhận được email này vì địa chỉ này đã được nhập làm email mới cho tài khoản {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Nếu bạn không yêu cầu việc này, bạn có thể bỏ qua email này.\nBạn không cần trả lời email này.",
 		"signoff": "Đội ngũ {product_name}",
 		"subject": "Đặt lại mật khẩu của bạn trên {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Mã này sẽ hết hạn sau {minutes, plural, other {# phút}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Đội ngũ {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Số tiền bị tranh chấp",

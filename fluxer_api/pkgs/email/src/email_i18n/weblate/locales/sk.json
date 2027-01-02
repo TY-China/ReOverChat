@@ -53,6 +53,14 @@
 		"signoff": "Bezpečnostný tím {product_name}",
 		"subject": "Tvoj kód pre {product_name} na nahlásenie podľa DSA"
 	},
+	"email_bind_code": {
+		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Tím {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
 		"footer_reason": "Tento e-mail ti prišiel, pretože táto adresa bola zadaná ako nový e-mail pre účet {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Ak to nebola tvoja žiadosť, môžeš tento e-mail ignorovať.\nNa tento e-mail nemusíš odpovedať.",
 		"signoff": "Tím {product_name}",
 		"subject": "Obnov si heslo do {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Platnosť tohto kódu vyprší o {minutes, plural, one {# minútu} few {# minúty} many {# minúty} other {# minút}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Tím {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Napadnutá suma",

@@ -53,6 +53,14 @@
 		"signoff": "{product_name} saugos komanda",
 		"subject": "Jūsų {product_name} kodas pranešimui pagal DSA"
 	},
+	"email_bind_code": {
+		"expiry": "Šis kodas galioja {minutes, plural, one {# minutę} few {# minutes} many {# minutės} other {# minučių}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} komanda",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Šis kodas galioja {minutes, plural, one {# minutę} few {# minutes} many {# minutės} other {# minučių}}.",
 		"footer_reason": "Gavote šį el. laišką, nes šis adresas buvo nurodytas kaip naujas {product_name} paskyros el. pašto adresas.",
@@ -189,6 +197,14 @@
 		"note": "Jei to neprašėte, galite nekreipti dėmesio į šį el. laišką.\nĮ šį el. laišką atsakyti nereikia.",
 		"signoff": "{product_name} komanda",
 		"subject": "Iš naujo nustatykite savo {product_name} slaptažodį"
+	},
+	"password_reset_code": {
+		"expiry": "Šis kodas galioja {minutes, plural, one {# minutę} few {# minutes} many {# minutės} other {# minučių}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} komanda",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Ginčijama suma",

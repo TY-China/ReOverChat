@@ -53,6 +53,14 @@
 		"signoff": "{product_name} सुरक्षा टीम",
 		"subject": "DSA रिपोर्ट के लिए आपका {product_name} कोड"
 	},
+	"email_bind_code": {
+		"expiry": "यह कोड {minutes, plural, one {# मिनट} other {# मिनट}} में एक्सपायर हो जाएगा।",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} टीम",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "यह कोड {minutes, plural, one {# मिनट} other {# मिनट}} में एक्सपायर हो जाएगा।",
 		"footer_reason": "आपको यह ईमेल इसलिए मिला है क्योंकि यह पता एक {product_name} अकाउंट के लिए नए ईमेल के रूप में डाला गया था।",
@@ -189,6 +197,14 @@
 		"note": "अगर आपने यह नहीं माँगा था, तो आप इस ईमेल को अनदेखा कर सकते हैं।\nआपको इस ईमेल का जवाब देने की ज़रूरत नहीं है।",
 		"signoff": "{product_name} टीम",
 		"subject": "अपना {product_name} पासवर्ड रीसेट करें"
+	},
+	"password_reset_code": {
+		"expiry": "यह कोड {minutes, plural, one {# मिनट} other {# मिनट}} में एक्सपायर हो जाएगा।",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} टीम",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "विवादित राशि",

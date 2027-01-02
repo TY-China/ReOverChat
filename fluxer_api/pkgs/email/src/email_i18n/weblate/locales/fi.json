@@ -53,6 +53,14 @@
 		"signoff": "{product_name}-turvallisuustiimi",
 		"subject": "{product_name}-koodisi digipalvelusäädöksen mukaiseen ilmoitukseen"
 	},
+	"email_bind_code": {
+		"expiry": "Tämä koodi vanhenee {minutes, plural, one {# minuutin} other {# minuutin}} kuluttua.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name}-tiimi",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Tämä koodi vanhenee {minutes, plural, one {# minuutin} other {# minuutin}} kuluttua.",
 		"footer_reason": "Sait tämän sähköpostin, koska tämä osoite syötettiin uudeksi sähköpostiosoitteeksi {product_name}-tilille.",
@@ -189,6 +197,14 @@
 		"note": "Jos et pyytänyt tätä, voit jättää tämän sähköpostin huomiotta.\nTähän sähköpostiin ei tarvitse vastata.",
 		"signoff": "{product_name}-tiimi",
 		"subject": "Nollaa {product_name}-salasanasi"
+	},
+	"password_reset_code": {
+		"expiry": "Tämä koodi vanhenee {minutes, plural, one {# minuutin} other {# minuutin}} kuluttua.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name}-tiimi",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Kiistetty summa",

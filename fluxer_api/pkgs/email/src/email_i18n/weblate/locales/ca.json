@@ -53,6 +53,14 @@
 		"signoff": "L'equip de seguretat de {product_name}",
 		"subject": "El teu codi de {product_name} per a una denúncia DSA"
 	},
+	"email_bind_code": {
+		"expiry": "Aquest codi caduca d'aquí a {minutes, plural, one {# minut} many {# minuts} other {# minuts}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "L'equip de {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Aquest codi caduca d'aquí a {minutes, plural, one {# minut} many {# minuts} other {# minuts}}.",
 		"footer_reason": "Has rebut aquest correu perquè algú ha introduït aquesta adreça com a nova adreça electrònica d'un compte de {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Si no ho has demanat, pots ignorar aquest correu.\nNo cal que responguis a aquest correu.",
 		"signoff": "L'equip de {product_name}",
 		"subject": "Restableix la contrasenya de {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Aquest codi caduca d'aquí a {minutes, plural, one {# minut} many {# minuts} other {# minuts}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "L'equip de {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Import impugnat",

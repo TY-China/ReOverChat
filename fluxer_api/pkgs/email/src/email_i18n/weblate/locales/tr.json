@@ -53,6 +53,14 @@
 		"signoff": "{product_name} güvenlik ekibi",
 		"subject": "DSA raporunuz için {product_name} kodunuz"
 	},
+	"email_bind_code": {
+		"expiry": "Bu kodun süresi {minutes, plural, one {# dakika} other {# dakika}} içinde dolacak.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} ekibi",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Bu kodun süresi {minutes, plural, one {# dakika} other {# dakika}} içinde dolacak.",
 		"footer_reason": "Bu e-postayı, bu adres bir {product_name} hesabının yeni e-posta adresi olarak girildiği için aldınız.",
@@ -189,6 +197,14 @@
 		"note": "Bunu sen istemediysen bu e-postayı yok sayabilirsin.\nBu e-postayı yanıtlamanız gerekmez.",
 		"signoff": "{product_name} ekibi",
 		"subject": "{product_name} şifreni sıfırla"
+	},
+	"password_reset_code": {
+		"expiry": "Bu kodun süresi {minutes, plural, one {# dakika} other {# dakika}} içinde dolacak.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name} ekibi",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "İtiraz edilen tutar",

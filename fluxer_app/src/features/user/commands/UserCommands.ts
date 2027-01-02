@@ -11,6 +11,10 @@ import {Logger} from '@app/features/platform/utils/AppLogger';
 import Users from '@app/features/user/state/Users';
 import type {Message as WireMessage} from '@fluxer/schema/src/domains/message/MessageResponseSchemas';
 import type {
+	EmailBindStartResponse,
+	EmailBindVerifyResponse,
+} from '@fluxer/schema/src/domains/auth/AccountEmailBindingSchemas';
+import type {
 	HarvestDownloadUrlResponse,
 	HarvestStatusResponse,
 } from '@fluxer/schema/src/domains/user/UserHarvestSchemas';
@@ -132,6 +136,22 @@ export async function startEmailChange(): Promise<EmailChangeStartResponse> {
 	logger.debug('Starting email change flow');
 	const response = await http.post<EmailChangeStartResponse>(Endpoints.USER_EMAIL_CHANGE_START, {
 		body: {},
+	});
+	return response.body;
+}
+
+export async function startEmailBind(email: string): Promise<EmailBindStartResponse> {
+	logger.debug('Starting email bind flow');
+	const response = await http.post<EmailBindStartResponse>(Endpoints.USER_EMAIL_BIND_START, {
+		body: {email},
+	});
+	return response.body;
+}
+
+export async function verifyEmailBind(ticket: string, code: string): Promise<EmailBindVerifyResponse> {
+	logger.debug('Verifying email bind code');
+	const response = await http.post<EmailBindVerifyResponse>(Endpoints.USER_EMAIL_BIND_VERIFY, {
+		body: {ticket, code},
 	});
 	return response.body;
 }

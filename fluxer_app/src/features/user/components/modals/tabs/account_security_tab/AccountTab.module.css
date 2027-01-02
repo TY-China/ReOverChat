@@ -26,3 +26,8 @@
 .toggleButton:hover {
 	text-decoration: underline;
 }
+
+.emailStatus {
+	color: var(--text-secondary);
+	font-size: 0.75rem;
+}

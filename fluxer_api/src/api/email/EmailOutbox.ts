@@ -33,6 +33,8 @@ const EMAIL_OUTBOX_POLICY: {readonly [K in EmailTemplateName]: EmailOutboxPolicy
 	sign_in_code: CODE,
 	sign_up_code: CODE,
 	email_verification_code: CODE,
+	email_bind_code: CODE,
+	password_reset_code: CODE,
 	reauth_code: CODE,
 	dsa_report_verification: CODE,
 	email_change_original: CODE,

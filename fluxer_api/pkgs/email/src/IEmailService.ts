@@ -214,6 +214,8 @@ export interface EmailSendParams {
 	sign_in_code: {code: string; expiresAt: Date; requester: EmailCodeRequester};
 	sign_up_code: {code: string; expiresAt: Date; requester: EmailCodeRequester};
 	email_verification_code: {code: string; expiresAt: Date};
+	email_bind_code: {code: string; expiresAt: Date};
+	password_reset_code: {code: string; expiresAt: Date};
 	reauth_code: {code: string; expiresAt: Date};
 	email_change_original: {code: string};
 	email_change_new: {code: string};

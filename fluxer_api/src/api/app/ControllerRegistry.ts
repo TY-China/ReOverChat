@@ -18,6 +18,7 @@ import {DonationController} from '@app/api/donation/DonationController';
 import {DownloadController} from '@app/api/download/DownloadController';
 import {ExperimentController} from '@app/api/experiment/ExperimentController';
 import {registerExtensionRoutes} from '@app/api/extension/ExtensionRoutes';
+import {registerAccountEmailBindingRoutes} from '@app/features/account_email_binding';
 import {FavoriteGifController} from '@app/api/favorite_gif/FavoriteGifController';
 import {FavoriteMemeController} from '@app/api/favorite_meme/FavoriteMemeController';
 import {FavoritesController} from '@app/api/favorites/FavoritesController';
@@ -63,6 +64,7 @@ export function registerControllers(routes: HonoApp, config: APIConfig): void {
 	registerAdminControllers(routes);
 	AdminDownloadController(routes);
 	AuthController(routes);
+	registerAccountEmailBindingRoutes(routes);
 	AccountEntryController(routes);
 	OriginHandoffController(routes);
 	PasskeyBridgeController(routes);

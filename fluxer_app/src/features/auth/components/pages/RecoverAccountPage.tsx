@@ -56,6 +56,10 @@ const PASSWORDS_DO_NOT_MATCH_DESCRIPTOR = msg({
 	message: 'Passwords do not match',
 	comment: 'Account recovery page error when the new password and its confirmation differ.',
 });
+const USE_EMAIL_RESET_DESCRIPTOR = msg({
+	message: 'Use email instead',
+	comment: 'Link on the account recovery page that switches to resetting the password with an email code.',
+});
 
 const API_RENDERED_FIELDS = new Set(['login', 'recovery_key', 'password']);
 
@@ -342,13 +346,24 @@ const RecoverAccountPageContent = observer(function RecoverAccountPageContent({
 			runtimeSnapshot={runtimeSnapshot}
 			fragment={fragment}
 			footerLink={
-				<AuthRouterLink
-					to={Routes.LOGIN}
-					className={authStepStyles.textButton}
-					data-flx="auth.recover-account-page.link"
-				>
-					{i18n._(BACK_TO_SIGN_IN_DESCRIPTOR)}
-				</AuthRouterLink>
+				<>
+					<AuthRouterLink
+						to={Routes.LOGIN}
+						className={authStepStyles.textButton}
+						data-flx="auth.recover-account-page.link"
+					>
+						{i18n._(BACK_TO_SIGN_IN_DESCRIPTOR)}
+					</AuthRouterLink>
+					{runtimeSnapshot.features.emails_enabled ? (
+						<AuthRouterLink
+							to={Routes.FORGOT_PASSWORD}
+							className={authStepStyles.textButton}
+							data-flx="auth.recover-account-page.email-reset-link"
+						>
+							{i18n._(USE_EMAIL_RESET_DESCRIPTOR)}
+						</AuthRouterLink>
+					) : null}
+				</>
 			}
 			onRecovered={handleRecovered}
 			data-flx="auth.recover-account-page.recover-account-form"

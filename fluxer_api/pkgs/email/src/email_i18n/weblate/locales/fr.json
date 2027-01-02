@@ -53,6 +53,14 @@
 		"signoff": "L’équipe de sécurité de {product_name}",
 		"subject": "Votre code {product_name} pour un signalement DSA"
 	},
+	"email_bind_code": {
+		"expiry": "Ce code expire dans {minutes, plural, one {# minute} other {# minutes}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "L’équipe {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Ce code expire dans {minutes, plural, one {# minute} other {# minutes}}.",
 		"footer_reason": "Vous avez reçu cet e-mail car cette adresse a été saisie comme nouvelle adresse e-mail pour un compte {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Si vous n’avez rien demandé, vous pouvez ignorer cet e-mail.\nVous n’avez pas besoin de répondre à cet e-mail.",
 		"signoff": "L’équipe {product_name}",
 		"subject": "Réinitialiser votre mot de passe {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Ce code expire dans {minutes, plural, one {# minute} other {# minutes}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "L’équipe {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Montant contesté",

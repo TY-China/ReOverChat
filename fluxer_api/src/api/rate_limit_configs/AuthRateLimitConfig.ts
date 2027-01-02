@@ -82,6 +82,14 @@ export const AuthRateLimitConfigs = {
 		bucket: 'auth:email_revert',
 		config: {limit: 10, windowMs: ms('1 minute')},
 	} as RouteRateLimitConfig,
+	AUTH_PASSWORD_RESET_EMAIL_START: {
+		bucket: 'auth:password_reset:email:start',
+		config: {limit: 5, windowMs: ms('1 minute')},
+	} as RouteRateLimitConfig,
+	AUTH_PASSWORD_RESET_EMAIL_COMPLETE: {
+		bucket: 'auth:password_reset:email:complete',
+		config: {limit: 10, windowMs: ms('1 minute')},
+	} as RouteRateLimitConfig,
 	AUTH_SESSIONS_GET: {
 		bucket: 'auth:sessions',
 		config: {limit: 40, windowMs: ms('10 seconds')},

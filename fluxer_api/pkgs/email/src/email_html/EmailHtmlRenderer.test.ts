@@ -147,6 +147,12 @@ const EMAILS: Array<[string, string | null, Send]> = [
 		null,
 		(service, locale) => service.send('email_verification_code', USER, {code: CODE, expiresAt: DATE}, locale),
 	],
+	['email_bind_code', null, (service, locale) => service.send('email_bind_code', USER, {code: CODE, expiresAt: DATE}, locale)],
+	[
+		'password_reset_code',
+		null,
+		(service, locale) => service.send('password_reset_code', USER, {code: CODE, expiresAt: DATE}, locale),
+	],
 	['reauth_code', null, (service, locale) => service.send('reauth_code', USER, {code: CODE, expiresAt: DATE}, locale)],
 	[
 		'password_change_verification',

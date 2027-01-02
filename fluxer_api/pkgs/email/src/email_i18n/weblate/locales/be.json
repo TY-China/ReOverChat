@@ -53,6 +53,14 @@
 		"signoff": "Каманда бяспекі {product_name}",
 		"subject": "Ваш код {product_name} для скаргі DSA"
 	},
+	"email_bind_code": {
+		"expiry": "Гэты код дзейнічае яшчэ {minutes, plural, one {# хвіліну} few {# хвіліны} many {# хвілін} other {# хвіліны}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Каманда {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Гэты код дзейнічае яшчэ {minutes, plural, one {# хвіліну} few {# хвіліны} many {# хвілін} other {# хвіліны}}.",
 		"footer_reason": "Вы атрымалі гэты ліст, бо гэты адрас быў уведзены як новая электронная пошта для ўліковага запісу {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Калі вы пра гэта не прасілі, проста не звяртайце ўвагі на гэты ліст.\nАдказваць на гэты ліст не трэба.",
 		"signoff": "Каманда {product_name}",
 		"subject": "Скіньце пароль {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Гэты код дзейнічае яшчэ {minutes, plural, one {# хвіліну} few {# хвіліны} many {# хвілін} other {# хвіліны}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Каманда {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Аспрэчаная сума",

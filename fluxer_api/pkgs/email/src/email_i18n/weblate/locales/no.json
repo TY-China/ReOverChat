@@ -53,6 +53,14 @@
 		"signoff": "Sikkerhetsteamet hos {product_name}",
 		"subject": "{product_name}-koden din for en DSA-rapport"
 	},
+	"email_bind_code": {
+		"expiry": "Denne koden utløper om {minutes, plural, one {# minutt} other {# minutter}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "{product_name}-teamet",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Denne koden utløper om {minutes, plural, one {# minutt} other {# minutter}}.",
 		"footer_reason": "Du mottok denne e-posten fordi denne adressen ble oppgitt som den nye e-postadressen for en {product_name}-konto.",
@@ -189,6 +197,14 @@
 		"note": "Hvis du ikke ba om dette, kan du ignorere denne e-posten.\nDu trenger ikke å svare på denne e-posten.",
 		"signoff": "{product_name}-teamet",
 		"subject": "Tilbakestill {product_name}-passordet ditt"
+	},
+	"password_reset_code": {
+		"expiry": "Denne koden utløper om {minutes, plural, one {# minutt} other {# minutter}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "{product_name}-teamet",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Omtvistet beløp",

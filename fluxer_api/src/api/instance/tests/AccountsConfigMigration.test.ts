@@ -317,18 +317,24 @@ describe('account config migrations', () => {
 			expect(getEmailDeliveryState()).toBe(EmailDeliveryStates.ON);
 			config.instance.selfHosted = true;
 			setCachedAccountIdentity({mode: AccountIdentityModes.USERNAME, tagStyle: TagStyles.NONE});
-			expect(getEmailDeliveryState()).toBe(EmailDeliveryStates.OFF_USERNAME_MODE);
+			expect(getEmailDeliveryState()).toBe(EmailDeliveryStates.ON);
 		});
 
-		it('turns delivery and identifier-first off when an instance switches to usernames', async () => {
+		it('keeps email delivery on and turns identifier-first off when an instance switches to usernames', async () => {
 			config.instance.selfHosted = true;
 			const repository = createRepository();
 			await repository.updateAuthConfig({identifier_first: IdentifierFirstModes.ON});
-			await repository.setInstanceIntegrationsConfig({email: {delivery: EmailDeliveryModes.SMTP}});
+			await repository.setInstanceIntegrationsConfig({
+				email: {
+					delivery: EmailDeliveryModes.SMTP,
+					from_email: 'noreply@example.com',
+					smtp: {host: 'smtp.example.com', port: 587, username: 'mailer', password: 'mailer-password'},
+				},
+			});
 			await repository.setAccountIdentityMode(AccountIdentityModes.USERNAME, 'setup', TagStyles.RANDOM);
-			expect((await repository.getInstanceIntegrationsConfig()).email.delivery).toBe(EmailDeliveryModes.OFF);
+			expect((await repository.getInstanceIntegrationsConfig()).email.delivery).toBe(EmailDeliveryModes.SMTP);
 			expect((await repository.getAuthConfig()).identifier_first).toBe(IdentifierFirstModes.OFF);
-			expect(await repository.getEmailDeliveryState()).toBe(EmailDeliveryStates.OFF_USERNAME_MODE);
+			expect(await repository.getEmailDeliveryState()).toBe(EmailDeliveryStates.ON);
 		});
 	});
 });

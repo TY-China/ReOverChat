@@ -275,6 +275,7 @@ const EMAIL_REPLY_INBOX: Record<EmailTemplateKey, ReplyInbox> = {
 	email_change_new: 'support',
 	email_change_original: 'support',
 	email_change_revert: 'safety',
+	email_bind_code: 'support',
 	email_verification: 'support',
 	email_verification_code: 'support',
 	enforcement_ended: 'appeals',
@@ -286,6 +287,7 @@ const EMAIL_REPLY_INBOX: Record<EmailTemplateKey, ReplyInbox> = {
 	mfa_backup_codes_view: 'support',
 	password_change_verification: 'support',
 	password_reset: 'support',
+	password_reset_code: 'support',
 	payment_dispute_warning: 'appeals',
 	plutonium_cancellation_confirmation: 'support',
 	plutonium_card_expiring: 'support',
@@ -518,6 +520,12 @@ export class EmailService implements IEmailService {
 		},
 		email_verification_code: async (email, {code, expiresAt}, locale) => {
 			return this.sendCode(email, 'email_verification_code', locale, code, {minutes: minutesUntil(expiresAt)});
+		},
+		email_bind_code: async (email, {code, expiresAt}, locale) => {
+			return this.sendCode(email, 'email_bind_code', locale, code, {minutes: minutesUntil(expiresAt)});
+		},
+		password_reset_code: async (email, {code, expiresAt}, locale) => {
+			return this.sendCode(email, 'password_reset_code', locale, code, {minutes: minutesUntil(expiresAt)});
 		},
 		reauth_code: async (email, {code, expiresAt}, locale) => {
 			return this.sendCode(email, 'reauth_code', locale, code, {minutes: minutesUntil(expiresAt)});

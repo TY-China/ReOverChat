@@ -7,6 +7,7 @@ import {openClaimAccountModal} from '@app/features/auth/components/modals/ClaimA
 import {Button} from '@app/features/ui/button/Button';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
+import {EmailBindModal} from '@app/features/user/components/modals/EmailBindModal';
 import {EmailChangeModal} from '@app/features/user/components/modals/EmailChangeModal';
 import {PasswordChangeModal} from '@app/features/user/components/modals/PasswordChangeModal';
 import {
@@ -75,7 +76,52 @@ export const AccountTabContent: React.FC<AccountTabProps> = observer(({user, sho
 	const email = user.email;
 	let emailRow: React.ReactNode;
 	if (usesUsernameSignIn) {
-		emailRow = null;
+		const openBindModal = () => ModalCommands.push(modal(() => <EmailBindModal initialEmail={email} />));
+		emailRow = (
+			<AccountSecurityRow
+				label={<Trans>Email address</Trans>}
+				description={
+					email != null ? (
+						<span
+							className={styles.emailRow}
+							data-flx="user.account-security-tab.account-tab.account-tab-content.email-value--bound"
+						>
+							<span
+								className={`${styles.emailText} ${showMaskedEmail ? styles.emailTextSelectable : ''}`}
+								data-flx="user.account-security-tab.account-tab.account-tab-content.email-text--bound"
+							>
+								{showMaskedEmail ? email : maskEmail(email)}
+							</span>
+							<button
+								type="button"
+								className={styles.toggleButton}
+								onClick={() => setShowMaskedEmail(!showMaskedEmail)}
+								data-flx="user.account-security-tab.account-tab.account-tab-content.toggle-button--bound"
+							>
+								{showMaskedEmail ? i18n._(HIDE_EMAIL_TOGGLE_DESCRIPTOR) : i18n._(REVEAL_EMAIL_TOGGLE_DESCRIPTOR)}
+							</button>
+							<span className={styles.emailStatus} data-flx="user.account-security-tab.account-tab.account-tab-content.email-status">
+								{user.verified ? <Trans>Verified</Trans> : <Trans>Not verified yet</Trans>}
+							</span>
+						</span>
+					) : (
+						<Trans>Optional. Bind a verified email address to sign in with it and reset your password by email.</Trans>
+					)
+				}
+				data-flx="user.account-security-tab.account-tab.account-tab-content.email-row--bind"
+			>
+				{!credentialsManaged && (
+					<Button
+						variant="secondary"
+						small={true}
+						onClick={openBindModal}
+						data-flx="user.account-security-tab.account-tab.account-tab-content.button.bind-email"
+					>
+						{email != null ? <Trans>Change email</Trans> : <Trans>Bind email</Trans>}
+					</Button>
+				)}
+			</AccountSecurityRow>
+		);
 	} else if (email != null) {
 		emailRow = (
 			<AccountSecurityRow

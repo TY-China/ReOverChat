@@ -114,6 +114,9 @@ export interface EmailTemplateVariables {
 	email_change_original: {
 		minutes: number;
 	};
+	email_bind_code: {
+		minutes: number;
+	};
 	email_change_revert: Record<string, never>;
 	email_verification: Record<string, never>;
 	email_verification_code: {
@@ -162,6 +165,9 @@ export interface EmailTemplateVariables {
 		minutes: number;
 	};
 	password_reset: Record<string, never>;
+	password_reset_code: {
+		minutes: number;
+	};
 	payment_dispute_warning: {
 		appeals_email: string | null;
 		privacy_email: string | null;

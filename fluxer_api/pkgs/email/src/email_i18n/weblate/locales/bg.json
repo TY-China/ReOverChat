@@ -53,6 +53,14 @@
 		"signoff": "Екипът за безопасност на {product_name}",
 		"subject": "Твоят код от {product_name} за сигнал по DSA"
 	},
+	"email_bind_code": {
+		"expiry": "Този код изтича след {minutes, plural, one {# минута} other {# минути}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Екипът на {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Този код изтича след {minutes, plural, one {# минута} other {# минути}}.",
 		"footer_reason": "Получаваш този имейл, защото този адрес беше въведен като нов имейл за акаунт във {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Ако тази заявка не е от теб, можеш да игнорираш този имейл.\nНе е нужно да отговаряш на този имейл.",
 		"signoff": "Екипът на {product_name}",
 		"subject": "Нулирай паролата си във {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Този код изтича след {minutes, plural, one {# минута} other {# минути}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Екипът на {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Оспорена сума",

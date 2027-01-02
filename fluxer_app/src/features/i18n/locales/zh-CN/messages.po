@@ -53100,3 +53100,103 @@ msgstr "放大"
 #: src/features/user/components/settings_utils/search_index/KeybindsIndex.ts
 msgid "Zoom out"
 msgstr "缩小"
+
+#. Text under the heading of the email code password reset request screen.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Enter your email or username and we'll email a 6-digit code to the verified email on the account."
+msgstr "输入你的邮箱或用户名，我们会向账号绑定的已验证邮箱发送 6 位验证码。"
+
+#. Label of the identifier field on the email code password reset request screen.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Email or username"
+msgstr "邮箱或用户名"
+
+#. Text under the heading on the screen where the emailed reset code is entered.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Enter the code and choose a new password."
+msgstr "输入验证码并设置新密码。"
+
+#. Error when the identifier field is empty on the email code password reset request screen.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Enter your email or username."
+msgstr "请输入邮箱或用户名。"
+
+#. Error when the new password field is empty on the email code password reset screen.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Enter a new password."
+msgstr "请输入新密码。"
+
+#. Button that goes back to the identifier step of the email code password reset flow.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Use a different email or username"
+msgstr "使用其他邮箱或用户名"
+
+#. Button that requests another password reset code by email.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Send the code again"
+msgstr "重新发送验证码"
+
+#. Shown while another code cannot be sent yet. countdown is a short time like 0:59.
+#: src/features/auth/flow/EmailCodeResetForm.tsx
+msgid "Resend in {countdown}"
+msgstr "{countdown} 后可重新发送"
+
+#. Link on the forgot password page that switches to account recovery with a recovery kit.
+#: src/features/auth/components/pages/ForgotPasswordPage.tsx
+msgid "Use a recovery kit instead"
+msgstr "改用恢复码找回"
+
+#. Link on the account recovery page that switches to resetting the password with an email code.
+#: src/features/auth/components/pages/RecoverAccountPage.tsx
+msgid "Use email instead"
+msgstr "改用邮箱找回"
+
+#. Text under the heading of the sign-in form on username instances, where a bound email address also works for signing in.
+#: src/features/auth/flow/auth_login_core/AuthLoginCredentialStepPanel.tsx
+msgid "Use your username or email and password."
+msgstr "使用用户名或邮箱和密码。"
+
+#. Label of the sign-in identifier field on username instances when a bound email can also be used.
+#: src/features/auth/flow/auth_login_core/AuthLoginCredentialStepPanel.tsx
+msgid "Username or email"
+msgstr "用户名或邮箱"
+
+#. Error under the identifier field on the sign-in form when it was left empty on username instances.
+#: src/features/auth/flow/auth_login_core/AuthLoginCredentialStepPanel.tsx
+msgid "Enter your username or email."
+msgstr "请输入用户名或邮箱。"
+
+#. Description of the email address row in account settings on username instances.
+#: src/features/user/components/modals/tabs/account_security_tab/AccountTab.tsx
+msgid "Optional. Bind a verified email address to sign in with it and reset your password by email."
+msgstr "可选。绑定并验证邮箱后，可使用该邮箱登录并通过邮箱重置密码。"
+
+#. Short status next to a bound email address in account settings.
+#: src/features/user/components/modals/tabs/account_security_tab/AccountTab.tsx
+msgid "Not verified yet"
+msgstr "尚未验证"
+
+#. Button in account settings that opens the modal to bind an email address.
+#: src/features/user/components/modals/tabs/account_security_tab/AccountTab.tsx
+msgid "Bind email"
+msgstr "绑定邮箱"
+
+#. Toast shown after an email address was successfully bound to the account.
+#: src/features/user/components/modals/EmailBindModal.tsx
+msgid "Email bound"
+msgstr "邮箱已绑定"
+
+#. Error modal title when requesting an email binding code failed.
+#: src/features/user/components/modals/EmailBindModal.tsx
+msgid "Unable to send the code"
+msgstr "无法发送验证码"
+
+#. Description of the email binding modal before the email address is entered.
+#: src/features/user/components/modals/EmailBindModal.tsx
+msgid "We'll email you a 6-digit code to confirm the address. Once confirmed you can sign in with it and reset your password by email."
+msgstr "我们会向你发送 6 位验证码以确认该邮箱。验证后即可用该邮箱登录并通过邮箱重置密码。"
+
+#. Confirmation prompt in the email binding modal. emailLabel is the address the code was sent to.
+#: src/features/user/components/modals/EmailBindModal.tsx
+msgid "Enter the code we emailed to {emailLabel}."
+msgstr "输入我们发送到 {emailLabel} 的验证码。"

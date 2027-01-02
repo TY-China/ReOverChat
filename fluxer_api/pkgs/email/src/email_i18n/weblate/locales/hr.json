@@ -53,6 +53,14 @@
 		"signoff": "Sigurnosni tim platforme {product_name}",
 		"subject": "Vaš kod za prijavu prema DSA-u na platformi {product_name}"
 	},
+	"email_bind_code": {
+		"expiry": "Ovaj kod istječe za {minutes, plural, one {# minutu} few {# minute} other {# minuta}}.",
+		"footer_reason": "You received this email because this address was requested to be bound to a {product_name} account.",
+		"intro": "Enter this code in {product_name} to bind this email address to your account.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't request to bind this email address, you can ignore this email.\nYou don't need to reply to this email.",
+		"signoff": "Tim platforme {product_name}",
+		"subject": "Your {product_name} email binding code"
+	},
 	"email_change_new": {
 		"expiry": "Ovaj kod istječe za {minutes, plural, one {# minutu} few {# minute} other {# minuta}}.",
 		"footer_reason": "Ovu ste e-poruku primili jer je ova adresa unesena kao nova adresa e-pošte za račun na platformi {product_name}.",
@@ -189,6 +197,14 @@
 		"note": "Ako to niste zatražili, možete zanemariti ovu e-poruku.\nNa ovu e-poruku ne morate odgovarati.",
 		"signoff": "Tim platforme {product_name}",
 		"subject": "Ponovno postavite lozinku za {product_name}"
+	},
+	"password_reset_code": {
+		"expiry": "Ovaj kod istječe za {minutes, plural, one {# minutu} few {# minute} other {# minuta}}.",
+		"footer_reason": "You received this email because someone asked to reset the password of a {product_name} account.",
+		"intro": "Enter this code in {product_name} to reset your password.",
+		"note": "Don't share this code with anyone. {product_name} staff will never ask for it. If you didn't ask to reset your password, you can ignore this email and your password will stay the same.\nYou don't need to reply to this email.",
+		"signoff": "Tim platforme {product_name}",
+		"subject": "Your {product_name} password reset code"
 	},
 	"payment_dispute_warning": {
 		"amount_label": "Osporeni iznos",
