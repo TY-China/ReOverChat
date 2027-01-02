@@ -132,6 +132,8 @@ export function findAvailableConnectionProvider(
 	return {entry, parsed};
 }
 
+// Only the profile account-connection flow uses this callback. Sign-in through
+// the instance SSO provider uses /auth/sso/callback (deriveSsoRedirectUri).
 export function connectionCallbackUrl(providerId: string): string {
 	return `${Config.endpoints.apiPublic.replace(/\/+$/, '')}/connections/oauth/${providerId}/callback`;
 }

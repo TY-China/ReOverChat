@@ -1228,6 +1228,10 @@ export class SsoService {
 		const isTestProvider = isTestSsoProvider(stored, config.dev.testModeEnabled);
 		const resolved: ResolvedSsoConfig = {
 			...stored,
+			// Sign-in always calls back to the SSO route on the web app. This stays
+			// separate from the account-connection callback
+			// (/api/connections/oauth/:provider/callback) even when both use the same
+			// provider client, and any stored redirect value is ignored.
 			redirectUri: deriveSsoRedirectUri(config.endpoints.webApp),
 			scope: stored.scope?.trim() || 'openid email profile',
 			ready: false,

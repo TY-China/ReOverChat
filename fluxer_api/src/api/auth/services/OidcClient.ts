@@ -62,7 +62,9 @@ interface TokenEndpointError {
 	description: string | null;
 }
 
-type TokenAttempt = {ok: true; tokens: ProviderTokens} | {ok: false; status: number; error: TokenEndpointError};
+type TokenAttempt =
+	| {ok: true; tokens: ProviderTokens}
+	| {ok: false; status: number; error: TokenEndpointError; refusedClient: boolean};
 
 const DISCOVERY_CACHE_TTL_SECONDS = seconds('30 days');
 const DISCOVERY_FRESH_MS = ms('1 hour');
@@ -169,7 +171,29 @@ function wwwAuthenticateError(header: string | null): string | null {
 }
 
 function isRefusedClient(attempt: TokenAttempt): boolean {
-	return !attempt.ok && (attempt.status === 400 || attempt.status === 401) && attempt.error.error !== 'invalid_grant';
+	return !attempt.ok && attempt.refusedClient;
+}
+
+function isAuthMethodRefusal(status: number, error: TokenEndpointError): boolean {
+	return (status === 400 || status === 401) && error.error !== 'invalid_grant';
+}
+
+// Token endpoints report failures either as JSON or as form-encoded parameters.
+// Some providers (GitHub among them) send the error with a 200 status, so a
+// response without any token still needs to be read as a failure.
+function parseTokenErrorBody(rawBody: string): TokenEndpointError {
+	const parsed = parseJsonRecord(rawBody);
+	if (parsed) {
+		return {error: providerErrorText(parsed['error']), description: providerErrorText(parsed['error_description'])};
+	}
+	if (!/(?:^|&)error=/.test(rawBody)) {
+		return {error: null, description: null};
+	}
+	const params = new URLSearchParams(rawBody);
+	return {
+		error: providerErrorText(params.get('error')),
+		description: providerErrorText(params.get('error_description')),
+	};
 }
 
 async function readTokenError(resp: StreamResponse, url: string): Promise<TokenEndpointError> {
@@ -180,8 +204,7 @@ async function readTokenError(resp: StreamResponse, url: string): Promise<TokenE
 			url,
 			description: 'OIDC token error response',
 		});
-		const parsed = parseJsonRecord(rawBody);
-		return {error: providerErrorText(parsed?.['error']), description: providerErrorText(parsed?.['error_description'])};
+		return parseTokenErrorBody(rawBody);
 	} catch {
 		return {error: null, description: null};
 	}
@@ -211,7 +234,13 @@ async function requestTokens(
 		serviceName: 'sso_token_exchange',
 	});
 	if (resp.status < 200 || resp.status >= 300) {
-		return {ok: false, status: resp.status, error: await readTokenError(resp, client.tokenUrl)};
+		const error = await readTokenError(resp, client.tokenUrl);
+		return {
+			ok: false,
+			status: resp.status,
+			error,
+			refusedClient: isAuthMethodRefusal(resp.status, error),
+		};
 	}
 	const rawBody = await FetchUtils.streamToStringWithLimit(resp.stream, {
 		maxBytes: EXTERNAL_RESPONSE_LIMITS.ssoTokenBytes,
@@ -219,7 +248,18 @@ async function requestTokens(
 		url: client.tokenUrl,
 		description: 'OIDC token response',
 	});
-	return {ok: true, tokens: parseTokenEndpointResponse(resp.headers.get('content-type'), rawBody)};
+	const tokens = parseTokenEndpointResponse(resp.headers.get('content-type'), rawBody);
+	if (!tokens.access_token && !tokens.id_token) {
+		const error = parseTokenErrorBody(rawBody);
+		const refusedClient = error.error !== null && MISCONFIGURED_CLIENT_ERRORS.has(error.error);
+		return {
+			ok: false,
+			status: refusedClient ? 401 : resp.status,
+			error,
+			refusedClient,
+		};
+	}
+	return {ok: true, tokens};
 }
 
 export async function exchangeAuthorizationCode(
