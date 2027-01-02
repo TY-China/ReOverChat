@@ -38,8 +38,12 @@ ReOverChat 是自托管的即时通讯平台，包含 Web 客户端、API、网�
 | `.github/workflows/reoverchat-image.yml` | 本项目镜像构建工作流 |
 | `deploy/baota/` | 宝塔部署模板（compose、env、nginx） |
 | `docs/` | 项目文档（品牌、部署、上游说明、品牌审计清单） |
+| `reoverchat_docs/` | 文档站（Starlight 静态构建，en + zh-cn，基于 Fluxer 文档修改） |
+| `docs-site/` | 文档站术语表与中文化进度 |
+| `.github/workflows/reoverchat-docs.yml` | 文档站构建工作流（静态产物 + `ghcr.io/ty-china/reoverchat-docs` 镜像） |
 
-上游专用 CI 工作流、上游文档站（`fluxer_docs/`）已移除，说明见 [docs/upstream-notes.md](docs/upstream-notes.md)。
+文档站：<https://chat.leatiny.icu/docs/>（中文：`/docs/zh-cn/`），由宝塔 nginx 静态托管 `/www/wwwroot/reoverchat-docs/`，**不在服务器上构建**。
+上游专用 CI 工作流已移除，上游文档站已恢复为 `reoverchat_docs/` 并重做，说明见 [docs/upstream-notes.md](docs/upstream-notes.md)。
 
 ## 本地开发
 

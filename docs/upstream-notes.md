@@ -15,12 +15,13 @@
 2. **镜像构建**：新增 `.github/workflows/reoverchat-image.yml`，基于上游单体镜像 `BASE` + `ONLY=server,app,gateway,api` 增量构建 `ghcr.io/ty-china/reoverchat`，带 runner 磁盘释放、GHCR 推送与可选国内镜像同步。
 3. **部署**：新增 `deploy/baota/`（compose、env 模板、nginx 模板与部署说明），服务器使用独立版 `docker-compose`。
 4. **文档**：重写根目录文档，新增 `docs/`、`CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md`。
+5. **文档站**：从上游基线（`fluxer_docs/`，commit `6c7fd85`）恢复并改名为 `reoverchat_docs/`，改为静态输出（`output: 'static'`）、品牌化为 ReOverChat、新增 zh-cn 双语路由与核心页中文译文；由 `.github/workflows/reoverchat-docs.yml` 构建并发布 `ghcr.io/ty-china/reoverchat-docs` 镜像，宝塔 nginx 以 `/docs/` 静态托管（见 `docs-site/`、`reoverchat_docs/UPSTREAM.md`）。
 
 ## 已移除的上游内容
 
 | 内容 | 移除原因 |
 | --- | --- |
-| `fluxer_docs/`（上游 Astro 文档站） | 属于上游产品/运营文档，与 ReOverChat 部署运维无关；从 `pnpm-workspace.yaml` 与 `package.json` 的 `docs:*` 脚本中同步移除 |
+| `fluxer_docs/`（上游 Astro 文档站） | 曾随上游运营内容一起移除；后以 `reoverchat_docs/` 名义恢复并重新构建（静态化、品牌化、中文化），见上 |
 | `.github/workflows/*`（除 `reoverchat-image.yml`） | 依赖上游组织的 GitHub App（`FLUXER_CI_APP_*`）、签名与发布流程，本仓库无法运行且会产生失败/告警 |
 | `.github/actions/`、`CODEOWNERS`、`FUNDING.yml`、`GOVERNANCE.md`、`pull_request_template.md` | 上游组织治理文件，不适用于本项目 |
 | `.github/CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | 由根目录 ReOverChat 版本替代 |
