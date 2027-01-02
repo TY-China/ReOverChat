@@ -102,7 +102,13 @@ async fn login_page(
     }
     let error_msg = query.error.as_deref().map(login_error_message);
     let branding = state.self_hosted_branding().await;
-    Html(login::login_page(config, branding.as_ref(), error_msg).into_string()).into_response()
+    let locale = crate::i18n::resolve_locale(
+        crate::i18n::cookie_value(&headers, crate::i18n::LOCALE_COOKIE_NAME).as_deref(),
+        None,
+    );
+    let markup = login::login_page(config, branding.as_ref(), error_msg);
+    let html = crate::i18n::translate_html(&markup.into_string(), locale).into_owned();
+    Html(html).into_response()
 }
 
 async fn auth_start(State(state): State<AppState>) -> Response {

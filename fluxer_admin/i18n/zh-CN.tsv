@@ -374,3 +374,150 @@ Refresh	刷新
 Previous	上一页
 Next	下一页
 Go	前往
+Any	任意
+Peek	快速查看
+Timestamp	时间
+Admin	管理员
+Target	目标
+Task	任务
+Progress	进度
+Attempts	尝试次数
+Scheduled by	计划创建者
+Job ID	任务 ID
+Bulk job	批量任务
+Email domain	邮箱域名
+URL domain	URL 域名
+File SHA	文件 SHA
+Enter an application ID to inspect a single application, or a user ID to list all of their applications.	输入应用 ID 可查看单个应用，或输入用户 ID 列出其拥有的全部应用。
+No archives found. Request an archive from a user or guild detail page.	暂无归档。可在用户或服务器详情页申请归档。
+Custom features to remove	要移除的自定义特性
+Comma-separated list of custom features to remove.	逗号分隔的自定义特性（要移除的）。
+Update Guild Features	更新服务器特性
+Bulk Add Guild Members	批量添加服务器成员
+Guild ID	服务器 ID
+Add Members	添加成员
+Days until deletion	删除前保留天数
+At least 14 days.	至少 14 天。
+Payment fraud	支付欺诈
+Billing dispute or abuse	账单纠纷或滥用
+Ban evasion	规避封禁
+Deletes every message each account wrote, in every channel. This cannot be undone.	删除这些账号在每个频道发出的全部消息，此操作不可撤销。
+Self-harm promotion	宣扬自残
+Each account whose messages are removed for a broken rule gets its own decision and notice.	因违规被移除消息的每个账号都会各自生成处理决定和通知。
+Look up a decision by its ID, or work through the review queue.	按 ID 查询处理决定，或逐条处理复核队列。
+Find a decision	查找处理决定
+Decision ID	处理决定 ID
+The ID from the notice or the appeal email.	通知或申诉邮件中的 ID。
+Open decision	打开处理决定
+Review queue	复核队列
+Nothing is waiting for review.	当前没有待复核的内容。
+Explore	发现页
+Review pending applications to Explore and manage guilds listed in Explore.	审核加入发现页的申请，并管理已收录在发现页的服务器。
+No pending applications. All caught up.	没有待审核申请，已全部处理。
+Enter a search query to find guilds. Search by Guild ID, Guild Name, Vanity URL, or other attributes.	输入关键字查找服务器，可按服务器 ID、名称、自定义链接或其他属性搜索。
+Next report	下一条举报
+Topics to leave out of my queue	从我的队列中排除的主题
+Save queue topics	保存队列主题
+Grouped by reported user or community	按被举报用户或社区分组
+One row per report	每条举报一行
+Fake or deceptive account	虚假或欺诈账号
+Scraping, automation or other platform abuse	爬取、自动化或其他平台滥用
+Buying or selling accounts, logins or card details	买卖账号、登录凭据或银行卡信息
+Faked member or reaction counts	伪造成员数或互动数
+Stalking or unwanted contact	跟踪或不受欢迎的联系
+Raid or coordinated attack	串联骚扰或有组织攻击
+False claims used to target a person	用于针对个人的虚假指控
+Slurs, hateful symbols or stereotypes	侮辱性称呼、仇恨符号或刻板印象
+Dehumanizing a group	非人化某个群体
+Priority: Calls for violence or exclusion against a group	优先：煽动对某群体的暴力或排斥
+Genocide or atrocity denial or celebration	否认或美化种族灭绝及暴行
+Misgendering, deadnaming, outing or identity denial	错误称呼性别、旧名、曝光身份或否认身份
+Promoting conversion therapy	宣扬扭转治疗
+Other attacks on people for who they are	基于身份的其他攻击
+Priority: Threat of violence	优先：暴力威胁
+Priority: Encouraging violence or instructions to harm	优先：鼓励暴力或提供伤害方法
+Glorifying real-world violence	美化现实暴力
+Real violence shown to shock	以真实暴力内容博取震惊
+False claims likely to cause serious harm	可能造成严重伤害的虚假信息
+Fake or AI media presented as real	伪装成真实内容的虚假或 AI 媒体
+Sexual images or messages nobody asked for	未经请求发送的色情图片或消息
+Adult content outside an 18+ space	18+ 区域外的成人内容
+Priority: Intimate images shared without consent	优先：未经同意散布私密影像
+Priority: Sexual exploitation, coercion or trafficking	优先：性剥削、胁迫或人口贩运
+Priority: Sexualized fictional child	优先：儿童色情虚构内容
+Priority: Sexual comments about minors	优先：针对未成年人的性暗示言论
+Priority: Flirting with or sexually messaging a minor	优先：对未成年人调情或发送色情消息
+Priority: A minor sharing sexual content themselves	优先：未成年人自行发布色情内容
+Priority: Child sexual abuse material	优先：儿童性虐待材料
+Priority: Grooming a minor	优先：诱骗未成年人
+Priority: Predatory contact with a minor	优先：对未成年人的掠夺性接触
+A minor in an 18+ space	未成年人进入 18+ 区域
+Priority: Community for dating between minors	优先：未成年人交友社群
+Private information shared without consent	未经同意公开私人信息
+Priority: Worried about someone's safety	优先：担心某人安全
+Encouraging self-harm or sharing methods	鼓励自残或传播方法
+Encouraging suicide	鼓励自杀
+Encouraging disordered eating	鼓励饮食失调
+Graphic self-harm images	血腥自残图片
+Pressuring someone to harm themselves	施压他人自残
+Pretending to be staff or support	冒充工作人员或客服
+Impersonating a person	冒充他人
+Impersonating a well-known person	冒充知名人士
+Impersonating a company, brand or group	冒充公司、品牌或团体
+Conning people out of money or accounts	骗取钱财或账号
+Drug, weapon or other illegal sales	毒品、武器等非法交易
+Other illegal activity	其他违法活动
+Phishing, malware or hacking attempts	钓鱼、恶意软件或黑客攻击
+Getting around a ban	规避封禁
+Community allows serious rule-breaking	社区纵容严重违规
+Copyright or trademark complaint	版权或商标投诉
+Swearing or rude remarks	粗口或无礼言论
+Something not listed	其他未列出项
+Oldest report first	最早举报优先
+Newest report first	最新举报优先
+Reporter user ID	举报人用户 ID
+Reported user ID	被举报用户 ID
+Reported webhook ID	被举报 Webhook ID
+Reported guild ID	被举报服务器 ID
+Reported channel ID	被举报频道 ID
+Guild context ID	服务器上下文 ID
+Resolved by admin ID	处理管理员 ID
+Search & Filter	搜索与筛选
+No reports found.	未找到举报。
+Close accounts	关闭账号
+The account holders asked	账号持有人要求
+Choose a reason	选择原因
+Cheating or exploitation	作弊或利用漏洞
+Coordinated raiding or manipulation	有组织串联骚扰或操纵
+Disruptive automation	破坏性自动化
+Scam or social engineering	诈骗或社会工程
+Graphic violence	血腥暴力
+Token or credential scam	令牌或凭据诈骗
+Hate speech or extremist content	仇恨言论或极端主义内容
+Malicious links or malware distribution	恶意链接或传播恶意软件
+Impersonation or fake identity	冒充或虚假身份
+Sexual content outside 18+ spaces	18+ 区域外的色情内容
+Illegal goods or activity	非法商品或活动
+Harmful deception	有害欺骗
+Under the minimum age	未达最低年龄
+Sexual content involving minors in fiction	涉及未成年人的虚构色情内容
+Nonconsensual sexual content	未经同意的色情内容
+Privacy violation or doxxing	侵犯隐私或人肉搜索
+Unsolicited explicit content	未经请求的露骨内容
+Threats or violent speech	威胁或暴力言论
+Automated tools	自动化工具
+Not involved	未参与
+Flagged this for review	已标记待审核
+Note to the user	给用户的备注
+Internal note	内部备注
+Staff only. Saved as the first note on each decision and in the audit log.	仅工作人员可见；会作为每条处理决定的首条备注并写入审计日志。
+Delete all messages	删除全部消息
+Inactivity	长期不活跃
+POLLS (deprecated, removal only)	POLLS（已弃用，仅可移除）
+Sent from the official ReOverChat system account. Each recipient will receive the same content as a DM. Progress is observable on the	内容以官方 ReOverChat 系统账号发出，每位接收者都会收到相同内容的私信。发送进度可在
+Go to Dashboard	返回仪表盘
+Sign in with	使用以下方式登录
+Login	登录
+Description	描述
+Status	状态
+No results found.	未找到结果。

@@ -105,7 +105,7 @@ pub fn admin_layout_ext(
 
     html! {
         (DOCTYPE)
-        html lang="en" data-base-path=(base) {
+        html lang=(auth.locale.code()) data-base-path=(base) {
             head {
                 meta charset="UTF-8";
                 meta name="viewport" content="width=device-width, initial-scale=1.0";

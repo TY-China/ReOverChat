@@ -109,7 +109,80 @@ fn dynamic_translation(text: &str) -> Option<String> {
             }
         }
     }
+    // "Showing 50 of 85 entries"
+    if let Some(rest) = text.strip_prefix("Showing ") {
+        if let Some((shown, total)) = rest.split_once(" of ") {
+            if let Some(total) = total.strip_suffix(" entries") {
+                if is_digits(shown) && is_digits(total) {
+                    return Some(format!("显示 {shown} 条，共 {total} 条"));
+                }
+            }
+        }
+    }
+    // Page titles: "<Page> ~ ReOverChat Admin"
+    if let Some((page, suffix)) = text.split_once(" ~ ") {
+        if suffix.ends_with(" Admin") {
+            if let Some(zh) = zh_dict().get(page.trim()) {
+                return Some(format!("{zh} ~ {suffix}"));
+            }
+        }
+    }
+    // "{name}'s avatar"
+    if let Some(name) = text.strip_suffix("'s avatar") {
+        if !name.is_empty() {
+            return Some(format!("{name} 的头像"));
+        }
+    }
+    // "4 users on this instance"
+    if let Some(count) = text.strip_suffix(" users on this instance") {
+        if is_digits(count) {
+            return Some(format!("本实例共 {count} 位用户"));
+        }
+    }
+    // "21 jobs"
+    if let Some(count) = text.strip_suffix(" jobs") {
+        if is_digits(count) {
+            return Some(format!("{count} 个任务"));
+        }
+    }
+    // Login page title and sign-in buttons.
+    if let Some(rest) = text.strip_prefix("Login ~ ") {
+        return Some(format!("登录 ~ {rest}"));
+    }
+    if text == "Sign in with single sign-on" {
+        return Some("使用单点登录".to_owned());
+    }
+    if let Some(rest) = text.strip_prefix("Sign in with ") {
+        if !rest.is_empty() {
+            return Some(format!("使用 {rest} 登录"));
+        }
+    }
+    // "Pending Applications (0)"
+    if let Some(rest) = text.strip_prefix("Pending Applications (") {
+        if let Some(count) = rest.strip_suffix(')') {
+            if is_digits(count) {
+                return Some(format!("待审核申请（{count}）"));
+            }
+        }
+    }
+    // "0 groups of reports about the same user, webhook or community"
+    for (singular, plural) in [
+        (
+            " group of reports about the same user, webhook or community",
+            " groups of reports about the same user, webhook or community",
+        ),
+    ] {
+        if let Some(count) = text.strip_suffix(plural).or_else(|| text.strip_suffix(singular)) {
+            if is_digits(count) {
+                return Some(format!("关于同一用户、Webhook 或社区的举报共 {count} 组"));
+            }
+        }
+    }
     None
+}
+
+fn is_digits(value: &str) -> bool {
+    !value.is_empty() && value.chars().all(|c| c.is_ascii_digit())
 }
 
 pub fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {

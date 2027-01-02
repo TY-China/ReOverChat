@@ -246,12 +246,16 @@ async fn dashboard(State(state): State<AppState>) -> impl IntoResponse {
     )
 }
 
-async fn not_found(State(state): State<AppState>) -> impl IntoResponse {
+async fn not_found(State(state): State<AppState>, headers: axum::http::HeaderMap) -> impl IntoResponse {
     let config = state.config();
     let base = &config.base_path;
+    let locale = crate::i18n::resolve_locale(
+        crate::i18n::cookie_value(&headers, crate::i18n::LOCALE_COOKIE_NAME).as_deref(),
+        None,
+    );
     let body = maud::html! {
         (maud::DOCTYPE)
-        html lang="en" {
+        html lang=(locale.code()) {
             head {
                 meta charset="utf-8";
                 meta name="viewport" content="width=device-width, initial-scale=1";
@@ -278,5 +282,6 @@ async fn not_found(State(state): State<AppState>) -> impl IntoResponse {
             }
         }
     };
-    (StatusCode::NOT_FOUND, Html(body.into_string()))
+    let html = crate::i18n::translate_html(&body.into_string(), locale).into_owned();
+    (StatusCode::NOT_FOUND, Html(html))
 }
