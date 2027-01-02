@@ -5,7 +5,7 @@
 
 术语表：[glossary.zh-CN.md](glossary.zh-CN.md)。
 
-## 已翻译（16 页，核心页第一批）
+## 已翻译（17 页，核心页第一批）
 
 | 英文路径 | 中文标题 |
 | --- | --- |
@@ -25,8 +25,9 @@
 | `http-api/applications` | 应用 |
 | `http-api/connections` | 连接 |
 | `http-api/permissions` | 角色与权限 |
+| `http-api/guild-channels` | 服务器频道 |
 
-## 核心页待翻译（12 页）
+## 核心页待翻译（11 页）
 
 按用户指定的核心范围，以下页面仍为英文回退，建议按此顺序继续：
 
@@ -43,7 +44,6 @@
 | 9 | `http-api/users/current-user` | ~485 | 当前用户（核心） |
 | 10 | `http-api/threads` | ~410 | 子区（核心） |
 | 11 | `http-api/guild-members` | ~360 | 服务器成员（核心） |
-| 12 | `http-api/guild-channels` | ~180 | 服务器频道（核心） |
 
 其余侧边栏页面（自托管/管理 API/媒体代理/语音等）保持英文回退，按模块分批翻译。
 

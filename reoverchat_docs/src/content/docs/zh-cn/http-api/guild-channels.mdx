@@ -1,0 +1,205 @@
+---
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 服务器频道
+description: 列出、创建并重排服务器中的频道。
+---
+
+import RouteHeader from '@/components/RouteHeader.astro';
+
+服务器频道是服务器中的频道或分类。这些端点用于列出、创建与重排它们。要获取、修改或删除单个频道，请使用[频道路由](/zh-cn/http-api/channels/)。
+
+<a id="guild-channel-types"></a>
+
+## 服务器频道类型
+
+[创建服务器频道](#create-guild-channel)在 `type` 中接受这些[频道类型](/zh-cn/http-api/channels/#channel-types)。[子区](/zh-cn/http-api/threads/)单独创建。
+
+| 值 | 名称 | 说明 |
+| --- | --- | --- |
+| 0 | GUILD_TEXT | 带消息与慢速模式的文字频道 |
+| 2 | GUILD_VOICE | 带消息、语音会话与直播流的语音频道 |
+| 13 | GUILD_STAGE_VOICE<sup>2</sup> | 带消息、发言者与观众的[舞台频道](/zh-cn/voice/#stage-channels) |
+| 4 | GUILD_CATEGORY | 对频道分组并为其提供继承权限覆盖的分类 |
+| 5 | GUILD_ANNOUNCEMENT | 其消息可被[发布](/zh-cn/topics/announcement-channels/)到关注频道的文字频道 |
+| 15 | GUILD_FORUM<sup>1</sup> | 拥有[帖子](/zh-cn/http-api/forums/)而无自身消息的频道 |
+| 16 | GUILD_MEDIA<sup>1</sup> | 可[隐藏媒体下载选项](/zh-cn/http-api/forums/#channel-flags)的[论坛频道](/zh-cn/http-api/forums/) |
+| 998 | GUILD_LINK | 内容只有外部 URL 的频道 |
+
+<sup>1</sup> 仅接受来自机器人或声明了 [`channel_threads` 客户端能力](/zh-cn/http-api/threads/#client-capability)的会话。其他调用方得到 400 `INVALID_FORM_BODY`
+
+<sup>2</sup> 仅接受来自机器人或声明了 `stage_channels` 能力的会话，且服务器未禁用 `STAGE_CHANNELS_DISABLED`（[舞台频道](/zh-cn/voice/#stage-channels)）。否则请求返回 403 `STAGE_CHANNELS_UNAVAILABLE`；对没有该能力的调用方返回 400 `INVALID_FORM_BODY`
+
+<a id="create-permission-overwrite-object"></a>
+
+## 创建权限覆盖对象
+
+创建频道时在 `permission_overwrites` 中发送这些对象。之后的读取返回[权限覆盖对象](/zh-cn/http-api/channels/#permission-overwrite-object)。
+
+<a id="create-permission-overwrite-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 覆盖所针对的角色或成员的 ID |
+| type | integer | [权限覆盖类型](/zh-cn/http-api/channels/#permission-overwrite-types)：`0` 为角色，`1` 为成员 |
+| allow? | decimal string | 覆盖授予的[权限](/zh-cn/http-api/permissions/)位（默认 0） |
+| deny? | decimal string | 覆盖移除的[权限](/zh-cn/http-api/permissions/)位（默认 0） |
+
+<a id="channel-position-object"></a>
+
+## 频道位置对象
+
+[修改服务器频道位置](#modify-guild-channel-positions)请求体中的一项。API 按顺序应用各项。
+
+<a id="channel-position-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| id | snowflake | 要移动的频道的 ID |
+| position?<sup>1</sup> | integer | 在目标同级中的索引（最小 0） |
+| parent_id?<sup>2</sup> | ?snowflake | 新的父分类，null 表示移到服务器根 |
+| preceding_sibling_id?<sup>3</sup> | ?snowflake | 紧邻此频道之前的同级，null 表示放在最前 |
+| lock_permissions?<sup>4</sup> | boolean | 是否把目标分类的覆盖复制到该频道（默认 false） |
+
+<sup>1</sup> 仅当省略 `preceding_sibling_id` 时使用。`position` 超出最后一个同级时把频道放在最后。两者都未给出时，语音或舞台频道放在最后，其他频道放在第一个语音或舞台频道之前
+
+<sup>2</sup> 省略该字段保持当前父级。分类不能有父级
+
+<sup>3</sup> 必须与目标父级相同。同级为分类时，频道放在该分类及其子项之后
+
+<sup>4</sup> 仅当同一条目把频道移入某个分类时生效，并替换该频道的覆盖
+
+<a id="example"></a>
+
+### 示例
+
+```json
+[
+  {
+    "id": "1501314400000098182",
+    "parent_id": "1501314400000098100",
+    "preceding_sibling_id": null,
+    "lock_permissions": true
+  }
+]
+```
+
+<a id="list-guild-channels"></a>
+
+## 列出服务器频道
+
+<RouteHeader method="GET" path="/v1/guilds/{guild_id}/channels" bot />
+
+返回你在服务器中能看到的[频道对象](/zh-cn/http-api/channels/#channel-object)，不分页。你必须是成员，或是[访问者](/zh-cn/http-api/guilds/#visiting-guilds)——访问者只能得到 @everyone 可见的频道，且每个频道只有其 @everyone 覆盖。只要你能看到分类中的至少一个频道，该分类就被包含。论坛与媒体频道只对带 `channel_threads` 的调用方包含，子区从不包含。
+
+<a id="list-guild-channels-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | array[[频道](/zh-cn/http-api/channels/#channel-object)对象] | 已返回可见频道 |
+
+速率限制为每 10 秒 60 次请求，分桶 `guild:channels:list::guild_id`。
+
+<a id="create-guild-channel"></a>
+
+## 创建服务器频道
+
+<RouteHeader method="POST" path="/v1/guilds/{guild_id}/channels" bot auditReason mfa />
+
+创建频道并返回其[频道对象](/zh-cn/http-api/channels/#channel-object)。发送 `parent_id` 时你需要在父分类中拥有 [MANAGE_CHANNELS](/zh-cn/http-api/permissions/)，否则需要在服务器中拥有。发送 `permission_overwrites` 还需要在那里拥有 [MANAGE_ROLES](/zh-cn/http-api/permissions/) 以及你允许的每一位。ReOverChat 会向能查看该频道的会话发送 [Channel Create](/zh-cn/gateway/events/#channel-create)。
+
+<a id="create-guild-channel-json-body"></a>
+
+### JSON 请求体
+
+论坛频道还接受[论坛字段表](/zh-cn/http-api/forums/#creating-and-modifying-a-forum)中的每个字段。媒体频道接受该[表](/zh-cn/http-api/forums/#creating-and-modifying-a-forum)中除 `default_forum_layout` 外的每个字段。不适用于该频道类型的字段会被忽略。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| type | integer | [服务器频道类型](#guild-channel-types) |
+| name<sup>1</sup> | string | 频道名称（规范化后 1-100 个字符） |
+| topic? | ?string | 频道主题（1-1024 个字符；论坛或媒体频道为 1-4096） |
+| url?<sup>2</sup> | ?string | 链接频道的目标 URL |
+| parent_id?<sup>3</sup> | ?snowflake | 父分类 |
+| bitrate?<sup>4</sup> | ?integer | 语音频道码率（比特每秒，8000-384000，默认 64000）；舞台频道为 8000-64000 |
+| user_limit? | ?integer | 语音频道占用上限（0-99，0 表示不限制）；舞台频道为 0-10000，其中 0 表示实例上限 |
+| voice_connection_limit? | ?integer | 单个用户在该语音频道中的同时语音连接数（1-100，默认 5） |
+| rate_limit_per_user? | ?integer | 慢速模式间隔（秒，0-21600，默认 0） |
+| permission_overwrites?<sup>5</sup> | array[[创建权限覆盖](#create-permission-overwrite-object)对象] | 完整的初始覆盖集合 |
+| nsfw?<sup>6</sup> | boolean | `true` 标记频道为 18+，`false` 表示继承该标记 |
+| nsfw_override?<sup>6</sup> | ?boolean | 显式的 18+ 标记，null 表示先继承父分类、再继承服务器 |
+| content_warning_level?<sup>7</sup> | integer | [内容警告级别](/zh-cn/http-api/channels/#content-warning-levels)（默认 0） |
+| content_warning_text? | ?string | 内容警告文本（最多 200 个字符），null 表示继承 |
+| default_auto_archive_duration?<sup>8</sup> | ?integer | 默认的[自动归档时长](/zh-cn/http-api/threads/#auto-archive-durations)，null 表示无 |
+| default_thread_rate_limit_per_user?<sup>8</sup> | ?integer | 新子区继承的慢速模式间隔（秒，0-21600），null 表示无 |
+
+<sup>1</sup> 控制字符被移除，空白被折叠。文字、公告、论坛或媒体频道名还会转为小写，空格变成连字符，并移除 `-`、`.`、`_` 以外的 ASCII 标点——除非服务器拥有 [TEXT_CHANNEL_FLEXIBLE_NAMES](/zh-cn/http-api/guilds/#guild-features)。处理后为空的名称返回字段代码 `NAME_EMPTY_AFTER_NORMALIZATION`
+
+<sup>2</sup> 最多 2048 个字符、不含凭据的 `http` 或 `https` URL
+
+<sup>3</sup> 必须是同一服务器中的分类，否则请求返回 `INVALID_PARENT_CHANNEL` 或 `PARENT_MUST_BE_CATEGORY`。创建分类时发送 `parent_id` 返回 `CATEGORIES_CANNOT_HAVE_PARENTS`
+
+<sup>4</sup> 除非服务器拥有[音频码率特性](/zh-cn/http-api/guilds/#guild-features)，否则码率上限为 96000
+
+<sup>5</sup> 省略时，分类中的频道复制该分类的覆盖。给出该字段（即使是空数组）则替换它们
+
+<sup>6</sup> 两者同时发送时使用 `nsfw_override`。两者都省略时先继承父分类、再继承服务器
+
+<sup>7</sup> `1` 表示开启警告。其他任何值都存为 `0`，即从父分类与服务器继承警告
+
+<sup>8</sup> 仅文字、公告、论坛与媒体频道，且需来自机器人或带 `channel_threads` 客户端能力的会话
+
+[限制键](/zh-cn/http-api/instance/#limit-keys)`max_guild_channels` 与 `max_channels_per_category` 限制服务器内与单个分类内的频道数。
+
+在分类中，新的语音或舞台频道放在最后，其他频道放在文字频道之后。舞台频道忽略 `voice_connection_limit`。在分类之外，新频道放在最后。
+
+<a id="create-guild-channel-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 200 | [频道](/zh-cn/http-api/channels/#channel-object)对象 | 频道已创建 |
+| 400 | [错误响应](/zh-cn/http-api/#error-response) | 达到限制时 `MAX_GUILD_CHANNELS` 或 `MAX_CATEGORY_CHANNELS`；在服务器的 [MFA 等级](/zh-cn/http-api/guilds/#mfa-levels)下为 `TWO_FACTOR_REQUIRED` |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 缺少所需权限，返回 `MISSING_PERMISSIONS` |
+
+速率限制为每分钟 10 次请求，分桶 `guild:channel:create::guild_id`。
+
+<a id="modify-guild-channel-positions"></a>
+
+## 修改服务器频道位置
+
+<RouteHeader method="PATCH" path="/v1/guilds/{guild_id}/channels" bot mfa />
+
+移动频道与分类并返回 204。你需要在服务器中拥有 [MANAGE_CHANNELS](/zh-cn/http-api/permissions/)。当某条目设置了 `lock_permissions` 并改变父级时，你还需要在被移动的频道中拥有 [MANAGE_ROLES](/zh-cn/http-api/permissions/) 以及该复制所增加或移除的每一位。ReOverChat 对每个改变顺序的条目发送 [Channel Update Bulk](/zh-cn/gateway/events/#channel-update-bulk)，且该移动不会向审计日志写入条目。
+
+<a id="modify-guild-channel-positions-json-body"></a>
+
+### JSON 请求体
+
+请求体是一个[频道位置对象](#channel-position-object)数组。对没有 `channel_threads` 的调用方，论坛与媒体频道视为不存在；对没有 `stage_channels` 的调用方，舞台频道视为不存在。在分类中，语音与舞台频道必须位于其他频道之后。
+
+API 在移动任何东西之前会检查请求中的每个频道、父级与同级是否存在。其他检查逐条进行，失败的条目不会撤销之前已应用的条目。位置从 1 重新编号，你未指定的频道也可能移动。
+
+<a id="modify-guild-channel-positions-response"></a>
+
+### 响应
+
+| 状态 | 响应体 | 条件 |
+| --- | --- | --- |
+| 204 | 空 | 层级已应用 |
+| 400<sup>1</sup> | [错误响应](/zh-cn/http-api/#error-response) | 某条目无效、目标分类已满，或需要双因素认证 |
+| 403 | [错误响应](/zh-cn/http-api/#error-response) | 缺少所需权限，返回 `MISSING_PERMISSIONS` |
+| 423 | [错误响应](/zh-cn/http-api/#error-response) | 该服务器中另一个重排仍在进行时 `GENERAL_ERROR`。按 `Retry-After` 头等待后重试 |
+
+<sup>1</sup> 字段错误为 `INVALID_FORM_BODY`，代码包括 `CHANNEL_NOT_FOUND`、`INVALID_CHANNEL_ID`、`INVALID_PARENT_CHANNEL`、`PARENT_MUST_BE_CATEGORY`、`CATEGORIES_CANNOT_HAVE_PARENTS`、`PRECEDING_CHANNEL_MUST_SHARE_PARENT`、`CANNOT_POSITION_CHANNEL_RELATIVE_TO_ITSELF` 或 `VOICE_CHANNELS_CANNOT_BE_ABOVE_TEXT_CHANNELS`。分类已满返回 `MAX_CATEGORY_CHANNELS`，缺少双因素认证返回 `TWO_FACTOR_REQUIRED`
+
+失败的 `lock_permissions` 复制返回 403 `MISSING_PERMISSIONS` 但保留移动。该复制不发送网关事件。请重新读取频道查看结果。
+
+速率限制为每 10 秒 30 次请求，分桶 `guild:channel:positions::guild_id`。
