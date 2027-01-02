@@ -67,3 +67,4 @@ docker rmi ghcr.io/ty-china/reoverchat-docs:$TAG   # 释放约 100MB
 - 镜像：`ghcr.io/ty-china/reoverchat-docs:2027.102.110250-746a7b0`（digest `sha256:806a47f6…`，约 97.6MB），服务器抽取后已删除镜像。
 - 静态目录：`/www/wwwroot/reoverchat-docs/`（51MB，含 `pagefind/` 搜索索引与 `_redirects/`）。
 - 验证：`/docs/` 200、`/docs/zh-cn/` 200、`/docs/http-api/gateway/` 200、`/docs/zh-cn/http-api/gateway/` 200（标题「网关 | ReOverChat 文档」）、`/docs/pagefind/pagefind.js` 200、`/docs/nonexistent-xyz/` 404；主站 `/`、`/admin/login`、`/branding/reoverchat-icon.png` 200。
+- 第二次部署（2027-01-02 19:15）：镜像 `ghcr.io/ty-china/reoverchat-docs:2027.102.111342-decf164`（含 `http-api/permissions` 中文页）。旧静态目录保留为 `/www/wwwroot/reoverchat-docs.old1798888551`（51MB，可回滚，确认无误后可删）。
