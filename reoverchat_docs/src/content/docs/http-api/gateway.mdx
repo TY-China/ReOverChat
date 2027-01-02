@@ -1,26 +1,33 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Gateway
-description: The bot endpoint that returns the Gateway URL, shard count and session start limit.
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 网关
+description: 返回网关 URL、分片数量与会话启动限制的机器人端点。
 ---
 
 import RouteHeader from '@/components/RouteHeader.astro';
 
-Bots call this endpoint to get the URL for the [Gateway](/gateway/overview/) WebSocket. User clients get the same URL from `endpoints.gateway` in [instance discovery](/http-api/instance/#instance-endpoints-object).
+机器人调用此端点获取[网关](/gateway/overview/) WebSocket 的 URL。用户客户端从[实例发现](/http-api/instance/#instance-endpoints-object)中的 `endpoints.gateway` 获取同一个 URL。
 
-## Gateway information object
+<a id="gateway-information-object"></a>
 
-### Structure
+## 网关信息对象
 
-| Field | Type | Description |
+<a id="gateway-information-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| url | string | The `ws` or `wss` Gateway URL |
-| shards | integer | The recommended shard count, one for every 2,500 guilds the bot is in, rounded up, and at least `1` |
-| session_start_limit | [session start limit](#session-start-limit-object) object | Session start values, the same on every call |
+| url | string | `ws` 或 `wss` 网关 URL |
+| shards | integer | 建议的分片数量：机器人所在服务器每 2,500 个分一片，向上取整，至少为 `1` |
+| session_start_limit | [会话启动限制](#session-start-limit-object) 对象 | 会话启动值，每次调用都相同 |
 
-Add the [connection parameters](/gateway/overview/#connection-parameters) to `url` before you connect. To split a bot across more than one shard, [pass `shard` in Identify](/gateway/overview/#sharding).
+连接前，把[连接参数](/gateway/overview/#connection-parameters)加到 `url` 上。若要跨多个分片拆开机器人，请[在 Identify 中传入 `shard`](/gateway/overview/#sharding)。
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -35,30 +42,38 @@ Add the [connection parameters](/gateway/overview/#connection-parameters) to `ur
 }
 ```
 
-## Session start limit object
+<a id="session-start-limit-object"></a>
 
-The API returns the same values on every call, and the Gateway doesn't use them. The limits the Gateway enforces are on [Limits and rate limits](/gateway/limits-and-rate-limits/#session-lifecycle).
+## 会话启动限制对象
 
-### Structure
+该 API 每次调用都返回相同的值，网关本身并不使用它们。网关实际执行的限制见[限制与速率限制](/gateway/limits-and-rate-limits/#session-lifecycle)。
 
-| Field | Type | Description |
+<a id="session-start-limit-object-structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| total | integer | Always `1000` |
-| remaining | integer | Always `999` |
-| reset_after | integer | Always `14400000` (four hours, in milliseconds) |
-| max_concurrency | integer | Always `1` |
+| total | integer | 始终为 `1000` |
+| remaining | integer | 始终为 `999` |
+| reset_after | integer | 始终为 `14400000`（四小时，以毫秒计） |
+| max_concurrency | integer | 始终为 `1` |
 
-## Get Gateway information
+<a id="get-gateway-information"></a>
+
+## 获取网关信息
 
 <RouteHeader method="GET" path="/v1/gateway/bot" bot />
 
-Returns a [Gateway information object](#gateway-information-object). The `Authorization` header takes `Bot <token>`, `Bearer <token>` or the bare token. The token must be a working [bot token](/authentication/#bot-tokens).
+返回一个[网关信息对象](#gateway-information-object)。`Authorization` 头接受 `Bot <token>`、`Bearer <token>` 或裸令牌。该令牌必须是有效的[机器人令牌](/authentication/#bot-tokens)。
 
-### Response
+<a id="response"></a>
 
-| Status | Body | Condition |
+### 响应
+
+| 状态 | 响应体 | 条件 |
 | --- | --- | --- |
-| 200 | [Gateway information](#gateway-information-object) object | The token is a working bot token |
-| 401 | [error response](/http-api/#error-response) | `MISSING_AUTHORIZATION` with no token, `INVALID_AUTH_TOKEN` when the token is not a working bot token |
+| 200 | [网关信息](#gateway-information-object)对象 | 令牌是有效的机器人令牌 |
+| 401 | [错误响应](/http-api/#error-response) | 没有令牌时返回 `MISSING_AUTHORIZATION`；令牌不是有效的机器人令牌时返回 `INVALID_AUTH_TOKEN` |
 
-The rate limit is 60 requests per minute for each bot, or for each client IP address when the request has no working `Bot ` token, on the `gateway:bot_info` bucket.
+速率限制为每个机器人每分钟 60 次请求；若请求没有有效的 `Bot ` 令牌，则按客户端 IP 地址计，分桶为 `gateway:bot_info`。

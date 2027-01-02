@@ -1,39 +1,48 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Rate limits
-description: How the HTTP API limits requests, the 429 response and the rate limit headers.
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 速率限制
+description: HTTP API 如何限制请求、429 响应以及速率限制响应头。
 ---
 
-Too many requests return 429 with `code` set to `RATE_LIMITED`. Wait `retry_after` seconds from the [response body](#rate-limit-response-object) and send the request again.
+请求过多时会返回 429，`code` 为 `RATE_LIMITED`。请按[响应体](#rate-limit-response-object)中的 `retry_after` 秒数等待后重发请求。
 
-## Buckets
+<a id="buckets"></a>
 
-Every HTTP API and Admin API operation declares a bucket, and its reference section says how many requests the bucket allows. A bucket name with a path parameter, such as `guild:emojis:list::guild_id`, has an allowance for each value of that parameter.
+## 分桶
 
-Each caller has its own allowance, and a user session, a bot token, an Admin API key and an OAuth2 application count as separate callers even on the same account.
+每个 HTTP API 与管理 API 操作都声明一个分桶，其参考章节会说明该桶允许的请求数。名称中带路径参数的分桶（例如 `guild:emojis:list::guild_id`）会为该参数的每个值分别计算配额。
 
-A request with no token counts against the client IP address, or its `/64` for IPv6.
+每个调用方有自己的配额；即使同一账号，用户会话、机器人令牌、管理 API 密钥与 OAuth2 应用也分别视为不同的调用方。
 
-Each request also counts against a global bucket of 50 requests per second for each caller. An account with the [`HIGH_GLOBAL_RATE_LIMIT`](/admin-api/users/#account-flags) flag gets 1,200 requests per second, and an account with [`RATE_LIMIT_BYPASS`](/admin-api/users/#account-flags) skips the global bucket and every route bucket. The [limits enforced inside a handler](#limits-enforced-inside-a-handler) still apply to it.
+没有令牌的请求按客户端 IP 地址计数；IPv6 按 `/64` 网段计数。
 
-Executing a webhook, including its GitHub, Slack, Instatus and Libredesk callbacks, getting, editing or deleting its messages through the webhook's token URL, and [Receive Stripe webhook](/http-api/billing/#receive-stripe-webhook) don't count against the global bucket.
+每个请求还计入每个调用方每秒 50 次的全局桶。拥有 [`HIGH_GLOBAL_RATE_LIMIT`](/admin-api/users/#account-flags) 标志的账号为每秒 1,200 次；拥有 [`RATE_LIMIT_BYPASS`](/admin-api/users/#account-flags) 的账号跳过全局桶与所有路由桶，但仍受[处理器内部实施的其他限制](#limits-enforced-inside-a-handler)约束。
 
-Buckets refill continuously. A request still counts when the API rejects it with an error.
+执行 webhook（含 GitHub、Slack、Instatus 与 Libredesk 回调）、通过 webhook 的令牌 URL 获取/编辑/删除其消息，以及[接收 Stripe webhook](/http-api/billing/#receive-stripe-webhook) 不计入全局桶。
 
-## Rate limit response object
+分桶持续补充。即使 API 以错误拒绝了请求，该请求仍然计数。
 
-A 429 body adds two fields to the [error response](/http-api/#error-response).
+<a id="rate-limit-response-object"></a>
 
-### Structure
+## 速率限制响应对象
 
-| Field | Type | Description |
+429 响应体在[错误响应](/http-api/#error-response)的基础上增加两个字段。
+
+<a id="structure"></a>
+
+### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| code | string | `RATE_LIMITED`, or a more specific code from one of the [operation limits](#limits-enforced-inside-a-handler) |
-| message | string | The rate limit message in the request's [locale](/topics/locales/#negotiation) |
-| global | boolean | Whether the global bucket denied the request |
-| retry_after | number | The seconds to wait, as a decimal (at least 0.001) for a bucket denial and in whole seconds for most operation limits |
+| code | string | `RATE_LIMITED`，或来自某个[操作限制](#limits-enforced-inside-a-handler)的更具体代码 |
+| message | string | 按请求[语言区域](/topics/locales/#negotiation)显示的速率限制消息 |
+| global | boolean | 是否由全局桶拒绝了该请求 |
+| retry_after | number | 需要等待的秒数：分桶拒绝时为小数（至少 0.001），大多数操作限制为整数秒 |
 
-### Example
+<a id="example"></a>
+
+### 示例
 
 ```json
 {
@@ -44,98 +53,116 @@ A 429 body adds two fields to the [error response](/http-api/#error-response).
 }
 ```
 
-## Rate limit headers
+<a id="rate-limit-headers"></a>
 
-Every 429 has `Retry-After`. A 429 with the [rate limit response object](#rate-limit-response-object) also has `X-RateLimit-Scope`, and a route bucket denial has the other `X-RateLimit-*` headers too. Successful responses have the route headers only for a bot token or a webhook token.
+## 速率限制响应头
 
-| Field | Type | Description |
+每个 429 都有 `Retry-After`。带[速率限制响应对象](#rate-limit-response-object)的 429 还有 `X-RateLimit-Scope`，路由分桶拒绝时还会有其余 `X-RateLimit-*` 响应头。成功响应只在机器人令牌或 webhook 令牌时才带路由响应头。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| Retry-After? | string | The seconds to wait, rounded up to a whole number (at least 1) |
-| X-RateLimit-Scope? | string | The [scope](#scopes) that denied the request |
-| X-RateLimit-Global? | string | `true` when the global bucket denied the request, sent with no route headers |
-| X-RateLimit-Limit? | string | The most requests the route bucket allows at once |
-| X-RateLimit-Remaining? | string | The requests the route bucket allows right now, 0 on a denial |
-| X-RateLimit-Reset? | string | The Unix time in seconds when the route bucket is full again |
-| X-RateLimit-Reset-After? | string | The seconds until the route bucket is full again |
-| X-RateLimit-Bucket? | string | A 16-character hex ID for the route bucket, left out on an operation limit |
+| Retry-After? | string | 需要等待的秒数，向上取整（至少 1） |
+| X-RateLimit-Scope? | string | 拒绝该请求的[范围](#scopes) |
+| X-RateLimit-Global? | string | 全局桶拒绝时为 `true`，且不发送路由响应头 |
+| X-RateLimit-Limit? | string | 路由桶一次允许的最多请求数 |
+| X-RateLimit-Remaining? | string | 路由桶当前还允许的请求数，被拒时为 0 |
+| X-RateLimit-Reset? | string | 路由桶再次满额时的 Unix 时间（秒） |
+| X-RateLimit-Reset-After? | string | 路由桶再次满额还需等待的秒数 |
+| X-RateLimit-Bucket? | string | 该路由桶的 16 位十六进制 ID；触发操作限制时不发送 |
 
-The reset headers say when the bucket is full again, and `retry_after` says when you can send one more request. Browser clients can't read these headers across origins and should use `retry_after` from the body.
+重置类响应头说明分桶何时再次满额，而 `retry_after` 说明何时可以再发一个请求。浏览器客户端无法跨域读取这些响应头，应使用响应体中的 `retry_after`。
 
-### Scopes
+<a id="scopes"></a>
 
-| Value | Description |
+### 范围
+
+| 值 | 说明 |
 | --- | --- |
-| user | A route bucket, counted for you alone |
-| global | The global bucket |
-| shared | An allowance shared with other members, such as the announcement channel limits or the sounds in a voice call |
+| user | 路由桶，仅为你个人计数 |
+| global | 全局桶 |
+| shared | 与其他成员共享的配额，例如公告频道限制或语音通话中的音效 |
 
-## Handling a 429
+<a id="handling-a-429"></a>
 
-- Use the body's `retry_after`, since `Retry-After` rounds up to whole seconds.
-- When `global` is true, pause every request that uses that token.
-- For a bot, read `X-RateLimit-Remaining` on every successful response, and slow down your requests as the value gets close to 0.
+## 处理 429
 
-## Limits enforced inside a handler
+- 使用响应体里的 `retry_after`，因为 `Retry-After` 已向上取整为整秒。
+- 当 `global` 为 true 时，暂停使用该令牌的所有请求。
+- 对机器人而言，在每个成功响应上读取 `X-RateLimit-Remaining`，并在它接近 0 时降低请求速率。
 
-Some operations have extra limits apart from the route and global buckets, and `RATE_LIMIT_BYPASS` doesn't skip them.
+<a id="limits-enforced-inside-a-handler"></a>
 
-### Limits that return 429
+## 处理器内部实施的限制
 
-These return 429 with the [rate limit response object](#rate-limit-response-object) and the [headers](#rate-limit-headers).
+部分操作在路由桶与全局桶之外还有额外限制，且 `RATE_LIMIT_BYPASS` 不会跳过它们。
 
-| Operation | Limit |
+<a id="limits-that-return-429"></a>
+
+### 返回 429 的限制
+
+以下限制返回 429，并带有[速率限制响应对象](#rate-limit-response-object)与[响应头](#rate-limit-headers)。
+
+| 操作 | 限制 |
 | --- | --- |
-| [Log in with a password](/http-api/authentication/#log-in-with-a-password) | 5 per 15 minutes for one email address, and 10 failed logins per 30 minutes from one IP address |
-| [Register an account](/http-api/authentication/#register-an-account) | 3 per 15 minutes for one email address, 3 per hour for one IP address and 15 per hour for one subnet |
-| [Resend email verification](/http-api/authentication/#resend-email-verification) | 3 per 15 minutes for one account |
-| [Request password recovery](/http-api/authentication/#request-password-recovery) | 5 per 30 minutes for one email address and 20 per 30 minutes for one IP address |
-| [Recover an account](/http-api/authentication/#recover-an-account) | 10 per 30 minutes from one IP address, and 5 per 30 minutes for one username from one IP address |
-| [Start email change](/http-api/users/email-and-password/#start-email-change) | 3 code sends to the current address and 5 to the new one per 15 minutes, and one every 30 seconds per ticket |
-| [Start password change](/http-api/users/email-and-password/#start-password-change) | 3 code sends per 15 minutes, and one every 30 seconds per ticket |
-| [Submit message report flow](/http-api/reports/#submit-message-report-flow) | 100 reports per hour for one reporter, 30 in one channel, 50 in one community and 20 for one message from all reporters. A report with a highest-priority reason doesn't count towards any of these limits |
-| [Create DSA report](/http-api/reports/#create-dsa-report) | 100 reports per hour for one email address |
+| [密码登录](/http-api/authentication/#log-in-with-a-password) | 同一邮箱地址每 15 分钟 5 次，同一 IP 地址每 30 分钟 10 次登录失败 |
+| [注册账号](/http-api/authentication/#register-an-account) | 同一邮箱地址每 15 分钟 3 次，同一 IP 地址每小时 3 次，同一子网每小时 15 次 |
+| [重发邮箱验证](/http-api/authentication/#resend-email-verification) | 同一账号每 15 分钟 3 次 |
+| [请求找回密码](/http-api/authentication/#request-password-recovery) | 同一邮箱地址每 30 分钟 5 次，同一 IP 地址每 30 分钟 20 次 |
+| [找回账号](/http-api/authentication/#recover-an-account) | 同一 IP 地址每 30 分钟 10 次；同一 IP 地址对同一用户名每 30 分钟 5 次 |
+| [开始邮箱变更](/http-api/users/email-and-password/#start-email-change) | 每 15 分钟向当前地址发送 3 次、向新地址发送 5 次验证码；每个票据每 30 秒一次 |
+| [开始密码变更](/http-api/users/email-and-password/#start-password-change) | 每 15 分钟发送 3 次验证码；每个票据每 30 秒一次 |
+| [提交消息举报流程](/http-api/reports/#submit-message-report-flow) | 同一举报人每小时 100 条、同一频道 30 条、同一社区 50 条、同一消息（所有举报人合计）20 条。最高优先级理由的举报不计入这些限制 |
+| [创建 DSA 举报](/http-api/reports/#create-dsa-report) | 同一邮箱地址每小时 100 条 |
 
-On an instance where people sign in with a username, a password login allows 5 attempts per 15 minutes for one username from one IP address and 100 failed logins per hour for one username, and the IP address limit still applies.
+在使用用户名登录的实例上，密码登录对同一 IP 地址的同一用户名每 15 分钟允许 5 次尝试，同一用户名每小时允许 100 次登录失败，同时仍适用 IP 地址限制。
 
-Registering an [instant account](/admin-api/instance/#auth-configuration-object) doesn't use the limits of [Register an account](/http-api/authentication/#register-an-account). It allows 5 per hour and 20 per day from one IP address and 40 per hour from one subnet.
+注册[即时账号](/admin-api/instance/#auth-configuration-object)不使用[注册账号](/http-api/authentication/#register-an-account)的限制。它允许同一 IP 地址每小时 5 次、每天 20 次，同一子网每小时 40 次。
 
-[Resend IP authorisation](/http-api/authentication/#resend-ip-authorization) allows one resend per ticket, 30 seconds or more after the ticket was issued. An earlier resend returns 429 `IP_AUTHORIZATION_RESEND_COOLDOWN` with `retry_after` and `resend_available_in` in the body, a `Retry-After` header and no `X-RateLimit-*` headers. A second resend returns 400 `IP_AUTHORIZATION_RESEND_LIMIT_EXCEEDED` for that ticket.
+[重发 IP 授权](/http-api/authentication/#resend-ip-authorization)每个票据只允许重发一次，且需在票据签发 30 秒之后。过早重发会返回 429 `IP_AUTHORIZATION_RESEND_COOLDOWN`，响应体带 `retry_after` 与 `resend_available_in`、`Retry-After` 响应头，但没有 `X-RateLimit-*` 响应头。对该票据第二次重发会返回 400 `IP_AUTHORIZATION_RESEND_LIMIT_EXCEEDED`。
 
-### Announcement channel limits
+<a id="announcement-channel-limits"></a>
 
-These return `X-RateLimit-Scope` set to `shared`. Everyone who publishes in the channel or edits one of its published messages draws on the same allowance.
+### 公告频道限制
 
-| Limit | Code |
+这些限制返回的 `X-RateLimit-Scope` 为 `shared`。在该频道发布或编辑其已发布消息的所有人共用同一配额。
+
+| 限制 | 代码 |
 | --- | --- |
-| 10 [crossposts](/http-api/messages/#crosspost-message) from one channel, then one every 6 minutes | `MESSAGE_CROSSPOST_RATE_LIMITED` |
-| 3 edits of one published message, then one every 20 minutes | `PUBLISHED_MESSAGE_EDIT_RATE_LIMITED` |
+| 同一频道 10 次[交叉发布](/http-api/messages/#crosspost-message)，之后每 6 分钟 1 次 | `MESSAGE_CROSSPOST_RATE_LIMITED` |
+| 对同一条已发布消息 3 次编辑，之后每 20 分钟 1 次 | `PUBLISHED_MESSAGE_EDIT_RATE_LIMITED` |
 
-### Limits that return 400
+<a id="limits-that-return-400"></a>
 
-These return 400 `INVALID_FORM_BODY` with a [validation error](/http-api/#validation-error-object) whose `code` says which limit you hit, and no `retry_after` or rate limit headers. The username limit applies to [Modify current user](/http-api/users/current-user/#modify-current-user) and [Update bot profile](/http-api/applications/#update-bot-profile). The other profile limits apply to [Modify current user](/http-api/users/current-user/#modify-current-user) and to [Modify current guild member](/http-api/guild-members/#modify-current-guild-member), which counts them per guild.
+### 返回 400 的限制
 
-| Change | Limit | Validation code |
+这些限制返回 400 `INVALID_FORM_BODY` 及一个[校验错误](/http-api/#validation-error-object)，其 `code` 说明命中了哪项限制，且没有 `retry_after` 或速率限制响应头。用户名限制适用于[修改当前用户](/http-api/users/current-user/#modify-current-user)与[更新机器人资料](/http-api/applications/#update-bot-profile)。其他资料限制适用于[修改当前用户](/http-api/users/current-user/#modify-current-user)与[修改当前服务器成员](/http-api/guild-members/#modify-current-guild-member)（后者按服务器分别计数）。
+
+| 变更 | 限制 | 校验码 |
 | --- | --- | --- |
-| Username | 5 username or discriminator changes per 3 hours | `USERNAME_CHANGED_TOO_MANY_TIMES` |
-| Biography | 25 changes per 30 minutes | `BIO_CHANGED_TOO_MANY_TIMES` |
-| Pronouns | 25 changes per 30 minutes | `PRONOUNS_CHANGED_TOO_MANY_TIMES` |
-| Accent colour | 25 changes per 30 minutes | `ACCENT_COLOR_CHANGED_TOO_MANY_TIMES` |
-| Avatar | 25 changes per 30 minutes | `AVATAR_CHANGED_TOO_MANY_TIMES` |
-| Banner | 25 changes per 30 minutes | `BANNER_CHANGED_TOO_MANY_TIMES` |
-| [Voice activity sharing](/http-api/users/settings/#modify-voice-activity-sharing) | 1 change per 24 hours | `VOICE_ACTIVITY_SHARING_ON_COOLDOWN` |
-| [TOTP login](/http-api/authentication/#complete-login-with-totp) | 10 attempts per 15 minutes, and 5 per 5 minutes on one MFA ticket | `INVALID_CODE` |
-| [Sudo mode](/http-api/users/mfa/#sudo-mode) with TOTP | 10 attempts per 15 minutes | `INVALID_MFA_CODE` |
+| 用户名 | 每 3 小时 5 次用户名或 discriminator 变更 | `USERNAME_CHANGED_TOO_MANY_TIMES` |
+| 简介 | 每 30 分钟 25 次 | `BIO_CHANGED_TOO_MANY_TIMES` |
+| 代词 | 每 30 分钟 25 次 | `PRONOUNS_CHANGED_TOO_MANY_TIMES` |
+| 主题色 | 每 30 分钟 25 次 | `ACCENT_COLOR_CHANGED_TOO_MANY_TIMES` |
+| 头像 | 每 30 分钟 25 次 | `AVATAR_CHANGED_TOO_MANY_TIMES` |
+| 横幅 | 每 30 分钟 25 次 | `BANNER_CHANGED_TOO_MANY_TIMES` |
+| [语音活动共享](/http-api/users/settings/#modify-voice-activity-sharing) | 每 24 小时 1 次 | `VOICE_ACTIVITY_SHARING_ON_COOLDOWN` |
+| [TOTP 登录](/http-api/authentication/#complete-login-with-totp) | 每 15 分钟 10 次尝试；同一 MFA 票据每 5 分钟 5 次 | `INVALID_CODE` |
+| 使用 TOTP 的 [Sudo 模式](/http-api/users/mfa/#sudo-mode) | 每 15 分钟 10 次尝试 | `INVALID_MFA_CODE` |
 
-The TOTP login limits also apply to [Complete login with WebAuthn MFA](/http-api/authentication/#complete-login-with-webauthn-mfa).
+TOTP 登录限制同样适用于[使用 WebAuthn MFA 完成登录](/http-api/authentication/#complete-login-with-webauthn-mfa)。
 
-When you hit the MFA ticket limit, the ticket is deleted and you have to log in again.
+命中 MFA 票据限制时，该票据会被删除，你需要重新登录。
 
-## Slowmode
+<a id="slowmode"></a>
 
-When a channel's `rate_limit_per_user` is N, each member can send one message every N seconds. A send that comes too early returns 400 `SLOWMODE_RATE_LIMITED` with `retry_after` in the body and a `Retry-After` header.
+## 慢速模式
 
-Bots and members with [BYPASS_SLOWMODE](/http-api/permissions/) aren't limited. [Get channel slowmode state](/http-api/channels/#get-channel-slowmode-state) returns how long you have to wait before you send.
+当频道的 `rate_limit_per_user` 为 N 时，每位成员每 N 秒可发送一条消息。过早发送会返回 400 `SLOWMODE_RATE_LIMITED`，响应体带 `retry_after` 且有 `Retry-After` 响应头。
 
-## Gateway and media
+机器人与拥有 [BYPASS_SLOWMODE](/http-api/permissions/) 的成员不受限制。[获取频道慢速模式状态](/http-api/channels/#get-channel-slowmode-state)会返回你需要等待多久才能发送。
 
-The Gateway has [its own limits](/gateway/limits-and-rate-limits/). The [Media Proxy](/media-proxy/overview/) doesn't count requests.
+<a id="gateway-and-media"></a>
+
+## 网关与媒体
+
+网关有[自己的限制](/gateway/limits-and-rate-limits/)。[媒体代理](/media-proxy/overview/)不对请求计数。

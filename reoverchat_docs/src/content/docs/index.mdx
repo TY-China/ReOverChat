@@ -1,58 +1,61 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: ReOverChat API and self-hosting docs
-description: Reference for the ReOverChat HTTP API, Gateway, voice and Media Proxy, and guides for running your own ReOverChat instance.
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: ReOverChat 文档
+description: ReOverChat 开放平台 API 文档：HTTP API、网关、消息、服务器、用户与主题指南。
 head:
   - tag: title
-    content: ReOverChat API and self-hosting docs
+    content: ReOverChat 文档
 ---
 
 import PathCard from '@/components/PathCard.astro';
 import PathGrid from '@/components/PathGrid.astro';
 
-ReOverChat is free and open source under the [AGPL-3.0-or-later licence](https://github.com/fluxerapp/fluxer/blob/main/LICENSE). Build clients and bots with its HTTP API and Gateway, or run your own instance.
+ReOverChat 是基于 [Fluxer](https://github.com/fluxerapp/fluxer) 二次开发的开源项目，采用 [AGPL-3.0-or-later 许可证](https://github.com/TY-China/ReOverChat/blob/main/LICENSE)。你可以用它的 HTTP API 与网关构建客户端与机器人。
 
-<PathGrid label="Where to start">
-	<PathCard href="/http-api/" title="Build with the API" description="Clients, bots and integrations that use the HTTP API and the Gateway." />
-	<PathCard href="/operator/" title="Run your own instance" description="Install ReOverChat with Docker, systemd or Kubernetes, and look after it." />
+<PathGrid label="从这里开始">
+	<PathCard href="/http-api/" title="用 API 构建" description="使用 HTTP API 与网关的客户端、机器人与集成。" />
+	<PathCard href="/http-api/gateway/" title="连接网关" description="通过 WebSocket 接收实时事件，并用网关命令订阅更新。" />
 </PathGrid>
 
-| Section | Description |
+| 章节 | 说明 |
 | --- | --- |
-| [HTTP API](/http-api/) | Read and change users, communities (guilds), channels and messages |
-| [Gateway](/gateway/overview/) | Receive [events](/gateway/events/) over a WebSocket connection |
-| [Voice](/voice/) | Join voice calls and share your screen |
-| [Media Proxy](/media-proxy/overview/) | Load media and upload files |
-| [Admin API](/admin-api/) | Manage an instance with admin access |
-| [Self-hosting](/operator/) | Install and run an instance |
-| [Downloads](/downloads/overview/) | Desktop builds and Linux package repositories |
+| [HTTP API](/http-api/) | 读取和修改用户、服务器、频道与消息 |
+| [网关](/gateway/overview/) | 通过 WebSocket 连接接收[事件](/gateway/events/) |
+| [消息](/http-api/channels/) | 频道、消息、投票、子区、Webhook 等 |
+| [服务器](/http-api/guilds/) | 服务器、成员、表情、贴纸与审核 |
+| [用户](/http-api/users/) | 用户资料、设置、认证与数据导出 |
 
-[Authentication](/authentication/), [errors](/http-api/errors/), [rate limits](/topics/rate-limits/) and [locales](/topics/locales/) mostly work alike in every API, and each page says where it differs. Most IDs are [snowflakes](/snowflakes/).
+[认证](/authentication/)、[错误](/http-api/errors/)、[速率限制](/topics/rate-limits/) 与 [语言区域](/topics/locales/) 在大多数 API 中行为一致，各页面会说明差异之处。大多数 ID 都是[雪花 ID](/snowflakes/)。
 
-## Field notation
+<a id="field-notation"></a>
 
-In field tables, `?` after a field name means optional. Before a type, it means nullable.
+## 字段记法
 
-| Field | Type | Meaning |
+在字段表格中，字段名后面的 `?` 表示可选；类型前面的 `?` 表示可为空（nullable）。
+
+| 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `name` | `string` | Required and cannot be `null` |
-| `name?` | `string` | Optional, but cannot be `null` when present |
-| `name` | `?string` | Required, but can be `null` |
-| `name?` | `?string` | Can be omitted or set to `null` |
+| `name` | `string` | 必填，且不能为 `null` |
+| `name?` | `string` | 可选，但出现时不能为 `null` |
+| `name` | `?string` | 必填，但可以为 `null` |
+| `name?` | `?string` | 可省略，也可设为 `null` |
 
-In a request body, a missing field and `null` can differ, and each endpoint says how.
+在请求体中，缺失字段与 `null` 可能不同，各端点会说明具体行为。
 
-| Type | Meaning |
+| 类型 | 含义 |
 | --- | --- |
-| `array[type]` | An array of that type |
-| `map[key, value]` | A JSON object with keys of the first type and values of the second |
+| `array[type]` | 该类型的数组 |
+| `map[key, value]` | 键为前一种类型、值为后一种类型的 JSON 对象 |
 
-## Endpoint discovery
+<a id="endpoint-discovery"></a>
 
-Get `/.well-known/fluxer` on the instance origin to find its base URLs. It needs no authentication and allows cross-origin requests.
+## 端点发现
+
+在实例的源站获取 `/.well-known/fluxer` 以找到它的基础 URL。该端点无需认证，且允许跨域请求。
 
 ```text
 GET https://example.com/.well-known/fluxer
 ```
 
-Bots and third-party clients send requests to `endpoints.api_public` from the [endpoints object](/http-api/instance/#instance-endpoints-object) followed by a `/v1` path, such as `/v1/users/@me`. Connect to the Gateway at `endpoints.gateway`. Don't build base URLs from the origin or hard-code ReOverChat domains. Send one credential in the `Authorization` header, in one of the [authorisation schemes](/authentication/#authorization-schemes).
+机器人与第三方客户端向[端点对象](/http-api/instance/#instance-endpoints-object)中的 `endpoints.api_public` 拼接 `/v1` 路径发送请求，例如 `/v1/users/@me`。连接到 `endpoints.gateway` 处的网关。不要用源站拼出基础 URL，也不要硬编码 ReOverChat 域名。在 `Authorization` 头中按[授权方案](/authentication/#authorization-schemes)之一发送一个凭据。

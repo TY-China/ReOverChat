@@ -1,57 +1,64 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Client commands
-description: The Gateway commands a client sends, with their payloads, results and close behaviour.
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 客户端命令
+description: 客户端发送的网关命令，包括负载、结果与关闭行为。
 ---
 
-Clients send commands over the [Gateway](/gateway/overview/) WebSocket as JSON, with an [opcode](/gateway/opcodes-and-close-codes/#opcodes) in `op` and the data in `d`.
+客户端经[网关](/gateway/overview/) WebSocket 以 JSON 发送命令：`op` 中为[操作码](/gateway/opcodes-and-close-codes/#opcodes)，`d` 中为数据。
 
-## Command list
+<a id="command-list"></a>
 
-| Opcode | Command | Result |
+## 命令列表
+
+| 操作码 | 命令 | 结果 |
 | --- | --- | --- |
-| 1 | [Heartbeat](#heartbeat) | Opcode `11` Heartbeat ACK |
-| 2 | [Identify](#identify) | [Ready](/gateway/events/#ready), opcode `7` from a draining node, a close frame, or no response while the Gateway keeps the Identify waiting |
-| 3 | [Presence Update](#presence-update) | None |
-| 4 | [Voice State Update](#voice-state-update) | [Voice State Update](/gateway/events/#voice-state-update) and [Voice Server Update](/gateway/events/#voice-server-update), or [Voice Join Queued](/gateway/events/#voice-join-queued) for a stage |
-| 6 | [Resume](#resume) | Replayed Dispatches and [Resumed](/gateway/events/#resumed), Invalid Session, or a close frame |
+| 1 | [Heartbeat](#heartbeat) | 操作码 `11` Heartbeat ACK |
+| 2 | [Identify](#identify) | [Ready](/gateway/events/#ready)；来自排空节点的操作码 `7`；关闭帧；或在网关将 Identify 排队期间无响应 |
+| 3 | [Presence Update](#presence-update) | 无 |
+| 4 | [Voice State Update](#voice-state-update) | [Voice State Update](/gateway/events/#voice-state-update) 与 [Voice Server Update](/gateway/events/#voice-server-update)，舞台则为 [Voice Join Queued](/gateway/events/#voice-join-queued) |
+| 6 | [Resume](#resume) | 重放的 Dispatch 与 [Resumed](/gateway/events/#resumed)、Invalid Session，或关闭帧 |
 | 8 | [Request Guild Members](#request-guild-members) | [Guild Members Chunk](/gateway/events/#guild-members-chunk) |
-| 13 | [Voice Signal](#voice-signal) | [Voice Signal](/gateway/events/#voice-signal) for the target connection |
-| 14 | [Lazy Request](#lazy-request) | [Guild Sync](/gateway/events/#guild-sync) and member list, thread list and stage audience list updates |
+| 13 | [Voice Signal](#voice-signal) | 发往目标连接的 [Voice Signal](/gateway/events/#voice-signal) |
+| 14 | [Lazy Request](#lazy-request) | [Guild Sync](/gateway/events/#guild-sync)，以及成员列表、子区列表与舞台观众列表更新 |
 | 15 | [Request Guild Counts](#request-guild-counts) | [Guild Counts Update](/gateway/events/#guild-counts-update) |
 | 16 | [Request Channel Member Counts](#request-channel-member-counts) | [Channel Member Counts Update](/gateway/events/#channel-member-counts-update) |
-| 18 | [Stream Create](#stream-create) | [Stream Create](/gateway/events/#stream-create) and [Stream Server Update](/gateway/events/#stream-server-update), or [Stream Delete](/gateway/events/#stream-delete) |
+| 18 | [Stream Create](#stream-create) | [Stream Create](/gateway/events/#stream-create) 与 [Stream Server Update](/gateway/events/#stream-server-update)，或 [Stream Delete](/gateway/events/#stream-delete) |
 | 19 | [Stream Delete](#stream-delete) | [Stream Delete](/gateway/events/#stream-delete) |
-| 20 | [Stream Watch](#stream-watch) | [Stream Create](/gateway/events/#stream-create) and [Stream Server Update](/gateway/events/#stream-server-update), or [Stream Delete](/gateway/events/#stream-delete) |
-| 21 | [Stream Ping](#stream-ping) | [Stream Server Update](/gateway/events/#stream-server-update) or none |
+| 20 | [Stream Watch](#stream-watch) | [Stream Create](/gateway/events/#stream-create) 与 [Stream Server Update](/gateway/events/#stream-server-update)，或 [Stream Delete](/gateway/events/#stream-delete) |
+| 21 | [Stream Ping](#stream-ping) | [Stream Server Update](/gateway/events/#stream-server-update) 或无 |
 | 22 | [Stream Set Paused](#stream-set-paused) | [Stream Update](/gateway/events/#stream-update) |
 | 28 | [Request Forum Unreads](/gateway/threads/#request-forum-unreads) | [Forum Unreads](/gateway/threads/#forum-unreads) |
 | 31 | [Request Soundboard Sounds](#request-soundboard-sounds) | [Soundboard Sounds](/gateway/events/#soundboard-sounds) |
 
-Every command counts against the [payload budgets](/gateway/limits-and-rate-limits/#connection-and-command-rate-limits).
+每条命令都计入[负载预算](/gateway/limits-and-rate-limits/#connection-and-command-rate-limits)。
 
-## Malformed commands
+<a id="malformed-commands"></a>
 
-| Payload | Close code | Reason |
+## 格式错误的命令
+
+| 负载 | 关闭码 | 原因 |
 | --- | --- | --- |
-| A command other than Heartbeat, Identify and Resume before Identify or Resume | `4003` | `Not authenticated` |
-| No Identify or Resume within one heartbeat interval of Hello | `4003` | `Not authenticated` |
-| More than 64 commands between Identify and Ready, or between Resume and Resumed | `4008` | `Rate limited` |
-| A frame that does not decode to an object | `4002` | `Decode failed` |
-| An object with no `op` | `4002` | `Invalid payload` |
-| An unknown opcode, once the session is authenticated | `4001` | `Unknown opcode` |
-| A payload with `op` but no `d`, other than Identify and Resume | `4001` | `Unknown opcode` |
-| Identify or Resume with no `d`, or on a session that is already authenticated | `4005` | `Already authenticated` |
+| 在 Identify 或 Resume 之前发送 Heartbeat、Identify、Resume 以外的命令 | `4003` | `Not authenticated` |
+| Hello 之后一个心跳间隔内未发送 Identify 或 Resume | `4003` | `Not authenticated` |
+| Identify 与 Ready 之间，或 Resume 与 Resumed 之间命令超过 64 条 | `4008` | `Rate limited` |
+| 解码后不是对象的帧 | `4002` | `Decode failed` |
+| 没有 `op` 的对象 | `4002` | `Invalid payload` |
+| 会话认证后出现的未知操作码 | `4001` | `Unknown opcode` |
+| 带 `op` 但无 `d` 的负载（Identify 与 Resume 除外） | `4001` | `Unknown opcode` |
+| 无 `d` 的 Identify 或 Resume，或在已认证会话上再次发送 | `4005` | `Already authenticated` |
 
-Request Guild Members, Lazy Request, Request Guild Counts and Request Channel Member Counts never close the connection when they have a `d`, and they skip input they cannot parse. [Request Forum Unreads](/gateway/threads/#request-forum-unreads) closes with `4001` when its `d` is not an object, and [Request Soundboard Sounds](#request-soundboard-sounds) closes with `4002` and reason `Invalid soundboard sounds payload`.
+Request Guild Members、Lazy Request、Request Guild Counts 与 Request Channel Member Counts 在带有 `d` 时从不关闭连接，并跳过无法解析的输入。[Request Forum Unreads](/gateway/threads/#request-forum-unreads) 的 `d` 不是对象时以 `4001` 关闭；[Request Soundboard Sounds](#request-soundboard-sounds) 以 `4002` 关闭，原因为 `Invalid soundboard sounds payload`。
+
+<a id="heartbeat"></a>
 
 ## Heartbeat
 
-Opcode `1` sends the last Dispatch sequence the client processed, or `null` before the first Dispatch. The connection closes with `4009` when the [heartbeat timeout](/gateway/limits-and-rate-limits/#session-lifecycle) passes with no acknowledgement.
+操作码 `1` 发送客户端已处理的最后一个 Dispatch 序号，第一个 Dispatch 之前为 `null`。在[心跳超时](/gateway/limits-and-rate-limits/#session-lifecycle)内没有确认时以 `4009` 关闭连接。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| d | ?integer | The last Dispatch sequence the client processed |
+| d | ?integer | 客户端已处理的最后一个 Dispatch 序号 |
 
 ```json
 {
@@ -60,29 +67,31 @@ Opcode `1` sends the last Dispatch sequence the client processed, or `null` befo
 }
 ```
 
-Once authenticated, a `d` that is neither `null` nor an integer closes with `4007` and reason `Invalid sequence`.
+认证之后，`d` 既不是 `null` 也不是整数时以 `4007` 关闭，原因为 `Invalid sequence`。
+
+<a id="identify"></a>
 
 ## Identify
 
-Opcode `2` authenticates and creates a new session.
+操作码 `2` 进行认证并新建会话。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| token | string | The account or bot token, with no HTTP authentication prefix |
-| properties | [identify properties](#identify-properties-object) object | The software and capabilities of the connecting client |
-| presence?<sup>1</sup> | ?[initial presence](#initial-presence-object) object | The presence to publish when the session starts |
-| ignored_events?<sup>2</sup> | ?array[string] | The Dispatch event names this session does not want (at most 256) |
-| flags? | integer | A non-negative [session flags](#session-flags) bitfield (default `0`) |
-| initial_guild_id?<sup>3</sup> | ?snowflake | The [snowflake](/snowflakes/) of one guild the session joins as active |
-| shard?<sup>4</sup> | ?array[integer] | The `[shard_id, shard_count]` pair |
+| token | string | 账号或机器人令牌，不带 HTTP 认证前缀 |
+| properties | [identify 属性](#identify-properties-object)对象 | 连接客户端的软件与能力 |
+| presence?<sup>1</sup> | ?[初始在线状态](#initial-presence-object)对象 | 会话启动时发布的在线状态 |
+| ignored_events?<sup>2</sup> | ?array[string] | 该会话不需要的 Dispatch 事件名（最多 256 个） |
+| flags? | integer | 非负的[会话标志](#session-flags)位域（默认 `0`） |
+| initial_guild_id?<sup>3</sup> | ?snowflake | 会话以活跃状态加入的一个服务器的[雪花 ID](/snowflakes/) |
+| shard?<sup>4</sup> | ?array[integer] | `[shard_id, shard_count]` 对 |
 
-<sup>1</sup> Null and an omitted key both use the account's saved status and custom status
+<sup>1</sup> null 与省略该键都会使用账号已保存的状态与自定义状态
 
-<sup>2</sup> An ignored Message Create still arrives for a direct, `@here` or `@everyone` mention, and a dropped event uses no sequence number
+<sup>2</sup> 被忽略的 Message Create 在直接提及、`@here` 或 `@everyone` 提及时仍会到达；被丢弃的事件不占序号
 
-<sup>3</sup> The session is [active](/gateway/event-filtering/#active-and-passive-guilds) in that guild without a [Lazy Request](#lazy-request) and gets no initial [Guild Sync](/gateway/events/#guild-sync). An invalid value is ignored
+<sup>3</sup> 会话在该服务器中即为[活跃](/gateway/event-filtering/#active-and-passive-guilds)，无需 [Lazy Request](#lazy-request)，也不会收到初始 [Guild Sync](/gateway/events/#guild-sync)。无效值会被忽略
 
-<sup>4</sup> `shard_id` is at least 0 and lower than `shard_count`, which is from 1 to 16,384
+<sup>4</sup> `shard_id` 至少为 0 且小于 `shard_count`，后者为 1 到 16,384
 
 ```json
 {
@@ -106,120 +115,132 @@ Opcode `2` authenticates and creates a new session.
 }
 ```
 
-Identify closes the connection on these faults.
+Identify 遇到以下故障时关闭连接。
 
-| Fault | Close code | Reason |
+| 故障 | 关闭码 | 原因 |
 | --- | --- | --- |
-| A missing `token` or `properties`, or an invalid `properties`, `ignored_events` or `flags` | `4002` | `Invalid identify payload` |
-| A `token` that isn't a string of 1 to 256 bytes with at least one visible character | `4004` | `Invalid token` |
-| Malformed `shard` | `4010` | `Invalid shard` |
-| A bot session with more than 2,500 guilds after the `shard` filter | `4011` | `Sharding required` |
-| The backend rejects the token | `4004` | `Invalid token` |
-| A non-bot account with 100 live sessions | `4008` | `Too many sessions` |
-| The socket already has a session | `4005` | `Already authenticated` |
+| 缺少 `token` 或 `properties`，或 `properties`、`ignored_events`、`flags` 无效 | `4002` | `Invalid identify payload` |
+| `token` 不是 1 到 256 字节且至少含一个可见字符的字符串 | `4004` | `Invalid token` |
+| `shard` 格式错误 | `4010` | `Invalid shard` |
+| 经 `shard` 过滤后机器人会话的服务器超过 2,500 个 | `4011` | `Sharding required` |
+| 后端拒绝该令牌 | `4004` | `Invalid token` |
+| 非机器人账号已有 100 个活跃会话 | `4008` | `Too many sessions` |
+| 该套接字已有会话 | `4005` | `Already authenticated` |
 
-### Session flags
+<a id="session-flags"></a>
 
-| Value | Name | Description |
+### 会话标志
+
+| 值 | 名称 | 说明 |
 | --- | --- | --- |
-| 1 &lt;&lt; 1 | DEBOUNCE_MESSAGE_REACTIONS | Merges runs of reactions into [Message Reaction Add Many](/gateway/events/#message-reaction-add-many), and held poll votes into [Message Poll Vote Add Many](/gateway/events/#message-poll-vote-add-many) and [Message Poll Vote Remove Many](/gateway/events/#message-poll-vote-remove-many) |
-| 1 &lt;&lt; 2 | [CHANNEL_THREADS](/gateway/threads/#session-flag) | The client can parse thread, forum and media channels |
-| 1 &lt;&lt; 3 | GUILD_VISITS | The session receives the guilds the account is [visiting](/http-api/guilds/#visiting-guilds) |
-| 1 &lt;&lt; 4 | STAGE_CHANNELS | The client supports [stage channels](/voice/#client-support) |
-| 1 &lt;&lt; 5 | FAVORITES | The client reads [Favorites](/http-api/favorites/). Ready has `favorites`, and `favorite_memes` is empty. Put the three `FAVORITE_MEME_*` events in `ignored_events` |
-| 1 &lt;&lt; 6 | STAGE_VOICE_STATES | The session gets [every stage voice state](/gateway/event-filtering/#stage-voice-states), the audience included. ReOverChat ignores it unless the instance has `enabled` on in its ReOverChat voice configuration when the session identifies |
+| 1 &lt;&lt; 1 | DEBOUNCE_MESSAGE_REACTIONS | 把连续的回应合并为 [Message Reaction Add Many](/gateway/events/#message-reaction-add-many)，把连续的投票合并为 [Message Poll Vote Add Many](/gateway/events/#message-poll-vote-add-many) 与 [Message Poll Vote Remove Many](/gateway/events/#message-poll-vote-remove-many) |
+| 1 &lt;&lt; 2 | [CHANNEL_THREADS](/gateway/threads/#session-flag) | 客户端能解析子区、论坛与媒体频道 |
+| 1 &lt;&lt; 3 | GUILD_VISITS | 会话接收该账号[访问中](/http-api/guilds/#visiting-guilds)的服务器 |
+| 1 &lt;&lt; 4 | STAGE_CHANNELS | 客户端支持[舞台频道](/voice/#client-support) |
+| 1 &lt;&lt; 5 | FAVORITES | 客户端读取[收藏](/http-api/favorites/)。Ready 带 `favorites`，且 `favorite_memes` 为空。请把三个 `FAVORITE_MEME_*` 事件放入 `ignored_events` |
+| 1 &lt;&lt; 6 | STAGE_VOICE_STATES | 会话获得[每个舞台语音状态](/gateway/event-filtering/#stage-voice-states)（含观众）。除非会话 Identify 时实例的 ReOverChat 语音配置中 `enabled` 为开，否则 ReOverChat 会忽略它 |
 
-Undefined bits are ignored.
+未定义的位会被忽略。
 
-### Identify properties object
+<a id="identify-properties-object"></a>
 
-#### Structure
+### Identify 属性对象
 
-| Field | Type | Description |
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| os | string | The operating system the client runs on |
-| browser | string | The client library identifier |
-| device | string | The device or application identifier |
-| e2ee_capable?<sup>1</sup> | boolean | Whether the client can take part in voice with encrypted call media |
-| mobile?<sup>2</sup> | boolean | Whether the session is mobile (default false) |
-| latitude?<sup>3</sup> | number or string | The client latitude, at most 32 characters as a string |
-| longitude?<sup>3</sup> | number or string | The client longitude, at most 32 characters as a string |
+| os | string | 客户端运行的操作系统 |
+| browser | string | 客户端库标识 |
+| device | string | 设备或应用标识 |
+| e2ee_capable?<sup>1</sup> | boolean | 客户端能否以加密通话媒体参与语音 |
+| mobile?<sup>2</sup> | boolean | 会话是否为移动端（默认 false） |
+| latitude?<sup>3</sup> | number 或 string | 客户端纬度，字符串时最多 32 个字符 |
+| longitude?<sup>3</sup> | number 或 string | 客户端经度，字符串时最多 32 个字符 |
 
-<sup>1</sup> A session without it, other than a bot, gets `VOICE_E2EE_REQUIRED` when it joins a voice channel or call with encrypted call media and everyone already in it has it. Stages don't need it
+<sup>1</sup> 没有它且非机器人的会话，在加入一个使用加密通话媒体且其中所有人都具备该能力的语音频道或通话时会得到 `VOICE_E2EE_REQUIRED`。舞台不需要它
 
-<sup>2</sup> Used only when `presence` is absent or null. Otherwise the [initial presence object](#initial-presence-object) decides
+<sup>2</sup> 仅在 `presence` 缺省或为 null 时使用，否则由[初始在线状态对象](#initial-presence-object)决定
 
-<sup>3</sup> Send both to order the Ready `rtc_regions` array by distance
+<sup>3</sup> 两者都发送时，Ready 的 `rtc_regions` 数组按距离排序
 
-### Initial presence object
+<a id="initial-presence-object"></a>
 
-#### Structure
+### 初始在线状态对象
 
-| Field | Type | Description |
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| status?<sup>1</sup> | string | The initial status, one of `online`, `idle`, `dnd`, `invisible` or `offline` |
-| afk? | boolean | Whether the session is away (default false) |
-| mobile? | boolean | Whether the presence is mobile (default false) |
-| custom_status?<sup>2</sup> | ?[custom status](#custom-status-object) object | The custom status this session publishes |
+| status?<sup>1</sup> | string | 初始状态：`online`、`idle`、`dnd`、`invisible` 或 `offline` 之一 |
+| afk? | boolean | 会话是否离开（默认 false） |
+| mobile? | boolean | 该状态是否来自移动端（默认 false） |
+| custom_status?<sup>2</sup> | ?[自定义状态](#custom-status-object)对象 | 该会话发布的自定义状态 |
 
-<sup>1</sup> ReOverChat uses the account's saved status when `status` is missing, empty or not one of these values, and when it is `online` but the saved status is something else
+<sup>1</sup> 当 `status` 缺失、为空或不在上述取值中，以及其为 `online` 但已保存状态是其他值时，ReOverChat 使用账号已保存的状态
 
-<sup>2</sup> Used only when the account has no saved custom status, and stored as sent
+<sup>2</sup> 仅在账号没有已保存的自定义状态时使用，并按发送内容存储
 
-A session whose status is `offline` or `invisible` shows as offline with no custom status to other users.
+状态为 `offline` 或 `invisible` 的会话，对其他用户显示为离线且无自定义状态。
 
-### Custom status object
+<a id="custom-status-object"></a>
 
-#### Structure
+### 自定义状态对象
 
-| Field | Type | Description |
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| text? | ?string | The text of the custom status (1-128 characters) |
-| expires_at?<sup>1</sup> | ?ISO8601 timestamp | The time the custom status expires |
-| emoji_id?<sup>2</sup> | ?snowflake | The [snowflake](/snowflakes/) of the custom emoji |
-| emoji_name?<sup>3</sup> | ?string | The Unicode emoji (1-32 characters) |
+| text? | ?string | 自定义状态的文本（1-128 个字符） |
+| expires_at?<sup>1</sup> | ?ISO8601 时间戳 | 自定义状态过期时间 |
+| emoji_id?<sup>2</sup> | ?snowflake | 自定义表情的[雪花 ID](/snowflakes/) |
+| emoji_name?<sup>3</sup> | ?string | Unicode 表情（1-32 个字符） |
 
-<sup>1</sup> Must be in the future
+<sup>1</sup> 必须在将来
 
-<sup>2</sup> Must be an existing emoji. ReOverChat drops the field when the account has no global expressions entitlement
+<sup>2</sup> 必须是已存在的表情。账号没有全局表情权益时 ReOverChat 会丢弃该字段
 
-<sup>3</sup> A single Unicode emoji, which is ignored when `emoji_id` is sent
+<sup>3</sup> 单个 Unicode 表情；发送了 `emoji_id` 时它会被忽略
 
-[Presence Update](/gateway/events/#presence-update) events also include `emoji_animated`.
+[Presence Update](/gateway/events/#presence-update) 事件也包含 `emoji_animated`。
+
+<a id="resume"></a>
 
 ## Resume
 
-Opcode `6` restores a retained session. All fields are required, and a missing or mistyped field closes with `4002` and reason `Invalid resume payload`.
+操作码 `6` 恢复一个保留的会话。所有字段必填，缺失或类型错误会以 `4002` 关闭，原因为 `Invalid resume payload`。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| token | string | The token that owns the retained session |
-| session_id | string | The session ID from [Ready](/gateway/events/#ready) |
-| seq | integer | The last Dispatch sequence the client processed |
+| token | string | 拥有该保留会话的令牌 |
+| session_id | string | [Ready](/gateway/events/#ready) 中的会话 ID |
+| seq | integer | 客户端已处理的最后一个 Dispatch 序号 |
 
-Send Resume on a new socket. ReOverChat replays every retained Dispatch above `seq` in order and then sends [Resumed](/gateway/events/#resumed). If another socket still has the session, that socket gets opcode `7` and is closed.
+请在新套接字上发送 Resume。ReOverChat 会按顺序重放 `seq` 之后所有保留的 Dispatch，然后发送 [Resumed](/gateway/events/#resumed)。若另一个套接字仍持有该会话，它会收到操作码 `7` 并被关闭。
 
-| Condition | Result |
+| 情况 | 结果 |
 | --- | --- |
-| Unknown or expired session | Opcode `9` with `d: false` |
-| `seq` below the [replay floor](/gateway/limits-and-rate-limits/#replay-and-backpressure) | Opcode `9` with `d: false` |
-| Token does not own the session | Close code `4004`, reason `Invalid token` |
-| `seq` is negative, above the session sequence or below the acknowledged one | Close code `4007`, reason `Invalid sequence` |
-| The session can't be restored right now | Close code `4000`, reason `Session unavailable` |
-| The socket already has a session | Close code `4005`, reason `Already authenticated` |
+| 会话未知或已过期 | 操作码 `9`，`d: false` |
+| `seq` 低于[重放下限](/gateway/limits-and-rate-limits/#replay-and-backpressure) | 操作码 `9`，`d: false` |
+| 令牌不拥有该会话 | 关闭码 `4004`，原因 `Invalid token` |
+| `seq` 为负、高于会话序号或低于已确认序号 | 关闭码 `4007`，原因 `Invalid sequence` |
+| 会话当前无法恢复 | 关闭码 `4000`，原因 `Session unavailable` |
+| 套接字已有会话 | 关闭码 `4005`，原因 `Already authenticated` |
+
+<a id="presence-update"></a>
 
 ## Presence Update
 
-Opcode `3` replaces the current session presence. Updates over the [Presence Update limit](/gateway/limits-and-rate-limits/#connection-and-command-rate-limits) are dropped without a close.
+操作码 `3` 替换当前会话的在线状态。超出 [Presence Update 限制](/gateway/limits-and-rate-limits/#connection-and-command-rate-limits)的更新会被丢弃而不会关闭连接。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| status | string | The status to publish, one of `online`, `idle`, `dnd`, `invisible` or `offline` |
-| afk? | boolean | Whether the session is away (default false) |
-| mobile? | boolean | Whether the session is mobile (default false) |
-| custom_status?<sup>1</sup> | ?[custom status](#custom-status-object) object | The custom status that replaces the current one |
+| status | string | 要发布的状态：`online`、`idle`、`dnd`、`invisible` 或 `offline` 之一 |
+| afk? | boolean | 会话是否离开（默认 false） |
+| mobile? | boolean | 会话是否为移动端（默认 false） |
+| custom_status?<sup>1</sup> | ?[自定义状态](#custom-status-object)对象 | 替换当前自定义状态的新状态 |
 
-<sup>1</sup> Omitting the key keeps the current custom status and `null` clears it. A rejected object, such as one from a [limited account](/http-api/users/#account-limitation), leaves it unchanged
+<sup>1</sup> 省略该键保持当前自定义状态，`null` 清空它。被拒绝的对象（例如来自[受限账号](/http-api/users/#account-limitation)的）不会产生改动
 
 ```json
 {
@@ -235,39 +256,41 @@ Opcode `3` replaces the current session presence. Updates over the [Presence Upd
 }
 ```
 
-A payload that is not an object, has no `status`, or has a non-empty string `status` outside the set closes with `4002` and reason `Invalid presence payload`. An empty string or a `status` that isn't a string counts as `online`, and an `offline` status is stored as `invisible`.
+不是对象、没有 `status`，或 `status` 为非空字符串但不在取值集合中的负载会以 `4002` 关闭，原因为 `Invalid presence payload`。空字符串或不是字符串的 `status` 按 `online` 处理，`offline` 状态按 `invisible` 存储。
+
+<a id="voice-state-update"></a>
 
 ## Voice State Update
 
-Opcode `4` joins, moves, updates or leaves the voice membership of the current session. Every field is optional. A `d` that is not an object closes with `4002` and reason `Invalid voice payload`, and other invalid updates are dropped.
+操作码 `4` 加入、移动、更新或离开当前会话的语音成员关系。所有字段均为可选。`d` 不是对象时以 `4002` 关闭，原因为 `Invalid voice payload`；其他无效更新会被丢弃。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id? | ?snowflake | The guild with the voice channel, where null selects the direct message and group direct message call context |
-| channel_id? | ?snowflake | The channel to join or move to, where null leaves the membership |
-| connection_id?<sup>1</sup> | ?string | The existing voice connection this update applies to |
-| self_mute?<sup>2</sup> | boolean | Whether the client has muted its microphone (default false) |
-| self_deaf?<sup>2</sup> | boolean | Whether the client has deafened its output (default false) |
-| self_video?<sup>2</sup> | boolean | Whether the client publishes camera video (default false) |
-| self_stream?<sup>3</sup> | boolean | Whether this connection advertises a screenshare track (default false) |
-| is_mobile?<sup>2</sup> | boolean | Whether this is a mobile voice client (default false) |
-| viewer_stream_keys?<sup>4</sup> | ?array[string] | The stream keys this connection watches, where an omitted key keeps the list and null clears it |
-| latitude? | number or string | The client latitude, used to pick a voice region |
-| longitude? | number or string | The client longitude, used to pick a voice region |
-| p2p?<sup>5</sup> | boolean | Whether the client agrees to peer-to-peer media for a new connection, or leaves the mesh on an existing one |
-| fluxer_voice?<sup>6</sup> | boolean | Whether this connection can join a room on the [ReOverChat voice server](/voice/#fluxer-voice) |
+| guild_id? | ?snowflake | 语音频道所在的服务器；null 表示私信与群组私信的通话上下文 |
+| channel_id? | ?snowflake | 要加入或移动到的频道；null 表示离开成员关系 |
+| connection_id?<sup>1</sup> | ?string | 该更新所作用于的已有语音连接 |
+| self_mute?<sup>2</sup> | boolean | 客户端是否已静音麦克风（默认 false） |
+| self_deaf?<sup>2</sup> | boolean | 客户端是否已关闭收听（默认 false） |
+| self_video?<sup>2</sup> | boolean | 客户端是否发布摄像头画面（默认 false） |
+| self_stream?<sup>3</sup> | boolean | 该连接是否宣告一个屏幕共享轨（默认 false） |
+| is_mobile?<sup>2</sup> | boolean | 是否为移动端语音客户端（默认 false） |
+| viewer_stream_keys?<sup>4</sup> | ?array[string] | 该连接观看的流 key；省略该键保持列表，null 清空它 |
+| latitude? | number 或 string | 客户端纬度，用于选择语音区域 |
+| longitude? | number 或 string | 客户端经度，用于选择语音区域 |
+| p2p?<sup>5</sup> | boolean | 客户端是否同意新连接使用对等媒体，或在已有连接上离开网状模式 |
+| fluxer_voice?<sup>6</sup> | boolean | 该连接能否加入 [ReOverChat 语音服务器](/voice/#fluxer-voice)上的房间 |
 
-<sup>1</sup> A `channel_id` with no `connection_id` opens a new connection and one with it updates or moves that connection. Leaving a guild with `channel_id: null` and no `connection_id` disconnects every connection the session has in that guild
+<sup>1</sup> 带 `channel_id` 而无 `connection_id` 会打开新连接；带 `connection_id` 则更新或移动该连接。用 `channel_id: null` 且无 `connection_id` 离开服务器会断开该会话在此服务器中的所有连接
 
-<sup>2</sup> Only `true` and the string `"true"` set the flag
+<sup>2</sup> 只有 `true` 与字符串 `"true"` 会设置该标志
 
-<sup>3</sup> Set like the other flags, and `false` is published when the member lacks `STREAM` in the channel. It sends no [Voice Server Update](/gateway/events/#voice-server-update). A connection on the ReOverChat voice server ignores `self_stream` and `viewer_stream_keys` and uses the [Go Live stream commands](#go-live-streams)
+<sup>3</sup> 与其他标志同样设置；成员在该频道缺少 `STREAM` 时会发布 `false`。它不会发送 [Voice Server Update](/gateway/events/#voice-server-update)。ReOverChat 语音服务器上的连接忽略 `self_stream` 与 `viewer_stream_keys`，改用 [Go Live 流命令](#go-live-streams)
 
-<sup>4</sup> Each entry is the stream key of a live connection that matches this update's scope, guild and channel. ReOverChat drops an update with any other entry
+<sup>4</sup> 每项都必须是一个活跃连接的流 key，且与该更新的范围、服务器与频道匹配。含其他条目的更新会被丢弃
 
-<sup>5</sup> Only the JSON Boolean `true` agrees. On an existing connection, `false` [moves the whole channel or call to LiveKit](/gateway/events/#peer-to-peer-voice), except in a guild voice channel with `rtc_p2p` set. A bot session never agrees
+<sup>5</sup> 只有 JSON 布尔值 `true` 表示同意。在已有连接上，`false` 会把整个频道或通话[迁移到 LiveKit](/gateway/events/#peer-to-peer-voice)，但设置了 `rtc_p2p` 的服务器语音频道除外。机器人会话永远不会同意
 
-<sup>6</sup> Send `true` only when the client can run the ReOverChat voice engine, and only the JSON Boolean `true` counts. A session without it is refused from ReOverChat voice rooms with `VOICE_E2EE_REQUIRED`. See [ReOverChat voice](/gateway/events/#fluxer-voice)
+<sup>6</sup> 只有当客户端能运行 ReOverChat 语音引擎时才发送 `true`，且只有 JSON 布尔值 `true` 有效。没有它的会话会被 ReOverChat 语音房间以 `VOICE_E2EE_REQUIRED` 拒绝。参见 [ReOverChat 语音](/gateway/events/#fluxer-voice)
 
 ```json
 {
@@ -283,24 +306,26 @@ Opcode `4` joins, moves, updates or leaves the voice membership of the current s
 }
 ```
 
-`guild_id: null` with `channel_id: null` and a `connection_id` leaves that direct message or group direct message call connection. Without a `connection_id` it disconnects the session from every voice membership.
+`guild_id: null` 且 `channel_id: null` 并带 `connection_id` 会离开该私信或群组私信的通话连接。不带 `connection_id` 则会断开会话的所有语音成员关系。
 
-Joining or moving sends [Voice Server Update](/gateway/events/#voice-server-update) to you and [Voice State Update](/gateway/events/#voice-state-update) to every session that can see the channel. A refused join comes back as a [Gateway Error](/gateway/opcodes-and-close-codes/#gateway-error) with the refusal code. ReOverChat drops an update whose `channel_id` is a guild channel other than a voice or stage channel.
+加入或移动会向你发送 [Voice Server Update](/gateway/events/#voice-server-update)，并向每一个能看见该频道的会话发送 [Voice State Update](/gateway/events/#voice-state-update)。被拒绝的加入会以带拒绝码的[网关错误](/gateway/opcodes-and-close-codes/#gateway-error)返回。`channel_id` 为服务器中非语音、非舞台频道的更新会被丢弃。
 
-In a [stage channel](/voice/#stage-channels), only you get your Voice State Update while you are in the audience, and `self_video` and `self_stream` stay false. When many people join at once, ReOverChat can wait up to 3 seconds before it sends the grant for a join. A join that would wait longer gets [Voice Join Queued](/gateway/events/#voice-join-queued), and sending the same join again returns the same audience room with a new grant.
+在[舞台频道](/voice/#stage-channels)中，你作为观众时只有你自己会收到你的 Voice State Update，且 `self_video` 与 `self_stream` 保持 false。许多人同时加入时，ReOverChat 可能在发送放行之前等待最多 3 秒。等待更久的加入会收到 [Voice Join Queued](/gateway/events/#voice-join-queued)，再次发送相同的加入会以新的放行返回同一个观众房间。
 
-Updates over the [Voice State Update limit](/gateway/limits-and-rate-limits/#connection-and-command-rate-limits) are queued, and a newer update for the same `guild_id` and `connection_id` replaces one that is still waiting.
+超出 [Voice State Update 限制](/gateway/limits-and-rate-limits/#connection-and-command-rate-limits)的更新会排队，同一 `guild_id` 与 `connection_id` 的较新更新会替换仍在等待的那条。
+
+<a id="voice-signal"></a>
 
 ## Voice Signal
 
-Opcode `13` sends one signalling message to another connection in a [peer-to-peer](/gateway/events/#peer-to-peer-voice) voice channel or call. Send it after a [Voice Server Update](/gateway/events/#voice-server-update) with `p2p: true`.
+操作码 `13` 向[对等](/gateway/events/#peer-to-peer-voice)语音频道或通话中的另一个连接发送一条信令消息。在带 `p2p: true` 的 [Voice Server Update](/gateway/events/#voice-server-update) 之后发送。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id? | ?snowflake | The guild with the voice channel, where null or omitted selects the direct message and group direct message call context |
-| channel_id | snowflake | The voice channel or call channel both connections are in |
-| to | string | The `connection_id` of the voice state the signal is for |
-| data | object | The signalling message, which ReOverChat relays unread |
+| guild_id? | ?snowflake | 语音频道所在的服务器；null 或省略表示私信与群组私信的通话上下文 |
+| channel_id | snowflake | 两个连接都在其中的语音频道或通话频道 |
+| to | string | 信令所发往的语音状态的 `connection_id` |
+| data | object | 信令消息，ReOverChat 原样转发 |
 
 ```json
 {
@@ -317,31 +342,33 @@ Opcode `13` sends one signalling message to another connection in a [peer-to-pee
 }
 ```
 
-ReOverChat relays the signal when both the sender and the `to` connection have a voice state with `p2p: true` in that channel. Only the target connection's session gets the [Voice Signal](/gateway/events/#voice-signal). Any other signal is dropped with no event and no close.
+当发送者与 `to` 连接在该频道中都有 `p2p: true` 的语音状态时，ReOverChat 才转发该信令。只有目标连接的会话会收到 [Voice Signal](/gateway/events/#voice-signal)。其他任何信令都会被丢弃，不产生事件也不关闭连接。
+
+<a id="request-guild-members"></a>
 
 ## Request Guild Members
 
-Opcode `8` requests member chunks for one or more guilds.
+操作码 `8` 请求一个或多个服务器的成员分块。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id?<sup>1</sup> | snowflake | The ID of the single guild to query |
-| guild_ids?<sup>1</sup> | array[snowflake] | A non-empty array of the guild IDs to query |
-| query?<sup>2</sup> | string | The display name prefix to match (default empty string) |
-| limit?<sup>3</sup> | integer | The result limit (0-100, default 0) |
-| user_ids?<sup>4</sup> | array[snowflake] | The explicit user IDs to select (at most 100, default empty) |
-| presences?<sup>5</sup> | boolean | Whether results include presences (default false) |
-| nonce? | string | A value of at most 32 bytes echoed in each chunk |
+| guild_id?<sup>1</sup> | snowflake | 要查询的单个服务器 ID |
+| guild_ids?<sup>1</sup> | array[snowflake] | 要查询的服务器 ID 的非空数组 |
+| query?<sup>2</sup> | string | 要匹配的显示名前缀（默认空字符串） |
+| limit?<sup>3</sup> | integer | 结果上限（0-100，默认 0） |
+| user_ids?<sup>4</sup> | array[snowflake] | 要选中的显式用户 ID（最多 100 个，默认空） |
+| presences?<sup>5</sup> | boolean | 结果是否包含在线状态（默认 false） |
+| nonce? | string | 最多 32 字节的值，会在每个分块中原样回显 |
 
-<sup>1</sup> `guild_id` is used only when `guild_ids` is absent or empty. The nonce is echoed only when the request has one guild
+<sup>1</sup> 仅当 `guild_ids` 缺省或为空时才使用 `guild_id`。仅当请求只含一个服务器时才回显 nonce
 
-<sup>2</sup> Matched case-insensitively against the guild nickname, then the global name, then the username
+<sup>2</sup> 依次与服务器昵称、全局显示名、用户名进行不区分大小写的匹配
 
-<sup>3</sup> `0` with a non-empty `query` gives 25 results. `0` with an empty `query` requests the full member list, up to 100,000 entries
+<sup>3</sup> `limit` 为 `0` 且 `query` 非空时给出 25 条结果；`limit` 为 `0` 且 `query` 为空时请求完整成员列表，最多 100,000 条
 
-<sup>4</sup> A non-empty array selects those members and ignores `query` and `limit`. More than 100 entries abandons the request
+<sup>4</sup> 非空数组会选中这些成员并忽略 `query` 与 `limit`。超过 100 项则放弃该请求
 
-<sup>5</sup> Offline and invisible presences are omitted
+<sup>5</sup> 离线与隐身的在线状态会被省略
 
 ```json
 {
@@ -356,21 +383,23 @@ Opcode `8` requests member chunks for one or more guilds.
 }
 ```
 
-Guilds the session is not connected to are skipped, and a request with no connected guild gets no chunk. A user session needs `MANAGE_ROLES`, `KICK_MEMBERS` and `BAN_MEMBERS` together for a full member list, and the owner and `ADMINISTRATOR` satisfy that. Without them the request is dropped silently. A bot needs no permission for it.
+会话未连接的服务器会被跳过；没有任何已连接服务器的请求不会得到分块。用户会话请求完整成员列表需要同时具备 `MANAGE_ROLES`、`KICK_MEMBERS` 与 `BAN_MEMBERS`，所有者与 `ADMINISTRATOR` 自动满足。否则请求会被静默丢弃。机器人不需要权限。
 
-ReOverChat drops a bot request that lists more than one guild in `guild_ids`, with no chunk. A bot asking for the full list gets one accepted request per guild every 30 seconds, and another request inside that window gets [Rate Limited](/gateway/events/#rate-limited) and no chunk.
+机器人请求若在 `guild_ids` 中列出多个服务器会被丢弃且无分块。机器人请求完整列表时每个服务器每 30 秒只接受一次，该窗口内的其他请求会收到 [Rate Limited](/gateway/events/#rate-limited) 且无分块。
 
-Results arrive as [Guild Members Chunk](/gateway/events/#guild-members-chunk) pages of at most 1,000 members with `chunk_index` and `chunk_count`. Chunks are not replayed on Resume.
+结果以 [Guild Members Chunk](/gateway/events/#guild-members-chunk) 分页到达，每页最多 1,000 名成员，并带 `chunk_index` 与 `chunk_count`。分块不会在 Resume 时重放。
+
+<a id="lazy-request"></a>
 
 ## Lazy Request
 
-Opcode `14` sets the per-guild subscriptions that decide member list, typing, sync and [thread](/gateway/threads/#lazy-request-thread-options) traffic.
+操作码 `14` 设置按服务器划分的订阅，它们决定成员列表、输入状态、同步与[子区](/gateway/threads/#lazy-request-thread-options)流量。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| subscriptions<sup>1</sup> | map[snowflake, [guild subscription](#guild-subscription-object) object] | The subscription options for each guild, keyed by guild ID |
+| subscriptions<sup>1</sup> | map[snowflake, [服务器订阅](#guild-subscription-object)对象] | 每个服务器的订阅选项，以服务器 ID 为键 |
 
-<sup>1</sup> ReOverChat applies each guild's options again when the session connects to that guild later, and keeps options for at most 10 guilds the session isn't connected to yet
+<sup>1</sup> 当会话稍后连接到某服务器时，ReOverChat 会再次应用该服务器的选项；对于会话尚未连接的服务器，最多保留 10 个服务器的选项
 
 ```json
 {
@@ -389,45 +418,49 @@ Opcode `14` sets the per-guild subscriptions that decide member list, typing, sy
 }
 ```
 
-### Guild subscription object
+<a id="guild-subscription-object"></a>
 
-#### Structure
+### 服务器订阅对象
 
-| Field | Type | Description |
+#### 结构
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| active?<sup>1</sup> | boolean | Whether the guild is active for this session |
-| sync?<sup>1</sup> | boolean | Whether the session requests a [Guild Sync](/gateway/events/#guild-sync) for the guild |
-| typing? | boolean | Whether the guild delivers [Typing Start](/gateway/events/#typing-start), overriding the active flag |
-| member_list_channels?<sup>2</sup> | map[snowflake, array[array[integer]]] | The member list windows to subscribe to, keyed by channel ID |
-| members? | array[snowflake] | The explicit member IDs to subscribe to (at most 1,000) |
-| focused_channel_id?<sup>3</sup> | ?snowflake or array[snowflake] | The channels or public threads a visiting session has open (at most 2) |
-| stage_audience?<sup>4</sup> | map[snowflake, array[array[integer]]] | The stage audience list windows to subscribe to, keyed by stage channel ID |
-| stage_watch?<sup>5</sup> | array[snowflake] | The stage channels the session has open |
+| active?<sup>1</sup> | boolean | 该服务器是否对本会话活跃 |
+| sync?<sup>1</sup> | boolean | 会话是否为该服务器请求 [Guild Sync](/gateway/events/#guild-sync) |
+| typing? | boolean | 该服务器是否投递 [Typing Start](/gateway/events/#typing-start)，覆盖活跃标志 |
+| member_list_channels?<sup>2</sup> | map[snowflake, array[array[integer]]] | 要订阅的成员列表窗口，以频道 ID 为键 |
+| members? | array[snowflake] | 要订阅的显式成员 ID（最多 1,000 个） |
+| focused_channel_id?<sup>3</sup> | ?snowflake 或 array[snowflake] | 访问会话已打开的频道或公开子区（最多 2 个） |
+| stage_audience?<sup>4</sup> | map[snowflake, array[array[integer]]] | 要订阅的舞台观众列表窗口，以舞台频道 ID 为键 |
+| stage_watch?<sup>5</sup> | array[snowflake] | 会话已打开的舞台频道 |
 
-<sup>1</sup> A non-Boolean value is ignored
+<sup>1</sup> 非布尔值会被忽略
 
-<sup>2</sup> Each range is `[start, end]` with `start` at least 0, `end` at least `start` and at most 100,000, and `end - start` at most 99. Invalid ranges are dropped and each channel keeps its first 10
+<sup>2</sup> 每个范围是 `[start, end]`，`start` 至少为 0，`end` 至少为 `start` 且至多 100,000，`end - start` 至多 99。无效范围会被丢弃，每个频道保留前 10 个
 
-<sup>3</sup> Used only for a guild the session is visiting, where it is the only option applied. Null clears it, and unreadable channels are dropped. A visiting session gets messages and reactions only for these channels, and none for the guild's other channels
+<sup>3</sup> 只用于会话正在访问的服务器，且此时它是唯一生效的选项。null 清空它，不可读的频道会被丢弃。访问会话只收到这些频道的消息与表情回应，其他频道一概没有
 
-<sup>4</sup> One stage channel and at most 3 ranges, each `[start, end]` with `end - start` at most 99. The session's user must be in that stage or be a [stage moderator](/http-api/stage-instances/#stage-moderators) who can view it, and otherwise the field is ignored. ReOverChat checks this again before each update and drops the subscription once that is no longer true. An empty map drops the subscription. A session without the `STAGE_CHANNELS` flag can't use it
+<sup>4</sup> 一个舞台频道、最多 3 个范围，每个 `[start, end]` 的 `end - start` 至多 99。会话的用户必须在该舞台中，或是能查看它的[舞台主持人](/http-api/stage-instances/#stage-moderators)，否则该字段被忽略。ReOverChat 在每次更新前会再次检查，条件不再成立就丢弃该订阅。空 map 丢弃该订阅。没有 `STAGE_CHANNELS` 标志的会话不能使用它
 
-<sup>5</sup> At most 2 stage channels the session can view. Each request replaces the list, and an empty array clears it. In a [large guild](/gateway/event-filtering/#stages), speaker voice states of a stage go only to sessions that watch it, and starting to watch a stage sends [Stage Voice States Sync](/gateway/events/#stage-voice-states-sync). A session without the `STAGE_CHANNELS` flag can't use it
+<sup>5</sup> 最多 2 个会话能查看的舞台频道。每次请求替换列表，空数组清空它。在[大服务器](/gateway/event-filtering/#stages)中，舞台的发言者语音状态只发送给关注该舞台的会话，开始关注时会发送 [Stage Voice States Sync](/gateway/events/#stage-voice-states-sync)。没有 `STAGE_CHANNELS` 标志的会话不能使用它
 
-A user session is passive in a guild of more than 250 members until `active` is `true` for it, unless it is the Identify `initial_guild_id`, and a [passive session gets only some events](/gateway/event-filtering/#active-and-passive-guilds).
+在成员超过 250 人的服务器中，用户会话在该服务器的 `active` 为 `true` 之前是被动的（Identify 的 `initial_guild_id` 除外），而[被动会话只收到部分事件](/gateway/event-filtering/#active-and-passive-guilds)。
 
-Switching a guild between passive and active sends a [Guild Sync](/gateway/events/#guild-sync) unless the session already has one for that guild. Going passive also clears the [`threads`](/gateway/threads/#lazy-request-thread-options) subscription, and the next switch to active syncs again.
+在被动与活跃之间切换服务器会发送 [Guild Sync](/gateway/events/#guild-sync)，除非会话已持有该服务器的同步。转为被动还会清除 [`threads`](/gateway/threads/#lazy-request-thread-options) 订阅，下一次切回活跃会再次同步。
 
-A channel gets [Guild Member List Update](/gateway/events/#guild-member-list-update) only when you have `VIEW_CHANNEL` and `VIEW_CHANNEL_MEMBERS` in it. Thread IDs here subscribe to nothing. Use [`thread_member_lists`](/gateway/threads/#lazy-request-thread-options). Subscribing a channel to a range drops the session's member list in any other channel or guild.
+只有当你在频道中同时拥有 `VIEW_CHANNEL` 与 `VIEW_CHANNEL_MEMBERS` 时，该频道才会收到 [Guild Member List Update](/gateway/events/#guild-member-list-update)。此处的子区 ID 不会订阅任何内容，请使用 [`thread_member_lists`](/gateway/threads/#lazy-request-thread-options)。把某个频道订阅到某个范围，会丢弃会话在其他频道或服务器中的成员列表。
+
+<a id="request-guild-counts"></a>
 
 ## Request Guild Counts
 
-Opcode `15` requests the member and online counts for guilds.
+操作码 `15` 请求服务器的成员数与在线数。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_ids | array[snowflake] | The guild IDs to query, deduplicated and truncated to 100 |
-| nonce? | string | A value of 1-64 bytes echoed in the result |
+| guild_ids | array[snowflake] | 要查询的服务器 ID，去重后截断到 100 个 |
+| nonce? | string | 1-64 字节的值，会在结果中原样回显 |
 
 ```json
 {
@@ -439,20 +472,22 @@ Opcode `15` requests the member and online counts for guilds.
 }
 ```
 
-Guilds the session is not connected to are skipped. Results arrive in one [Guild Counts Update](/gateway/events/#guild-counts-update), and a guild that does not respond within 2,000 ms is left out.
+会话未连接的服务器会被跳过。结果以一个 [Guild Counts Update](/gateway/events/#guild-counts-update) 送达，2,000 毫秒内未响应的服务器会被略去。
+
+<a id="request-channel-member-counts"></a>
 
 ## Request Channel Member Counts
 
-Opcode `16` requests the member and online counts for channels in one guild.
+操作码 `16` 请求某个服务器中各频道的成员数与在线数。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_id | snowflake | The ID of the guild whose channels are queried |
-| channel_ids? | array[snowflake] | The channel IDs to query, deduplicated and truncated to 25 |
-| channel_id?<sup>1</sup> | snowflake | The ID of the single channel to query |
-| nonce? | string | A value of 1-64 bytes echoed in the result |
+| guild_id | snowflake | 要查询其频道的服务器 ID |
+| channel_ids? | array[snowflake] | 要查询的频道 ID，去重后截断到 25 个 |
+| channel_id?<sup>1</sup> | snowflake | 要查询的单个频道 ID |
+| nonce? | string | 1-64 字节的值，会在结果中原样回显 |
 
-<sup>1</sup> Used only when `channel_ids` is absent or not an array
+<sup>1</sup> 仅当 `channel_ids` 缺省或不是数组时使用
 
 ```json
 {
@@ -465,15 +500,17 @@ Opcode `16` requests the member and online counts for channels in one guild.
 }
 ```
 
-An invalid or unconnected guild gives an empty result. Results arrive in one [Channel Member Counts Update](/gateway/events/#channel-member-counts-update), and a channel is counted only when it isn't a thread and you have `VIEW_CHANNEL` and `VIEW_CHANNEL_MEMBERS` in it.
+无效或未连接的服务器会给出空结果。结果以一个 [Channel Member Counts Update](/gateway/events/#channel-member-counts-update) 送达；只有非子区且你拥有 `VIEW_CHANNEL` 与 `VIEW_CHANNEL_MEMBERS` 的频道才会计数。
+
+<a id="request-soundboard-sounds"></a>
 
 ## Request Soundboard Sounds
 
-Opcode `31` requests the soundboard sounds of guilds.
+操作码 `31` 请求服务器的音板音效。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| guild_ids | array[snowflake] | The IDs of the guilds to get soundboard sounds for |
+| guild_ids | array[snowflake] | 要获取音板音效的服务器 ID |
 
 ```json
 {
@@ -484,33 +521,37 @@ Opcode `31` requests the soundboard sounds of guilds.
 }
 ```
 
-Each guild you are a member of answers with one [Soundboard Sounds](/gateway/events/#soundboard-sounds) event. Guilds you are not a member of, including guilds you are only visiting, are skipped, and a request without guild IDs does nothing.
+你作为成员的每个服务器都会以一个 [Soundboard Sounds](/gateway/events/#soundboard-sounds) 事件应答。你不是成员的服务器（包括仅在访问的服务器）会被跳过，不含服务器 ID 的请求什么也不做。
 
-Opcode `31` works only while the instance has `enabled` and `soundboard_enabled` on in its ReOverChat voice configuration. While either is off, the Gateway closes the connection with `4001`, as for any unknown opcode. A guild without the soundboard through [the ReOverChat voice rollout](/admin-api/fluxer-voice/#soundboard) answers with an empty list. The Gateway applies a change within seconds. About 30 seconds after the soundboard turns on for a guild, ReOverChat sends its stored sounds in a [Guild Soundboard Sounds Update](/gateway/events/#guild-soundboard-sounds-update).
+操作码 `31` 仅在实例的 ReOverChat 语音配置中 `enabled` 与 `soundboard_enabled` 都为开时可用。任一为关时，网关会像处理未知操作码一样以 `4001` 关闭连接。未通过 [ReOverChat 语音推出](/admin-api/fluxer-voice/#soundboard)启用音板的服务器会以空列表应答。网关在数秒内应用变更。服务器开启音板约 30 秒后，ReOverChat 会以 [Guild Soundboard Sounds Update](/gateway/events/#guild-soundboard-sounds-update) 发送其存储的音效。
 
-## Go Live streams
+<a id="go-live-streams"></a>
 
-Opcodes `18` to `22` start, watch and end Go Live streams in voice channels and calls on ReOverChat's new voice system. They work only while the instance has `enabled` on in its ReOverChat voice configuration. While it is off, the Gateway closes the connection with `4001`, as for any unknown opcode. While it is on, a voice connection on the older voice system shares its screen through the [Voice State Update](#voice-state-update) fields `self_stream` and `viewer_stream_keys` instead, and the Gateway answers its stream commands with a [Stream Delete](/gateway/events/#stream-delete) with reason `unauthorized`.
+## Go Live 流
 
-A stream key identifies one stream, so each user has at most one stream per channel:
+操作码 `18` 至 `22` 在 ReOverChat 新语音系统上的语音频道与通话中开始、观看和结束 Go Live 流。仅在实例的 ReOverChat 语音配置中 `enabled` 为开时可用；为关时网关像处理未知操作码一样以 `4001` 关闭连接。开启时，旧语音系统上的语音连接改为通过 [Voice State Update](#voice-state-update) 的 `self_stream` 与 `viewer_stream_keys` 字段共享屏幕，网关对其流命令以原因 `unauthorized` 的 [Stream Delete](/gateway/events/#stream-delete) 应答。
 
-| Stream | Key |
+流 key 标识一条流，因此每个用户在每个频道中最多一条流：
+
+| 流 | 键 |
 | --- | --- |
-| Guild voice channel | `guild:{guild_id}:{channel_id}:{owner_id}` |
-| DM or group DM call | `call:{channel_id}:{owner_id}` |
+| 服务器语音频道 | `guild:{guild_id}:{channel_id}:{owner_id}` |
+| 私信或群组私信通话 | `call:{channel_id}:{owner_id}` |
 
-A command whose `d` is not an object closes with `4002`. A key in another format gets a Stream Delete with reason `parse_failed`. The five commands share a budget of 20 per 10 seconds.
+`d` 不是对象的命令会以 `4002` 关闭。格式不符的 key 会得到原因 `parse_failed` 的 Stream Delete。这五条命令共用每 10 秒 20 条的预算。
+
+<a id="stream-create"></a>
 
 ### Stream Create
 
-Opcode `18` starts your stream in the voice channel or call your session is connected to. You need `STREAM` in a guild channel. On a stage you need to be a speaker. Starting a stream from another device ends the stream you had there.
+操作码 `18` 在会话所连接的语音频道或通话中开始你的流。服务器频道中你需要 `STREAM` 权限；在舞台上你必须是发言者。从另一台设备开始流会结束你在那里已有的流。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| type | string | `guild` or `call` |
-| guild_id? | ?snowflake | The guild for `guild`, `null` or absent for `call` |
-| channel_id | snowflake | The voice channel or call |
-| preferred_region? | ?string | Accepted and ignored. The stream runs on the voice server of the channel |
+| type | string | `guild` 或 `call` |
+| guild_id? | ?snowflake | `guild` 时为服务器，`call` 时为 `null` 或缺省 |
+| channel_id | snowflake | 语音频道或通话 |
+| preferred_region? | ?string | 接受但忽略。流运行在频道所属的语音服务器上 |
 
 ```json
 {
@@ -523,15 +564,17 @@ Opcode `18` starts your stream in the voice channel or call your session is conn
 }
 ```
 
-Your voice state gets `self_stream: true` and you receive [Stream Create](/gateway/events/#stream-create) and [Stream Server Update](/gateway/events/#stream-server-update).
+你的语音状态会得到 `self_stream: true`，并收到 [Stream Create](/gateway/events/#stream-create) 与 [Stream Server Update](/gateway/events/#stream-server-update)。
+
+<a id="stream-delete"></a>
 
 ### Stream Delete
 
-Opcode `19` ends your own stream, or stops watching someone else's.
+操作码 `19` 结束你自己的流，或停止观看他人的流。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| stream_key | string | The stream key |
+| stream_key | string | 流 key |
 
 ```json
 {
@@ -542,13 +585,15 @@ Opcode `19` ends your own stream, or stops watching someone else's.
 }
 ```
 
+<a id="stream-watch"></a>
+
 ### Stream Watch
 
-Opcode `20` starts watching a stream in the voice channel or call your session is connected to.
+操作码 `20` 在会话所连接的语音频道或通话中开始观看一条流。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| stream_key | string | The stream key |
+| stream_key | string | 流 key |
 
 ```json
 {
@@ -559,21 +604,25 @@ Opcode `20` starts watching a stream in the voice channel or call your session i
 }
 ```
 
-You receive [Stream Create](/gateway/events/#stream-create) and [Stream Server Update](/gateway/events/#stream-server-update), and the owner and the other viewers receive [Stream Update](/gateway/events/#stream-update).
+你会收到 [Stream Create](/gateway/events/#stream-create) 与 [Stream Server Update](/gateway/events/#stream-server-update)，流主人与其他观看者会收到 [Stream Update](/gateway/events/#stream-update)。
+
+<a id="stream-ping"></a>
 
 ### Stream Ping
 
-Opcode `21` requests the stream's voice server again, as the owner or a viewer. You get a Stream Server Update with a fresh `token`, or with `endpoint: null` while that server is down. Send it after a `null` endpoint once your voice connection has a new server.
+操作码 `21` 以主人或观看者身份再次请求该流的语音服务器。你会得到带新 `token` 的 Stream Server Update，或在该服务器不可用时带 `endpoint: null`。在你的语音连接获得新服务器后，再发送一次该命令。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| stream_key | string | The stream key |
+| stream_key | string | 流 key |
+
+<a id="stream-set-paused"></a>
 
 ### Stream Set Paused
 
-Opcode `22` pauses or resumes your own stream. The owner and the viewers receive [Stream Update](/gateway/events/#stream-update) with the new `paused`.
+操作码 `22` 暂停或继续你自己的流。主人与观看者会收到带新 `paused` 的 [Stream Update](/gateway/events/#stream-update)。
 
-| Field | Type | Description |
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| stream_key | string | The stream key |
-| paused | boolean | Whether the stream is paused |
+| stream_key | string | 流 key |
+| paused | boolean | 流是否已暂停 |

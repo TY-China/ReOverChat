@@ -1,114 +1,139 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Authentication
-description: How to send credentials to the HTTP API and Gateway, and the errors you get when one is missing or not enough.
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 认证
+description: 如何向 HTTP API 与网关发送凭据，以及凭据缺失或不足时会得到的错误。
 ---
 
-Send one credential in the `Authorization` header, of a type the operation accepts. The [login and registration routes](/http-api/authentication/) and [OAuth2](/http-api/oauth2/) issue and revoke them.
+在 `Authorization` 头中发送一个凭据，类型须为该操作所接受。[登录与注册路由](/http-api/authentication/)以及 [OAuth2](/http-api/oauth2/) 负责签发与吊销凭据。
 
-Anyone who has a credential can act as its owner.
+任何持有凭据的人都可以以该凭据主人的身份行事。
 
-Keep credentials out of URLs, logs and source code, and treat webhook URLs, [signed media paths](/media-proxy/overview/) and [upload capabilities](/media-proxy/upload-relay/) as secrets as well.
+请勿把凭据放进 URL、日志或源码；Webhook URL、[已签名媒体路径](/media-proxy/overview/)与[上传能力](/media-proxy/upload-relay/)同样应作为机密对待。
 
 <a id="authorization-schemes"></a>
 
-## <span id="credential-handling"></span>Authorisation schemes
+<a id="authorisation-schemes"></a>
 
-| Value | Name | Description |
+## <span id="credential-handling"></span>授权方案
+
+| 值 | 名称 | 说明 |
 | --- | --- | --- |
-| `Bot <token>` | Bot token | Authenticates the application's bot account |
-| `Bearer <token>` | OAuth2 access token | Access granted by an account, limited to the token's scopes |
-| `<token>` | User session token | A logged-in user's session, also accepted as `Bearer <token>` |
-| `Admin <token>` | Admin API key | Accepted only below `/v1/admin` |
+| `Bot <token>` | 机器人令牌 | 认证应用的机器人账号 |
+| `Bearer <token>` | OAuth2 访问令牌 | 由账号授予的访问权限，受令牌 scope 限制 |
+| `<token>` | 用户会话令牌 | 已登录用户的会话，也可写作 `Bearer <token>` |
+| `Admin <token>` | 管理 API 密钥 | 仅在 `/v1/admin` 之下被接受 |
 
-Scheme prefixes are case-sensitive.
+方案前缀区分大小写。
 
-## Token formats
+<a id="token-formats"></a>
 
-A bot token has the form `<application_id>.<secret>`, and a user session token starts with `flx_`. Other credentials have no fixed form.
+## 令牌格式
 
-:::caution[A secret is shown once]
-A bot token, Admin API key or client secret is only in the response that created it.
+机器人令牌形如 `<application_id>.<secret>`，用户会话令牌以 `flx_` 开头。其他凭据没有固定格式。
+
+:::caution[机密只显示一次]
+机器人令牌、管理 API 密钥或客户端密钥只会出现在创建它的那次响应中。
 :::
 
-Rotating a bot token or client secret invalidates the old value at once, and rotating a bot token ends its Gateway sessions. To replace an Admin API key, revoke it and make another.
+轮换机器人令牌或客户端密钥会立即作废旧值，轮换机器人令牌还会结束其网关会话。要更换管理 API 密钥，请吊销它并另行创建一个。
 
-## Bot tokens
+<a id="bot-tokens"></a>
 
-A bot can't use an operation restricted to user accounts and gets 403 `ACCESS_DENIED`. A bot account gets 403 `BOT_USER_AUTH_ENDPOINT_ACCESS_DENIED` when it calls login, password recovery or the other [login and registration routes](/http-api/authentication/).
+## 机器人令牌
 
-## OAuth2 access tokens
+机器人不能使用仅限用户账号的操作，会收到 403 `ACCESS_DENIED`。机器人账号调用登录、密码找回或其他[登录与注册路由](/http-api/authentication/)时会收到 403 `BOT_USER_AUTH_ENDPOINT_ACCESS_DENIED`。
 
-An OAuth2 access token acts for the account that authorised it. Only operations that support OAuth2 accept them, and any other user operation returns 403 `ACCESS_DENIED`.
+<a id="oauth2-access-tokens"></a>
 
-An operation that accepts both a session token and an access token checks scopes only on the access token. One that accepts only access tokens returns 401 `UNAUTHORIZED` for any other credential, and a missing [scope](/http-api/oauth2/#oauth2-scopes) returns 403 `MISSING_OAUTH_SCOPE`.
+## OAuth2 访问令牌
 
-### Missing OAuth2 scope body
+OAuth2 访问令牌以其授权账号的身份行事。只有支持 OAuth2 的操作才接受它，其他用户操作会返回 403 `ACCESS_DENIED`。
 
-A 403 `MISSING_OAUTH_SCOPE` body has this field alongside `code` and `message`.
+同时接受会话令牌与访问令牌的操作只对访问令牌检查 scope；仅接受访问令牌的操作对其他任何凭据都会返回 401 `UNAUTHORIZED`，缺少[scope](/http-api/oauth2/#oauth2-scopes)则返回 403 `MISSING_OAUTH_SCOPE`。
 
-| Field | Type | Description |
+<a id="missing-oauth2-scope-body"></a>
+
+### 缺少 OAuth2 scope 的响应体
+
+403 `MISSING_OAUTH_SCOPE` 的响应体在 `code` 与 `message` 之外还有该字段。
+
+| 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| required_scope | string | The [OAuth2 scope](/http-api/oauth2/#oauth2-scopes) the request did not have |
+| required_scope | string | 该请求所缺少的 [OAuth2 scope](/http-api/oauth2/#oauth2-scopes) |
 
-## Admin API keys
+<a id="admin-api-keys"></a>
 
-An [Admin API](/admin-api/) key authenticates as its creator on routes below `/v1/admin`. A session token works there too, as does an OAuth2 bearer token from the built-in Admin application. A bot token returns 401 `UNAUTHORIZED`, and a bearer token from any other application returns 403 `ACCESS_DENIED`.
+## 管理 API 密钥
 
-The user needs the `admin:authenticate` ACL or `*`, otherwise the request returns 403 `MISSING_PERMISSIONS`. A request with a key also needs the operation's ACLs on both the key and its owner, otherwise it returns 403 `MISSING_ACL`.
+[管理 API](/admin-api/) 密钥在 `/v1/admin` 之下的路由上以创建者身份认证。会话令牌同样可用，内置 Admin 应用签发的 OAuth2 bearer 令牌也可用。机器人令牌会返回 401 `UNAUTHORIZED`，其他应用签发的 bearer 令牌会返回 403 `ACCESS_DENIED`。
+
+该用户需要 `admin:authenticate` ACL 或 `*`，否则请求返回 403 `MISSING_PERMISSIONS`。使用密钥的请求还要求该操作所需的 ACL 同时满足于密钥及其主人，否则返回 403 `MISSING_ACL`。
 
 <a id="authorization-outcomes"></a>
 
-## Authorisation outcomes
+<a id="authorisation-outcomes"></a>
 
-A protected operation returns 401 `UNAUTHORIZED` for a missing, malformed, unknown, expired or revoked credential, and the response doesn't say which. A valid identity that the operation denies returns 403 `ACCESS_DENIED`.
+## 授权结果
 
-Requests to [threads](/http-api/threads/), [thread members](/http-api/thread-members/) and [forums](/http-api/forums/) need a bot token, or a session token with the `channel_threads` [client capability](/http-api/threads/#client-capability). Other requests get 404 `NOT_FOUND`.
+对受保护操作，凭据缺失、格式错误、未知、过期或被吊销时返回 401 `UNAUTHORIZED`，且响应不会说明具体是哪一种。身份有效但被该操作拒绝时返回 403 `ACCESS_DENIED`。
 
-A credential on an unauthenticated operation selects account-based [rate limits](/topics/rate-limits/) in place of the IP address ones, and can waive a [CAPTCHA](/topics/captcha/).
+对[子区](/http-api/threads/)、[子区成员](/http-api/thread-members/)与[论坛](/http-api/forums/)的请求需要机器人令牌，或具有 `channel_threads` [客户端能力](/http-api/threads/#client-capability)的会话令牌。其他请求会得到 404 `NOT_FOUND`。
 
-Repeated authentication failures can get your IP address banned, and each retry of a rejected credential counts as a failure.
+在无需认证的操作上携带凭据，将以基于账号的[速率限制](/topics/rate-limits/)代替基于 IP 地址的限制，并可能免除 [CAPTCHA](/topics/captcha/) 验证。
 
-## Single sign-on enforcement
+反复的认证失败可能导致你的 IP 地址被封禁；每次重试被拒的凭据都算一次失败。
 
-When an instance enforces single sign-on, these [login and registration routes](/http-api/authentication/) and account operations return 403 `SSO_REQUIRED`.
+<a id="single-sign-on-enforcement"></a>
 
-Turning on enforcement doesn't end existing sessions or revoke tokens and keys.
+## 强制单点登录
 
-| Group | Operations |
+当实例强制单点登录时，以下[登录与注册路由](/http-api/authentication/)及账号操作会返回 403 `SSO_REQUIRED`。
+
+开启强制不会结束现有会话，也不会吊销令牌与密钥。
+
+| 分组 | 操作 |
 | --- | --- |
-| Sign-in | Identify an account, password login, discoverable WebAuthn options, WebAuthn login |
-| Email code sign-in | Send and verify an email code |
-| Registration | Register, start and create a website account |
-| Multi-factor login | TOTP, WebAuthn MFA options, WebAuthn MFA |
-| Email | Verify, resend verification, revert an email change |
-| Recovery | Request, validate and reset a password, recover an account |
-| IP authorisation | Authorise, resend, poll |
-| Account | Change password, create a recovery kit |
-| Other | Get username suggestions, check username availability |
+| 登录 | 识别账号、密码登录、可发现的 WebAuthn 选项、WebAuthn 登录 |
+| 邮箱验证码登录 | 发送与验证邮箱验证码 |
+| 注册 | 注册、开始与创建网站账号 |
+| 多因素登录 | TOTP、WebAuthn MFA 选项、WebAuthn MFA |
+| 邮箱 | 验证、重发验证、撤销邮箱变更 |
+| 找回 | 请求、校验与重置密码，找回账号 |
+| IP 授权 | 授权、重发、轮询 |
+| 账号 | 修改密码、创建恢复套件 |
+| 其他 | 获取用户名建议、检查用户名可用性 |
 
-The single sign-on callback returns the same code when the provider claims match no account and the instance doesn't create accounts itself.
+当提供方的声明不匹配任何账号且实例自身不创建账号时，单点登录回调返回同样的错误码。
 
-While enforcement is active, an account linked to the provider can't change its email or password or [disconnect SSO](/http-api/authentication/#disconnect-sso). [Email and password](/http-api/users/email-and-password/) operations return 403 `SSO_REQUIRED`, and so does [Update current user](/http-api/users/current-user/) with `new_password` or `email_token` in the body.
+强制启用期间，已关联提供方的账号无法修改邮箱或密码，也无法[断开 SSO](/http-api/authentication/#disconnect-sso)。[邮箱与密码](/http-api/users/email-and-password/)操作返回 403 `SSO_REQUIRED`，在请求体中带 `new_password` 或 `email_token` 的[更新当前用户](/http-api/users/current-user/)亦然。
 
-## Account restrictions
+<a id="account-restrictions"></a>
 
-A [limited account](/http-api/users/#account-limitation) gets 403 `ACCOUNT_LIMITED` on the operations its limit covers. An [unverified account](/http-api/users/#account-tiers) can be refused operations that involve other people. An account that still has to [set its date of birth](/http-api/users/current-user/#set-date-of-birth) gets 403 `DATE_OF_BIRTH_REQUIRED` from most operations.
+## 账号限制
 
-## Sudo mode
+[受限账号](/http-api/users/#account-limitation)在其限制覆盖的操作上会收到 403 `ACCOUNT_LIMITED`。[未验证账号](/http-api/users/#account-tiers)可能被拒绝涉及他人的操作。仍需[设置出生日期](/http-api/users/current-user/#set-date-of-birth)的账号在大多数操作上会收到 403 `DATE_OF_BIRTH_REQUIRED`。
 
-Sudo mode is a recent proof that the account holder re-verified a credential. An operation that needs it says so, and without a valid proof it returns 403 `SUDO_MODE_REQUIRED`. Send the proof as [sudo verification object](/http-api/users/mfa/#sudo-verification-object) fields in the body.
+<a id="sudo-mode"></a>
 
-After a TOTP, passkey or emailed-code proof, the response returns a token in the `X-Fluxer-Sudo-Mode-JWT` header. Send it in that request header for five minutes to skip the proof. A password proof gives no token, and every later request that needs sudo mode has to send the password again in its body.
+## Sudo 模式
 
-A bot account, or an account with no password, TOTP secret, WebAuthn credential or confirmed email, passes sudo mode without a proof. If that account is connected to SSO, it passes only from a session that signed in with SSO in the last 10 minutes. While SSO is off, such an account can't pass sudo mode, and the person needs a password set before SSO goes off. An account with only a confirmed email proves it with an [emailed code](/http-api/users/mfa/#send-a-sudo-email-code). A `SUDO_MODE_REQUIRED` response lists the [proofs](/http-api/users/mfa/#sudo-mode) the account can send in [`methods`](/http-api/users/mfa/#sudo-mode-methods-object).
+Sudo 模式是对账号持有人近期重新验证过凭据的证明。需要它的操作会加以说明；没有有效证明时返回 403 `SUDO_MODE_REQUIRED`。请将证明作为[确认（sudo）验证对象](/http-api/users/mfa/#sudo-verification-object)的字段放在请求体中发送。
 
-## Gateway authentication
+通过 TOTP、通行密钥或邮件验证码验证后，响应会在 `X-Fluxer-Sudo-Mode-JWT` 头中返回一个令牌。在五分钟内于请求头中携带它即可跳过证明。密码验证不会返回令牌，之后每次需要 sudo 模式的请求都必须在请求体中再次发送密码。
 
-Send a bot token or user session token in [Identify](/gateway/commands/#identify). An invalid or revoked credential closes the connection with [code `4004`](/gateway/opcodes-and-close-codes/#close-codes), and a missing `token` closes it with `4002`.
+机器人账号，或没有密码、TOTP 密钥、WebAuthn 凭据、已确认邮箱的账号无需证明即可通过 sudo 模式。如果该账号关联了 SSO，则只能从最近 10 分钟内通过 SSO 登录的会话通过。SSO 关闭时，此类账号无法通过 sudo 模式，需要在 SSO 关闭之前设置密码。仅有已确认邮箱的账号通过[邮件验证码](/http-api/users/mfa/#send-a-sudo-email-code)证明。`SUDO_MODE_REQUIRED` 响应会在 [`methods`](/http-api/users/mfa/#sudo-mode-methods-object) 中列出该账号可发送的[证明](/http-api/users/mfa/#sudo-mode)。
 
-## Webhooks and media
+<a id="gateway-authentication"></a>
 
-[Webhook](/http-api/webhooks/) execution takes the webhook ID and token in the path and accepts no `Authorization` credential. The [Media Proxy](/media-proxy/overview/) ignores the `Authorization` header.
+## 网关认证
 
-A stored object is public at its path, external media needs a path signature, and a relay request needs the [upload capability](/media-proxy/upload-relay/) in the request URL.
+在 [Identify](/gateway/commands/#identify) 中发送机器人令牌或用户会话令牌。无效或被吊销的凭据会以[关闭码 `4004`](/gateway/opcodes-and-close-codes/#close-codes) 关闭连接，缺少 `token` 则以 `4002` 关闭。
+
+<a id="webhooks-and-media"></a>
+
+## Webhook 与媒体
+
+[Webhook](/http-api/webhooks/) 执行从路径中取得 webhook ID 与令牌，不接受 `Authorization` 凭据。[媒体代理](/media-proxy/overview/)忽略 `Authorization` 头。
+
+已存储的对象在其路径上公开可访问，外部媒体需要路径签名，中继请求需要在请求 URL 中带有[上传能力](/media-proxy/upload-relay/)。

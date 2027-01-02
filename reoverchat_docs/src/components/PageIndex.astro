@@ -1,7 +1,7 @@
 ---
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {getCollection} from 'astro:content';
-import {sectionOfLabel, withBase} from '@/components/Sections';
+import {withBase} from '@/components/Sections';
 
 interface Props {
 	section: string;
@@ -63,9 +63,7 @@ function collect(entries: ReadonlyArray<Entry>, label: string, depth: number): v
 	}
 }
 
-const root = Astro.locals.starlightRoute.sidebar.find(
-	(entry) => entry.type === 'group' && sectionOfLabel(entry.label) === section,
-);
+const root = Astro.locals.starlightRoute.sidebar.find((entry) => entry.type === 'group');
 if (root?.type === 'group') {
 	for (const entry of root.entries) {
 		if (entry.type === 'group') {

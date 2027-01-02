@@ -1,30 +1,18 @@
 ---
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
-import {
-	isHome,
-	isNotFound,
-	localePrefix,
-	sectionHref,
-	sectionLabel,
-	sectionOf,
-	sectionOfLabel,
-	sections,
-	withBase,
-} from '@/components/Sections';
+import {sectionOf} from '@/components/Sections';
 import {t} from '@/components/ui';
-import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
 import ThemeSelect from '@/components/ThemeSelect.astro';
 
 type Entry = (typeof Astro.locals.starlightRoute.sidebar)[number];
 
 const {id, sidebar, lang} = Astro.locals.starlightRoute;
-const current = sectionOf(id);
-const prefix = localePrefix(lang);
-const overview = isHome(id) || isNotFound(id);
+const overview = sectionOf(id) === undefined;
 
+// The site has a single API section now; show the whole sidebar on every page.
 const groups = sidebar.filter((entry) => entry.type === 'group');
-const scoped = groups.filter((group) => overview || sectionOfLabel(group.label) === current);
+const scoped = groups;
 
 function identity(entries: ReadonlyArray<Entry>): string {
 	return entries
@@ -73,26 +61,11 @@ function shortList(group: Entry): Array<{label: string; href: string; current: b
 <flx-sidebar-mobile class="md:sl-hidden">
 	<nav aria-label={t(lang, 'docsSections')}>
 		<ul class="flx-mobile-links">
-			{
-				sections.map((section) => (
-					<li>
-						<a
-							href={withBase(sectionHref(section.href, prefix))}
-							aria-current={current === section.label ? 'true' : undefined}
-						>
-							{sectionLabel(section.label, lang)}
-						</a>
-					</li>
-				))
-			}
+			<li><a href="/">文档首页</a></li>
 			<li><a href="https://chat.leatiny.icu" rel="noopener">{t(lang, 'openApp')}</a></li>
 			<li><a href="https://github.com/TY-China/ReOverChat" rel="noopener">GitHub</a></li>
 		</ul>
 	</nav>
-	<div class="flx-mobile-theme">
-		<span class="flx-mobile-theme-label" aria-hidden="true">{t(lang, 'language')}</span>
-		<LanguageSelect />
-	</div>
 	<div class="flx-mobile-theme">
 		<span class="flx-mobile-theme-label" aria-hidden="true">{t(lang, 'appearance')}</span>
 		<ThemeSelect />

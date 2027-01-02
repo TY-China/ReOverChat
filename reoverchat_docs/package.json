@@ -8,7 +8,9 @@
 		"build": "tsx scripts/BuildDocs.ts",
 		"dev": "astro dev",
 		"preview": "astro preview",
-		"typecheck": "astro check --minimumFailingSeverity warning"
+		"typecheck": "astro check --minimumFailingSeverity warning",
+		"docs:translate": "tsx scripts/TranslateWithUapis.ts",
+		"docs:check": "tsx scripts/CheckDocs.ts"
 	},
 	"dependencies": {
 		"@astrojs/markdown-remark": "catalog:",

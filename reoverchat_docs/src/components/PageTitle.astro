@@ -1,14 +1,7 @@
 ---
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {lastCommitDate} from '@/components/LastUpdated';
-import {
-	isHome,
-	isNotFound,
-	sectionLabel,
-	sectionOf,
-	sectionOfLabel,
-	stripLocale,
-} from '@/components/Sections';
+import {isHome, isNotFound, sectionLabel, sectionOf, stripLocale} from '@/components/Sections';
 import {t} from '@/components/ui';
 
 const PAGE_TITLE_ID = '_top';
@@ -39,7 +32,7 @@ function groupOf(entries: ReadonlyArray<Entry>, parent: string | undefined): str
 	return undefined;
 }
 
-const root = sidebar.find((item) => item.type === 'group' && sectionOfLabel(item.label) === section);
+const root = sidebar.find((item) => item.type === 'group');
 const group = root?.type === 'group' ? groupOf(root.entries, undefined) : undefined;
 const generator = generators[stripLocale(id)];
 // The docs are maintained in this repository; source-generated pages point at

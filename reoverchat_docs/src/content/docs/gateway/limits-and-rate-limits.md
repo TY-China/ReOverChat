@@ -1,82 +1,95 @@
 ---
 # SPDX-License-Identifier: AGPL-3.0-or-later
-title: Limits and rate limits
-description: The heartbeat, session, rate, replay and payload limits on a Gateway connection.
+# 基于 Fluxer 文档修改（AGPL-3.0-or-later）——本文件为简体中文译文
+title: 限制与速率限制
+description: 网关连接上的心跳、会话、速率、重放与负载限制。
 ---
 
-Every Gateway connection has limits on what it sends, how long its session lasts and how much ReOverChat replays to it. Going over a limit closes the connection, drops the payload or clamps the value.
+每条网关连接在可发送的内容、会话持续时间以及 ReOverChat 向其重放的数据量上都有上限。超过限制会关闭连接、丢弃负载或把取值钳制到上限。
 
-These limits don't apply to the media connection a client opens to LiveKit or to a peer, and voice joins have their own [admission limits](#voice-admission). A connection that closes for a limit gets a [close code](/gateway/opcodes-and-close-codes/#close-codes). A client message can be at most [16,384 bytes](/gateway/overview/#framing).
+这些限制不适用于客户端向 LiveKit 或对等端打开的媒体连接，语音加入另有自己的[准入限制](#voice-admission)。因限制而被关闭的连接会得到[关闭码](/gateway/opcodes-and-close-codes/#close-codes)。客户端消息最多 [16,384 字节](/gateway/overview/#framing)。
 
-## Session lifecycle
+<a id="session-lifecycle"></a>
 
-| Limit | Value | What happens |
+## 会话生命周期
+
+| 限制 | 取值 | 发生什么 |
 | --- | --- | --- |
-| Heartbeat interval | 41,250 ms | Sent in Hello |
-| Heartbeat check | Every 13,750 ms | The Gateway checks the heartbeat |
-| Heartbeat request | 37,125 ms since the last acknowledgement | The Gateway sends opcode `1`, and you send a heartbeat right away |
-| Heartbeat timeout | 45,000 ms with no acknowledgement | The connection closes with `4009` at the next heartbeat check, within 13,750 ms of that point |
-| Identify deadline | One heartbeat interval after Hello | A socket with no Identify or Resume closes with `4003` at the next heartbeat check |
-| Resume window | 60,000 ms after a disconnect | A Resume restores the status the session had before |
-| Offline presence | 5,000 ms after a disconnect | The presence shows as `offline` |
-| Live sessions per user | 100 | A further Identify closes with `4008` |
-| Session starts per bot shard | 6 in a rolling 60 seconds | A further Identify gets a [Rate Limited](/gateway/events/#rate-limited) event with `retry_after`, then a close with `4008`. An Identify refused this way doesn't count |
-| Shard count | 1 to 16,384 | A `shard` that is not a valid `[shard_id, shard_count]` pair closes with `4010` |
-| Guilds per bot shard | 2,500 | A bot shard with more guilds closes with `4011` |
+| 心跳间隔 | 41,250 毫秒 | 在 Hello 中发送 |
+| 心跳检查 | 每 13,750 毫秒 | 网关检查心跳 |
+| 心跳请求 | 距上次确认 37,125 毫秒 | 网发送操作码 `1`，你应立即回复一次心跳 |
+| 心跳超时 | 45,000 毫秒无确认 | 在下一次心跳检查时以 `4009` 关闭连接，最迟在此后 13,750 毫秒内 |
+| Identify 期限 | Hello 之后一个心跳间隔 | 未发送 Identify 或 Resume 的套接字会在下一次心跳检查时以 `4003` 关闭 |
+| 恢复窗口 | 断开后 60,000 毫秒 | 一次 Resume 会恢复会话断开前的状态 |
+| 离线在线状态 | 断开后 5,000 毫秒 | 在线状态显示为 `offline` |
+| 每个用户的活跃会话数 | 100 | 再发送 Identify 会以 `4008` 关闭 |
+| 每个机器人分片的会话启动次数 | 滚动 60 秒内 6 次 | 再发送 Identify 会收到带 `retry_after` 的 [Rate Limited](/gateway/events/#rate-limited) 事件，随后以 `4008` 关闭；以这种方式被拒绝的 Identify 不计入次数 |
+| 分片数 | 1 到 16,384 | 不是合法 `[shard_id, shard_count]` 对的 `shard` 会以 `4010` 关闭 |
+| 每个机器人分片的服务器数 | 2,500 | 服务器更多的机器人分片会以 `4011` 关闭 |
 
-User accounts have no guild limit per session.
+用户账号的会话没有服务器数量限制。
 
-When the Gateway is busy, it keeps an Identify waiting and starts the session once it can. Keep heartbeating until Ready arrives. More than 300 Identify and Resume commands from one IP address in a 60-second window close the connection with `4008`. Wait for the next window before you reconnect. The [session start limit](/http-api/gateway/#session-start-limit-object) that `GET /v1/gateway/bot` returns has fixed values for client compatibility, and the Gateway does not enforce it.
+网关繁忙时，Identify 会保持排队，并在可以时启动会话。在 Ready 到达之前请保持发送心跳。60 秒窗口内来自同一 IP 地址的 Identify 与 Resume 命令超过 300 条会以 `4008` 关闭连接；请等到下一个窗口再重新连接。`GET /v1/gateway/bot` 返回的[会话启动限制](/http-api/gateway/#session-start-limit-object)是为客户端兼容而固定的值，网关并不执行它。
 
-## Connection and command rate limits
+<a id="connection-and-command-rate-limits"></a>
 
-Every client payload counts towards the first three budgets.
+## 连接与命令速率限制
 
-| Scope | Budget | Over the budget |
+每个客户端负载都计入前三个配额。
+
+| 范围 | 配额 | 超出配额 |
 | --- | --- | --- |
-| WebSocket | 600 payloads per rolling 60 seconds | The connection closes with `4008` |
-| Session | 600 payloads per fixed 60-second bucket, after authentication | The connection closes with `4008` |
-| IP address | 6,000 payloads per fixed 60-second bucket | The connection closes with `4008` |
-| Open connections per IP | 256 WebSockets | The new connection closes with `4008` before Hello |
-| Identify and Resume per IP | 300 attempts per fixed 60-second window | The connection closes with `4008`, reason `Identify rate limited` or `Resume rate limited` |
-| Commands between Identify and Ready, or between Resume and Resumed | 64 queued commands | The connection closes with `4008` |
-| Presence Update | 5 per WebSocket per rolling 20 seconds | The command is dropped |
-| Request Forum Unreads | 5 per WebSocket per rolling 5 seconds | The command is dropped |
-| Voice Signal | 240 per WebSocket per rolling 10 seconds | The command is dropped |
-| Request Guild Members | 12 per account and 40 per guild per rolling 10 seconds | The command is dropped |
-| Request Soundboard Sounds | 12 per account per rolling 10 seconds | The command is dropped |
+| WebSocket | 滚动 60 秒内 600 个负载 | 连接以 `4008` 关闭 |
+| 会话 | 认证后每个固定 60 秒时间片内 600 个负载 | 连接以 `4008` 关闭 |
+| IP 地址 | 每个固定 60 秒时间片内 6,000 个负载 | 连接以 `4008` 关闭 |
+| 每个 IP 的打开连接数 | 256 个 WebSocket | 新连接在 Hello 之前以 `4008` 关闭 |
+| 每个 IP 的 Identify 与 Resume | 每个固定 60 秒窗口内 300 次尝试 | 连接以 `4008` 关闭，原因为 `Identify rate limited` 或 `Resume rate limited` |
+| Identify 与 Ready 之间、Resume 与 Resumed 之间排队等待的命令 | 64 条 | 连接以 `4008` 关闭 |
+| Presence Update | 每个 WebSocket 滚动 20 秒内 5 次 | 丢弃该命令 |
+| Request Forum Unreads | 每个 WebSocket 滚动 5 秒内 5 次 | 丢弃该命令 |
+| Voice Signal | 每个 WebSocket 滚动 10 秒内 240 次 | 丢弃该命令 |
+| Request Guild Members | 每个账号滚动 10 秒内 12 次，每个服务器 40 次 | 丢弃该命令 |
+| Request Soundboard Sounds | 每个账号滚动 10 秒内 12 次 | 丢弃该命令 |
 
-ReOverChat applies the first two Voice State Updates per WebSocket in a rolling second. Later ones wait in a queue of up to 64 and are applied one every 500 ms. A newer update for the same `guild_id` and `connection_id` replaces one that is still waiting, and a full queue drops its oldest update.
+ReOverChat 会在滚动的一秒内应用每个 WebSocket 的前两条 Voice State Update。之后的有序排队，队列最多 64 条，每 500 毫秒应用一条。同一 `guild_id` 与 `connection_id` 的较新更新会替换仍在队列中的那条；队列满时会丢弃最旧的那条。
 
-A bot can request a guild's complete member list (Request Guild Members with an empty `query`, `limit` 0 and no `user_ids`) once every 30 seconds per guild. An earlier request gets [Rate Limited](/gateway/events/#rate-limited), and reconnecting does not reset the timer.
+机器人每个服务器每 30 秒可以请求一次该服务器的完整成员列表（Request Guild Members，空的 `query`、`limit` 为 0 且不带 `user_ids`）。过早的请求会收到 [Rate Limited](/gateway/events/#rate-limited)，重新连接不会重置计时器。
 
-## Count timeouts
+<a id="count-timeouts"></a>
 
-Request Guild Counts and Request Channel Member Counts leave out a guild that does not respond within 2,000 ms.
+## 计数超时
 
-## Replay and backpressure
+Request Guild Counts 与 Request Channel Member Counts 会忽略 2,000 毫秒内没有响应的服务器。
 
-The replay buffer keeps at most 4,096 Dispatch events and about 16 MiB of event data, and drops the oldest events past either limit. A single Dispatch over about 2 MiB is sent but never kept, and a Resume with a `seq` below that event gets opcode `9` with `d: false`. Some events are [never replayed](/gateway/events/#dispatch-delivery), and a replay skips their sequence numbers.
+<a id="replay-and-backpressure"></a>
 
-The Gateway drops kept events up to the sequence in a heartbeat. Send a sequence only after you finish processing that event. When `seq` is below an event that was dropped from the buffer or never kept, you get opcode `9` with `d: false` and need to Identify again.
+## 重放与背压
 
-## Command payload limits
+重放缓冲区最多保留 4,096 个 Dispatch 事件和约 16 MiB 的事件数据，任一上限超出时丢弃最旧的事件。单个超过约 2 MiB 的 Dispatch 会被发送但不会保留，此时若 Resume 的 `seq` 低于该事件，会得到 `d: false` 的操作码 `9`。部分事件[永远不会被重放](/gateway/events/#dispatch-delivery)，重放会跳过它们的序号。
 
-| Command | Limit |
+网关会丢弃序号不高于心跳中该序号的已保留事件。只有处理完某事件后才发送该事件的序号。当 `seq` 低于已被移出缓冲区或从未保留的事件时，你会得到 `d: false` 的操作码 `9`，需要重新 Identify。
+
+<a id="command-payload-limits"></a>
+
+## 命令负载限制
+
+| 命令 | 限制 |
 | --- | --- |
-| Identify | At most 256 `ignored_events` |
-| Request Guild Members | At most 100 `user_ids`, a `limit` from 0 through 100 and a nonce up to 32 bytes |
-| Lazy Request | At most 10 ranges per channel of up to 100 members each, 1,000 member IDs per guild, and 3 stage audience ranges of up to 100 members in one stage |
-| Request Guild Counts | At most 100 guild IDs and a nonce from 1 through 64 bytes |
-| Request Channel Member Counts | At most 25 channel IDs and a nonce from 1 through 64 bytes |
-| Request Forum Unreads | At most 40 posts |
+| Identify | 最多 256 个 `ignored_events` |
+| Request Guild Members | 最多 100 个 `user_ids`，`limit` 取 0 到 100，nonce 最多 32 字节 |
+| Lazy Request | 每个频道最多 10 个范围、每个范围最多 100 名成员，每个服务器最多 1,000 个成员 ID，以及单个舞台中最多 3 个各 100 人的舞台受众范围 |
+| Request Guild Counts | 最多 100 个服务器 ID，nonce 为 1 到 64 字节 |
+| Request Channel Member Counts | 最多 25 个频道 ID，nonce 为 1 到 64 字节 |
+| Request Forum Unreads | 最多 40 个帖子 |
 
-Going over an Identify limit closes the connection with `4002`. Other out-of-range values in [client commands](/gateway/commands/) are clamped or dropped, depending on the field.
+超过 Identify 的限制会以 `4002` 关闭连接。[客户端命令](/gateway/commands/)中其他越界值会视字段而被钳制或丢弃。
 
-## Voice admission
+<a id="voice-admission"></a>
 
-A refused voice join does not close the connection. It sends a [Gateway Error](/gateway/opcodes-and-close-codes/#gateway-error) with the refusal code.
+## 语音准入
 
-A [guild voice channel](/voice/#capacity) admits at most `user_limit` users, where `0` means no limit. A member a moderator moves in can join past `user_limit`. In a room on the [ReOverChat voice server](/voice/#fluxer-voice), a member with `MOVE_MEMBERS` in the channel can join past it too. In a LiveKit room, once anyone has a camera on, it admits at most 25 users, and a 26th camera is refused with `VOICE_CAMERA_USER_LIMIT`. A room on the [ReOverChat voice server](/voice/#fluxer-voice) has neither limit: any member may turn on a camera, and each viewer gets lower video quality or fewer live videos when its connection or device can't keep up. A peer-to-peer call has at most [`max_participants`](/admin-api/instance/#peer-to-peer-voice-configuration-object) participants, 2 by default and never more than 4, and refuses more with `VOICE_CHANNEL_FULL`. A room on the ReOverChat voice server accepts as many connections as its servers report they can take, and at most about 3,000 members in its encryption group, and refuses more with `VOICE_CHANNEL_FULL`. One user has at most `voice_connection_limit` connections in one guild voice channel (default 5, range 1-100).
+被拒绝的语音加入不会关闭连接，而是发送带有拒绝码的[网关错误](/gateway/opcodes-and-close-codes/#gateway-error)。
 
-A [stage channel](/voice/#stage-capacity) admits at most `user_limit` participants, or the instance limit (10,000 by default) when it is `0`. A member with `MOVE_MEMBERS` and a stage moderator can join past `user_limit` but not past the instance limit. A stage admits at most 400 audience joins a second, and a join over that rate gets [Voice Join Queued](/gateway/events/#voice-join-queued) and no Gateway Error.
+[服务器语音频道](/voice/#capacity)最多接纳 `user_limit` 名用户，`0` 表示不限制。被管理员移入的成员可以超过 `user_limit` 进入。在 [ReOverChat 语音服务器](/voice/#fluxer-voice)上的房间中，拥有频道 `MOVE_MEMBERS` 权限的成员也可以超过该限制进入。在 LiveKit 房间中，一旦有人打开摄像头，最多接纳 25 名用户，第 26 个摄像头会以 `VOICE_CAMERA_USER_LIMIT` 被拒绝。ReOverChat 语音服务器上的房间没有这两个限制：任何成员都可以打开摄像头，而当观看者的连接或设备跟不上时，其视频质量会降低或看到的实时视频数会减少。对等通话音最多有 [`max_participants`](/admin-api/instance/#peer-to-peer-voice-configuration-object) 个参与者，默认 2 个，最多 4 个；超过时会以 `VOICE_CHANNEL_FULL` 拒绝。ReOverChat 语音服务器上的房间按其服务器报告的可承载量接纳连接，加密组中最多约 3,000 名成员，超出时会以 `VOICE_CHANNEL_FULL` 拒绝。单个用户在同一个服务器语音频道中最多有 `voice_connection_limit` 个连接（默认 5，范围 1-100）。
+
+[舞台频道](/voice/#stage-capacity)最多接纳 `user_limit` 名参与者；当其为 `0` 时按实例上限（默认 10,000）。拥有 `MOVE_MEMBERS` 权限的成员与舞台主持人可以超过 `user_limit` 加入，但不能超过实例上限。舞台每秒最多接纳 400 次观众加入，超过该速率时会收到 [Voice Join Queued](/gateway/events/#voice-join-queued) 而不返回网关错误。

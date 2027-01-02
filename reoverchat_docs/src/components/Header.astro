@@ -2,21 +2,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import {Icon} from '@astrojs/starlight/components';
 import Search from '@astrojs/starlight/components/Search.astro';
-import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
 import ReOverChatMark from '@/components/ReOverChatMark.astro';
-import {localePrefix, sectionHref, sectionLabel, sectionOf, sections, withBase} from '@/components/Sections';
+import {sectionHref, sectionLabel, sectionOf, sections, withBase} from '@/components/Sections';
 import ThemeSelect from '@/components/ThemeSelect.astro';
 import {t} from '@/components/ui';
 
 const {id, lang} = Astro.locals.starlightRoute;
 const current = sectionOf(id);
-const prefix = localePrefix(lang);
+// The docs are a single Chinese site served at the root of the docs base.
 const homeUrl = 'https://chat.leatiny.icu';
 const repoUrl = 'https://github.com/TY-China/ReOverChat';
 ---
 
 <flx-header>
-	<a class="flx-brand" href={withBase(sectionHref('/', prefix))}>
+	<a class="flx-brand" href={withBase('/')}>
 		<ReOverChatMark />
 		<span class="sr-only">{t(lang, 'docs')}</span>
 	</a>
@@ -27,7 +26,7 @@ const repoUrl = 'https://github.com/TY-China/ReOverChat';
 					<li>
 						<a
 							class="flx-header-link"
-							href={withBase(sectionHref(section.href, prefix))}
+							href={withBase(sectionHref(section.href, lang))}
 							aria-current={current === section.label ? 'true' : undefined}
 						>
 							{sectionLabel(section.label, lang)}
@@ -49,12 +48,9 @@ const repoUrl = 'https://github.com/TY-China/ReOverChat';
 		<div class="flx-header-search">
 			<Search />
 		</div>
-		<a class="flx-header-icon" href={repoUrl} rel="noopener" aria-label="ReOverChat on GitHub">
+		<a class="flx-header-icon" href={repoUrl} rel="noopener" aria-label="在 GitHub 上查看 ReOverChat">
 			<Icon name="github" size="1.25rem" />
 		</a>
-		<div class="flx-header-lang">
-			<LanguageSelect />
-		</div>
 		<ThemeSelect />
 	</div>
 </flx-header>

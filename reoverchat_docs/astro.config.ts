@@ -48,11 +48,16 @@ const isRootRelativeHref = (href: unknown): href is string => {
 	return !href.startsWith('//');
 };
 
+const zhPrefixRe = /^\/zh-cn(?=\/|$)/;
+
 const prefixRootRelativeLinks = (node: Root | RootContent, prefix: string): void => {
 	if (node.type === 'element' && node.tagName === 'a') {
 		const href = node.properties.href;
 		if (isRootRelativeHref(href)) {
-			node.properties.href = `${prefix}${href}`;
+			// Content links are written as /zh-cn/... (single Chinese locale) or
+			// plain root-relative paths; both resolve to the same page here.
+			const stripped = href.replace(zhPrefixRe, '') || '/';
+			node.properties.href = `${prefix}${stripped}`;
 		}
 	}
 	if (node.type !== 'root' && node.type !== 'element') {
@@ -108,7 +113,7 @@ export default defineConfig({
 				'./src/styles/content.css',
 				'./src/styles/route-header.css',
 			],
-			description: 'ReOverChat API and self-hosting documentation.',
+			description: 'ReOverChat 开放平台 API 文档：HTTP API、网关、消息、服务器与用户。',
 			editLink: {
 				baseUrl: 'https://github.com/TY-China/ReOverChat/edit/main/reoverchat_docs/src/content/docs/',
 			},
@@ -285,30 +290,6 @@ export default defineConfig({
 						},
 						{
 							collapsed: true,
-							label: 'Discovery and content',
-							translations: {'zh-CN': '发现与内容'},
-							items: ['http-api/discovery', 'http-api/invites', 'http-api/search', 'http-api/unfurl'],
-						},
-						{
-							collapsed: true,
-							label: 'Commerce',
-							translations: {'zh-CN': '商业与付费'},
-							items: ['http-api/billing', 'http-api/premium', 'http-api/gifts'],
-						},
-						{
-							collapsed: true,
-							label: 'Experiments and themes',
-							translations: {'zh-CN': '实验性与主题'},
-							items: ['http-api/experiments', 'http-api/themes'],
-						},
-						{
-							collapsed: true,
-							label: 'Safety',
-							translations: {'zh-CN': '举报与安全'},
-							items: ['http-api/reports'],
-						},
-						{
-							collapsed: true,
 							label: 'Gateway',
 							translations: {'zh-CN': '网关'},
 							items: [
@@ -321,195 +302,6 @@ export default defineConfig({
 								{slug: 'gateway/opcodes-and-close-codes', translations: {'zh-CN': '操作码与关闭码'}},
 							],
 						},
-						{
-							collapsed: true,
-							label: 'Media Proxy',
-							translations: {'zh-CN': '媒体代理'},
-							items: [
-								{label: 'Overview', link: '/media-proxy/overview/', translations: {'zh-CN': '概览'}},
-								{slug: 'media-proxy/routes', translations: {'zh-CN': '读取与资源路由'}},
-								{slug: 'media-proxy/transformations', translations: {'zh-CN': '图片与视频转换'}},
-								{slug: 'media-proxy/upload-relay', translations: {'zh-CN': '上传中继'}},
-								{slug: 'media-proxy/responses-and-limits', translations: {'zh-CN': '响应与限制'}},
-							],
-						},
-						{
-							collapsed: true,
-							label: 'Admin API',
-							translations: {'zh-CN': '管理 API'},
-							items: [
-								{label: 'Overview', link: '/admin-api/', translations: {'zh-CN': '概览'}},
-								{slug: 'admin-api/api-keys', translations: {'zh-CN': '管理 API 密钥'}},
-								{slug: 'admin-api/users', translations: {'zh-CN': '管理用户'}},
-								{slug: 'admin-api/guilds', translations: {'zh-CN': '管理服务器'}},
-								{slug: 'admin-api/badges', translations: {'zh-CN': '管理徽章'}},
-								{slug: 'admin-api/threads', translations: {'zh-CN': '管理子区'}},
-								{slug: 'admin-api/applications', translations: {'zh-CN': '管理应用'}},
-								{slug: 'admin-api/reports', translations: {'zh-CN': '管理举报'}},
-								{slug: 'admin-api/enforcement', translations: {'zh-CN': '处置决定'}},
-								{slug: 'admin-api/messages', translations: {'zh-CN': '管理消息'}},
-								{slug: 'admin-api/blocklists', translations: {'zh-CN': '黑名单'}},
-								{slug: 'admin-api/discovery', translations: {'zh-CN': '管理发现'}},
-								{slug: 'admin-api/support-resources', translations: {'zh-CN': '支持资源'}},
-								{slug: 'admin-api/system-dms', translations: {'zh-CN': '系统私信'}},
-								{slug: 'admin-api/instance', translations: {'zh-CN': '管理实例'}},
-								{slug: 'admin-api/gift-codes', translations: {'zh-CN': '礼物码'}},
-								{slug: 'admin-api/gateway', translations: {'zh-CN': '网关控制'}},
-								{slug: 'admin-api/voice', translations: {'zh-CN': '管理语音'}},
-								{slug: 'admin-api/jobs', translations: {'zh-CN': '任务'}},
-								{slug: 'admin-api/bulk-jobs', translations: {'zh-CN': '批量任务'}},
-								{slug: 'admin-api/archives', translations: {'zh-CN': '归档'}},
-								{slug: 'admin-api/search-indexes', translations: {'zh-CN': '搜索索引'}},
-							],
-						},
-						{
-							label: 'Voice',
-							translations: {'zh-CN': '语音'},
-							items: [
-								{label: 'Overview', link: '/voice/', translations: {'zh-CN': '概览'}},
-								{slug: 'http-api/calls', translations: {'zh-CN': '通话'}},
-								{slug: 'http-api/streams', translations: {'zh-CN': '直播流'}},
-								{slug: 'http-api/stage-instances', translations: {'zh-CN': '舞台实例'}},
-								{slug: 'http-api/guild-voice-states', translations: {'zh-CN': '服务器语音状态'}},
-								{slug: 'http-api/entrance-sounds', translations: {'zh-CN': '入场音效'}},
-							],
-						},
-					],
-				},
-				{
-					label: 'Self-hosting',
-					translations: {'zh-CN': '自托管'},
-					items: [
-						{
-							label: 'Getting started',
-							translations: {'zh-CN': '入门'},
-							items: ['operator', 'operator/pages', 'operator/requirements'],
-						},
-						{
-							label: 'Install',
-							translations: {'zh-CN': '安装'},
-							items: [
-								{slug: 'operator/docker', translations: {'zh-CN': 'Docker'}},
-								{slug: 'operator/compose', translations: {'zh-CN': '不使用 rexctl 的 Compose 部署'}},
-								{slug: 'operator/linux', translations: {'zh-CN': '使用 systemd 的 Linux 部署'}},
-								{slug: 'operator/linux-manual', translations: {'zh-CN': '手动 Linux 部署'}},
-								{slug: 'operator/kubernetes', translations: {'zh-CN': 'Kubernetes'}},
-								{slug: 'operator/with-rexctl', translations: {'zh-CN': 'rexctl 助手'}},
-							],
-						},
-						{
-							collapsed: true,
-							label: 'Platforms',
-							translations: {'zh-CN': '平台'},
-							items: [
-								{slug: 'operator/platforms', translations: {'zh-CN': '全部平台'}},
-								{
-									collapsed: true,
-									label: 'Linux',
-									translations: {'zh-CN': 'Linux'},
-									items: [
-										{slug: 'operator/platforms/debian-ubuntu', translations: {'zh-CN': 'Debian 与 Ubuntu'}},
-										{slug: 'operator/platforms/fedora-rhel', translations: {'zh-CN': 'Fedora、RHEL、Rocky 与 Alma'}},
-										{slug: 'operator/platforms/arch', translations: {'zh-CN': 'Arch Linux'}},
-										{slug: 'operator/platforms/raspberry-pi', translations: {'zh-CN': 'Raspberry Pi 与其他 ARM64 开发板'}},
-										{slug: 'operator/platforms/nixos', translations: {'zh-CN': 'NixOS'}},
-										{slug: 'operator/platforms/podman', translations: {'zh-CN': 'Podman 与 Quadlet'}},
-									],
-								},
-								{
-									collapsed: true,
-									label: 'Desktop and virtual machines',
-									translations: {'zh-CN': '桌面与虚拟机'},
-									items: ['operator/platforms/docker-desktop', 'operator/platforms/proxmox'],
-								},
-								{
-									collapsed: true,
-									label: 'NAS and home servers',
-									translations: {'zh-CN': 'NAS 与家庭服务器'},
-									items: [
-										{slug: 'operator/platforms/unraid', translations: {'zh-CN': 'Unraid'}},
-										{slug: 'operator/platforms/truenas', translations: {'zh-CN': 'TrueNAS'}},
-										{slug: 'operator/platforms/synology', translations: {'zh-CN': 'Synology'}},
-										{slug: 'operator/platforms/qnap', translations: {'zh-CN': 'QNAP'}},
-										{slug: 'operator/platforms/casaos', translations: {'zh-CN': 'CasaOS 与 ZimaOS'}},
-										{slug: 'operator/platforms/umbrel', translations: {'zh-CN': 'Umbrel'}},
-										{slug: 'operator/platforms/yunohost', translations: {'zh-CN': 'YunoHost'}},
-									],
-								},
-								{
-									collapsed: true,
-									label: 'Self-hosting panels',
-									translations: {'zh-CN': '自托管面板'},
-									items: [
-										{slug: 'operator/platforms/coolify', translations: {'zh-CN': 'Coolify'}},
-										{slug: 'operator/platforms/dokploy', translations: {'zh-CN': 'Dokploy'}},
-										{slug: 'operator/platforms/caprover', translations: {'zh-CN': 'CapRover'}},
-										{slug: 'operator/platforms/portainer', translations: {'zh-CN': 'Portainer'}},
-									],
-								},
-								{
-									collapsed: true,
-									label: 'Kubernetes',
-									translations: {'zh-CN': 'Kubernetes'},
-									items: [
-										{slug: 'operator/platforms/k3s', translations: {'zh-CN': 'k3s'}},
-										{slug: 'operator/platforms/microk8s', translations: {'zh-CN': 'MicroK8s'}},
-										{slug: 'operator/platforms/talos', translations: {'zh-CN': 'Talos Linux'}},
-										{slug: 'operator/platforms/managed-kubernetes', translations: {'zh-CN': '托管 Kubernetes'}},
-									],
-								},
-								{
-									collapsed: true,
-									label: 'Cloud and home networks',
-									translations: {'zh-CN': '云与家庭网络'},
-									items: [
-										{slug: 'operator/platforms/cloud-servers', translations: {'zh-CN': '云服务器'}},
-										{slug: 'operator/platforms/cloudflare-tunnel', translations: {'zh-CN': '使用 Cloudflare Tunnel 的家庭部署'}},
-										{slug: 'operator/platforms/tailscale', translations: {'zh-CN': '使用 Tailscale 的家庭部署'}},
-									],
-								},
-							],
-						},
-						{
-							label: 'Guides',
-							translations: {'zh-CN': '指南'},
-							items: [
-								{slug: 'operator/running', translations: {'zh-CN': '日常运维'}},
-								{slug: 'operator/configuration', translations: {'zh-CN': '修改设置'}},
-								{slug: 'operator/backups', translations: {'zh-CN': '备份与恢复'}},
-								{slug: 'operator/upgrades', translations: {'zh-CN': '升级与回滚'}},
-								{slug: 'operator/reverse-proxy', translations: {'zh-CN': '反向代理与隧道'}},
-								{slug: 'operator/voice-servers', translations: {'zh-CN': '语音服务器'}},
-								{slug: 'operator/sign-in', translations: {'zh-CN': '登录'}},
-								{slug: 'operator/bluesky', translations: {'zh-CN': 'Bluesky 账号关联'}},
-								{slug: 'operator/email', translations: {'zh-CN': '邮件'}},
-								{slug: 'operator/premium', translations: {'zh-CN': '付费档位销售'}},
-								{slug: 'operator/upload-limits', translations: {'zh-CN': '上传限制'}},
-								{slug: 'operator/multiple-instances', translations: {'zh-CN': '单机多实例'}},
-								{slug: 'operator/monitoring', translations: {'zh-CN': '健康检查与日志'}},
-								{slug: 'operator/moving', translations: {'zh-CN': '从旧版安装迁移'}},
-								{slug: 'operator/build-from-source', translations: {'zh-CN': '从源码构建'}},
-							],
-						},
-						{
-							label: 'Reference',
-							translations: {'zh-CN': '参考'},
-							items: ['operator/how-it-works', 'operator/security', 'operator/settings', 'operator/rexctl'],
-						},
-						{
-							label: 'Legal',
-							translations: {'zh-CN': '法律与许可'},
-							items: legalLinks,
-						},
-					],
-				},
-				{
-					label: 'Downloads',
-					translations: {'zh-CN': '下载'},
-					items: [
-						{label: 'Overview', link: '/downloads/overview/', translations: {'zh-CN': '概览'}},
-						{slug: 'downloads/desktop', translations: {'zh-CN': '桌面客户端构建'}},
-						{slug: 'downloads/linux-repositories', translations: {'zh-CN': 'Linux 软件源'}},
 					],
 				},
 			],
@@ -524,10 +316,8 @@ export default defineConfig({
 			title: 'ReOverChat 文档',
 
 			locales: {
-				root: {label: 'English', lang: 'en'},
-				'zh-cn': {label: '简体中文', lang: 'zh-CN'},
+				root: {label: '简体中文', lang: 'zh-CN'},
 			},
-			defaultLocale: 'root',
 		}),
 		mdx(),
 		lowPriorityModuleScripts(),

@@ -31,6 +31,7 @@ function resolveAuditReasonHref(routePath: string): string {
 const {method, path, bot, oauth2, unauthenticated, auditReason, mfa} = Astro.props;
 
 const docsBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Single Chinese site: internal docs links are root-relative under the docs base.
 const withBase = (href: string): string => `${docsBase}${href}`;
 
 const segments = path.split(/(?<=.\/)(?=.)/u);
@@ -39,40 +40,40 @@ const isParam = (part: string): boolean => part.startsWith('{') && part.endsWith
 
 const clauses: Array<Clause> = [];
 if (unauthenticated === true) {
-	clauses.push({verb: 'works', text: 'without ', linkText: 'signing in', href: withBase('/authentication/')});
+	clauses.push({verb: '无需登录即可调用', text: '', linkText: '', href: withBase('/authentication/')});
 }
 if (bot === true) {
 	clauses.push({
-		verb: 'accepts',
-		text: 'a ',
-		linkText: 'bot token',
+		verb: '接受',
+		text: '',
+		linkText: '机器人令牌',
 		href: withBase('/authentication/#authorization-schemes'),
 	});
 }
 if (oauth2 != null) {
 	clauses.push({
-		verb: 'needs',
-		text: 'an ',
-		linkText: 'OAuth2 token',
+		verb: '需要',
+		text: '',
+		linkText: 'OAuth2 令牌',
 		href: withBase('/http-api/oauth2/#oauth2-scopes'),
-		after: ` with the ${oauth2} scope`,
+		after: `，并带有 ${oauth2} 权限范围`,
 	});
 }
 if (auditReason === true) {
 	clauses.push({
-		verb: 'accepts',
-		text: 'an ',
-		linkText: 'audit log reason',
+		verb: '接受',
+		text: '',
+		linkText: '审计日志原因',
 		href: withBase(resolveAuditReasonHref(path)),
 	});
 }
 if (mfa === true) {
 	clauses.push({
-		verb: 'needs',
+		verb: '需要',
 		text: '',
-		linkText: 'two-factor authentication',
+		linkText: '双因素认证',
 		href: withBase('/http-api/users/mfa/'),
-		after: ' for this action',
+		after: '才能执行此操作',
 	});
 }
 
@@ -90,12 +91,7 @@ const groupJoiner = (index: number): string => {
 	if (index === 0) {
 		return '';
 	}
-	return groups[index - 1]!.length > 1 ? ', and ' : ' and ';
-};
-
-const verbOf = (group: Array<Clause>, index: number): string => {
-	const verb = group[0]!.verb;
-	return `${index === 0 ? `${verb.charAt(0).toUpperCase()}${verb.slice(1)}` : verb} `;
+	return groups[index - 1]!.length > 1 ? '，且' : '，';
 };
 ---
 
@@ -108,7 +104,7 @@ const verbOf = (group: Array<Clause>, index: number): string => {
 				))
 			}</span></code
 		>
-		<button class="flx-route-copy" type="button" data-copy={path} aria-label={`Copy the path ${path}`}>
+		<button class="flx-route-copy" type="button" data-copy={path} aria-label={`复制路径 ${path}`}>
 			<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
 				><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg
 			>
@@ -121,18 +117,17 @@ const verbOf = (group: Array<Clause>, index: number): string => {
 				{groups.map((group, index) => (
 					<>
 						{groupJoiner(index)}
-						{verbOf(group, index)}
+						{group[0]?.verb}
 						{group.map((clause, item) => (
 							<>
-								{item > 0 && ' and '}
+								{item > 0 && '，'}
 								{clause.text}
-								<a href={clause.href}>{clause.linkText}</a>
+								{clause.linkText && <a href={clause.href}>{clause.linkText}</a>}
 								{clause.after}
 							</>
 						))}
-						{index === groups.length - 1 && '.'}
 					</>
-				))}</p>
+				))}。</p>
 		)
 	}
 </flx-route-header>
@@ -147,7 +142,7 @@ const verbOf = (group: Array<Clause>, index: number): string => {
 				void navigator.clipboard?.writeText(text).then(() => {
 					button.dataset.copied = 'true';
 					if (status) {
-						status.textContent = 'Copied';
+						status.textContent = '已复制';
 					}
 					setTimeout(() => {
 						delete button.dataset.copied;

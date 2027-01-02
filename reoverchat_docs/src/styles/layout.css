@@ -945,22 +945,3 @@ site-search dialog {
 .flx-attribution a:hover {
 	color: var(--sl-color-white);
 }
-
-.flx-header-lang {
-	display: inline-flex;
-	align-items: center;
-}
-
-.flx-header-lang starlight-lang-select {
-	display: inline-flex;
-}
-
-.flx-header-lang select {
-	height: 2.25rem;
-	border: 1px solid var(--flx-control);
-	border-radius: var(--flx-radius-control);
-	padding-inline: 0.5rem;
-	background-color: transparent;
-	color: var(--flx-text-muted);
-	font-size: 0.875rem;
-}

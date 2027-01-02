@@ -93,10 +93,10 @@ jobs:
           test -f reoverchat_docs/dist/pagefind/pagefind.js
           du -sh reoverchat_docs/dist
 
-      - name: Check zh-cn output
+      - name: Check docs output
         run: |
           set -euo pipefail
-          pnpm --filter reoverchat_docs exec tsx scripts/CheckZhCn.ts dist
+          pnpm --filter reoverchat_docs exec tsx scripts/CheckDocs.ts dist
 
       - name: Upload the static site artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
